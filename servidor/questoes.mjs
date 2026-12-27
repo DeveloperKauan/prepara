@@ -87,7 +87,7 @@ export async function carregarQuestoes() {
     const grupo=registros.filter(q=>q.meta.tipo===tipo);
     const prova=p.get('prova');
     const amostra=prova?grupo.filter(q=>q.meta.prova===prova):grupo;
-    const filtros=Object.fromEntries(campos.map(k=>[k,opcoesDe(k==='prova'?grupo:amostra,k)]));
+    const filtros=Object.fromEntries(campos.map(k=>[k,opcoesDe(k==='prova'||k==='origem'?grupo:amostra,k)]));
     const ativos=campos.filter(k=>p.get(k));
     const lista=amostra.filter(q=>ativos.every(k=>String(q.meta[k]??'')===p.get(k))&&termos.every(t=>q.busca.includes(t)));
     const i=Math.min(Number(pos),lista.length);

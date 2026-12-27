@@ -32,7 +32,13 @@ test('Banco público abre diretamente, filtra e separa enunciado de resolução'
   const solucao=await (await fetch(banco+'/'+enem.meta.id+'/resolucao')).json();
   assert.ok(solucao.explicacao&&Array.from('ABCDE').includes(solucao.alternativa));
   assert.equal((await ler({origem:'Prova'})).total,3381);
-  assert.equal((await ler({origem:'Prova',prova:'Unicamp'})).questao.meta.origem,'Prova');
+  const originais=await ler({origem:'Prova',prova:'Unicamp'});
+  assert.equal(originais.questao.meta.origem,'Prova');
+  assert.equal(originais.total,13);
+  assert.equal((await ler({origem:'Prova',prova:'Enem'})).total,1105);
+  const semOriginais=await ler({origem:'Prova',prova:'Prepara'});
+  assert.equal(semOriginais.total,0);
+  assert.ok(semOriginais.filtros.origem.includes('Prova'));
   assert.equal((await ler({origem:'Prova',prova:'Enem',ano:2024})).total,0);
   const ingles=await ler({prova:'Enem',ano:2026,idioma:'Inglês'});
   assert.ok(ingles.total>0&&ingles.questao.meta.idioma==='Inglês');

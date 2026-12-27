@@ -130,7 +130,12 @@ export function montarBanco(raiz,prova='') {
   form.onchange=e=>{
     const s=e.target;
     if(s.tagName!=='SELECT')return;
-    if(s.name==='tipo'||s.name==='prova')for(const k in campos)delete filtro[k];
+    if(s.name==='tipo'||s.name==='prova'){
+      for(const k in campos){
+        if(s.name==='prova'&&k==='origem')continue;
+        delete filtro[k];
+      }
+    }
     filtro[s.name]=s.value;
     buscar(false);
   };
