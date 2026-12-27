@@ -82,7 +82,7 @@ const apenas = (corpo, chaves) => {
 };
 
 // Não inicia a escuta. Aceita somente dependências do servidor, nunca importações da prévia.
-export function criarApi({
+export function criarApiHandler({
   registros, fonte, versaoLote, tentativas, autenticar, chavePrivada, origem,
   agora = Date.now, laboratorio = null
 }) {
@@ -128,7 +128,7 @@ export function criarApi({
     if (typeof principal !== 'string' || !idOpaco.test(principal)) negar(401,'sessao_necessaria');
     return hmac('dono',principal);
   }
-  return createServer({maxHeaderSize:8192, requestTimeout:10000, headersTimeout:10000}, async (req,res) => {
+  return async (req,res) => {
     const enviar = (status,valor) => {
       const json = JSON.stringify(valor);
       res.writeHead(status,{'Content-Type':'application/json; charset=utf-8',
@@ -200,5 +200,10 @@ export function criarApi({
       // Não ecoar corpo, mensagens de dependências, segredo ou token.
       return enviar(503,{erro:'temporariamente_indisponivel'});
     }
-  });
+  };
+}
+
+// Mantém o contrato de testes e homologação local.
+export function criarApi(opcoes) {
+  return createServer({maxHeaderSize:8192, requestTimeout:10000, headersTimeout:10000}, criarApiHandler(opcoes));
 }

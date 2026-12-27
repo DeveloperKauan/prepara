@@ -26,3 +26,29 @@ Veja também a [homologação efêmera](HOMOLOGACAO.md), que exercita retomada, 
 ## Antes de ativar a interface
 
 Fornecer o adaptador de identidade real, um acervo com direitos e gabaritos verificados e uma política documentada de retenção, exclusão e backups, especialmente para menores. Validar TLS, limites, revogação em todas as instâncias e tratamento de 401/409/410/429/503 com JavaScript e acessibilidade. O SQLite aqui não é compartilhado entre máquinas. Não carregar questões das fixtures na interface. Redação, dicas, cronômetro, avaliação, encerramento de simulados, histórico de exposições e diagnóstico ao vivo não são endpoints deste lote.
+
+## Deploy Web Service
+
+`node servidor/web.mjs` é o processo público (Node 24). Somente os arquivos
+explicitamente permitidos de `prepara/` são servidos; não há listagem de
+diretórios, fallback para a raiz do repositório nem rotas de laboratório.
+Os testes continuam usando `criarApi` localmente; `criarApiHandler` permite
+o mesmo contrato HTTP no processo público.
+
+Sem configuração adicional o processo funciona em modo prévia e retorna 503
+nas rotas de API previstas. `GET /health` responde 200 com o modo atual.
+Para ativação futura, a variável opcional `PREPARA_API_ADAPTER` deve apontar
+para um módulo privado com caminho absoluto fora de `prepara/` e exportar
+`async function criarOpcoesApi()`. A função deve fornecer as opções
+documentadas de `criarApi` (identidade verificada, origem HTTPS exata,
+armazenamento durável, chave privada, versão e fonte autorizada).
+O servidor não carrega fixtures automaticamente; configuração inválida
+impede a inicialização. As rotas de laboratório permanecem bloqueadas.
+Não coloque credenciais, adaptadores com segredos ou dados de alunos no GitHub.
+
+Antes de habilitar a API, cumpra os requisitos anteriores e conecte o cliente
+assíncrono do frontend. O health check não certifica que o banco está
+persistente, nem que o frontend já usa a API. O Free do Render não possui
+disco persistente; só use armazenamento externo durável e autorizado quando
+ele estiver disponível. Nenhuma configuração privada é necessária para
+publicar a prévia.

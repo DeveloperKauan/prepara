@@ -5,10 +5,30 @@ Cursinho digital independente para vestibulares, com diagnóstico por habilidade
 ## Executar localmente
 
 ```sh
-python -m http.server 4173 --directory prepara
+npm ci
+npm start
 ```
 
-Abra http://localhost:4173/. Não é necessário instalar dependências ou compilar.
+Abra http://localhost:4173/. Use Node.js 24 (versão fixada em `.node-version`). Não há dependências externas nem compilação.
+
+## Publicar no Render (Web Service)
+
+Conecte este repositório na branch `main` e configure:
+
+| Campo | Valor |
+| --- | --- |
+| Language / Runtime | Node |
+| Root Directory | vazio (raiz) |
+| Build Command | `npm ci --ignore-scripts` |
+| Start Command | `node servidor/web.mjs` |
+| Health Check Path | `/health` |
+| Instance Type | Free |
+
+A versão de Node é selecionada por `.node-version` (24.24.0); não sobrescreva com NODE_VERSION de outra versão. O servidor usa PORT automaticamente e escuta em 0.0.0.0. Não é preciso cadastrar variáveis de ambiente para a prévia.
+
+O mesmo processo entrega a interface e reserva as rotas /v1 para a API. Por padrão a API devolve 503 porque ainda não há dependências privadas de produção configuradas. O health check indica `modo: previa`. A interface continua usando o acervo público e o estado demonstrativo local; não há login, IA ou sincronização ativados por este deploy. O plano Free pode suspender por inatividade e não oferece disco persistente. Não grave dados reais de alunos no filesystem efêmero.
+
+Veja [a integração segura da API](servidor/README.md#deploy-web-service) antes de habilitar qualquer armazenamento ou autenticação.
 
 ## Publicar no Netlify
 
@@ -17,7 +37,7 @@ Importe este repositório em um novo projeto e selecione a branch `main`. O `net
 ## Testes
 
 ```sh
-node --test tests/prepara.test.mjs
+npm test
 ```
 
 Use Node.js 24. A versão atual é uma prévia de interface com dados demonstrativos; IA, banco real de questões e serviços de produção ainda não estão integrados. Consulte [PREPARA.md](PREPARA.md) para a arquitetura e próximos passos.
