@@ -145,12 +145,12 @@ function render() {
   if (page === 'questoes') {
     $('header [data-act="tutor"]')?.remove();
     if (banco) {
-      $('footer span').textContent = 'Banco de questões · Somente neste aparelho';
+      $('footer span').textContent = 'Banco de questões · Prepara';
       main.innerHTML = '<div class="wrap workspace"><p role="status">Abrindo banco…</p></div>';
       const cont = main.firstElementChild;
       main.focus({ preventScroll: true });
       import('./banco.js').then(({ montarBanco }) => {
-        if (cont.isConnected) fecharBanco = montarBanco(cont, id === 'provao' ? 'PROVAO_PAULISTA' : id === 'enem' ? 'ENEM' : '');
+        if (cont.isConnected) fecharBanco = montarBanco(cont, id === 'provao' ? 'Provão Paulista' : id === 'enem' ? 'Enem' : '');
       }).catch(() => { if (cont.isConnected) cont.textContent = 'Não foi possível abrir o banco. Recarregue a página.'; });
       return;
     }

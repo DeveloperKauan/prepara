@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {once} from 'node:events';
+import {criarWeb} from '../servidor/web.mjs';
+
+test('Banco público abre diretamente, filtra e separa enunciado de resolução',async t=>{
+  const s=await criarWeb();
+  t.after(()=>s.close());
+  s.listen(0,'127.0.0.1');
+  await once(s,'listening');
+  const base='http://127.0.0.1:'+s.address().port;
+  const banco=base+'/v1/questoes';
+  async function ler(params={}){
+    const r=await fetch(banco+'?'+new URLSearchParams(params));
+    assert.equal(r.status,200);
+    const d=await r.json();
+    assert.doesNotMatch(JSON.stringify(d),/"(resolucao|alternativa|explicacao|validade)":/);
+    return d;
+  }
+  const {tipos,total,questao:q}=await ler();
+  assert.deepEqual(tipos.map(x=>x.total),[922,417,2412,2569]);
+  assert.equal(total,922);
+  assert.ok(q.texto&&q.inicio&&q.dica1&&q.dica2&&q.temResolucao);
+  const r=await (await fetch(banco+'/'+q.meta.id+'/resolucao')).json();
+  assert.ok(r.explicacao&&Array.from('ABCDE').includes(r.alternativa));
+  assert.deepEqual((await Promise.all(['Enem','Fuvest','Provão Paulista','Unicamp','Prepara']
+    .map(prova=>ler({prova})))).map(x=>x.total),[120,338,198,147,119]);
+  const {questao:enem}=await ler({prova:'Enem',materia:'Matemática',ano:2026});
+  const img=await fetch(banco+'/imagem/'+enem.figuras[0].id);
+  assert.equal(img.headers.get('content-type'),'image/webp');
+  assert.equal(Buffer.from(await img.arrayBuffer()).toString('ascii',8,12),'WEBP');
+  assert.equal((await ler({prova:'Unicamp'})).questao.opcoes.length,4);
+  assert.equal((await ler({origem:'Modelo autoral'})).total,338);
+  assert.equal((await ler({q:'razao e aproximacao decimal'})).questao.meta.id,q.meta.id);
+  assert.notEqual((await ler({pos:2})).questao.meta.id,q.meta.id);
+  assert.equal((await ler({ano:1500})).questao,null);
+  const cat=await ler({tipo:'Catálogo'});
+  assert.equal(cat.questao.temResolucao,false);
+  for(const path of ['/servidor/questoes/enem-1.json','/v1/questoes/'+cat.questao.meta.id+'/resolucao','/banco-privado-d1.js'])
+    assert.equal((await fetch(base+path)).status,404);
+  assert.equal((await fetch(banco+'?pos=0')).status,400);
+  assert.equal((await fetch(banco,{method:'POST'})).status,405);
+});

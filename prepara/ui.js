@@ -29,12 +29,12 @@ export function frame(page) {
   $('header').innerHTML = `<div class="wrap bar">${brand}
  ${
    landing
-     ? `<nav id="menu"><a href="#metodo">Como funciona</a><a href="#exemplos">Treinar</a><a href="#questoes">Banco de questões</a><a href="#redacao">Redação</a></nav>
+     ? `<nav id="menu"><a href="#metodo">Como funciona</a><a href="#exemplos">Exemplos</a><a href="#questoes">Banco de questões</a><a href="#redacao">Redação</a></nav>
  <div class="row">${link('painel', 'Meu painel', 'arrow-up-right', 'outline small')}<button class="menu" aria-label="Menu" aria-controls="menu" aria-expanded="false" data-act="menu">${icon('menu')}</button></div>`
      : `<nav aria-label="Cursinho">${links.map(([url, title, i]) => `<a ${page === url ? 'aria-current="page"' : ''} href="#${url}">${icon(i)}${title}</a>`).join('')}</nav>${action('tutor', 'Miolo', 'sparkles', 'mint small')}`
  }</div>`;
   $('footer').innerHTML =
-    `<div class="wrap foot">${brand}<span>Prévia do cursinho · Conteúdo de demonstração</span><div>${landing ? '<a href="#exemplos">Treinar</a><a href="#questoes">Banco de questões</a>' : '<a href="#aulas">Aulas</a><a href="#questoes">Questões</a>'}<a href="#progresso">Meus dados</a></div></div>`;
+    `<div class="wrap foot">${brand}<span>Prévia do cursinho · Conteúdo de demonstração</span><div>${landing ? '<a href="#exemplos">Exemplos</a><a href="#questoes">Banco de questões</a>' : '<a href="#aulas">Aulas</a><a href="#questoes">Questões</a>'}<a href="#progresso">Meus dados</a></div></div>`;
 }
 // Um link exato quando há um único rascunho. Vários: escolha explícita,
 // em ordem de catálogo; não escolher automaticamente ou alterar o filtro.
@@ -57,11 +57,11 @@ export function home(resume, firstDraft = false, rodadaEmCurso = false, praticas
  <div class="copy">
  ${kicker('Cursinho para o vestibular', 'graduation-cap')}
  <h1>Descubra onde<br><em>focar</em> agora.</h1>
- <p>Questões de exemplo, correção comentada e pistas do Miolo para descobrir o que vale revisar.</p>
+ <p>Resolva questões por prova e assunto, peça dicas e entenda cada resposta com a resolução comentada.</p>
  ${rodadaPrioritaria ? '' : blocoPraticas}
- <div class="row">${firstDraft ? link('diagnostico', 'Retomar primeira questão') : rodadaEmCurso ? link('diagnostico', 'Retomar rodada de exemplos') : resume ? link('painel', 'Continuar estudando', 'arrow-right', estiloPrincipal) : link('diagnostico', 'Experimentar agora', 'arrow-right', estiloPrincipal)}${link('exemplos', 'Treinar por assunto', 'layers', 'plain')}${link('planejar', 'Planejar minha semana', 'list-checks', 'plain')}</div>
+ <div class="row">${firstDraft ? link('diagnostico', 'Retomar primeira questão') : rodadaEmCurso ? link('diagnostico', 'Retomar rodada de exemplos') : resume ? link('painel', 'Continuar estudando', 'arrow-right', estiloPrincipal) : link('questoes', 'Resolver questões', 'arrow-right', estiloPrincipal)}${firstDraft || rodadaEmCurso || resume ? link('questoes', 'Treinar por assunto', 'layers', 'plain') : link('diagnostico', 'Fazer diagnóstico', 'layers', 'plain')}${link('planejar', 'Planejar minha semana', 'list-checks', 'plain')}</div>
  ${rodadaPrioritaria ? blocoPraticas : ''}
- <div class="fine">${icon('clock')} Prévia interativa · 8 questões de exemplo · Sem cadastro</div>
+ <div class="fine">${icon('clock')} Dicas e resolução comentada · Sem cadastro</div>
  </div>
  <div class="illustration" aria-hidden="true"><img src="assets/studio.svg" alt=""><img class="miolo" src="assets/miolo.svg" alt=""><span class="sticker">${icon('sparkles')} Oi, sou o Miolo!</span></div>
  </div>

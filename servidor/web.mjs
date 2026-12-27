@@ -2,6 +2,7 @@ import {createServer} from 'node:http';
 import {readFile, realpath, lstat} from 'node:fs/promises';
 import {resolve, join, isAbsolute} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
+import {carregarQuestoes} from './questoes.mjs';
 import {criarApiHandler} from './api.mjs';
 
 const raizPublica = fileURLToPath(new URL('../prepara/', import.meta.url));
@@ -14,7 +15,7 @@ const tipos = {
 const arquivos = [
   'index.html','app.js','demo.js','state.js','ui.js','workspace.js','practice.js','report.js',
   'plano-semanal.js','plano-ui.js','acervo.js','acervo-indice.js','acervo-provao-indice.js',
-  'banco.js','banco-privado-comum.js','banco-privado-d1.js',
+  'banco.js',
   'style.css','motion.css','acervo.css','acervo-enem.json','acervo-provao.json',
   'assets/icons.svg','assets/miolo.svg','assets/studio.svg','assets/inter.woff2',
   'assets/plus-jakarta-sans.woff2','assets/OFL-inter.txt','assets/OFL-plus-jakarta-sans.txt',
@@ -46,11 +47,7 @@ export async function criarWeb({apiOptions=null,publicRoot=raizPublica}={}) {
     const tipo = tipos[nome.slice(nome.lastIndexOf('.'))];
     publicos.set('/'+nome,{tipo,corpo});
   }
-  // O banco escolhido no navegador nunca é enviado para este serviço.
-  const lib = new URL('../node_modules/sql.js/',import.meta.url);
-  const sql = await readFile(new URL('dist/sql-asm.js',lib),'utf8');
-  const licenca = await readFile(new URL('LICENSE',lib),'utf8');
-  publicos.set('/sqlite.js',{tipo:tipos['.js'],corpo:Buffer.from('/*'+licenca+'*/\nvar module;\n'+sql+'\nexport default initSqlJs;')});
+  const questoes = await carregarQuestoes();
   publicos.set('/',publicos.get('/index.html'));
   // Nunca habilitar endpoints de laboratório neste servidor.
   const api = apiOptions===null ? null : criarApiHandler({...apiOptions,laboratorio:null});
@@ -68,6 +65,7 @@ export async function criarWeb({apiOptions=null,publicRoot=raizPublica}={}) {
       if (!leitura) return json(req,res,405,{erro:'metodo_invalido'},{Allow:'GET, HEAD'});
       return json(req,res,200,{status:'ok',modo:api?'integrado':'previa'});
     }
+    if (caminho==='/v1/questoes'||caminho.startsWith('/v1/questoes/')) return questoes(req,res,url,json);
     if (rotasApi.has(caminho)) {
       if (!api) return json(req,res,503,{erro:'api_nao_configurada'});
       for (const [nome,valor] of Object.entries(cabecalhos)) res.setHeader(nome,valor);
