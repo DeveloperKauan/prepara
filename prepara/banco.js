@@ -34,6 +34,23 @@ function imagem(figura, falhou) {
   img.src=rota+'/imagem/'+figura.id;
   return img;
 }
+function ampliar(imagens) {
+  const dlg=el('dialog','bq-ampliada');
+  dlg.setAttribute('aria-label','Imagens da questão');
+  const faixa=el('div','between');
+  const area=el('div','bq-rolagem');
+  const zoom=botao('Ajustar à tela',()=>{
+    const ajustar=area.classList.toggle('ajustar');
+    zoom.textContent=ajustar?'Tamanho original':'Ajustar à tela';
+    area.scrollTo(0,0);
+  });
+  faixa.append(zoom,botao('Fechar',()=>dlg.close(),'primary small'));
+  for(const img of imagens)area.append(img.cloneNode(false));
+  dlg.append(faixa,area);
+  imagens[0].closest('.bq-card').append(dlg);
+  dlg.onclose=()=>dlg.remove();
+  dlg.showModal();
+}
 function ajuda(titulo, conteudo) {
   const d=el('details','bq-ajuda');
   d.append(el('summary',null,titulo),el('p','bq-texto',conteudo));
@@ -198,6 +215,14 @@ function montarParte(card,d,m,signal,falhou,bloqueios,i) {
   const figuras=d.figuras||[];
   const integral=figuras.some(im=>im.inteira);
   const imagens=figuras.map(fig=>imagem(fig,falhou));
+  const decodificar=Promise.all(imagens.map(img=>img.decode()));
+  if(imagens.length){
+    const abrir=botao(imagens.length===1?'Ampliar imagem':'Ampliar imagens',()=>ampliar(imagens),'plain small');
+    abrir.classList.add('bq-ampliar');
+    abrir.disabled=true;
+    decodificar.then(()=>{if(!signal.aborted)abrir.disabled=false;},()=>{});
+    card.append(abrir);
+  }
   card.append(...imagens.filter((_,j)=>figuras[j].antes));
   if(d.texto&&!integral)card.append(el('p','bq-texto',d.texto));
   card.append(...imagens.filter((_,j)=>!figuras[j].antes&&!figuras[j].opcao));
@@ -284,7 +309,7 @@ function montarParte(card,d,m,signal,falhou,bloqueios,i) {
 
   if(imagens.length && acoes.childElementCount){
     conjunto.disabled=conferir.disabled=revelar.disabled=true;
-    Promise.all(imagens.map(img=>img.decode())).then(()=>{
+    decodificar.then(()=>{
       if(signal.aborted||travado)return;
       conjunto.disabled=revelar.disabled=false;conferir.disabled=!rascunho.marcada;
     },falhou);

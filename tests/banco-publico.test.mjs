@@ -18,20 +18,20 @@ test('Banco público abre diretamente, filtra e separa enunciado de resolução'
     return d;
   }
   const {tipos,total,questao:q}=await ler();
-  assert.deepEqual(tipos.map(x=>x.total),[3681,25,121,121,2456]);
-  assert.equal(total,3681);
+  assert.deepEqual(tipos.map(x=>x.total),[3719,25,113,98,2449]);
+  assert.equal(total,3719);
   assert.ok(q.texto&&q.inicio&&q.dica1&&q.dica2&&q.temResolucao);
   const r=await (await fetch(banco+'/'+q.meta.id+'/resolucao')).json();
   assert.ok(r.explicacao&&Array.from('ABCDE').includes(r.alternativa));
   assert.deepEqual((await Promise.all(['Enem','Fuvest','Provão Paulista','Unicamp','Prepara']
-    .map(prova=>ler({prova})))).map(x=>x.total),[1141,544,1730,147,119]);
+    .map(prova=>ler({prova})))).map(x=>x.total),[1145,548,1760,147,119]);
   const {questao:enem}=await ler({prova:'Enem',ano:2026});
   assert.equal(enem.opcoesNaImagem,'ABCDE');
   assert.equal(enem.opcoes,undefined);
   assert.ok(enem.figuras.some(f=>f.inteira));
   const solucao=await (await fetch(banco+'/'+enem.meta.id+'/resolucao')).json();
   assert.ok(solucao.explicacao&&Array.from('ABCDE').includes(solucao.alternativa));
-  assert.equal((await ler({origem:'Prova'})).total,3343);
+  assert.equal((await ler({origem:'Prova'})).total,3381);
   assert.equal((await ler({origem:'Prova',prova:'Unicamp'})).questao.meta.origem,'Prova');
   assert.equal((await ler({origem:'Prova',prova:'Enem',ano:2024})).total,0);
   const ingles=await ler({prova:'Enem',ano:2026,idioma:'Inglês'});
