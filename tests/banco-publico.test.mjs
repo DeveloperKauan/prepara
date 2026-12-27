@@ -18,28 +18,70 @@ test('Banco público abre diretamente, filtra e separa enunciado de resolução'
     return d;
   }
   const {tipos,total,questao:q}=await ler();
-  assert.deepEqual(tipos.map(x=>x.total),[3719,25,113,98,2449]);
-  assert.equal(total,3719);
+  assert.deepEqual(tipos.map(x=>x.total),[3807,25,113,98,2361]);
+  assert.equal(total,3807);
   assert.ok(q.texto&&q.inicio&&q.dica1&&q.dica2&&q.temResolucao);
   const r=await (await fetch(banco+'/'+q.meta.id+'/resolucao')).json();
   assert.ok(r.explicacao&&Array.from('ABCDE').includes(r.alternativa));
   assert.deepEqual((await Promise.all(['Enem','Fuvest','Provão Paulista','Unicamp','Prepara']
-    .map(prova=>ler({prova})))).map(x=>x.total),[1145,548,1760,147,119]);
+    .map(prova=>ler({prova})))).map(x=>x.total),[1233,548,1760,147,119]);
   const {questao:enem}=await ler({prova:'Enem',ano:2026});
   assert.equal(enem.opcoesNaImagem,'ABCDE');
   assert.equal(enem.opcoes,undefined);
   assert.ok(enem.figuras.some(f=>f.inteira));
   const solucao=await (await fetch(banco+'/'+enem.meta.id+'/resolucao')).json();
   assert.ok(solucao.explicacao&&Array.from('ABCDE').includes(solucao.alternativa));
-  assert.equal((await ler({origem:'Prova'})).total,3381);
+  assert.equal((await ler({origem:'Prova'})).total,3469);
   const originais=await ler({origem:'Prova',prova:'Unicamp'});
   assert.equal(originais.questao.meta.origem,'Prova');
   assert.equal(originais.total,13);
-  assert.equal((await ler({origem:'Prova',prova:'Enem'})).total,1105);
+  assert.equal((await ler({origem:'Prova',prova:'Enem'})).total,1193);
   const semOriginais=await ler({origem:'Prova',prova:'Prepara'});
   assert.equal(semOriginais.total,0);
   assert.ok(semOriginais.filtros.origem.includes('Prova'));
-  assert.equal((await ler({origem:'Prova',prova:'Enem',ano:2024})).total,0);
+  const azul={origem:'Prova',prova:'Enem',ano:2024,dia:2,caderno:'C7-Azul'};
+  const numeros=new Set();
+  let graficas=0, imagens=0;
+  for(let pos=1;pos<=88;pos++){
+    const {total,questao:item}=await ler({...azul,pos});
+    assert.equal(total,88);
+    const m=item.meta;
+    assert.ok(m.numero>=91&&m.numero<=180&&m.tema&&m.materia&&m.habilidade);
+    assert.ok(!m.condicao&&item.inicio&&item.dica1&&item.dica2&&item.temResolucao);
+    numeros.add(m.numero);
+    if(item.opcoesNaImagem){
+      assert.equal(item.opcoesNaImagem,'ABCDE');
+      assert.ok(item.figuras.length);
+      graficas++;
+    }else{
+      assert.ok(item.texto&&item.opcoes.length===5&&item.opcoes.every(x=>x.trim()));
+    }
+    for(const f of item.figuras||[]){
+      assert.ok(f.alt&&f.inteira);
+      const img=await fetch(banco+'/imagem/'+f.id);
+      assert.equal(img.headers.get('content-type'),'image/webp');
+      assert.equal(Buffer.from(await img.arrayBuffer()).toString('ascii',8,12),'WEBP');
+      imagens++;
+    }
+    const resposta=await (await fetch(banco+'/'+m.id+'/resolucao')).json();
+    assert.equal(resposta.validade,'INEP_PUBLICADO');
+    assert.ok(resposta.explicacao&&Array.from('ABCDE').includes(resposta.alternativa));
+  }
+  assert.equal(numeros.size,88);
+  for(const q of ['91','Q91','Questão 91','091']){
+    const unica=await ler({...azul,q});
+    assert.equal(unica.total,1);
+    assert.equal(unica.questao.meta.numero,91);
+  }
+  assert.equal((await ler({...azul,q:'129'})).total,0);
+  assert.equal((await ler({...azul,q:'2024'})).total,88);
+  assert.ok(!numeros.has(129));
+  assert.equal(graficas,7);
+  assert.equal(imagens,54);
+  assert.equal((await ler({...azul,materia:'Matemática'})).total,44);
+  const anulada=await ler({tipo:'Catálogo',prova:'Enem',ano:2024,origem:'Anulada',dia:2});
+  assert.equal(anulada.questao.meta.numero,129);
+  assert.equal(anulada.questao.temResolucao,false);
   const ingles=await ler({prova:'Enem',ano:2026,idioma:'Inglês'});
   assert.ok(ingles.total>0&&ingles.questao.meta.idioma==='Inglês');
   const matematica=await ler({prova:'Enem',materia:'Matemática',ano:2026});

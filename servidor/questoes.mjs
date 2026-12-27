@@ -64,7 +64,8 @@ export async function carregarQuestoes() {
          !q.partes?.length||!q.partes.every(p=>p.rotulo&&p.inicio&&p.dica1&&p.dica2&&p.resolucao?.explicacao)))
         throw Error('Discursiva incompleta');
       m.origem=m.autoral?'Modelo autoral':m.condicao||'Prova';
-      q.busca=normal([...Object.values(m),q.texto,...(q.partes||[]).map(a=>a.texto)].join(' '));
+      const {id,...metadados}=m;
+      q.busca=normal([...Object.values(metadados),q.texto,...(q.partes||[]).map(a=>a.texto)].join(' '));
       porId.set(m.id,q);
       registros.push(q);
     }
@@ -83,13 +84,16 @@ export async function carregarQuestoes() {
     for(const [k,v] of p) if(!permitidos.has(k)||p.getAll(k).length!==1||v.length>160)return null;
     const tipo=p.get('tipo')||tipos[0],pos=p.get('pos')||'1';
     if(!tipos.includes(tipo)||!/^([1-9]\d{0,5})$/.test(pos))return null;
-    const termos=normal(p.get('q')).split(/\s+/).filter(Boolean);
+    const consulta=normal(p.get('q'));
+    const porNumero=/^(?:q(?:uestao)?\s*)?0*(\d{1,3})$/.exec(consulta);
+    const termos=consulta.split(/\s+/).filter(Boolean);
     const grupo=registros.filter(q=>q.meta.tipo===tipo);
     const prova=p.get('prova');
     const amostra=prova?grupo.filter(q=>q.meta.prova===prova):grupo;
     const filtros=Object.fromEntries(campos.map(k=>[k,opcoesDe(k==='prova'||k==='origem'?grupo:amostra,k)]));
     const ativos=campos.filter(k=>p.get(k));
-    const lista=amostra.filter(q=>ativos.every(k=>String(q.meta[k]??'')===p.get(k))&&termos.every(t=>q.busca.includes(t)));
+    const lista=amostra.filter(q=>ativos.every(k=>String(q.meta[k]??'')===p.get(k))&&
+      (porNumero?q.meta.numero===Number(porNumero[1]):termos.every(t=>q.busca.includes(t))));
     const i=Math.min(Number(pos),lista.length);
     return {tipos:porTipo, filtros, total:lista.length, pos:i, questao:i?descrever(lista[i-1]):null};
   }
