@@ -347,8 +347,8 @@ function montarParte(card,d,m,signal,falhou,bloqueios,i) {
         const referencia=r.validade==='REFERENCIA'||r.validade==='PROVISORIA';
         const tipo=preliminar?'Gabarito preliminar':m.autoral?'Resposta do modelo':referencia?'Resposta de referência':'Gabarito publicado';
         saida.append(el('b',null,(marcar?'Você marcou '+rascunho.marcada+' · ':'')+tipo+' · '+certa));
-        if(r.validade==='INEP_PUBLICADO'&&m.prova==='Enem'&&m.ano===2024&&m.dia===2&&m.caderno==='C7-Azul') {
-          saida.append(el('small','fine','Gabarito do Inep · Enem 2024 · 2º dia · caderno 7 azul'));
+        if(r.validade==='INEP_PUBLICADO'&&m.prova==='Enem'&&[2023,2024].includes(m.ano)&&m.dia===2&&m.caderno==='C7-Azul') {
+          saida.append(el('small','fine','Gabarito do Inep · Enem '+m.ano+' · 2º dia · caderno 7 azul'));
         }else if(!m.autoral)saida.append(el('small','fine',preliminar?'A banca pode alterar esta resposta.':referencia?'Correção para estudo. Gabarito definitivo ainda não confirmado.':'A versão definitiva do gabarito não foi confirmada.'));
       }else saida.append(el('h3',null,'Resolução comentada'));
       if(r.explicacao)saida.append(el('p','bq-texto',r.explicacao));
