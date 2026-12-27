@@ -60,9 +60,16 @@ export async function carregarQuestoes() {
         const visuais=q.figuras?.filter(im=>im.opcao).map(im=>im.opcao).sort().join('');
         if(visuais&&(!textual||visuais!==perfil))throw Error('Alternativas visuais incompletas');
       }
-      if(m.tipo==='Discursivas' && (m.condicao||!q.figuras?.some(im=>im.inteira)||
-         !q.partes?.length||!q.partes.every(p=>p.rotulo&&p.inicio&&p.dica1&&p.dica2&&p.resolucao?.explicacao)))
-        throw Error('Discursiva incompleta');
+      if(m.tipo==='Discursivas'){
+        const transcrita=['texto','texto_com_figura'].includes(m.formato);
+        const completa=transcrita
+          ? q.texto?.trim() && m.fonte?.trim() && q.partes?.every(a=>a.texto?.trim()) &&
+            (m.formato==='texto'?!q.figuras?.length:q.figuras?.some(im=>im.alt?.trim()&&!im.inteira))
+          : q.figuras?.some(im=>im.inteira);
+        if(m.condicao||m.autoral||!completa||!q.partes?.length||
+           !q.partes.every(p=>p.rotulo&&p.inicio&&p.dica1&&p.dica2&&p.resolucao?.explicacao))
+          throw Error('Discursiva incompleta');
+      }
       m.origem=m.autoral?'Modelo autoral':m.condicao||'Prova';
       const {id,...metadados}=m;
       q.busca=normal([...Object.values(metadados),q.texto,...(q.partes||[]).map(a=>a.texto)].join(' '));

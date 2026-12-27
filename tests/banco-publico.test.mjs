@@ -18,7 +18,7 @@ test('Banco público abre diretamente, filtra e separa enunciado de resolução'
     return d;
   }
   const {tipos,total,questao:q}=await ler();
-  assert.deepEqual(tipos.map(x=>x.total),[3807,25,113,98,2361]);
+  assert.deepEqual(tipos.map(x=>x.total),[3807,31,109,98,2359]);
   assert.equal(total,3807);
   assert.ok(q.texto&&q.inicio&&q.dica1&&q.dica2&&q.temResolucao);
   const r=await (await fetch(banco+'/'+q.meta.id+'/resolucao')).json();
@@ -95,7 +95,26 @@ test('Banco público abre diretamente, filtra e separa enunciado de resolução'
   assert.notEqual((await ler({pos:2})).questao.meta.id,q.meta.id);
   assert.equal((await ler({ano:1500})).questao,null);
   const uni=await ler({tipo:'Discursivas',prova:'Unicamp'});
-  assert.equal(uni.total,25);
+  assert.equal(uni.total,31);
+  for(let numero=1;numero<=6;numero++){
+    const consulta={tipo:'Discursivas',prova:'Unicamp',ano:2023,fase:2,dia:2,caderno:'CET',origem:'Prova',q:numero};
+    const {total,questao:doc}=await ler(consulta);
+    assert.equal(total,1);
+    assert.equal(doc.meta.numero,numero);
+    assert.ok(doc.meta.fonte&&doc.meta.tema&&doc.texto);
+    assert.deepEqual(doc.partes.map(p=>p.rotulo),['a','b']);
+    assert.equal(doc.temResolucao,false);
+    if(numero===1){
+      const figura=await fetch(banco+'/imagem/'+doc.figuras[0].id);
+      assert.equal(figura.headers.get('content-type'),'image/webp');
+      assert.ok((await figura.arrayBuffer()).byteLength>500);
+    }
+    for(const [idx,item] of doc.partes.entries()){
+      assert.ok(item.texto&&item.inicio&&item.dica1&&item.dica2&&item.temResolucao);
+      const resp=await (await fetch(banco+'/'+doc.meta.id+'/resolucao/'+idx)).json();
+      assert.ok(resp.explicacao&&!resp.alternativa);
+    }
+  }
   assert.deepEqual(uni.questao.partes.map(p=>p.rotulo),['a','b']);
   assert.ok(uni.questao.figuras.some(im=>im.inteira));
   const url=banco+'/'+uni.questao.meta.id+'/resolucao/';

@@ -181,7 +181,9 @@ export function montarBanco(raiz,prova='') {
       cab.append(h,el('span','bq-prova',legenda(m)));
       const tags=el('div','row bq-tags');
       for(const t of [m.materia,m.tema,m.origem!=='Prova'?m.origem:null].filter(Boolean))tags.append(el('span',null,t));
-      card.append(cab,tags);alvo.append(card);
+      card.append(cab,tags);
+      if(m.fonte)card.append(el('small','fine',m.fonte));
+      alvo.append(card);
       const sequencia=()=>carregar(r.pos+1,true);
       const rodape=el('div','row bq-rodape');
       if(r.pos<r.total)rodape.append(botao('Próxima questão',sequencia,'primary small'));
