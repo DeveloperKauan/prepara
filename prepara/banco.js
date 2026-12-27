@@ -20,10 +20,10 @@ async function ler(url, signal) {
   return r.json();
 }
 const campos = {prova:'Prova',materia:'Disciplina',ano:'Ano',fase:'Fase',dia:'Dia',grupo:'Série e aplicação',caderno:'Caderno',idioma:'Idioma',origem:'Origem'};
-const todos = {prova:'Todas as provas', materia:'Todas as disciplinas',ano:'Todos os anos'};
+const todos = {prova:'Todas as provas', materia:'Todas as disciplinas',ano:'Todos os anos',origem:'Todas as origens'};
 const preferencias = new Map();
 const rascunhos = new Map();
-const nomes = {Objetivas:'Questões objetivas','Outros enunciados':'Outros enunciados','Apoio de estudo':'Apoio de estudo','Catálogo':'Catálogo'};
+const nomes = {Objetivas:'Questões objetivas',Discursivas:'Discursivas','Outros enunciados':'Outros enunciados','Apoio de estudo':'Apoio de estudo','Catálogo':'Catálogo'};
 function legenda(m) {
   return [m.prova,m.ano,m.fase&&m.fase+'ª fase',m.dia&&m.dia+'º dia',m.grupo,m.caderno,m.idioma].filter(Boolean).join(' · ');
 }
@@ -96,7 +96,7 @@ export function montarBanco(raiz,prova='') {
     for(const [k,vals] of Object.entries(r.filtros)) {
       const s=form.elements[k];
       opcoes(s,vals.map(v=>[v,v]),todos[k]||'Todos');
-      s.parentElement.hidden=!todos[k]&&!vals.length;
+      s.parentElement.hidden=(!todos[k]&&!vals.length)||(k==='origem'&&vals.length<=1&&!filtro.origem);
       if(!todos[k]&&vals.length)extras=true;
     }
     extra.hidden=!extras;
@@ -197,11 +197,12 @@ export function montarBanco(raiz,prova='') {
 function montarParte(card,d,m,signal,falhou,bloqueios,i) {
   const figuras=d.figuras||[];
   const integral=figuras.some(im=>im.inteira);
-  if(d.texto&&!integral)card.append(el('p','bq-texto',d.texto));
   const imagens=figuras.map(fig=>imagem(fig,falhou));
-  card.append(...imagens);
+  card.append(...imagens.filter((_,j)=>figuras[j].antes));
+  if(d.texto&&!integral)card.append(el('p','bq-texto',d.texto));
+  card.append(...imagens.filter((_,j)=>!figuras[j].antes&&!figuras[j].opcao));
   if(integral&&d.texto)card.append(ajuda('Ler em texto',d.texto));
-  if(!d.texto&&!integral&&!d.partes?.length) {
+  if(i==null&&!d.texto&&!integral&&!d.partes?.length) {
     const info=m.tipo==='Catálogo'?'Este registro ainda não tem enunciado.':'Material para revisão. O enunciado ainda não está disponível.';
     card.append(el('p','fine',m.condicao==='Anulada'?'Questão anulada.':info));
   }
@@ -213,16 +214,28 @@ function montarParte(card,d,m,signal,falhou,bloqueios,i) {
   bloqueios.push(()=>{travado=true;conjunto.disabled=conferir.disabled=revelar.disabled=true;});
   const rascunho=rascunhos.get(m.id)||{riscadas:new Set()};
   const salvar=()=>rascunhos.set(m.id,rascunho);
-  const objetiva=m.tipo==='Objetivas'&&d.opcoes?.length&&i===undefined;
+  const noRecorte=integral&&d.opcoesNaImagem==='ABCDE'&&!d.opcoes;
+  const objetiva=m.tipo==='Objetivas'&&(noRecorte||d.opcoes?.length)&&i===undefined;
   if(objetiva){
     conjunto.append(el('legend','sr','Escolha uma alternativa'));
-    for(const [j,texto] of d.opcoes.entries()){
+    if(noRecorte){
+      conjunto.className='bq-letras';
+      card.append(el('p','bq-instrucao','Marque a alternativa que você escolheu na imagem.'));
+    }
+    const opcoes=noRecorte?Array.from(d.opcoesNaImagem,()=>''):d.opcoes;
+    for(const [j,texto] of opcoes.entries()){
       const letra=letras[j];
       const linha=el('div','bq-opcao'),l=el('label','option');
       const entrada=el('input');entrada.type='radio';entrada.name='banco-alternativa';entrada.value=letra;
       entrada.checked=rascunho.marcada===letra;
       entrada.onchange=()=>{rascunho.marcada=letra;salvar();conferir.disabled=false;};
-      l.append(entrada,el('span',null,letra),document.createTextNode(texto));
+      l.append(entrada,el('span',null,letra));
+      const fig=figuras.findIndex(im=>im.opcao===letra);
+      if(fig>=0){
+        const original=imagens[fig];
+        original.alt=texto;
+        l.append(original);
+      }else if(texto)l.append(document.createTextNode(texto));
       const atualizar=()=>{
         entrada.disabled=rascunho.riscadas.has(letra);
         riscar.setAttribute('aria-pressed',String(entrada.disabled));
@@ -245,6 +258,18 @@ function montarParte(card,d,m,signal,falhou,bloqueios,i) {
     const op=el('ol','bq-lista');op.type='A';
     for(const t of d.opcoes)op.append(el('li',null,t));
     card.append(op);
+  }
+  if(m.tipo==='Discursivas'&&i!=null){
+    const chave=m.id+'-'+i;
+    const campo=el('label','bq-campo','Sua resposta ao item '+d.rotulo);
+    const area=el('textarea');
+    area.rows=4;area.maxLength=5000;
+    area.placeholder='Escreva aqui e compare com a resolução.';
+    area.value=rascunhos.get(chave)||'';
+    area.oninput=()=>area.value?rascunhos.set(chave,area.value):rascunhos.delete(chave);
+    bloqueios.push(()=>{area.disabled=true;});
+    campo.append(area,el('small','fine','Rascunho nesta aba até recarregar. Sem nota automática.'));
+    card.append(campo);
   }
   const dicas=el('div','bq-dicas');
   for(const [nome,t] of [['Como começar',d.inicio],['Dica 1',d.dica1],['Dica 2',d.dica2]]){
@@ -287,9 +312,10 @@ function montarParte(card,d,m,signal,falhou,bloqueios,i) {
           }
           rascunhos.delete(m.id);
         }
-        const tipo=preliminar?'Gabarito preliminar':m.autoral?'Resposta do modelo':'Gabarito publicado';
+        const referencia=r.validade==='REFERENCIA'||r.validade==='PROVISORIA';
+        const tipo=preliminar?'Gabarito preliminar':m.autoral?'Resposta do modelo':referencia?'Resposta de referência':'Gabarito publicado';
         saida.append(el('b',null,(marcar?'Você marcou '+rascunho.marcada+' · ':'')+tipo+' · '+certa));
-        if(!m.autoral)saida.append(el('small','fine',preliminar?'A banca pode alterar esta resposta.':'A versão definitiva do gabarito não foi confirmada.'));
+        if(!m.autoral)saida.append(el('small','fine',preliminar?'A banca pode alterar esta resposta.':referencia?'Correção para estudo. Gabarito definitivo ainda não confirmado.':'A versão definitiva do gabarito não foi confirmada.'));
       }else saida.append(el('h3',null,'Resolução comentada'));
       if(r.explicacao)saida.append(el('p','bq-texto',r.explicacao));
       for(const fig of r.figuras||[])saida.append(imagem(fig));

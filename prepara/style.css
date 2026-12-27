@@ -1861,3 +1861,18 @@ dialog h2 {
   .banco .bq-card { gap:.85rem; }
   .banco .bq-texto { font-size:1rem; }
 }
+
+.bq-instrucao { margin:0; color:var(--ink); font-weight:600; }
+.bq-letras { grid-template-columns:repeat(5,minmax(0,1fr)); }
+.bq-letras .bq-opcao { grid-template-columns:minmax(0,1fr); justify-items:center; }
+.bq-letras .option { justify-content:center; width:100%; padding:.3rem; }
+.bq-letras .option span { background:none; font-size:1.1rem; color:var(--ink); }
+.bq-letras .option:has(:checked) span,.bq-letras .good span { color:var(--green); }
+.bq-letras .option.bad span { color:#983415; }
+.bq-opcao .bq-imagem { min-width:0; max-width:calc(100% - 48px); }
+@media(max-width:480px) {
+  .bq-card .bq-letras { gap:.26rem; }
+  .bq-letras .option { min-height:46px; }
+}
+.bq-campo { display:grid; gap:.5rem; font-weight:650; }
+.bq-campo textarea { font:inherit; font-weight:400; color:var(--ink); width:100%; min-width:0; resize:vertical; border:1px solid #91a69f; border-radius:.8rem; padding:.8rem; }

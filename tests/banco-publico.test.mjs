@@ -18,14 +18,26 @@ test('Banco público abre diretamente, filtra e separa enunciado de resolução'
     return d;
   }
   const {tipos,total,questao:q}=await ler();
-  assert.deepEqual(tipos.map(x=>x.total),[922,417,2412,2569]);
-  assert.equal(total,922);
+  assert.deepEqual(tipos.map(x=>x.total),[3681,25,121,121,2456]);
+  assert.equal(total,3681);
   assert.ok(q.texto&&q.inicio&&q.dica1&&q.dica2&&q.temResolucao);
   const r=await (await fetch(banco+'/'+q.meta.id+'/resolucao')).json();
   assert.ok(r.explicacao&&Array.from('ABCDE').includes(r.alternativa));
   assert.deepEqual((await Promise.all(['Enem','Fuvest','Provão Paulista','Unicamp','Prepara']
-    .map(prova=>ler({prova})))).map(x=>x.total),[120,338,198,147,119]);
-  const {questao:enem}=await ler({prova:'Enem',materia:'Matemática',ano:2026});
+    .map(prova=>ler({prova})))).map(x=>x.total),[1141,544,1730,147,119]);
+  const {questao:enem}=await ler({prova:'Enem',ano:2026});
+  assert.equal(enem.opcoesNaImagem,'ABCDE');
+  assert.equal(enem.opcoes,undefined);
+  assert.ok(enem.figuras.some(f=>f.inteira));
+  const solucao=await (await fetch(banco+'/'+enem.meta.id+'/resolucao')).json();
+  assert.ok(solucao.explicacao&&Array.from('ABCDE').includes(solucao.alternativa));
+  assert.equal((await ler({origem:'Prova'})).total,3343);
+  assert.equal((await ler({origem:'Prova',prova:'Unicamp'})).questao.meta.origem,'Prova');
+  assert.equal((await ler({origem:'Prova',prova:'Enem',ano:2024})).total,0);
+  const ingles=await ler({prova:'Enem',ano:2026,idioma:'Inglês'});
+  assert.ok(ingles.total>0&&ingles.questao.meta.idioma==='Inglês');
+  const matematica=await ler({prova:'Enem',materia:'Matemática',ano:2026});
+  assert.ok(matematica.total>0&&matematica.questao.meta.materia==='Matemática');
   const img=await fetch(banco+'/imagem/'+enem.figuras[0].id);
   assert.equal(img.headers.get('content-type'),'image/webp');
   assert.equal(Buffer.from(await img.arrayBuffer()).toString('ascii',8,12),'WEBP');
@@ -34,6 +46,13 @@ test('Banco público abre diretamente, filtra e separa enunciado de resolução'
   assert.equal((await ler({q:'razao e aproximacao decimal'})).questao.meta.id,q.meta.id);
   assert.notEqual((await ler({pos:2})).questao.meta.id,q.meta.id);
   assert.equal((await ler({ano:1500})).questao,null);
+  const uni=await ler({tipo:'Discursivas',prova:'Unicamp'});
+  assert.equal(uni.total,25);
+  assert.deepEqual(uni.questao.partes.map(p=>p.rotulo),['a','b']);
+  assert.ok(uni.questao.figuras.some(im=>im.inteira));
+  const url=banco+'/'+uni.questao.meta.id+'/resolucao/';
+  assert.ok((await (await fetch(url+'0')).json()).explicacao);
+  assert.equal((await fetch(url+'2')).status,404);
   const cat=await ler({tipo:'Catálogo'});
   assert.equal(cat.questao.temResolucao,false);
   for(const path of ['/servidor/questoes/enem-1.json','/v1/questoes/'+cat.questao.meta.id+'/resolucao','/banco-privado-d1.js'])

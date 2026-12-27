@@ -2,12 +2,12 @@ import {readdir,readFile} from 'node:fs/promises';
 
 const normal = v => String(v??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
 const campos = ['prova','ano','materia','fase','dia','grupo','caderno','idioma','origem'];
-const tipos = ['Objetivas','Outros enunciados','Apoio de estudo','Catálogo'];
+const tipos = ['Objetivas','Discursivas','Outros enunciados','Apoio de estudo','Catálogo'];
 const ordem = ['Provão Paulista','Enem','Fuvest','Unicamp','Prepara'];
 const base = new URL('./questoes/',import.meta.url);
 
-function descrever({meta, texto, opcoes, figuras, inicio, dica1, dica2, partes, rotulo, resolucao}) {
-  return {meta, texto, opcoes, figuras, inicio, dica1, dica2, rotulo,
+function descrever({meta, texto, opcoes, opcoesNaImagem, figuras, inicio, dica1, dica2, partes, rotulo, resolucao}) {
+  return {meta, texto, opcoes, opcoesNaImagem, figuras, inicio, dica1, dica2, rotulo,
     temResolucao:!!resolucao, partes:partes?.map(descrever)};
 }
 function opcoesDe(registros, campo) {
@@ -20,19 +20,49 @@ function opcoesDe(registros, campo) {
 // A projeção contém apenas material de estudo. O servidor nunca abre o SQLite privado.
 export async function carregarQuestoes() {
   const porId = new Map(), imagens = new Map(), registros = [];
+  // Os recortes ficam em disco. Manter apenas os quatro últimos pacotes evita
+  // carregar o acervo inteiro na memória do serviço.
+  const recentes=new Map();
+  async function imagem(id) {
+    const nome=imagens.get(id);
+    if(!nome)return null;
+    if(!recentes.has(nome)){
+      if(recentes.size>=4)recentes.delete(recentes.keys().next().value);
+      recentes.set(nome,readFile(new URL(nome,base),'utf8').then(JSON.parse));
+    }
+    try { return Buffer.from((await recentes.get(nome))[id],'base64'); }
+    catch { recentes.delete(nome); return null; }
+  }
   for (const nome of (await readdir(base)).sort()) {
     if(!/^[a-z_]+-\d+\.json$/.test(nome)) continue;
     const lote = JSON.parse(await readFile(new URL(nome,base),'utf8'));
     if(nome.startsWith('figuras-')) {
-      for(const [id,dados] of Object.entries(lote)) imagens.set(id,Buffer.from(dados,'base64'));
+      for(const id of Object.keys(lote)){
+        if(!/^[a-f0-9]{24}$/.test(id)||imagens.has(id))throw Error('Identidade de imagem inválida');
+        imagens.set(id,nome);
+      }
       continue;
     }
     for(const q of lote) {
       const m=q.meta;
       if(porId.has(m.id)||!tipos.includes(m.tipo))throw Error('Ocorrência inconsistente');
-      if(m.tipo==='Objetivas' && (![4,5].includes(q.opcoes?.length)||q.opcoes.some(v=>!v?.trim())||m.condicao||!q.texto||
-         !Array.from('ABCDE'.slice(0,q.opcoes.length)).includes(q.resolucao?.alternativa)||!q.resolucao?.explicacao))
-        throw Error('Objetiva incompleta');
+      if(m.tipo==='Objetivas') {
+        const raster=q.opcoesNaImagem==='ABCDE' && q.opcoes===undefined &&
+          ['Enem','Provão Paulista'].includes(m.prova) && !m.autoral &&
+          q.figuras?.some(im=>im.inteira && !im.antes && !im.opcao);
+        const textual=q.opcoesNaImagem===undefined && q.texto?.trim() &&
+          Array.isArray(q.opcoes) && [4,5].includes(q.opcoes.length) &&
+          q.opcoes.every(v=>typeof v==='string'&&v.trim());
+        const perfil=raster?'ABCDE':'ABCDE'.slice(0,q.opcoes?.length);
+        if(m.condicao||(!raster&&!textual)||!Array.from(perfil).includes(q.resolucao?.alternativa)||
+           !q.resolucao?.explicacao||!q.inicio||!q.dica1||!q.dica2)
+          throw Error('Objetiva incompleta');
+        const visuais=q.figuras?.filter(im=>im.opcao).map(im=>im.opcao).sort().join('');
+        if(visuais&&(!textual||visuais!==perfil))throw Error('Alternativas visuais incompletas');
+      }
+      if(m.tipo==='Discursivas' && (m.condicao||!q.figuras?.some(im=>im.inteira)||
+         !q.partes?.length||!q.partes.every(p=>p.rotulo&&p.inicio&&p.dica1&&p.dica2&&p.resolucao?.explicacao)))
+        throw Error('Discursiva incompleta');
       m.origem=m.autoral?'Modelo autoral':m.condicao||'Prova';
       q.busca=normal([...Object.values(m),q.texto,...(q.partes||[]).map(a=>a.texto)].join(' '));
       porId.set(m.id,q);
@@ -43,8 +73,8 @@ export async function carregarQuestoes() {
     for(const im of [...(bloco.figuras||[]),...(bloco.resolucao?.figuras||[])])
       if (!imagens.has(im.id)) throw Error('Figura ausente');
   const largura=q=>q.texto?.length||0;
-  registros.sort((a,b)=>ordem.indexOf(a.meta.prova)-ordem.indexOf(b.meta.prova)||
-    (b.meta.ano||0)-(a.meta.ano||0)||Number(!!a.meta.autoral)-Number(!!b.meta.autoral)||
+  registros.sort((a,b)=>Number(!!a.meta.autoral)-Number(!!b.meta.autoral)||
+    ordem.indexOf(a.meta.prova)-ordem.indexOf(b.meta.prova)||(b.meta.ano||0)-(a.meta.ano||0)||
     Number(!!a.figuras)-Number(!!b.figuras)||a.meta.numero-b.meta.numero||
     largura(a)-largura(b)||a.meta.id.localeCompare(b.meta.id));
   const porTipo=tipos.map(tipo=>({tipo,total:registros.filter(q=>q.meta.tipo===tipo).length}));
@@ -63,7 +93,7 @@ export async function carregarQuestoes() {
     const i=Math.min(Number(pos),lista.length);
     return {tipos:porTipo, filtros, total:lista.length, pos:i, questao:i?descrever(lista[i-1]):null};
   }
-  return function atender(req,res,url,json) {
+  return async function atender(req,res,url,json) {
     if(!['GET','HEAD'].includes(req.method))return json(req,res,405,{erro:'metodo_invalido'},{Allow:'GET, HEAD'});
     const {pathname,searchParams:p}=new URL(url,'http://localhost');
     const falha=()=>json(req,res,404,{erro:'indisponivel'});
@@ -79,7 +109,7 @@ export async function carregarQuestoes() {
       return r?json(req,res,200,r):falha();
     }
     const img=pathname.match(/^\/v1\/questoes\/imagem\/([0-9a-f]{24})$/);
-    const b=img&&imagens.get(img[1]);
+    const b=img&&await imagem(img[1]);
     if(!b)return falha();
     res.writeHead(200,{'Content-Type':'image/webp','Content-Length':b.length,
       'X-Content-Type-Options':'nosniff','Cache-Control':'public, max-age=86400'});
