@@ -14,6 +14,7 @@ const tipos = {
 const arquivos = [
   'index.html','app.js','demo.js','state.js','ui.js','workspace.js','practice.js','report.js',
   'plano-semanal.js','plano-ui.js','acervo.js','acervo-indice.js','acervo-provao-indice.js',
+  'banco.js','banco-privado-comum.js','banco-privado-d1.js',
   'style.css','motion.css','acervo.css','acervo-enem.json','acervo-provao.json',
   'assets/icons.svg','assets/miolo.svg','assets/studio.svg','assets/inter.woff2',
   'assets/plus-jakarta-sans.woff2','assets/OFL-inter.txt','assets/OFL-plus-jakarta-sans.txt',
@@ -45,6 +46,11 @@ export async function criarWeb({apiOptions=null,publicRoot=raizPublica}={}) {
     const tipo = tipos[nome.slice(nome.lastIndexOf('.'))];
     publicos.set('/'+nome,{tipo,corpo});
   }
+  // O banco escolhido no navegador nunca é enviado para este serviço.
+  const lib = new URL('../node_modules/sql.js/',import.meta.url);
+  const sql = await readFile(new URL('dist/sql-asm.js',lib),'utf8');
+  const licenca = await readFile(new URL('LICENSE',lib),'utf8');
+  publicos.set('/sqlite.js',{tipo:tipos['.js'],corpo:Buffer.from('/*'+licenca+'*/\nvar module;\n'+sql+'\nexport default initSqlJs;')});
   publicos.set('/',publicos.get('/index.html'));
   // Nunca habilitar endpoints de laboratório neste servidor.
   const api = apiOptions===null ? null : criarApiHandler({...apiOptions,laboratorio:null});

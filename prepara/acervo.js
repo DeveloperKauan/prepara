@@ -50,7 +50,7 @@ function colecoes(provao) {
   grupo.setAttribute('role', 'navigation');
   grupo.setAttribute('aria-label', 'Provas para consulta');
   for (const [nome, destino, ativo] of [
-    ['Enem', '#questoes', !provao], ['Provão Paulista', '#questoes/provao', provao],
+    ['Enem', '#questoes/fontes', !provao], ['Provão Paulista', '#questoes/fontes-provao', provao],
   ]) {
     const link = el('a', 'btn small ' + (ativo ? 'soft' : 'plain'), nome);
     link.href = destino;
@@ -169,7 +169,7 @@ function referencia(o) {
 
 function criarColecao(provao) {
   const filtros = provao ? filtrosProvao : filtrosEnem;
-  const caminho = '#questoes' + (provao ? '/provao' : '');
+  const caminho = provao ? '#questoes/fontes-provao' : '#questoes/fontes';
   let raiz, indice, tarefa, consulta = new URLSearchParams(), cursor = 0, voltarPara,
     abertoDaBusca = false;
   const vistas = new Set();

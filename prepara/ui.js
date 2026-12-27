@@ -29,12 +29,12 @@ export function frame(page) {
   $('header').innerHTML = `<div class="wrap bar">${brand}
  ${
    landing
-     ? `<nav id="menu"><a href="#metodo">Como funciona</a><a href="#exemplos">Treinar</a><a href="#questoes">Consultar provas</a><a href="#redacao">Redação</a></nav>
+     ? `<nav id="menu"><a href="#metodo">Como funciona</a><a href="#exemplos">Treinar</a><a href="#questoes">Banco de questões</a><a href="#redacao">Redação</a></nav>
  <div class="row">${link('painel', 'Meu painel', 'arrow-up-right', 'outline small')}<button class="menu" aria-label="Menu" aria-controls="menu" aria-expanded="false" data-act="menu">${icon('menu')}</button></div>`
      : `<nav aria-label="Cursinho">${links.map(([url, title, i]) => `<a ${page === url ? 'aria-current="page"' : ''} href="#${url}">${icon(i)}${title}</a>`).join('')}</nav>${action('tutor', 'Miolo', 'sparkles', 'mint small')}`
  }</div>`;
   $('footer').innerHTML =
-    `<div class="wrap foot">${brand}<span>Prévia do cursinho · Conteúdo de demonstração</span><div>${landing ? '<a href="#exemplos">Treinar</a><a href="#questoes">Consultar provas</a>' : '<a href="#aulas">Aulas</a><a href="#questoes">Questões</a>'}<a href="#progresso">Meus dados</a></div></div>`;
+    `<div class="wrap foot">${brand}<span>Prévia do cursinho · Conteúdo de demonstração</span><div>${landing ? '<a href="#exemplos">Treinar</a><a href="#questoes">Banco de questões</a>' : '<a href="#aulas">Aulas</a><a href="#questoes">Questões</a>'}<a href="#progresso">Meus dados</a></div></div>`;
 }
 // Um link exato quando há um único rascunho. Vários: escolha explícita,
 // em ordem de catálogo; não escolher automaticamente ou alterar o filtro.
@@ -67,7 +67,7 @@ export function home(resume, firstDraft = false, rodadaEmCurso = false, praticas
  </div>
  <div class="strip"><div class="wrap features">
  ${[
-   ['Consultar provas oficiais', 'layers'],
+   ['Banco de questões', 'layers'],
    ['Questões de exemplo', 'calculator'],
    ['Rodada de demonstração', 'target'],
  ]
@@ -94,7 +94,7 @@ export function home(resume, firstDraft = false, rodadaEmCurso = false, praticas
      'Escolha uma questão de exemplo e entenda sua resposta.',
    ],
    [
-     'questoes',
+     'questoes/fontes',
      'layers',
      'Consulte as provas do Enem e do Provão',
      'Localize referências por edição, caderno ou tema e abra o PDF oficial na página certa.',

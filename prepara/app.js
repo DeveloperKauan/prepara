@@ -6,7 +6,7 @@ import { practice, tutorContent } from './practice.js';
 
 const main = $('main');
 const dialog = $('#tutor');
-let page, context, options, toastTimer, acervo;
+let page, context, options, toastTimer, acervo, fecharBanco;
 const has = (dict, key) => Object.hasOwn(dict, key);
 function toast(text) {
   clearTimeout(toastTimer);
@@ -53,8 +53,10 @@ function etapaDaRodada() {
   return state.run.length === diagnostic.length ? 'concluida' : 'nao-iniciada';
 }
 function render() {
+  fecharBanco?.(); fecharBanco = null;
   acervo?.sair();
   const [route, id, ...subrota] = location.hash.slice(1).split('/');
+  const banco = route === 'questoes' && !subrota.length && [undefined, 'provao', 'enem'].includes(id);
   const retornoHistorico = page === 'historico' && route === 'progresso' ? context.attempt?.historicoId : null;
 
   if (dialog.open) dialog.close();
@@ -65,7 +67,7 @@ function render() {
     planejar: 'Meu plano semanal',
     aulas: 'Aulas',
     aula: 'Aula',
-    questoes: id === 'provao' ? 'Referências do Provão Paulista' : 'Referências do Enem',
+    questoes: banco ? 'Banco de questões' : ['provao','fontes-provao'].includes(id) ? 'Referências do Provão Paulista' : 'Referências do Enem',
     exemplos: 'Questões da demonstração',
     questao: 'Prática',
     diagnostico: 'Diagnóstico',
@@ -142,13 +144,24 @@ function render() {
   }
   if (page === 'questoes') {
     $('header [data-act="tutor"]')?.remove();
+    if (banco) {
+      $('footer span').textContent = 'Banco de questões · Somente neste aparelho';
+      main.innerHTML = '<div class="wrap workspace"><p role="status">Abrindo banco…</p></div>';
+      const cont = main.firstElementChild;
+      main.focus({ preventScroll: true });
+      import('./banco.js').then(({ montarBanco }) => {
+        if (cont.isConnected) fecharBanco = montarBanco(cont, id === 'provao' ? 'PROVAO_PAULISTA' : id === 'enem' ? 'ENEM' : '');
+      }).catch(() => { if (cont.isConnected) cont.textContent = 'Não foi possível abrir o banco. Recarregue a página.'; });
+      return;
+    }
+    const alvo = !subrota.length && id === 'fontes' ? undefined : !subrota.length && id === 'fontes-provao' ? 'provao' : id;
     $('footer span').textContent = titles.questoes + ' · Só consulta';
     main.innerHTML = '<div class="wrap workspace acervo"><p role="status">Abrindo acervo…</p></div>';
     const cont = main.firstElementChild;
     main.focus({ preventScroll: true });
-    if (acervo) acervo.abrir(cont, id, subrota);
+    if (acervo) acervo.abrir(cont, alvo, subrota);
     else import('./acervo.js').then(({ criarAcervo }) => {
-      if (cont.isConnected) (acervo ||= criarAcervo()).abrir(cont, id, subrota);
+      if (cont.isConnected) (acervo ||= criarAcervo()).abrir(cont, alvo, subrota);
     }).catch(() => {
       if (cont.isConnected) {
         cont.innerHTML = '<h1>Acervo indisponível</h1><p role="alert">Recarregue esta página para abrir as referências.</p>';
