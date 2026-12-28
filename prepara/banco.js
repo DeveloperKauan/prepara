@@ -23,7 +23,7 @@ const campos = {prova:'Prova',materia:'Disciplina',ano:'Ano',fase:'Fase',dia:'Di
 const todos = {prova:'Todas as provas', materia:'Todas as disciplinas',ano:'Todos os anos',origem:'Todas as origens'};
 const preferencias = new Map();
 const rascunhos = new Map();
-const nomes = {Objetivas:'Questões objetivas',Discursivas:'Discursivas','Outros enunciados':'Outros enunciados','Apoio de estudo':'Apoio de estudo','Catálogo':'Catálogo'};
+const nomes = {Objetivas:'Questões objetivas',Discursivas:'Discursivas','Outros enunciados':'Outros enunciados','Apoio de estudo':'Apoio de estudo','Catálogo':'Catálogo',Somatórias:'Questões de somatória'};
 function legenda(m) {
   return [m.prova,m.ano,m.fase&&m.fase+'ª fase',m.dia&&m.dia+'º dia',m.grupo,m.caderno,m.idioma].filter(Boolean).join(' · ');
 }
@@ -278,7 +278,31 @@ function montarParte(card,d,m,signal,falhou,bloqueios,i) {
   const salvar=()=>rascunhos.set(m.id,rascunho);
   const noRecorte=integral&&d.opcoesNaImagem==='ABCDE'&&!d.opcoes;
   const objetiva=m.tipo==='Objetivas'&&(noRecorte||d.opcoes?.length)&&i===undefined;
-  if(objetiva){
+  const somatoria=m.tipo==='Somatórias'&&Array.isArray(d.proposicoes)&&i===undefined;
+  const selecionadas=rascunho.somatorias||new Set();
+  const soma=()=>[...selecionadas].reduce((total,codigo)=>total+Number(codigo),0);
+  const dois=n=>String(n).padStart(2,'0');
+  if(somatoria){
+    conjunto.className='bq-somatoria';
+    conjunto.append(el('legend','bq-instrucao','Selecione todas as proposições corretas.'));
+    const total=el('p','bq-instrucao');
+    total.setAttribute('aria-live','polite');total.setAttribute('aria-atomic','true');
+    const atualizar=()=>{total.textContent='Soma selecionada: '+dois(soma());};
+    for(const {codigo,texto} of d.proposicoes){
+      const l=el('label','option'),entrada=el('input');
+      entrada.type='checkbox';entrada.name='banco-proposicao';entrada.value=codigo;
+      entrada.checked=selecionadas.has(codigo);
+      entrada.onchange=()=>{
+        if(entrada.checked)selecionadas.add(codigo);else selecionadas.delete(codigo);
+        rascunho.somatorias=selecionadas;salvar();atualizar();
+      };
+      l.append(entrada,el('span',null,codigo),document.createTextNode(texto));
+      conjunto.append(l);
+    }
+    atualizar();
+    card.append(conjunto,total);
+    acoes.append(conferir);
+  }else if(objetiva){
     conjunto.append(el('legend','sr','Escolha uma alternativa'));
     if(noRecorte){
       conjunto.className='bq-letras';
@@ -341,18 +365,33 @@ function montarParte(card,d,m,signal,falhou,bloqueios,i) {
     conjunto.disabled=conferir.disabled=revelar.disabled=true;
     decodificar.then(()=>{
       if(signal.aborted||travado)return;
-      conjunto.disabled=revelar.disabled=false;conferir.disabled=!rascunho.marcada;
+      conjunto.disabled=revelar.disabled=false;conferir.disabled=!somatoria&&!rascunho.marcada;
     },falhou);
   }
   async function resolver(marcar) {
-    if(travado||conjunto.disabled||signal.aborted||!d.temResolucao||(marcar&&!rascunho.marcada))return;
+    if(travado||conjunto.disabled||signal.aborted||!d.temResolucao||(marcar&&!somatoria&&!rascunho.marcada))return;
     conjunto.disabled=conferir.disabled=revelar.disabled=true;
     saida.textContent='Abrindo resolução…';
     try {
       const r=await ler(rota+'/'+m.id+'/resolucao'+(i==null?'':'/'+i),signal);
       if(signal.aborted||travado||!card.isConnected)return;
       saida.replaceChildren();
-      if(r.alternativa) {
+      if(somatoria){
+        const certas=new Set(r.corretas);
+        const bate=soma()===r.soma&&selecionadas.size===certas.size&&[...selecionadas].every(c=>certas.has(c));
+        saida.append(el('h3',marcar&&!bate?'bq-rever':null,marcar?(bate?'Você acertou!':'Vamos rever?'):'Resolução comentada'));
+        const resumo=el('div','bq-resultado');
+        if(marcar)resumo.append(el('span','bq-escolha','Sua soma · '+dois(soma())));
+        resumo.append(el('b',null,'Gabarito definitivo UEM · '+dois(r.soma)));
+        saida.append(resumo);
+        for(const l of conjunto.querySelectorAll('label')){
+          const entrada=l.querySelector('input');
+          if(certas.has(entrada.value))l.classList.add('good');
+          else if(marcar&&entrada.checked)l.classList.add('bad');
+        }
+        for(const p of r.porProposicao)saida.append(el('p','bq-texto',p.codigo+' · '+(p.correta?'Correta':'Incorreta')+' — '+p.explicacao));
+        rascunhos.delete(m.id);
+      }else if(r.alternativa) {
         const certa=r.alternativa;
         const bate=rascunho.marcada===certa;
         const preliminar=r.validade==='PRELIMINAR_NAO_DEFINITIVA';
@@ -368,13 +407,15 @@ function montarParte(card,d,m,signal,falhou,bloqueios,i) {
           rascunhos.delete(m.id);
         }
         const referencia=r.validade==='REFERENCIA'||r.validade==='PROVISORIA';
-        const tipo=preliminar?'Gabarito preliminar':m.autoral?'Resposta do modelo':referencia?'Resposta de referência':'Gabarito publicado';
+        const uelDef=r.validade==='UEL_DEFINITIVO_PUBLICADO'&&m.prova==='UEL'&&[2026,2027].includes(m.ano)&&m.dia===1&&m.caderno==='T1-INGLES';
+        const tipo=preliminar?'Gabarito preliminar':m.autoral?'Resposta do modelo':referencia?'Resposta de referência':uelDef?'Gabarito definitivo':'Gabarito publicado';
         const resumo=el('div','bq-resultado');
         if(marcar&&!bate)resumo.append(el('span','bq-escolha','Você marcou '+rascunho.marcada));
         resumo.append(el('b',null,tipo+' · '+certa));
         saida.append(resumo);
         if(r.validade==='INEP_PUBLICADO'&&m.prova==='Enem'&&m.ano>=2017&&m.ano<=2025&&m.dia===2&&m.caderno==='C7-Azul') {
           saida.append(el('small','fine','Gabarito do Inep · Enem '+m.ano+' · 2º dia · caderno 7 azul'));
+        }else if(uelDef){saida.append(el('small','fine','Gabarito definitivo da UEL · Vestibular '+m.ano+' · Tipo 1 (Inglês)'));
         }else if(!m.autoral)saida.append(el('small','fine',preliminar?'A banca pode alterar esta resposta.':referencia?'Correção para estudo. Gabarito definitivo ainda não confirmado.':'A versão definitiva do gabarito não foi confirmada.'));
       }else saida.append(el('h3',null,'Resolução comentada'));
       if(r.explicacao)saida.append(el('p','bq-texto',r.explicacao));
@@ -384,7 +425,7 @@ function montarParte(card,d,m,signal,falhou,bloqueios,i) {
       saida.focus({preventScroll:true});saida.scrollIntoView({block:'nearest'});
     }catch{
       if(signal.aborted||travado)return;
-      conjunto.disabled=revelar.disabled=false;conferir.disabled=!rascunho.marcada;
+      conjunto.disabled=revelar.disabled=false;conferir.disabled=!somatoria&&!rascunho.marcada;
       saida.textContent='Não foi possível abrir a resolução. Tente novamente.';
     }
   }

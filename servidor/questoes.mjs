@@ -2,12 +2,14 @@ import {readdir,readFile} from 'node:fs/promises';
 
 const normal = v => String(v??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
 const campos = ['prova','ano','materia','fase','dia','grupo','caderno','idioma','origem'];
-const tipos = ['Objetivas','Discursivas','Outros enunciados','Apoio de estudo','Catálogo'];
-const ordem = ['Provão Paulista','Enem','Fuvest','Unicamp','Prepara'];
+const tipos = ['Objetivas','Discursivas','Outros enunciados','Apoio de estudo','Catálogo','Somatórias'];
+const codigosSomatoria = ['01','02','04','08','16'];
+const ordem = ['Provão Paulista','Enem','Fuvest','Unicamp','Unesp','UEL','UEM','Prepara'];
 const base = new URL('./questoes/',import.meta.url);
 
-function descrever({meta, texto, opcoes, opcoesNaImagem, figuras, inicio, dica1, dica2, partes, rotulo, resolucao}) {
+function descrever({meta, texto, opcoes, opcoesNaImagem, figuras, inicio, dica1, dica2, partes, rotulo, resolucao, proposicoes}) {
   return {meta, texto, opcoes, opcoesNaImagem, figuras, inicio, dica1, dica2, rotulo,
+    proposicoes:proposicoes?.map(({codigo,texto})=>({codigo,texto})),
     temResolucao:!!resolucao, partes:partes?.map(descrever)};
 }
 function opcoesDe(registros, campo) {
@@ -61,6 +63,22 @@ export async function carregarQuestoes() {
         const visuais=q.figuras?.filter(im=>im.opcao).map(im=>im.opcao).sort().join('');
         if(visuais&&(!textual||visuais!==perfil))throw Error('Alternativas visuais incompletas');
       }
+      if(m.tipo==='Somatórias'){
+        const r=q.resolucao, corretas=r?.corretas, explicacoes=r?.porProposicao;
+        const completa=Array.isArray(q.proposicoes)&&q.proposicoes.length===5&&
+          q.proposicoes.every((p,i)=>p.codigo===codigosSomatoria[i]&&typeof p.texto==='string'&&p.texto.trim());
+        const chave=Array.isArray(corretas)&&corretas.every(c=>codigosSomatoria.includes(c))&&
+          new Set(corretas).size===corretas.length&&Number.isInteger(r.soma)&&r.soma>=0&&r.soma<=31&&
+          r.soma===corretas.reduce((s,c)=>s+Number(c),0);
+        const comentada=Array.isArray(explicacoes)&&explicacoes.length===5&&chave&&
+          explicacoes.every((p,i)=>p.codigo===codigosSomatoria[i]&&p.correta===corretas.includes(p.codigo)&&
+            typeof p.explicacao==='string'&&p.explicacao.trim());
+        if(m.condicao||m.autoral||m.prova!=='UEM'||m.formato!=='somatoria'||!m.fonte?.trim()||
+           q.opcoes!==undefined||q.opcoesNaImagem!==undefined||q.partes!==undefined||r?.alternativa!==undefined||
+           !q.texto?.trim()||!q.inicio||!q.dica1||!q.dica2||!r?.explicacao||!r.erro||
+           r.validade!=='UEM_DEFINITIVO_PUBLICADO'||!completa||!chave||!comentada)
+          throw Error('Somatória incompleta');
+      }
       if(m.tipo==='Discursivas'){
         const transcrita=['texto','texto_com_figura'].includes(m.formato);
         const completa=transcrita
@@ -73,7 +91,7 @@ export async function carregarQuestoes() {
       }
       m.origem=m.autoral?'Modelo autoral':m.condicao||'Prova';
       const {id,...metadados}=m;
-      q.busca=normal([...Object.values(metadados),q.texto,...(q.partes||[]).map(a=>a.texto)].join(' '));
+      q.busca=normal([...Object.values(metadados),q.texto,...(q.partes||[]).map(a=>a.texto),...(q.proposicoes||[]).map(a=>a.texto)].join(' '));
       porId.set(m.id,q);
       registros.push(q);
     }
