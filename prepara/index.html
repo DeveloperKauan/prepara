@@ -3,32 +3,30 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#00252a" />
+    <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
-      content="O Prepara mostra o motivo de cada erro e deixa pronto o estudo de hoje. Monte seu plano em 1 minuto, para Enem, Fuvest, Unicamp ou Provão Paulista."
+      content="O app que mostra o motivo de cada erro e deixa pronto o estudo de hoje, para Enem, Fuvest, Unicamp e Provão Paulista. Entre na lista de espera, é grátis."
     />
     <link rel="icon" href="assets/icone.svg" />
     <link rel="preload" href="assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="assets/winky.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/rubik.woff2" as="font" type="font/woff2" crossorigin />
     <title>Descubra por que a nota não sobe · Prepara</title>
     <!-- O app e a capa têm folhas separadas. ui.js liga só as da tela aberta. -->
     <link rel="stylesheet" href="style.css" data-de="app" />
     <link rel="stylesheet" href="motion.css" data-de="app" />
     <link rel="stylesheet" href="acervo.css" data-de="app" />
     <link rel="stylesheet" href="landing/landing.css" data-de="capa" media="not all" />
-    <link rel="stylesheet" href="landing/celular.css" data-de="capa" media="not all" />
-    <link rel="stylesheet" href="landing/plano.css" data-de="capa" media="not all" />
+    <link rel="stylesheet" href="landing/telas.css" data-de="capa" media="not all" />
     <link rel="stylesheet" href="landing/gente.css" data-de="capa" media="not all" />
-    <link rel="stylesheet" href="landing/fim.css" data-de="capa" media="not all" />
     <style>
       .capa,
       .capa body {
-        background: #00252a;
+        background: #fff;
       }
     </style>
     <script>
-      // Sem rota, a tela é a capa: ela já nasce escura e os módulos dela vêm junto com os do app.
+      // Sem rota, a tela é a capa, e os módulos dela já vêm junto com os do app.
       if (/^#?(inicio)?$/.test(location.hash)) {
         document.documentElement.classList.add('capa');
         import('./landing/landing.js');

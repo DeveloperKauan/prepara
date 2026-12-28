@@ -17,15 +17,12 @@ const arquivos = [
   'plano-semanal.js','plano-ui.js','acervo.js','acervo-indice.js','acervo-provao-indice.js',
   'banco.js',
   'style.css','motion.css','acervo.css','acervo-enem.json','acervo-provao.json',
-  ...['landing','celular','plano','gente','fim'].map(n=>'landing/'+n+'.css'),
-  ...['landing','celular','dados','fim','founder','gente','janelas','lista','matter','mico','objetos','pecas','pilha',
-    'plano','rua','varal'].map(n=>'landing/'+n+'.js'),
-  'landing/matter-LICENSE.txt',
+  ...['landing','telas','gente'].map(n=>'landing/'+n+'.css'),
+  ...['landing','abertura','cenario','dados','fim','formulario','founder','gente','lista','mico','telas'].map(n=>'landing/'+n+'.js'),
   'assets/icons.svg','assets/miolo.svg','assets/studio.svg','assets/inter.woff2',
   'assets/plus-jakarta-sans.woff2','assets/OFL-inter.txt','assets/OFL-plus-jakarta-sans.txt',
   'assets/lucide-LICENSE.txt',
-  'assets/icone.svg','assets/figtree.woff2','assets/winky.woff2','assets/rubik.woff2',
-  'assets/OFL-figtree.txt','assets/OFL-winky.txt','assets/OFL-rubik.txt'
+  'assets/icone.svg','assets/rubik.woff2','assets/OFL-rubik.txt'
 ];
 const rotasApi = new Set(['/v1/catalog','/v1/tentativas','/v1/tentativas/responder','/v1/tentativas/consultar']);
 const cabecalhos = {

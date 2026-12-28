@@ -133,7 +133,7 @@ function render() {
       entradas: home(...uso, praticasEmAndamento()),
     })).catch(() => {
       if (!saida.signal.aborted)
-        main.innerHTML = '<p role="alert" style="padding:20vh 20px;color:#f2fcf9">Não foi possível abrir a página. Recarregue, ou <a href="#questoes" style="color:inherit">vá direto para as questões</a>.</p>';
+        main.innerHTML = '<p role="alert" style="padding:20vh 20px;color:#0a2463">Não foi possível abrir a página. Recarregue, ou <a href="#questoes" style="color:inherit">vá direto para as questões</a>.</p>';
     });
     return;
   }
@@ -294,8 +294,11 @@ document.addEventListener('click', (event) => {
   const b = event.target.closest('[data-act]');
   if (event.target.closest('.skip')) {
     event.preventDefault();
-    main.focus();
-    main.scrollIntoView();
+    // Na capa o menu fica dentro do main, então o pulo vai até a primeira seção dela.
+    const conteudo = main.querySelector('#inicio') ?? main;
+    conteudo.tabIndex = -1;
+    conteudo.focus();
+    conteudo.scrollIntoView();
     return;
   }
   if (!b) return;

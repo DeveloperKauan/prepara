@@ -12,7 +12,7 @@ O Prepara é um cursinho digital independente para vestibulares. A primeira expe
 
 | Arquivo em `prepara/` | Responsabilidade | Próxima intervenção |
 | --- | --- | --- |
-| `landing/` | Capa e lista de espera, com folhas de estilo próprias | Ligar o endereço que guarda os contatos em `lista.js` e trocar as datas das provas em `dados.js` |
+| `landing/` | Capa e lista de espera, com folhas de estilo próprias | Ligar a planilha que guarda os contatos (passo a passo no README) e trocar as datas das provas em `dados.js` |
 | `ui.js`, `style.css`, `assets/` | Marca, navegação e movimento do app | Preservar o Miolo, fontes locais, contraste, toque e redução de movimento |
 | `app.js` | Rotas, eventos, foco e retomada | Introduzir um cliente assíncrono, cancelar ações obsoletas e tratar espera, erro e reconexão |
 | `workspace.js` | Painel, aulas, questões, caderno, redação e progresso | Paginar consultas e ligar os filtros aos dados do servidor |

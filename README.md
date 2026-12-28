@@ -36,11 +36,20 @@ Importe este repositório em um novo projeto e selecione a branch `main`. O `net
 
 ## Lista de espera
 
-A capa fica em `prepara/landing/` e coleta e-mail ou WhatsApp. **Antes de divulgar**, preencha em `prepara/landing/lista.js` o `endereco` que vai guardar os contatos: um endereço https que aceite POST em JSON e responda 2xx quando gravar (por exemplo, um formulário do Formspree). Sem ele, o formulário avisa que nada foi salvo.
+A capa fica em `prepara/landing/` e tem um caminho só: deixar o e-mail e entrar na lista. Depois de entrar, quem quiser conta a prova que vai fazer, o que mais derruba, o nome e o WhatsApp, para a conversa um a um já começar sabendo disso.
 
-- Cada envio leva o contato, o primeiro nome (se a pessoa digitou), as três respostas do plano, a hora e a `origem`, que vem de `?de=` ou `utm_source` no link divulgado. Quem chama amigos compartilha um link com `?de=convite`.
-- O limite de 500 Founders precisa ser contado por quem recebe os contatos. Se o servidor responder `{"founder": true}` ou `{"founder": false}`, a página confirma ou avisa que as vagas acabaram. A oferta some sozinha em 15/01/2027.
-- `medicao`, no mesmo arquivo, é opcional: um endereço que recebe os passos do funil, sem dado que identifique a pessoa.
+**Antes de divulgar**, ligue a planilha que guarda os contatos. Sem ela, o formulário avisa que o e-mail não foi guardado.
+
+1. Crie uma planilha no Google Planilhas e abra Extensões, Apps Script.
+2. Apague o que vier escrito, cole o conteúdo de `servidor/lista-de-espera.gs` e salve.
+3. Em Implantar, Nova implantação, escolha App da Web. Em "Executar como", você. Em "Quem pode acessar", qualquer pessoa. Autorize.
+4. Copie o endereço que termina em `/exec` para `endereco`, em `prepara/landing/lista.js`.
+
+- A planilha dá o lugar por ordem de chegada, e a página mostra esse número para a pessoa. Os 500 primeiros são Founder. A oferta some sozinha em 15/01/2027.
+- A coluna "Conversar" abre o WhatsApp ou o e-mail da pessoa. "Dores que marcou" diz o que ela reconheceu na página.
+- Quem manda o mesmo e-mail de novo continua no mesmo lugar, e só completa o que faltava.
+- `origem` vem de `?de=` ou `utm_source` no link divulgado. Quem chama amigos compartilha um link com `?de=convite`.
+- `medicao`, em `lista.js`, é opcional: um endereço que recebe os passos do funil, sem dado que identifique a pessoa.
 - Depoimentos entram na lista `depoimentos` e professores na lista `equipe`, sempre com autorização. Enquanto uma lista estiver vazia, o bloco dela não aparece.
 - As datas das provas ficam em `prepara/landing/dados.js`, cada uma com a página oficial. Troque quando sair a data da próxima edição.
 - A capa e o app têm folhas de estilo separadas em `index.html` (`data-de="capa"` e `data-de="app"`), e `ui.js` liga só as da tela aberta. Arquivo novo da capa também entra na lista de `servidor/web.mjs`.

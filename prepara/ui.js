@@ -29,7 +29,7 @@ export function frame(page) {
   document.documentElement.classList.toggle('capa', capa);
   for (const folha of document.querySelectorAll('link[data-de]'))
     folha.media = (folha.dataset.de === 'capa') === capa ? 'all' : 'not all';
-  $('meta[name=theme-color]').content = capa ? '#00252a' : '#00474c';
+  $('meta[name=theme-color]').content = capa ? '#ffffff' : '#00474c';
   // A capa traz o cabeçalho e o rodapé dentro das próprias seções.
   $('header').innerHTML = capa ? '' : `<div class="wrap bar">${brand}
  <nav aria-label="Cursinho">${links.map(([url, title, i]) => `<a ${page === url ? 'aria-current="page"' : ''} href="#${url}">${icon(i)}${title}</a>`).join('')}</nav>${action('tutor', 'Miolo', 'sparkles', 'mint small')}</div>`;
