@@ -634,7 +634,7 @@
   position: relative;
   color: var(--mar);
   font:
-    900 min(15.5cqw, calc(142cqw / var(--letras, 12)), 104px) / 1 Rubik,
+    900 min(15.5cqw, calc(128cqw / var(--letras, 12)), 104px) / 1 Rubik,
     sans-serif;
   letter-spacing: -0.03em;
   white-space: nowrap;
