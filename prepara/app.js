@@ -190,7 +190,7 @@ function render() {
     }
   }
   main.focus({ preventScroll: true });
-  if (page === 'inicio' && ['lista', 'historia', 'experimentar', 'vaiter', 'duvidas'].includes(route)) $('#' + route).scrollIntoView();
+  if (page === 'inicio' && ['lista', 'historia', 'erros', 'dia', 'experimentar', 'comunidade', 'vaiter', 'duvidas'].includes(route)) $('#' + route).scrollIntoView();
   else window.scrollTo(0, 0);
 }
 function showPractice() {
