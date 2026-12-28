@@ -15,11 +15,14 @@ const tipos = {
 const arquivos = [
   'index.html','app.js','demo.js','state.js','ui.js','workspace.js','practice.js','report.js',
   'plano-semanal.js','plano-ui.js','acervo.js','acervo-indice.js','acervo-provao-indice.js',
-  'banco.js',
-  'style.css','motion.css','acervo.css','acervo-enem.json','acervo-provao.json',
+  'banco.js','landing.js','lista.js','arte.js',
+  'style.css','motion.css','acervo.css','landing.css','acervo-enem.json','acervo-provao.json',
   'assets/icons.svg','assets/miolo.svg','assets/studio.svg','assets/inter.woff2',
   'assets/plus-jakarta-sans.woff2','assets/OFL-inter.txt','assets/OFL-plus-jakarta-sans.txt',
-  'assets/lucide-LICENSE.txt'
+  'assets/lucide-LICENSE.txt',
+  'assets/simbolo.svg','assets/simbolo-branco.svg','assets/icone.svg','assets/londrina.woff2','assets/caveat.woff2','assets/source-serif.woff2',
+  'assets/OFL-londrina.txt','assets/OFL-caveat.txt','assets/OFL-source-serif.txt',
+  ...['pensa','nervoso','feliz','aberto','oi','celular','pula'].map(p=>'assets/mico-'+p+'.svg')
 ];
 const rotasApi = new Set(['/v1/catalog','/v1/tentativas','/v1/tentativas/responder','/v1/tentativas/consultar']);
 const cabecalhos = {

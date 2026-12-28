@@ -88,7 +88,7 @@ def abrir(pg, do_painel=False):
 
 
 def entrar(pg):
-    pg.locator('header').get_by_role('link', name='Meu painel', exact=True).press('Enter')
+    pg.locator('footer').get_by_role('link', name='Meu painel', exact=True).press('Enter')
     expect(pg.locator('main h1')).to_have_text('Bora estudar?')
     abrir(pg, do_painel=True)
 
