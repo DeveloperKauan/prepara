@@ -25,28 +25,28 @@ test('Banco público abre diretamente, filtra e separa enunciado de resolução'
     assert.equal(fora.total,0);
     assert.equal(fora.questao,null);
   }
-  for(const [prova,total] of [['Enem',151],['Provão Paulista',193],['Fuvest',152],['Unicamp',817]]){
+  for(const [prova,total] of [['Enem',151],['Provão Paulista',193],['Fuvest',152],['Unicamp',792]]){
     assert.equal((await ler({tipo:'Catálogo',prova})).total,total);
   }
-  assert.deepEqual(tipos.map(x=>x.total),[4945,138,108,86,1313]);
-  assert.equal(total,4945);
+  assert.deepEqual(tipos.map(x=>x.total),[4970,138,108,86,1288]);
+  assert.equal(total,4970);
   assert.ok(q.texto&&q.inicio&&q.dica1&&q.dica2&&q.temResolucao);
   const r=await (await fetch(banco+'/'+q.meta.id+'/resolucao')).json();
   assert.ok(r.explicacao&&Array.from('ABCDE').includes(r.alternativa));
   assert.deepEqual((await Promise.all(['Enem','Fuvest','Provão Paulista','Unicamp','Prepara']
-    .map(prova=>ler({prova})))).map(x=>x.total),[1725,736,1909,456,119]);
+    .map(prova=>ler({prova})))).map(x=>x.total),[1725,736,1909,481,119]);
   const {questao:enem}=await ler({prova:'Enem',ano:2026,dia:1,caderno:'C1-Azul',idioma:'Inglês',origem:'Prova',q:1});
   assert.equal(enem.opcoesNaImagem,'ABCDE');
   assert.equal(enem.opcoes,undefined);
   assert.ok(enem.figuras.some(f=>f.inteira));
   const solucao=await (await fetch(banco+'/'+enem.meta.id+'/resolucao')).json();
   assert.ok(solucao.explicacao&&Array.from('ABCDE').includes(solucao.alternativa));
-  assert.equal((await ler({origem:'Prova'})).total,4608);
+  assert.equal((await ler({origem:'Prova'})).total,4633);
   const originais=await ler({origem:'Prova',prova:'Unicamp'});
   assert.equal(originais.questao.meta.origem,'Prova');
-  assert.equal(originais.total,323);
+  assert.equal(originais.total,348);
   const f1={prova:'Unicamp',fase:1,dia:1,origem:'Prova'};
-  for(const [materia,n] of [['Biologia',58],['Química',52],['Geografia',19],['Física',55]]){
+  for(const [materia,n] of [['Biologia',58],['Química',52],['Geografia',24],['Física',55]]){
     assert.equal((await ler({...f1,materia})).total,n);
   }
   const variantes=new Set(), imagens=new Set();
