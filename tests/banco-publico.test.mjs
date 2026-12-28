@@ -28,7 +28,7 @@ test('Banco público abre diretamente, filtra e separa enunciado de resolução'
   for(const [prova,total] of [['Enem',376],['Provão Paulista',286],['Fuvest',330],['Unicamp',1026]]){
     assert.equal((await ler({tipo:'Catálogo',prova})).total,total);
   }
-  assert.deepEqual(tipos.map(x=>x.total),[4162,31,109,104,2018]);
+  assert.deepEqual(tipos.map(x=>x.total),[4162,49,109,104,2018]);
   assert.equal(total,4162);
   assert.ok(q.texto&&q.inicio&&q.dica1&&q.dica2&&q.temResolucao);
   const r=await (await fetch(banco+'/'+q.meta.id+'/resolucao')).json();
@@ -182,7 +182,36 @@ test('Banco público abre diretamente, filtra e separa enunciado de resolução'
   assert.notEqual((await ler({pos:2})).questao.meta.id,q.meta.id);
   assert.equal((await ler({ano:1500})).questao,null);
   const uni=await ler({tipo:'Discursivas',prova:'Unicamp'});
-  assert.equal(uni.total,31);
+  assert.equal(uni.total,49);
+  const idsComum=new Set(), figurasComum=new Set();
+  for(const [dia,numeros] of [[2,[13,14,15,16,17,18]],[3,[2,5,6,7,9,11,13,14,15,16,17,18]]]){
+    const filtro={tipo:'Discursivas',prova:'Unicamp',ano:2017,fase:2,dia,caderno:'COMUM',origem:'Prova'};
+    for(const numero of numeros){
+      const {total,questao:item}=await ler({...filtro,q:numero});
+      assert.equal(total,1);
+      assert.equal(item.meta.dia,dia);
+      assert.equal(item.meta.numero,numero);
+      assert.ok(item.meta.fonte.includes('Comvest')&&item.texto&&item.meta.tema);
+      idsComum.add(item.meta.id);
+      assert.deepEqual(item.partes.map(p=>p.rotulo),['a','b']);
+      assert.equal(item.temResolucao,false);
+      const caminho=banco+'/'+item.meta.id+'/resolucao';
+      assert.equal((await fetch(caminho)).status,404);
+      for(const [i,p] of item.partes.entries()){
+        assert.ok(p.texto&&p.inicio&&p.dica1&&p.dica2&&p.temResolucao);
+        const r=await (await fetch(caminho+'/'+i)).json();
+        assert.deepEqual(Object.keys(r).sort(),['erro','explicacao']);
+        assert.ok(r.explicacao&&r.erro);
+      }
+      for(const fig of item.figuras||[]){
+        assert.ok(fig.alt);
+        assert.equal((await fetch(banco+'/imagem/'+fig.id)).headers.get('content-type'),'image/webp');
+        figurasComum.add(fig.id);
+      }
+    }
+  }
+  assert.equal(idsComum.size,18);
+  assert.equal(figurasComum.size,10);
   for(let numero=1;numero<=6;numero++){
     const consulta={tipo:'Discursivas',prova:'Unicamp',ano:2023,fase:2,dia:2,caderno:'CET',origem:'Prova',q:numero};
     const {total,questao:doc}=await ler(consulta);
