@@ -1,4 +1,4 @@
-/* O filme de 30 segundos: o selo na abertura, a tela cheia e o e-mail no fim. */
+/* O filme de 1 minuto: o selo na abertura, a tela cheia e o e-mail junto dele. */
 
 /* As tiras coloridas do começo do filme, correndo. No selo elas são pequenas, e ao abrir tomam a tela.
    São duas camadas para, na hora de começar, umas saírem para um lado e as outras para o outro. */
@@ -99,14 +99,15 @@
   animation: chega 0.5s 0.9s var(--mola) both;
 }
 
-/* A tela cheia. O que sobra dela fica em cima, porque o Mico sai sempre da borda de baixo, e filme.js pinta essa sobra
-   com a cor da cena. --faixa é a altura da faixa do e-mail desenhada no fim do filme. */
+/* A tela cheia. O filme fica no alto, porque o Mico sai sempre da borda de baixo dele, e o resto é o chão azul-marinho,
+   onde mora o e-mail. filme.js diz a forma da tela: alta, meia, larga ou cheia. */
 .capa:has(.filme[open]) {
   overflow: hidden;
 }
 .filme {
   --foco: #fff;
-  --faixa: calc(min(100dvh, 177.78vw) * 0.2875);
+  /* a margem dos títulos do filme, quando ele vai de um lado ao outro */
+  --margem: max(var(--lado), 6.04vw);
   width: 100%;
   max-width: none;
   height: 100dvh;
@@ -115,9 +116,9 @@
   padding: 0;
   border: 0;
   overflow: hidden;
-  background: #fff;
+  background: var(--mar);
   color: #fff;
-  touch-action: none;
+  touch-action: pan-y;
 }
 .filme::backdrop {
   background: none;
@@ -128,52 +129,62 @@
   visibility: hidden;
   transition: visibility 0s 0.5s;
 }
+.fi-palco {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: auto minmax(min-content, 1fr) / 100%;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+[data-forma="alta"] .fi-palco {
+  padding-top: env(safe-area-inset-top);
+}
+/* O celular em pé com o filme deitado nele: vale também com a rotação da tela travada. */
+.virado .fi-palco {
+  inset: 0 auto auto 100%;
+  width: 100dvh;
+  height: 100vw;
+  transform: rotate(90deg);
+  transform-origin: 0 0;
+}
+.fi-quadro {
+  position: relative;
+  grid-area: 1 / 1;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+[data-forma="cheia"] .fi-palco {
+  grid-template-rows: 100% 0;
+}
+[data-forma="cheia"] .fi-quadro {
+  aspect-ratio: auto;
+}
+/* o ziguezague do chão só cabe onde a barra de andar não fica encostada no filme */
+.fi-quadro > .beira {
+  bottom: -1px;
+}
+.filme:not([data-forma="larga"]) .fi-quadro > .beira {
+  display: none;
+}
+/* O arquivo é mais largo que 16 por 9 e perde as beiradas até caber. Só passa dele a tela larga demais. */
 .filme video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: 50% 100%;
+  object-fit: cover;
 }
-@media (min-aspect-ratio: 1/1) {
-  .filme {
-    --faixa: calc(min(100dvh, 56.25vw) * 0.331);
-  }
-}
-@media (min-aspect-ratio: 19/10) {
-  .filme {
-    --faixa: calc(min(100dvh, 48.22vw) * 0.331);
-  }
-}
-/* Quando a tela tem quase o formato do filme, ele perde uma beirada, mais embaixo que em cima, e ocupa tudo. */
-@media (min-aspect-ratio: 53/100) and (max-aspect-ratio: 60/100) {
-  .filme {
-    --faixa: calc(75dvh - max(100dvh, 177.78vw) * 0.4625);
-  }
-}
-@media (min-aspect-ratio: 168/100) and (max-aspect-ratio: 189/100) {
-  .filme {
-    --faixa: calc(75dvh - max(100dvh, 56.25vw) * 0.419);
-  }
-}
-@media (min-aspect-ratio: 196/100) and (max-aspect-ratio: 220/100) {
-  .filme {
-    --faixa: calc(75dvh - max(100dvh, 48.22vw) * 0.419);
-  }
-}
-@media (min-aspect-ratio: 53/100) and (max-aspect-ratio: 60/100),
-  (min-aspect-ratio: 168/100) and (max-aspect-ratio: 189/100),
-  (min-aspect-ratio: 196/100) and (max-aspect-ratio: 220/100) {
+@media (min-aspect-ratio: 9/4) {
   .filme video {
-    object-fit: cover;
-    object-position: 50% 25%;
+    object-fit: contain;
   }
 }
 
-/* As tiras cobrem a tela enquanto o filme chega, e saem quando ele começa. */
+/* As tiras cobrem o filme enquanto ele chega, e saem quando ele começa. */
 .fi-cortina {
-  --tira: 11.2dvh;
+  --tira: min(11.2dvh, 6.3vw);
   position: absolute;
   inset: 0;
   visibility: hidden;
@@ -212,6 +223,10 @@
 .fi-toque:focus-visible {
   outline-offset: -8px;
 }
+/* no fim quem recomeça é o botão de ver de novo, e um toque sem querer não tira o e-mail da frente */
+.filme:is([data-estado="fim"], [data-estado="falhou"]) .fi-toque {
+  visibility: hidden;
+}
 .fi-toque .tiras {
   --tira: 17px;
   width: 104px;
@@ -227,6 +242,13 @@
 .filme[data-estado="para"] .fi-toque .tiras {
   visibility: visible;
 }
+.filme[data-forma="alta"] .fi-toque .tiras {
+  --tira: 13px;
+  width: 80px;
+  height: 66px;
+  border-width: 4px;
+  border-radius: 16px;
+}
 .anima .filme[data-estado="para"] .fi-toque .tiras {
   animation: estala 0.35s var(--mola);
 }
@@ -239,13 +261,17 @@
   display: none;
 }
 
+/* Os botões ficam no canto do filme e, no celular em pé, embaixo dele, à mão. */
 .fi-cantos {
-  position: absolute;
+  position: relative;
   z-index: 4;
-  top: calc(8px + env(safe-area-inset-top));
-  right: calc(12px + env(safe-area-inset-right));
+  grid-area: 1 / 1;
+  justify-self: end;
+  align-self: start;
   display: flex;
   gap: 8px;
+  margin: calc(8px + env(safe-area-inset-top))
+    calc(12px + env(safe-area-inset-right)) 0 0;
 }
 .fi-cantos button {
   position: relative;
@@ -267,38 +293,61 @@
   box-shadow: 0 0 0 2px #fff;
   transform: var(--corte);
 }
-.fi-cantos [aria-pressed="true"] .fi-onda,
-.fi-cantos [aria-pressed="false"] .fi-corta,
+.fi-cantos [aria-pressed="true"] :is(.fi-onda, .fi-abre),
+.fi-cantos [aria-pressed="false"] :is(.fi-corta, .fi-volta),
 .filme:is([data-estado="fim"], [data-estado="falhou"])
-  :is([data-som], .fi-anda),
+  :is([data-som], [data-tela], .fi-anda),
 .filme:not([data-estado="fim"], [data-estado="falhou"]) [data-denovo] {
   display: none;
 }
-/* Os botões saem enquanto um título do filme passa no canto deles. Em tela que sobra em cima isso não acontece. */
-@media (min-aspect-ratio: 53/100) and (max-aspect-ratio: 1/1),
-  (min-aspect-ratio: 168/100) {
-  .anima .fi-cantos {
-    transition: translate 0.35s cubic-bezier(0.3, 0.8, 0.3, 1);
-  }
-  .filme.titulo[data-estado="toca"] .fi-cantos:not(:focus-within) {
-    translate: 0 calc(-76px - env(safe-area-inset-top));
+/* Só o celular em pé precisa do botão que deita o filme. Com ele deitado, o som sai para o botão não cair num título. */
+@media not ((pointer: coarse) and (max-aspect-ratio: 1/1)) {
+  [data-tela] {
+    display: none;
   }
 }
+.virado [data-som] {
+  display: none;
+}
+.filme[data-forma="alta"] .fi-cantos {
+  grid-area: 2 / 1;
+  justify-self: stretch;
+  margin: 14px var(--margem) 0;
+}
+.filme[data-forma="alta"] [data-sai] {
+  margin-left: auto;
+}
+/* Fora dali, os botões saem enquanto o filme usa o canto deles. */
+.anima .fi-cantos {
+  transition: translate 0.35s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+.filme.canto[data-estado="toca"]:not([data-forma="alta"])
+  .fi-cantos:not(:has(:focus-visible)) {
+  translate: 0 calc(-76px - env(safe-area-inset-top));
+}
 
-/* O tanto que já passou, na borda de baixo. Engrossa quando a pessoa para o filme ou chega perto com o mouse. */
+/* O tanto que já passou, na borda de baixo do filme. Engrossa quando a pessoa para o filme ou chega perto com o mouse. */
 .fi-anda {
   --ate: 0%;
   --grossa: 7px;
   appearance: none;
-  position: absolute;
-  left: 0;
-  bottom: env(safe-area-inset-bottom);
+  position: relative;
+  z-index: 3;
+  grid-area: 1 / 1;
+  align-self: end;
   width: 100%;
   height: 36px;
   margin: 0;
   background: linear-gradient(90deg, var(--ciano) var(--ate), var(--fundo) 0) 0
     100% / 100% var(--grossa) no-repeat;
+  touch-action: none;
   cursor: pointer;
+}
+[data-forma="larga"] .fi-anda {
+  grid-area: 2 / 1;
+}
+:is([data-forma="larga"], [data-forma="cheia"]) .fi-anda {
+  margin-bottom: env(safe-area-inset-bottom);
 }
 .fi-anda:is(:hover, :focus-visible),
 .filme[data-estado="para"] .fi-anda {
@@ -315,37 +364,91 @@
   background: none;
 }
 
-/* O fim: o e-mail de verdade cobre a faixa desenhada no filme. */
+/* O e-mail de verdade. */
 .fi-fim {
-  position: absolute;
+  position: relative;
   z-index: 3;
-  inset: auto 0 0;
-  min-height: calc(var(--faixa) + 8px);
-  padding: 22px var(--lado) calc(18px + env(safe-area-inset-bottom));
+  grid-area: 2 / 1;
+  display: grid;
+  align-content: center;
+  padding: 14px var(--margem) calc(14px + env(safe-area-inset-bottom));
   outline: 0;
   background: var(--mar);
 }
 .fi-fim .lista > .aviso {
   min-height: 1lh;
 }
-.anima .fi-fim:not([hidden]) {
-  animation: sobe 0.6s var(--mola) both;
+.fi-fim h2 {
+  margin-bottom: clamp(18px, 3.6vh, 34px);
+  font: var(--t1);
 }
-/* deitado, o formulário fica numa linha só e na margem dos títulos do filme */
-@media (min-aspect-ratio: 1/1) {
-  .fi-fim {
-    padding-inline: 5.2vw;
-  }
-  .fi-fim .lista {
+.filme[data-forma="alta"] .fi-fim {
+  padding-top: 70px;
+}
+.filme[data-forma="meia"] .fi-fim h2 {
+  display: none;
+}
+@media (min-width: 600px) {
+  .filme:is([data-forma="alta"], [data-forma="meia"]) .fi-fim .lista {
     grid-template-columns: minmax(0, 1fr) auto;
   }
-  .fi-fim .aviso {
+  .filme:is([data-forma="alta"], [data-forma="meia"]) .fi-fim .aviso {
     grid-column: 1 / -1;
   }
 }
-@media (min-aspect-ratio: 1/1) and (max-height: 430px) {
+/* Onde o filme ocupa a tela toda, o e-mail entra no fim pela esquerda e cobre os títulos, na margem deles, e o Mico
+   continua à vista do outro lado. As contas saem da altura do filme, porque é ela que diz o tamanho de tudo dentro dele. */
+:is([data-forma="larga"], [data-forma="cheia"]) .fi-fim {
+  --alto: min(100dvh, 56.25vw);
+  grid-area: 1 / 1 / 3 / 2;
+  width: calc(50vw + var(--alto) * 0.17 + 30px);
+  padding: 16px 36px 16px max(var(--lado), 50vw - var(--alto) * 0.78);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 22px) 0,
+    100% 9%,
+    calc(100% - 26px) 19%,
+    calc(100% - 4px) 30%,
+    calc(100% - 28px) 41%,
+    100% 52%,
+    calc(100% - 24px) 62%,
+    calc(100% - 3px) 73%,
+    calc(100% - 27px) 84%,
+    100% 93%,
+    calc(100% - 20px) 100%,
+    0 100%
+  );
+}
+:is([data-forma="larga"], [data-forma="cheia"]) .fi-fim .lista {
+  grid-template-columns: minmax(0, 480px);
+}
+:is([data-forma="larga"], [data-forma="cheia"]):not(
+    [data-estado="fim"],
+    [data-estado="falhou"]
+  )
   .fi-fim {
-    padding-block: 14px 10px;
+  display: none;
+}
+.anima :is([data-forma="larga"], [data-forma="cheia"]) .fi-fim {
+  animation: entra-email 0.6s var(--mola) both;
+}
+@keyframes entra-email {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@media (max-height: 560px) and (min-aspect-ratio: 1/1) {
+  .fi-fim h2 {
+    margin-bottom: 12px;
+    font: var(--t3);
+  }
+  .fi-fim h2 br {
+    display: none;
+  }
+}
+@media (max-height: 540px) and (max-aspect-ratio: 1/1) {
+  .fi-fim h2 {
+    display: none;
   }
 }
 
@@ -387,11 +490,7 @@
     transform: var(--corte) scale(1.08);
   }
   .fi-cantos {
-    top: 20px;
-    right: 24px;
     gap: 12px;
-  }
-  .fi-fim {
-    padding-block: 34px 28px;
+    margin: 20px 24px 0 0;
   }
 }

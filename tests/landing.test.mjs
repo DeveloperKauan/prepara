@@ -87,11 +87,11 @@ test('o filme só é baixado quando a pessoa pede, termina no e-mail e sai da p�
   em('2026-12-28T12:00:00-03:00', () => {
     assert.match(
       htmlAbertura(),
-      /<button type="button" class="fi-ver" data-filme>.*<span class="so-leitor">Ver em 30 segundos<\/span>/,
+      /<button type="button" class="fi-ver" data-filme>.*<span class="so-leitor">Ver em 1 minuto<\/span>/,
     );
     const html = htmlFilme();
     assert.match(html, /<video playsinline preload="none"><\/video>/);
-    assert.match(html, /class="fi-fim" tabindex="-1" hidden>.*<form class="lista"/s);
+    assert.match(html, /class="fi-fim" tabindex="-1">.*<form class="lista"/s);
     // o vídeo não tem fala, então a descrição conta o que aparece nele
     assert.match(html, /aria-describedby="fi-conta">\s*<p class="so-leitor" id="fi-conta">Vídeo com música e sem fala/);
   });
@@ -413,13 +413,16 @@ test('o servidor entrega cada arquivo da capa, e o HTML liga todas as folhas del
 test('o servidor entrega o filme em pedaços, que é como o iPhone pede', async () => {
   const web = await criarWeb();
   await new Promise((pronto) => web.listen(0, '127.0.0.1', pronto));
-  const base = `http://127.0.0.1:${web.address().port}/assets/filme-`;
+  const base = `http://127.0.0.1:${web.address().port}/assets/filme`;
   const pede = async (arquivo, range) => {
     const r = await fetch(`${base}${arquivo}.mp4`, { headers: range ? { range } : {} });
     return { r, corpo: Buffer.from(await r.arrayBuffer()), faixa: r.headers.get('content-range') };
   };
   try {
-    for (const arquivo of ['em-pe', 'deitado', 'largo']) {
+    for (const [arquivo, limite] of [
+      ['', 10e6],
+      ['-leve', 6e6],
+    ]) {
       const inteiro = await pede(arquivo);
       assert.deepEqual(
         [inteiro.r.status, inteiro.r.headers.get('content-type'), inteiro.r.headers.get('accept-ranges')],
@@ -427,7 +430,12 @@ test('o servidor entrega o filme em pedaços, que é como o iPhone pede', async 
       );
       // o começo do arquivo traz o índice, então o filme toca antes de chegar inteiro
       assert.ok(inteiro.corpo.indexOf('moov') < inteiro.corpo.indexOf('mdat'), arquivo);
-      assert.ok(inteiro.corpo.length < 8e6, `${arquivo} pesa ${inteiro.corpo.length}`);
+      assert.ok(inteiro.corpo.length < limite, `filme${arquivo}.mp4 pesa ${inteiro.corpo.length}`);
+      // a barra de andar usa a duração escrita em filme.js, e ela precisa ser a do arquivo
+      const cabeca = inteiro.corpo.indexOf('mvhd'),
+        dura = inteiro.corpo.readUInt32BE(cabeca + 20) / inteiro.corpo.readUInt32BE(cabeca + 16),
+        barra = em('2026-12-28T12:00:00-03:00', htmlFilme).match(/class="fi-anda"[^>]* max="(\d+)"/)[1];
+      assert.ok(Math.abs(dura - barra) < 0.1, `filme${arquivo}.mp4 dura ${dura} e a barra vai até ${barra}`);
       const n = inteiro.corpo.length;
       for (const [range, de, ate] of [
         ['bytes=0-1', 0, 1],

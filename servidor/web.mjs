@@ -24,7 +24,7 @@ const arquivos = [
   'assets/plus-jakarta-sans.woff2','assets/OFL-inter.txt','assets/OFL-plus-jakarta-sans.txt',
   'assets/lucide-LICENSE.txt',
   'assets/icone.svg','assets/mico-barra.svg','assets/rubik.woff2','assets/OFL-rubik.txt',
-  'assets/filme-em-pe.mp4','assets/filme-deitado.mp4','assets/filme-largo.mp4'
+  'assets/filme.mp4','assets/filme-leve.mp4'
 ];
 const rotasApi = new Set(['/v1/catalog','/v1/tentativas','/v1/tentativas/responder','/v1/tentativas/consultar']);
 const cabecalhos = {
