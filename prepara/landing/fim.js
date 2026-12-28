@@ -1,10 +1,12 @@
 // O fim da página: as perguntas, a oferta de Founder com o último formulário e o rodapé.
-import { micoCorpo, micoFigurinha, micoRosto } from './mico.js';
-import { beira, folhas } from './cenario.js';
-import { icone } from './icones.js';
+import { micoCorpo } from './mico.js';
+import { beira } from './cenario.js';
+import { htmlFounder } from './founder.js';
 import { htmlLista } from './formulario.js';
+import { ABRE, calmo, cena, palavras } from './movimento.js';
+import { vivo } from './vivo.js';
 import { LUGARES, equipe } from './lista.js';
-import { restam, aberto, esc } from './dados.js';
+import { aberto, esc } from './dados.js';
 
 const perguntas = () => [
   [
@@ -45,54 +47,56 @@ const perguntas = () => [
 ];
 export const htmlDuvidas =
   () => `<section class="duvidas" id="duvidas">${beira('branco', 9)}<div class="miolo du-grade">
-  <div class="du-lado"><h2>Antes que você pergunte</h2>${micoCorpo('joia')}</div>
+  <div class="du-lado"><h2>${palavras('Antes que você pergunte')}</h2><div class="du-mico">${micoCorpo('joia')}</div></div>
   <div class="du-lista">${perguntas()
     .map(
-      ([p, r]) =>
-        `<details name="duvida"><summary><span>${p}</span><i aria-hidden="true"></i></summary><p>${r}</p></details>`,
+      ([p, r], i) =>
+        `<details style="--i:${i}"><summary><span>${p}</span><i aria-hidden="true"></i></summary><p>${r}</p></details>`,
     )
     .join('')}</div></div></section>`;
 
-const ganhos = [
-  ['chave', 'Entra antes e recebe novidades só de Founder'],
-  ['etiqueta', 'Paga menos, com desconto de fundador'],
-  ['balao', 'Fala direto com quem faz o Prepara'],
-  ['selo', 'Usa o selo 1ST no perfil, na carteira e no Ranking'],
-  ['estrela', 'Escolhe entre 7 temas e 6 ícones pro nome, e muda até o ícone do app'],
-];
-const doNome = ['fogo', 'foguete', 'cerebro', 'raio', 'alvo'];
-// Folhas dos dois lados do Mico, como os louros de quem chegou primeiro.
-const LOUROS = folhas([
-  ['curta', -60, 60, -146, 0.86, 'ciano'],
-  ['curta', 60, 60, -34, 0.86, 'ciano'],
-  ['curta', -50, 110, -176, 0.66, 'brasa'],
-  ['curta', 50, 110, -4, 0.66, 'brasa'],
-]);
-const founder = () => `<section class="founder" id="founder">${beira('sol', 14)}<div class="miolo fo-grade">
-  <div class="fo-texto"><h2>Os ${LUGARES} primeiros viram Founder</h2><p>Só até o lançamento, dia 15/01</p>
-    <div class="fo-relogio" role="timer" aria-label="Tempo até o lançamento">${['dias', 'horas', 'min', 'seg'].map((n) => `<span><b>00</b><small>${n}</small></span>`).join('')}</div></div>
-  <div class="fo-mico">${micoFigurinha('founder', '', LOUROS)}</div>
-  <div class="fo-ganhos"><ul>${ganhos.map(([i, t]) => `<li>${icone(i)}<span>${t}</span></li>`).join('')}</ul><p aria-hidden="true">${doNome.map((i) => icone(i)).join('')}${micoRosto({ olhos: 'feliz', boca: 'riso' })}</p></div></div></section>`;
 const convite = () =>
-  `<section class="founder" id="founder">${beira('sol', 14)}<div class="miolo fo-texto"><h2>Falta só o seu e-mail</h2><p>A gente te chama assim que abrir uma vaga</p></div></section>`;
+  `<section class="founder" id="founder">${beira('sol', 14)}<div class="miolo fo-texto"><h2>${palavras('Falta só o seu e-mail')}</h2><p>A gente te chama assim que abrir uma vaga</p></div></section>`;
 
 // entradas: os links do app, que ui.js monta conforme o que a pessoa já fez.
-export const htmlFim = (entradas = '') => `${aberto() ? founder() : convite()}
+export const htmlFim = (entradas = '') => `${aberto() ? htmlFounder() : convite()}
   <div class="fecho">${beira('mar', 12)}<div class="miolo"><h3>Guarda o seu lugar</h3>${htmlLista(aberto() ? `É grátis, sem cartão, e os ${LUGARES} lugares são por ordem de chegada` : undefined)}
   <footer class="rodape">${entradas}</footer></div></div>`;
 
-// A contagem é até a data do lançamento, de verdade, e a oferta some quando ela chega.
+// Cada pergunta abre e fecha andando, e o Mico tem uma cara para cada resposta.
+const REACOES = ['festa', 'acena', 'seila', 'valeu', 'susto', 'acena'];
 export function ligaFim(main, sinal) {
-  const numeros = [...main.querySelectorAll('.fo-relogio b')];
-  if (!numeros.length) return;
-  const conta = () => {
-    const r = restam();
-    [r.d, r.h, r.m, r.s].forEach((v, i) => {
-      const s = String(v).padStart(2, '0');
-      if (numeros[i].textContent !== s) numeros[i].textContent = s;
-    });
+  const secao = main.querySelector('.duvidas'),
+    itens = [...secao.querySelectorAll('details')],
+    mico = vivo(secao.querySelector('.du-mico .mico'), 'joia', { sinal });
+  const anda = (d, abre) => {
+    const de = d.offsetHeight;
+    d.getAnimations().forEach((a) => a.cancel());
+    d.classList.toggle('abriu', abre);
+    d.open = true;
+    const ate = abre
+      ? d.offsetHeight
+      : d.firstElementChild.offsetHeight + parseFloat(getComputedStyle(d).borderTopWidth);
+    d.style.overflow = 'clip';
+    d.animate([{ height: `${de}px` }, { height: `${ate}px` }], ABRE).onfinish = () => {
+      d.style.overflow = '';
+      d.open = abre;
+    };
   };
-  conta();
-  const relogio = setInterval(conta, 1000);
-  sinal.addEventListener('abort', () => clearInterval(relogio));
+  secao.addEventListener(
+    'click',
+    (e) => {
+      const d = e.target.closest('summary')?.parentNode;
+      if (!d) return;
+      const abre = !d.classList.contains('abriu');
+      mico.pose(abre ? REACOES[itens.indexOf(d) % REACOES.length] : 'joia');
+      if (abre) mico.fala(1.4);
+      if (calmo()) return void d.classList.toggle('abriu', abre);
+      e.preventDefault();
+      for (const o of itens) if (o !== d && o.classList.contains('abriu')) anda(o, false);
+      anda(d, abre);
+    },
+    { signal: sinal },
+  );
+  cena(secao.querySelector('.du-grade'), sinal);
 }

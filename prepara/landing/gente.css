@@ -1,4 +1,4 @@
-/* A sala de estudo, as conversas, as dúvidas, o Founder e o fecho. */
+/* A sala de estudo, as conversas, as dúvidas e o fecho. */
 
 /* A sala. Cada fileira inclina para um lado, e o corte entre os lugares vira o ziguezague do Mico. */
 .sala {
@@ -18,9 +18,9 @@
 .sa-turma ul {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  grid-auto-rows: 116px;
+  grid-auto-rows: 104px;
   gap: 8px 0;
-  margin: 26px calc(-1 * var(--lado)) 0;
+  margin: 24px calc(-1 * var(--lado)) 0;
 }
 .sa-turma li {
   --g: -12deg;
@@ -44,10 +44,10 @@
   font: var(--mini);
   font-weight: 700;
 }
-.sa-turma time {
-  display: block;
+.sa-turma .lugar:not(.dorme) b {
   font: var(--t3);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 .em-ciano {
   --c: var(--ciano);
@@ -61,7 +61,7 @@
 .em-ceu {
   --c: var(--ceu);
 }
-.lugar:nth-child(n + 10) {
+.lugar:nth-child(n + 7) {
   display: none;
 }
 /* O botão inclina com o lugar e o que está dentro desinclina: tudo fica no meio do lugar, em qualquer altura dele. */
@@ -120,7 +120,21 @@
 }
 .sa-eu time {
   font: var(--t2);
+  font-variant-numeric: tabular-nums;
   letter-spacing: -0.03em;
+}
+/* o Mico do meio chama quem dormiu */
+.sa-ei {
+  position: absolute;
+  top: 9%;
+  left: 7%;
+  padding: 6px 13px 7px;
+  border-radius: 14px 14px 14px 3px;
+  background: var(--sol);
+  font: var(--mini);
+  font-weight: 700;
+  transform-origin: 0 100%;
+  opacity: 0;
 }
 .sa-eu.entrou .mico {
   --faixa: var(--sol);
@@ -137,33 +151,116 @@
   color: var(--nevoa);
   font: var(--mini);
 }
-.sa-partes {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-  margin-top: 28px;
-}
-.sa-partes li {
-  font: var(--mini);
-  font-weight: 700;
-}
-.sa-partes .icone {
-  margin-bottom: 8px;
-}
 .sa-prova {
   margin-top: 28px;
   font: var(--t3);
   text-wrap: balance;
 }
 .sa-prova b {
+  position: relative;
+  display: block;
+  width: fit-content;
+  margin-bottom: 14px;
   color: var(--sol);
   font-weight: inherit;
+  white-space: nowrap;
+}
+.sa-prova b svg {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 100%;
+  height: 9px;
+  overflow: visible;
+}
+.sa-prova path {
+  fill: none;
+  stroke: var(--ciano);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  vector-effect: non-scaling-stroke;
 }
 .sala .bt {
   width: 100%;
   margin-top: 18px;
 }
 
+/* A sala viva: a turma senta em onda, quem dorme respira e solta um ziguezague, e o resto pisca e olha (sala.js). */
+.sa-eu time i {
+  display: inline-block;
+}
+.sa-cara {
+  transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.sa-sono {
+  position: absolute;
+  top: 6%;
+  right: 10%;
+  width: 34%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ceu);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  pointer-events: none;
+}
+.dorme .sa-sono {
+  opacity: 1;
+}
+.cena .sa-turma > li,
+.sa-turma.cena li {
+  animation: senta 0.55s calc(0.1s + var(--d) * 0.11s) var(--mola) both;
+}
+@keyframes senta {
+  from {
+    opacity: 0;
+    transform: translateY(46%) scale(0.5);
+  }
+  30% {
+    opacity: 1;
+  }
+}
+.anima .dorme .mico {
+  transform-origin: 50% 90%;
+  animation: respira 3.4s ease-in-out infinite;
+}
+@keyframes respira {
+  50% {
+    transform: translateY(4%) scale(1.03, 0.96) rotate(3deg);
+  }
+}
+.anima .dorme .sa-sono path {
+  animation: sono 2.7s calc(var(--z, 0) * 0.5s) linear infinite both;
+}
+.sa-sono path:nth-child(2) {
+  --z: 1;
+}
+.sa-sono path:nth-child(3) {
+  --z: 2;
+}
+@keyframes sono {
+  0%,
+  to {
+    opacity: 0;
+    transform: translate(-5px, 9px);
+  }
+  30%,
+  60% {
+    opacity: 1;
+  }
+}
+.cena .sa-prova path {
+  animation: traca 0.7s 0.5s ease-out both;
+}
+@keyframes traca {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
 /* As conversas passam de lado no celular e ficam lado a lado no computador. */
 .conversas {
   padding: 44px 0 78px;
@@ -242,6 +339,16 @@
   border-radius: 3px 14px 14px 14px;
   background: var(--gelo);
 }
+.cena .co-janela {
+  animation: chega 0.5s var(--mola) backwards;
+}
+.cena .co-msg {
+  transform-origin: 0 0;
+  animation: estala 0.42s calc(0.35s + var(--i) * 0.42s) var(--mola) backwards;
+}
+.cena .co-msg.minha {
+  transform-origin: 100% 0;
+}
 .co-msg time {
   float: right;
   margin: 5px 0 0 10px;
@@ -262,8 +369,17 @@
 .du-lado h2 {
   color: var(--mar);
 }
-.du-lado .mico {
-  display: none;
+.du-lado {
+  position: relative;
+}
+/* No celular ele espia por cima da primeira pergunta. */
+.du-mico {
+  position: absolute;
+  right: calc(-1 * var(--lado) - 12px);
+  bottom: -18px;
+  overflow: clip;
+  width: 104px;
+  height: 102px;
 }
 .du-lista {
   margin-top: 18px;
@@ -314,12 +430,23 @@
     linear-gradient(var(--fundo), var(--fundo)) 50% / 16px 4px no-repeat,
     linear-gradient(var(--fundo), var(--fundo)) 50% / 4px 16px no-repeat;
 }
-.du-lista [open] i::before {
+.du-lista .abriu i::before {
   background: var(--sol);
 }
-.du-lista [open] i::after {
-  background: linear-gradient(var(--fundo), var(--fundo)) 50% / 16px 4px
-    no-repeat;
+.du-lista summary i::before {
+  transition: background 0.2s;
+}
+.du-lista summary i::after {
+  transition: transform 0.4s var(--mola);
+}
+.du-lista .abriu i::after {
+  transform: rotate(135deg);
+}
+.anima .abriu > p {
+  animation: chega 0.45s 0.05s var(--mola) backwards;
+}
+.cena .du-lista details {
+  animation: encaixa 0.5s calc(var(--i, 0) * 0.06s) var(--mola) backwards;
 }
 .du-lista details > p {
   max-width: 60ch;
@@ -334,77 +461,6 @@
 }
 .du-gente b {
   color: var(--fundo);
-}
-
-/* Founder */
-.founder {
-  --risco: var(--sol);
-  padding: 44px 0 70px;
-  background: var(--sol);
-}
-.founder h2 {
-  color: var(--mar);
-}
-.fo-texto > p {
-  margin-top: 10px;
-  font-weight: 700;
-}
-.fo-relogio {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-top: 18px;
-}
-.fo-relogio span {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  justify-items: center;
-  padding: 11px 0 8px;
-  color: #fff;
-}
-.fo-relogio span::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border-radius: 10px;
-  background: var(--mar);
-  transform: var(--corte);
-}
-.fo-relogio b {
-  font: var(--t2);
-  font-variant-numeric: tabular-nums;
-}
-.fo-relogio small {
-  color: var(--nevoa);
-}
-.fo-mico .mico {
-  width: 220px;
-  margin: 24px auto 0;
-}
-.fo-ganhos ul {
-  display: grid;
-  gap: 14px;
-  margin-top: 24px;
-}
-.fo-ganhos li {
-  display: grid;
-  grid-template-columns: 44px 1fr;
-  align-items: center;
-  gap: 16px;
-  font-weight: 700;
-  line-height: 1.28;
-  text-wrap: balance;
-}
-.fo-ganhos > p {
-  display: flex;
-  gap: clamp(6px, 2.2vw, 12px);
-  margin: 14px 0 0 60px;
-}
-.fo-ganhos > p svg {
-  flex: 0 1 36px;
-  min-width: 0;
 }
 
 /* Fecho */
@@ -453,6 +509,9 @@
   .sa-turma ul {
     grid-template-columns: repeat(6, 1fr);
   }
+  .lugar:nth-child(-n + 9) {
+    display: block;
+  }
   .sa-eu {
     grid-column: 3 / 5;
   }
@@ -468,7 +527,7 @@
     gap: 48px;
   }
   .sa-turma ul {
-    grid-auto-rows: 172px;
+    grid-auto-rows: 176px;
     gap: 12px 0;
     margin-top: 48px;
   }
@@ -500,26 +559,14 @@
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
-    gap: 34px 48px;
-    margin-top: 52px;
-  }
-  .sa-partes {
-    grid-column: 1 / -1;
-    gap: 24px;
-    margin: 0;
-  }
-  .sa-partes li {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    font: var(--corpo);
-    font-weight: 700;
-  }
-  .sa-partes .icone {
-    width: 56px;
-    margin: 0;
+    gap: 48px;
+    margin-top: 44px;
   }
   .sa-prova {
+    margin: 0;
+  }
+  .sa-prova b {
+    display: inline-block;
     margin: 0;
   }
   .sala .bt {
@@ -554,9 +601,11 @@
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: clamp(48px, 6vw, 96px);
   }
-  .du-lado .mico {
-    display: block;
+  .du-mico {
+    position: static;
+    overflow: visible;
     width: min(76%, 330px);
+    height: auto;
     margin: 30px 0 0 -16px;
   }
   .du-lista {
@@ -573,50 +622,6 @@
     padding-bottom: 28px;
   }
 
-  .founder {
-    padding: 84px 0 116px;
-  }
-  .fo-grade {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    column-gap: clamp(48px, 6vw, 96px);
-    align-items: start;
-  }
-  .fo-relogio {
-    grid-template-columns: repeat(4, minmax(0, 128px));
-    gap: 16px;
-    margin-top: 28px;
-  }
-  .fo-relogio span {
-    padding: 16px 0 12px;
-  }
-  .fo-mico {
-    grid-area: 1 / 2 / 3 / 3;
-    align-self: center;
-  }
-  .fo-mico .mico {
-    width: min(100%, 420px);
-    margin: 0 auto;
-  }
-  .fo-ganhos ul {
-    gap: 18px;
-    margin-top: 40px;
-  }
-  .fo-ganhos li {
-    grid-template-columns: 56px 1fr;
-    gap: 22px;
-  }
-  .fo-ganhos li .icone {
-    width: 56px;
-  }
-  .fo-ganhos > p {
-    gap: 18px;
-    margin: 20px 0 0 78px;
-  }
-  .fo-ganhos > p svg {
-    flex-basis: 48px;
-  }
-
   .fecho {
     padding: 56px 0 40px;
   }
@@ -630,20 +635,10 @@
 @media (min-width: 1200px) {
   .sa-turma ul {
     grid-template-columns: repeat(8, 1fr);
+    grid-auto-rows: max(176px, 11.4vw);
   }
   .sa-eu {
     grid-column: 4 / 6;
-  }
-  .lugar:nth-child(-n + 13) {
-    display: block;
-  }
-}
-@media (min-width: 1800px) {
-  .sa-turma ul {
-    grid-template-columns: repeat(10, 1fr);
-  }
-  .sa-eu {
-    grid-column: 5 / 7;
   }
   .sa-turma .lugar {
     display: block;
@@ -651,7 +646,7 @@
 }
 /* As fileiras pares inclinam para o outro lado. Quem está em cada uma depende de quantas colunas cabem. */
 @media (max-width: 699.98px) {
-  .lugar:is(:nth-child(3), :nth-child(n + 7)) {
+  .lugar:nth-child(3) {
     --g: 12deg;
   }
 }
@@ -660,13 +655,8 @@
     --g: 12deg;
   }
 }
-@media (min-width: 1200px) and (max-width: 1799.98px) {
+@media (min-width: 1200px) {
   .lugar:nth-child(n + 8) {
-    --g: 12deg;
-  }
-}
-@media (min-width: 1800px) {
-  .lugar:nth-child(n + 10) {
     --g: 12deg;
   }
 }

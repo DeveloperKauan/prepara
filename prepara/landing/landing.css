@@ -36,6 +36,7 @@
   --rosa: #ff9db0;
 
   --corte: skewX(-12deg);
+  --mola: cubic-bezier(0.3, 1.4, 0.5, 1);
   --borda: env(safe-area-inset-top, 0px);
   --topo: calc(62px + var(--borda));
   --lado: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
@@ -51,6 +52,44 @@
     --topo: calc(84px + var(--borda));
     /* o conteúdo para de crescer em 1320px, e o topo e a abertura seguem a mesma margem */
     --lado: max(56px, (100vw - 1320px) / 2);
+  }
+}
+/* a mola de movimento.js, para o que o CSS anima */
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --mola: linear(
+      0,
+      0.036,
+      0.128,
+      0.253,
+      0.392,
+      0.531,
+      0.659,
+      0.77,
+      0.862,
+      0.934,
+      0.986,
+      1.022,
+      1.044,
+      1.055,
+      1.058,
+      1.056,
+      1.05,
+      1.043,
+      1.035,
+      1.027,
+      1.02,
+      1.014,
+      1.009,
+      1.005,
+      1.002,
+      1,
+      0.999,
+      0.998,
+      0.998,
+      0.998,
+      1
+    );
   }
 }
 *,
@@ -231,9 +270,9 @@ section {
   position: fixed;
   z-index: 19;
   top: calc(var(--topo) + 10px);
-  right: 2px;
+  right: 0;
   bottom: calc(14px + env(safe-area-inset-bottom));
-  width: 28px;
+  width: 24px;
   clip-path: inset(0 -4px);
   opacity: 0;
   pointer-events: none;
@@ -246,7 +285,8 @@ section {
 .barra i::before {
   content: "";
   position: absolute;
-  inset: -100vh 12px 60%;
+  inset: -40px 11px 60%;
+  border-radius: 3px;
   background: var(--ciano);
   box-shadow: 0 0 0 2px #fff;
 }
@@ -254,8 +294,9 @@ section {
   position: relative;
   isolation: isolate;
   display: block;
-  width: 28px;
-  height: 26px;
+  width: 24px;
+  height: 22px;
+  transform-origin: 50% -40px;
 }
 .barra .mico {
   position: relative;
@@ -396,11 +437,33 @@ section {
 }
 .bt::after {
   left: var(--salto);
-  background: var(--c);
-  transition: left 0.14s;
+  background: linear-gradient(90deg, #fff0, #ffffff8c, #fff0) -100% 0 / 45% 100%
+    no-repeat var(--c);
+  transition: left 0.4s var(--mola);
 }
 .bt:active::after {
   left: 0;
+  transition-duration: 0.08s;
+}
+/* O brilho passa quando o mouse chega e quando o e-mail fica pronto. */
+@keyframes brilha {
+  from {
+    background-position: -100% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+.anima .pronto .bt::after {
+  animation: brilha 0.7s 0.12s ease-in-out;
+}
+.anima .pronto .bt {
+  animation: acorda 0.55s var(--mola);
+}
+@keyframes acorda {
+  from {
+    transform: scale(0.94, 0.88);
+  }
 }
 .bt[disabled] {
   cursor: progress;
@@ -426,6 +489,9 @@ section {
 @media (hover: hover) {
   .bt:hover::after {
     left: calc(var(--salto) * 2);
+  }
+  .anima .bt:hover::after {
+    animation: brilha 0.7s ease-in-out;
   }
   .bt:active::after {
     left: 0;
@@ -483,6 +549,19 @@ section {
 .campo:has([aria-invalid="true"])::before {
   box-shadow: 0 0 0 4px #ff8a92;
 }
+.anima .campo:has([aria-invalid="true"]) {
+  animation: recusa 0.42s;
+}
+@keyframes recusa {
+  20%,
+  60% {
+    transform: translateX(-7px);
+  }
+  40%,
+  80% {
+    transform: translateX(7px);
+  }
+}
 
 .lista {
   display: grid;
@@ -492,6 +571,9 @@ section {
 .aviso {
   color: var(--nevoa);
   font: var(--mini);
+}
+.lista > .aviso {
+  min-height: 2lh;
 }
 .aviso.erro {
   color: #fff;
@@ -562,6 +644,10 @@ section {
   font: var(--t3);
   letter-spacing: -0.03em;
 }
+.marca .olho {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
 .marca svg {
   width: 38px;
 }
@@ -598,6 +684,9 @@ h1 {
   color: var(--mar);
 }
 /* A segunda parte do título cai palavra por palavra. O espaço é sempre o da frase mais longa. */
+.ab-antes {
+  display: block;
+}
 .ganchos {
   display: grid;
 }
@@ -608,7 +697,7 @@ h1 {
 .gancho b {
   font-weight: inherit;
 }
-.gancho i {
+:is(h1, h2) i {
   display: inline-block;
 }
 .gancho.on,
@@ -618,39 +707,68 @@ h1 {
 .gancho.ja b {
   visibility: hidden;
 }
-.trocou .on i {
-  animation: chega 0.55s calc(0.18s + var(--i) * 0.055s)
-    cubic-bezier(0.3, 1.5, 0.5, 1) both;
+.anima :is(.ab-antes, .on) i {
+  animation: chega 0.55s calc(0.3s + var(--i) * 0.05s) var(--mola) both;
+}
+.cena h2 i {
+  animation: chega 0.5s calc(var(--i) * 0.045s) var(--mola) both;
+}
+.cena h2 + p {
+  animation: surge 0.4s 0.12s both;
 }
 .ja i {
-  animation: despenca 0.5s calc(var(--i) * 0.03s) cubic-bezier(0.6, 0, 0.9, 0.6)
-    both;
+  animation: despenca 0.42s calc(var(--i) * 0.02s)
+    cubic-bezier(0.5, 0, 0.9, 0.5) both;
+}
+.ja i:nth-of-type(even) {
+  --giro: -19deg;
+  --deriva: -0.5em;
 }
 @keyframes chega {
   from {
     opacity: 0;
-    transform: translateY(-1.1em) rotate(-7deg);
+    transform: translateY(-0.7em) rotate(-8deg) scaleY(1.2);
+  }
+  45% {
+    opacity: 1;
   }
 }
 @keyframes despenca {
+  70%,
   to {
     opacity: 0;
-    transform: translateY(2.2em) rotate(14deg);
+  }
+  to {
+    transform: translate(var(--deriva, 0.3em), 1.9em) rotate(var(--giro, 14deg));
   }
 }
-.pulo {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: pulo 0.42s 0.16s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+/* Uma cena que ainda não entrou na tela espera no primeiro instante das animações dela. */
+.espera,
+.espera::before,
+.espera::after,
+.espera *,
+.espera *::before,
+.espera *::after {
+  animation-play-state: paused !important;
 }
-@keyframes pulo {
+/* Ao abrir a página, a faixa do e-mail sobe e o Mico surge de trás dela. */
+.anima .ab-texto > p {
+  animation: corre 0.5s 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.anima .ab-lista {
+  animation: sobe 0.7s var(--mola) both;
+}
+@keyframes corre {
   from {
-    transform: translateY(4%) scale(1.03, 0.94);
+    clip-path: polygon(0 0, 0 0, -30px 100%, -30px 100%);
+  }
+  to {
+    clip-path: polygon(0 0, calc(100% + 30px) 0, 100% 100%, -30px 100%);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .pulo {
-    animation: none;
+@keyframes sobe {
+  from {
+    transform: translateY(70%);
   }
 }
 .ab-texto p {
@@ -761,8 +879,9 @@ h1 {
   .campo label {
     left: 32px;
   }
-  .lista .aviso {
+  .lista > .aviso {
     grid-column: 1 / -1;
+    min-height: 1lh;
   }
 }
 
@@ -783,17 +902,94 @@ h1 {
 .janela::backdrop {
   background: var(--ciano, #00d9f0);
 }
-.ja-mico {
-  --faixa: #fff;
+.ja-alto {
   --risco: var(--ciano);
-  width: 100%;
+  position: relative;
+  overflow: clip;
   height: min(49vw, 25svh);
   pointer-events: none;
+}
+.ja-alto svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.ja-mico {
+  --faixa: #fff;
 }
 .ja-dentro {
   position: relative;
   padding: 26px 22px calc(30px + env(safe-area-inset-bottom));
   background: #fff;
+}
+.anima .janela[open] .ja-dentro {
+  animation: levanta 0.5s var(--mola);
+}
+@keyframes levanta {
+  from {
+    transform: translateY(90px);
+  }
+}
+.anima .janela[open]::backdrop {
+  animation: surge 0.18s;
+}
+.anima .ja-parte:not([hidden]) > * {
+  animation: encaixa 0.45s 0.06s var(--mola) backwards;
+}
+.chuva {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+.chuva i {
+  position: absolute;
+  top: 24%;
+  left: 50%;
+  width: 20px;
+  height: 13px;
+  background: var(--c);
+}
+.chuva .folha {
+  width: 26px;
+  height: 15px;
+  border-radius: 90% 8%;
+}
+.chuva .raio {
+  height: 16px;
+  clip-path: polygon(
+    0 60%,
+    25% 0,
+    50% 45%,
+    75% 0,
+    100% 60%,
+    100% 100%,
+    75% 42%,
+    50% 88%,
+    25% 42%,
+    0 100%
+  );
+}
+.chuva .corte {
+  border-radius: 3px;
+}
+.p0 {
+  --c: var(--sol);
+}
+.p1 {
+  --c: var(--brasa);
+}
+.p2 {
+  --c: var(--ceu);
+}
+.p3 {
+  --c: var(--mar);
+}
+.p4 {
+  --c: var(--rosa);
 }
 .ja-fecha {
   position: absolute;
@@ -916,7 +1112,7 @@ h1 {
     max-width: 640px;
     margin: auto;
   }
-  .ja-mico {
+  .ja-alto {
     height: clamp(150px, 25svh, 240px);
   }
   .ja-dentro {

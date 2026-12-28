@@ -56,7 +56,9 @@ A capa fica em `prepara/landing/` e tem um caminho só: deixar o e-mail e entrar
 - `medicao`, em `lista.js`, é opcional: um endereço que recebe os passos do funil, sem dado que identifique a pessoa.
 - Depoimentos entram na lista `depoimentos` e professores na lista `equipe`, sempre com autorização. Enquanto uma lista estiver vazia, o bloco dela não aparece.
 - As frases que trocam na abertura ficam em `ganchos`, em `prepara/landing/abertura.js`: a primeira linha, a segunda e a pose do Mico. Cada linha tem até 20 letras, contando os espaços e o “você”.
-- Na sala de estudo da capa, o cronômetro de quem visita é real e os outros são exemplo, e a página diz isso. Quem aparece nela fica em `COLEGAS`, em `prepara/landing/sala.js`.
+- Na sala de estudo da capa, só o cronômetro de quem visita é real, e a página diz isso. Quem aparece nela fica em `COLEGAS`, em `prepara/landing/sala.js`.
+- Cada benefício de Founder é uma cena de `CENAS`, em `prepara/landing/founder.js`: o texto da lista, o que aparece no palco e o que o Mico faz, com o tempo de cada coisa.
+- O movimento da capa sai de `movimento.js` (molas e o que espera entrar na tela) e de `vivo.js` (o Mico). Quem pede menos movimento no aparelho recebe a mesma página, pronta e parada.
 - A capa usa duas fontes e cinco tamanhos, definidos no começo de `prepara/landing/landing.css`. Um teste barra qualquer letra fora deles.
 - A capa e o app têm folhas de estilo separadas em `index.html` (`data-de="capa"` e `data-de="app"`), e `ui.js` liga só as da tela aberta. Arquivo novo da capa também entra na lista de `servidor/web.mjs`.
 

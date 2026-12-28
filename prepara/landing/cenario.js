@@ -1,4 +1,6 @@
 // O cenário da capa: a mata do Mico, recortada em ângulos, e o ziguezague que separa um assunto do outro.
+import { animaNaTela, calmo, entre, molas, vento } from './movimento.js';
+
 const n = (v) => Math.round(v * 10) / 10;
 const pontos = (l) => l.map((p) => p.map(n).join(' ')).join('L');
 
@@ -50,10 +52,64 @@ export const folhas = (lista) =>
         `<g class="fo-${cor}" transform="translate(${x} ${y}) rotate(${giro}) scale(${tam})"><path d="${PLANTAS[nome].forma}"/><path class="fo-risco" d="${PLANTAS[nome].risco}"/></g>`,
     )
     .join('');
-// Folhas que saem das bordas de um bloco: [planta, borda ('e' ou 'd'), altura em %, giro, tamanho, cor].
-export const mata = (lista) =>
-  `<div class="mata" aria-hidden="true">${lista.map(([nome, borda, y, giro, tam, cor]) => `<svg class="planta ${borda}" style="top:${y}%" width="1" height="1">${folhas([[nome, 0, 0, giro, tam, cor]])}</svg>`).join('')}</div>`;
-
+// Faz as folhas de um <svg> balançarem: a brisa de sempre, o vento da rolagem e o dedo ou o mouse que passa perto.
+// lista é a mesma que foi para folhas(). nascem: as folhas crescem uma atrás da outra quando aparecem.
+const BRISA = { larga: 1.5, curta: 2.4, costela: 2, lapis: 0.7 };
+const PARA_CIMA = ['costela', 'lapis'];
+export function balanca(svg, lista, sinal, nascem = true) {
+  if (calmo()) return;
+  const giros = molas(
+      lista.map(() => 0),
+      [[60, 4.2]],
+    ),
+    tamanhos = molas(
+      lista.map(() => (nascem ? 0 : 1)),
+      [[95, 9.5]],
+    ),
+    fases = lista.map(([, x, y], i) => (x + y) * 0.013 + i * 1.7),
+    folha = [...svg.children];
+  tamanhos.alvo.fill(nascem ? 0 : 1);
+  let t = 0;
+  const passo = (dt) => {
+    t += dt;
+    lista.forEach(([nome, x, y, giro = 0, tam = 1], i) => {
+      if (t > 0.12 + i * 0.07) tamanhos.alvo[i] = 1;
+      giros.alvo[i] =
+        BRISA[nome] * (Math.sin(t * 1.1 + fases[i]) + 0.5 * Math.sin(t * 2.7 + fases[i] * 2)) + vento.forca * 24;
+      const s = Math.max(0.001, tamanhos.v[i]) * tam,
+        // a lâmina vira um pouco de lado, como folha no vento
+        vira = s * (1 - 0.06 * (1 + Math.sin(t * 1.9 + fases[i])) - Math.min(0.3, Math.abs(giros.ligeira[i]) / 420)),
+        largo = PARA_CIMA.includes(nome) ? [vira, s] : [s, vira];
+      folha[i].setAttribute(
+        'transform',
+        `translate(${x} ${y}) rotate(${(giro + giros.v[i] - (1 - tamanhos.v[i]) * 50).toFixed(2)}) scale(${largo.map((v) => v.toFixed(3)).join(' ')})`,
+      );
+    });
+    giros.passo(dt);
+    tamanhos.passo(dt);
+  };
+  passo(0);
+  animaNaTela(svg, passo, sinal);
+  let antes = null;
+  addEventListener(
+    'pointermove',
+    (e) => {
+      const m = svg.getScreenCTM();
+      if (!m || !svg.clientWidth) return;
+      const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()),
+        [dx, dy] = antes ? [p.x - antes.x, p.y - antes.y] : [0, 0];
+      antes = p;
+      lista.forEach(([nome, x, y, giro = 0, tam = 1], i) => {
+        // o meio da folha, e o quanto a mão que passou empurra para o lado
+        const a = ((giro - (PARA_CIMA.includes(nome) ? 90 : 0)) * Math.PI) / 180,
+          [cx, cy] = [x + Math.cos(a) * 230 * tam, y + Math.sin(a) * 230 * tam],
+          perto = 1 - Math.hypot(p.x - cx, p.y - cy) / (260 * tam);
+        if (perto > 0) giros.ligeira[i] += entre(dy * Math.cos(a) - dx * Math.sin(a), -40, 40) * perto * 4;
+      });
+    },
+    { passive: true, signal: sinal },
+  );
+}
 // O alto de um bloco: um ziguezague irregular, como o da testa do Mico, que morde o fim do bloco de cima na cor deste.
 // Assim a ordem dos blocos pode mudar. A mesma semente dá sempre o mesmo desenho.
 export function beira(cor, semente = 1) {
@@ -63,4 +119,32 @@ export function beira(cor, semente = 1) {
   for (let x = -20, i = 0; x < 2920; x += 84 * (0.72 + sorte() * 0.62), i++)
     p.push([x, 20 + (i % 2 ? 13 : -13) * (0.7 + sorte() * 0.5)]);
   return `<svg class="beira" viewBox="0 0 2880 40" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="var(--${cor})" d="M-20 42L${pontos(p)}L2920 42Z"/></svg>`;
+}
+
+// Uma chuva de folhas e ziguezagues, que sai do meio do alto e cai. Some sozinha.
+const PEDACOS = ['folha', 'raio', 'corte'];
+export function solta(onde, quantos = 34) {
+  const { width: largura, height: alto } = onde.getBoundingClientRect(),
+    chuva = document.createElement('div');
+  chuva.className = 'chuva';
+  chuva.setAttribute('aria-hidden', 'true');
+  onde.append(chuva);
+  const caem = Array.from({ length: quantos }, (_, i) => {
+    const p = chuva.appendChild(document.createElement('i')),
+      para = (Math.random() * 2 - 1) * largura * 0.62,
+      sobe = alto * (0.16 + Math.random() * 0.3),
+      giro = (Math.random() * 2 - 1) * 900,
+      dura = 1500 + Math.random() * 1100;
+    p.className = `${PEDACOS[i % PEDACOS.length]} p${i % 5}`;
+    // sobe rápido, freia no alto e cai balançando
+    const quadros = Array.from({ length: 13 }, (_, k) => {
+      const u = k / 12,
+        y = -sobe * 4 * u * (1 - u) * (1 - u) * 1.7 + alto * 1.05 * u * u * u;
+      return {
+        transform: `translate(${para * (1 - (1 - u) ** 2.2) + Math.sin(u * 9 + i) * 14 * u}px, ${y}px) rotate(${giro * u}deg) rotateX(${u * 720 + i * 40}deg)`,
+      };
+    });
+    return p.animate(quadros, { duration: dura, delay: Math.random() * 160, fill: 'both' }).finished;
+  });
+  Promise.allSettled(caem).then(() => chuva.remove());
 }

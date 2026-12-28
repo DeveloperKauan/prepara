@@ -14,7 +14,12 @@ const [
   { htmlDuvidas, htmlFim },
   { htmlJanela },
   { bracoInteiro, larguraOmbros, corpo, poses, MAOS, PE },
-] = await Promise.all(['abertura', 'telas', 'sala', 'conversas', 'fim', 'formulario', 'mico'].map(capa));
+  { CENAS },
+  { GESTOS },
+  { molas },
+] = await Promise.all(
+  ['abertura', 'telas', 'sala', 'conversas', 'fim', 'formulario', 'mico', 'founder', 'vivo', 'movimento'].map(capa),
+);
 const { restam, aberto, leEstado } = await capa('dados');
 const { depoimentos, equipe, lista, lerEmail, lerZap, gravar } = await capa('lista');
 
@@ -29,6 +34,8 @@ const pagina = () =>
     htmlFim(),
     htmlJanela(),
   ].join('');
+// o que a pessoa lê, sem os desenhos nem as marcas em volta de cada palavra
+const texto = (html) => html.replace(/<svg[\s\S]*?<\/svg>|<[^>]+>/g, '');
 const em = (data, fn) => {
   mock.timers.enable({ apis: ['Date'], now: new Date(data) });
   try {
@@ -47,7 +54,7 @@ const fontes = async (tipo) =>
 test('a página não anuncia preço, vaga restante nem promessa de aprovação', () => {
   const html = pagina();
   assert.ok(!/R\$\s?\d+\s*(por mês|\/mês)|últimas vagas|vagas restantes|já entraram|garantid|garantimos/i.test(html));
-  assert.match(html, /<b>200 aprovados<\/b> já são da nossa comunidade/);
+  assert.match(texto(html), /200 aprovados já são da nossa comunidade/);
 });
 
 test('todo caminho da página leva à lista de espera', () => {
@@ -77,16 +84,40 @@ test('a oferta de Founder conta até 15/01 e some depois', () => {
     depois = '2027-01-15T00:00:00-03:00';
   assert.deepEqual(restam(new Date(antes)), { d: 0, h: 12, m: 0, s: 0 });
   assert.equal(aberto(new Date(depois)), false);
-  assert.match(em(antes, htmlFim), /Os 500 primeiros viram Founder/);
-  assert.ok(!/viram Founder|15\/01/.test(em(depois, pagina)));
+  assert.match(texto(em(antes, htmlFim)), /Os 500 primeiros viram Founder/);
+  assert.ok(!/viram Founder|15\/01/.test(texto(em(depois, pagina))));
   assert.match(em(depois, htmlFim), /<form class="lista"/);
 });
 
-test('na sala, só o cronômetro de quem visita começa do zero, e a página diz que os outros são exemplo', () => {
+test('cada benefício de Founder tem uma cena, e o Mico sabe fazer tudo o que ela pede', () => {
+  const html = em('2027-01-14T12:00:00-03:00', htmlFim);
+  assert.equal(CENAS.length, 6);
+  assert.equal(html.match(/data-cena="/g).length, CENAS.length);
+  assert.equal(html.match(/aria-current="true"/g).length, 1);
+  for (const { diz, atos } of CENAS) {
+    assert.ok(html.includes(`<span>${diz}</span>`), diz);
+    assert.ok(poses[atos[0][1]], diz);
+    for (const [, ato] of atos)
+      assert.ok(poses[ato] || GESTOS[ato.slice(1)] || /^~[\d.]+$/.test(ato), `${diz}: ${ato}`);
+  }
+});
+
+test('a mola chega no mesmo lugar em celular lento e em celular rápido', () => {
+  const corre = (quadros) => {
+    const m = molas([0, 10], [[140, 12]]);
+    m.alvo[0] = 100;
+    for (let i = 0; i < quadros * 2; i++) m.passo(1 / quadros);
+    return m.v.map((v) => v.toFixed(1));
+  };
+  assert.deepEqual(corre(30), corre(120));
+  assert.deepEqual(corre(60), ['100.0', '10.0']);
+});
+
+test('na sala, só o cronômetro de quem visita começa do zero, e a página diz que os outros não são de verdade', () => {
   const html = htmlSala();
-  assert.equal(html.match(/<li class="lugar/g).length, 16);
+  assert.equal(html.match(/<li class="lugar/g).length, 12);
   assert.equal(html.match(/<time>0:00:00<\/time>/g).length, 1);
-  assert.match(html, /O seu cronômetro é de verdade, os outros são exemplo/);
+  assert.match(html, /Só o seu cronômetro é de verdade/);
   assert.equal(relogio(3725.9), '1:02:05');
 });
 

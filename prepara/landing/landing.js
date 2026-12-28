@@ -3,10 +3,13 @@
 import { htmlTopo, htmlAbertura, ligaAbertura } from './abertura.js';
 import { htmlTelas, ligaTelas } from './telas.js';
 import { htmlSala, ligaSala } from './sala.js';
-import { htmlConversas } from './conversas.js';
+import { htmlConversas, ligaConversas } from './conversas.js';
 import { htmlDuvidas, htmlFim, ligaFim } from './fim.js';
+import { ligaFounder } from './founder.js';
 import { htmlJanela, ligaListas } from './formulario.js';
 import { htmlBarra, ligaBarra } from './barra.js';
+import { calmo, ligaVento } from './movimento.js';
+import { ligaOlhar, pisca } from './vivo.js';
 
 // As folhas da capa ficam desligadas enquanto a pessoa está no app. Nada aparece antes de elas chegarem.
 const folhas = () =>
@@ -33,7 +36,7 @@ export async function monta(main, { sinal = new AbortController().signal, volta 
   await letras();
   if (sinal.aborted) return;
 
-  main.className = 'lp';
+  main.className = calmo() ? 'lp' : 'lp anima';
   main.innerHTML = [
     htmlTopo(volta),
     htmlAbertura(),
@@ -48,10 +51,15 @@ export async function monta(main, { sinal = new AbortController().signal, volta 
   const janela = main.querySelector('.janela'),
     topo = main.querySelector('.topo');
 
+  ligaOlhar(sinal);
+  ligaVento(main, sinal);
   ligaAbertura(main, sinal);
   ligaTelas(main, sinal);
+  ligaConversas(main, sinal);
   ligaFim(main, sinal);
+  ligaFounder(main, sinal);
   ligaBarra(main, sinal);
+  pisca(topo.querySelector('.marca svg'), sinal);
   // Quem entra na lista ganha o lugar dela na sala.
   ligaListas(main, janela, sinal, ligaSala(main, sinal));
 

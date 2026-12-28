@@ -1,7 +1,9 @@
 // A abertura: a dor, a promessa e o e-mail na primeira tela. A dor troca sozinha, e o Mico passa por cada uma.
 import { corpo, micoRosto, poses } from './mico.js';
-import { beira, folhas } from './cenario.js';
+import { balanca, beira, folhas } from './cenario.js';
 import { htmlLista } from './formulario.js';
+import { calmo, palavras } from './movimento.js';
+import { olhem, vivo } from './vivo.js';
 import { esc } from './dados.js';
 
 const marca = `<span class="marca">${micoRosto()}<b>Prepara</b></span>`;
@@ -23,12 +25,7 @@ export const ganchos = [
   ['monta a rotina', 'e larga na quarta', 'dorme'],
 ];
 const TROCA = 3400;
-const palavras = (texto, de = 0) =>
-  texto
-    .split(' ')
-    .map((p, i) => `<i style="--i:${de + i}">${p}</i>`)
-    .join(' ');
-const titulo = `<h1><span class="so-leitor">Descubra por que você ${ganchos[0][0]} ${ganchos[0][1]}</span><span aria-hidden="true">Descubra por que<span class="ganchos">${ganchos
+const titulo = `<h1><span class="so-leitor">Descubra por que você ${ganchos[0][0]} ${ganchos[0][1]}</span><span aria-hidden="true"><span class="ab-antes">${palavras('Descubra por que', -3)}</span><span class="ganchos">${ganchos
   .map(([a, b], i) => `<span class="gancho${i ? '' : ' on'}"><b>você</b> ${palavras(a)}<br>${palavras(b, 2)}</span>`)
   .join('')}</span></span></h1>`;
 
@@ -54,23 +51,54 @@ export const htmlAbertura = () => `<section class="abertura" id="inicio">
   <div class="ab-cena" aria-hidden="true">${mataDe(MATA_LARGA, 'so-larga')}${mataDe(MATA_CELULAR, 'so-celular')}<svg class="mico ab-mico" viewBox="${CAIXA}">${corpo(poses[ganchos[0][2]])}</svg></div>
   <div class="ab-lista">${beira('mar', 10)}${htmlLista()}</div></section>`;
 
-// Troca o gancho e a cara do Mico. Fica parado enquanto a pessoa escreve o e-mail ou quando a abertura saiu da tela.
+// O título troca de gancho, e o Mico vive cada um. Quando a pessoa vai para o e-mail, a troca para e ele acompanha a digitação.
 export function ligaAbertura(main, sinal) {
-  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  const caixa = main.querySelector('.ganchos'),
-    frases = [...caixa.children],
-    mico = main.querySelector('.ab-mico');
+  const secao = main.querySelector('.abertura');
+  balanca(secao.querySelector('.ab-mata.so-larga'), MATA_LARGA, sinal);
+  balanca(secao.querySelector('.ab-mata.so-celular'), MATA_CELULAR, sinal);
+  const mico = vivo(secao.querySelector('.ab-mico'), ganchos[0][2], { sinal });
+  mico.entra();
+  const caixa = secao.querySelector('.ganchos'),
+    frases = [...caixa.children];
   let vez = 0,
+    escrevendo = false,
     naTela = true;
+
+  const acompanha = (campo) => {
+    const r = campo.getBoundingClientRect();
+    olhem(r.left + Math.min(r.width, 40 + campo.value.length * 9.6), r.top + r.height / 2, 5000);
+  };
+  secao.addEventListener(
+    'focusin',
+    (e) => {
+      if (!e.target.matches('input')) return;
+      escrevendo = true;
+      mico.pose('torce');
+      acompanha(e.target);
+    },
+    { signal: sinal },
+  );
+  secao.addEventListener('input', (e) => acompanha(e.target), { signal: sinal });
+  secao.addEventListener(
+    'focusout',
+    () => {
+      escrevendo = false;
+      mico.pose(ganchos[vez][2]);
+    },
+    { signal: sinal },
+  );
+  // formulario.js conta o que aconteceu com o e-mail
+  secao.addEventListener('lista', ({ detail }) => mico.gesto(detail), { signal: sinal });
+
+  if (calmo()) return;
   const olho = new IntersectionObserver(([e]) => (naTela = e.isIntersecting));
   olho.observe(caixa);
   const relogio = setInterval(() => {
-    if (!naTela || document.hidden || document.activeElement?.matches('input')) return;
-    caixa.classList.add('trocou');
+    if (!naTela || document.hidden || escrevendo) return;
     frases[vez].className = 'gancho ja';
     vez = (vez + 1) % ganchos.length;
     frases[vez].className = 'gancho on';
-    mico.innerHTML = `<g class="pulo">${corpo(poses[ganchos[vez][2]])}</g>`;
+    mico.pose(ganchos[vez][2]);
   }, TROCA);
   sinal.addEventListener('abort', () => {
     clearInterval(relogio);

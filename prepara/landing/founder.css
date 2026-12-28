@@ -1,0 +1,881 @@
+/* A oferta de Founder: a contagem e o palco em que cada benefício acontece. */
+.founder {
+  --risco: #fff;
+  padding: 44px 0 70px;
+  background: var(--sol);
+}
+.founder h2 {
+  color: var(--mar);
+}
+.fo-texto > p {
+  margin-top: 10px;
+  font-weight: 700;
+}
+.fo-relogio {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+.fo-relogio span {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  padding: 11px 0 8px;
+  color: #fff;
+}
+.fo-relogio span::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 10px;
+  background: var(--mar);
+  transform: var(--corte);
+}
+.fo-relogio b {
+  overflow: hidden;
+  font: var(--t2);
+  font-variant-numeric: tabular-nums;
+}
+.fo-relogio b i {
+  display: inline-block;
+}
+.fo-relogio small {
+  color: var(--nevoa);
+}
+
+.cena .fo-relogio span {
+  animation: chega 0.5s calc(0.15s + var(--i) * 0.07s) var(--mola) both;
+}
+
+/* O palco mede 35 partes de largura, e --u é uma delas. Tudo o que está nele cresce junto. */
+.fo-grade {
+  display: grid;
+}
+.fo-palco {
+  position: relative;
+  order: 1;
+  container-type: inline-size;
+  aspect-ratio: 350 / 344;
+  margin: 12px 0 0;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: pan-y;
+}
+.fo-palco > * {
+  --u: calc(100cqw / 35);
+}
+.fo-cenas,
+.fo-boca {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 4px solid var(--fundo);
+  border-radius: 34px 9px;
+}
+.ce {
+  position: absolute;
+  inset: 0;
+  padding: calc(var(--u) * 2);
+  color: var(--fundo);
+  visibility: hidden;
+}
+.ce.on {
+  visibility: visible;
+}
+/* Quem pede menos movimento vê cada cena já no fim dela. */
+.ce:not(.on),
+.ce:not(.on) *,
+.lp:not(.anima) .ce * {
+  animation: none !important;
+}
+.ce > p:not([class]) {
+  position: relative;
+  z-index: 1;
+  max-width: 7em;
+  font: var(--t2);
+  letter-spacing: -0.03em;
+}
+.fo-mico {
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  width: calc(var(--w) * var(--u));
+  transform: translateX(calc(var(--x) * var(--u)));
+  transition: transform 0.3s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+.espera .fo-mico {
+  transition: none;
+}
+
+/* A boca: dois lados em ziguezague que se encaixam. */
+.fo-boca {
+  border-color: transparent;
+  pointer-events: none;
+}
+.fo-boca > i {
+  position: absolute;
+  inset: 0;
+  transform: translateY(-64%);
+  transition: transform 0.5s var(--mola);
+}
+.fo-boca > i + i {
+  transform: translateY(64%);
+}
+.fo-boca > i::before,
+.fo-boca > i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ciano);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 53%,
+    93% 46%,
+    84% 54%,
+    76% 47%,
+    67% 54%,
+    58% 46%,
+    50% 53%,
+    41% 46%,
+    33% 54%,
+    24% 47%,
+    15% 54%,
+    7% 46%,
+    0 52%
+  );
+}
+.fo-boca > i::after {
+  background: var(--mar);
+  transform: translateY(-2.6%);
+}
+.fo-boca > i + i::before,
+.fo-boca > i + i::after {
+  clip-path: polygon(
+    0 100%,
+    100% 100%,
+    100% 53%,
+    93% 46%,
+    84% 54%,
+    76% 47%,
+    67% 54%,
+    58% 46%,
+    50% 53%,
+    41% 46%,
+    33% 54%,
+    24% 47%,
+    15% 54%,
+    7% 46%,
+    0 52%
+  );
+}
+.fo-boca > i + i::after {
+  transform: translateY(2.6%);
+}
+.fecha > i,
+.fecha > i + i {
+  transform: none;
+  transition: transform 0.22s cubic-bezier(0.5, 0, 0.9, 0.6);
+}
+.fo-boca b {
+  position: absolute;
+  z-index: 1;
+  bottom: 60%;
+  width: 100%;
+  color: #fff;
+  font: var(--t2);
+  letter-spacing: -0.03em;
+  text-align: center;
+  opacity: 0;
+}
+.fo-boca.data b {
+  opacity: 1;
+}
+
+/* Entra antes */
+.c0 {
+  background: var(--ciano);
+}
+.ce-mata {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.c0 .fo-branco {
+  --risco: var(--ciano);
+  fill: #fff;
+}
+.on.c0 p,
+.on.c1 p {
+  animation: chega 0.5s 0.25s var(--mola) both;
+}
+
+/* Paga menos: o Mico come o preço */
+.c1 {
+  background: var(--brasa);
+}
+.ce-preco {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--u) * 8.2);
+  width: calc(var(--u) * 35);
+  height: calc(var(--u) * 8);
+  overflow: visible;
+  transform: translateX(56%);
+}
+.ce-preco path {
+  fill: #fff;
+  stroke: var(--fundo);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+.ce-rotulo {
+  position: absolute;
+  right: calc(var(--u) * 0.9);
+  bottom: calc(var(--u) * 12.2);
+  font: var(--t2);
+  letter-spacing: -0.03em;
+  transform: translateY(50%);
+}
+.on .ce-preco {
+  animation: come 1.95s both;
+}
+@keyframes come {
+  0%,
+  23% {
+    transform: translateX(26%);
+  }
+  26%,
+  59% {
+    transform: translateX(36%);
+  }
+  62%,
+  95% {
+    transform: translateX(46%);
+  }
+  98%,
+  to {
+    transform: translateX(56%);
+  }
+}
+.ce-farelo i {
+  position: absolute;
+  left: calc(var(--u) * 13);
+  bottom: calc(var(--u) * 11);
+  width: calc(var(--u) * 1.3);
+  height: calc(var(--u) * 1.1);
+  background: #fff;
+  clip-path: polygon(0 30%, 60% 0, 100% 60%, 30% 100%);
+  opacity: 0;
+}
+.on .ce-farelo i {
+  animation: farelo 0.7s 0.5s 3 both;
+}
+.ce-farelo i:nth-child(2) {
+  --fx: 9;
+  --fy: -5;
+}
+.ce-farelo i:nth-child(3) {
+  --fx: -4;
+  --fy: -7;
+}
+.ce-farelo i:nth-child(4) {
+  --fx: 5;
+  --fy: -9;
+}
+.ce-farelo i:nth-child(5) {
+  --fx: 12;
+  --fy: -2;
+}
+@keyframes farelo {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  45% {
+    transform: translate(
+        calc(var(--fx, 2) * var(--u) * 0.6),
+        calc(var(--fy, -4) * var(--u) * 0.6)
+      )
+      rotate(140deg);
+  }
+  to {
+    opacity: 0;
+    transform: translate(
+        calc(var(--fx, 2) * var(--u) * 1.2),
+        calc(var(--u) * 6)
+      )
+      rotate(300deg);
+  }
+}
+
+/* Fala com quem faz */
+.c2 {
+  padding-top: 0;
+  background: #fff;
+}
+.ce-topo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 calc(var(--u) * -2) calc(var(--u) * 1.6);
+  padding: 8px 16px;
+  background: var(--mar);
+  color: #fff;
+}
+.ce-topo .mico {
+  width: 40px;
+}
+.on.c2 .msg.minha {
+  transform-origin: 100% 0;
+  animation: estala 0.45s 0.35s var(--mola) both;
+}
+.on.c2 .pensa {
+  transform-origin: 0 0;
+  animation: pensa 0.9s 0.9s both;
+}
+.on.c2 .pensa i {
+  animation: quica 0.45s calc(0.95s + var(--i, 0) * 1s) 2 both;
+}
+.on.c2 .te-resposta .msg {
+  transform-origin: 0 0;
+  animation: estala 0.45s 1.8s var(--mola) both;
+}
+.c2 .te-resposta {
+  margin: 10px 0 10px calc(var(--u) * 12.5);
+}
+.c2 .msg {
+  max-width: none;
+  width: fit-content;
+}
+.on.c2 .msg.minha:last-child {
+  animation-delay: 2.8s;
+}
+
+/* O selo carimba a carteira */
+.c3 {
+  background: var(--ciano);
+}
+.ce-carteira {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--u) * 9) 1fr;
+  align-content: center;
+  column-gap: calc(var(--u) * 1.4);
+  height: calc(var(--u) * 15.6);
+  padding: 0 calc(var(--u) * 1.8);
+  border-radius: calc(var(--u) * 2.4) calc(var(--u) * 0.7);
+  background: var(--mar);
+  color: #fff;
+  transform: rotate(-3deg);
+}
+.foto {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 24% 7%;
+  background: #fff;
+}
+.foto .mico {
+  position: relative;
+  width: 84%;
+}
+.ce-carteira .foto {
+  grid-row: 1 / 3;
+  aspect-ratio: 1;
+}
+.ce-carteira b {
+  align-self: end;
+  font: var(--t2);
+  letter-spacing: -0.03em;
+}
+.ce-vaga,
+.ce-selo {
+  position: absolute;
+  top: calc(var(--u) * -1);
+  right: calc(var(--u) * -0.7);
+  width: calc(var(--u) * 9);
+}
+.ce-vaga {
+  aspect-ratio: 1;
+  border: 3px dashed var(--mar);
+  border-radius: 50%;
+  opacity: 0;
+}
+.selo {
+  --faixa: var(--sol);
+}
+.ce-selo {
+  transform: rotate(10deg);
+}
+.on .ce-carteira {
+  animation: apanha 0.5s 0.6s both;
+}
+.on .ce-selo {
+  animation: carimba 0.26s 0.5s cubic-bezier(0.6, 0, 0.9, 0.6) both;
+}
+@keyframes carimba {
+  from {
+    opacity: 0;
+    transform: rotate(-24deg) scale(3.4);
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes apanha {
+  0%,
+  28% {
+    transform: rotate(-3deg);
+  }
+  40% {
+    transform: rotate(-6deg) translateY(9px) scale(0.97);
+  }
+  62% {
+    transform: rotate(-1.4deg) translateY(-4px);
+  }
+}
+.ce-usa {
+  display: grid;
+  gap: calc(var(--u) * 0.9);
+  margin-top: calc(var(--u) * 2);
+  font: var(--mini);
+  font-weight: 700;
+}
+.ce-usa li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.ce-usa .selo {
+  width: calc(var(--u) * 3.3);
+}
+.on .ce-usa li {
+  animation: encaixa 0.45s calc(1.05s + var(--i) * 0.16s) var(--mola) both;
+}
+
+/* Os temas passam pela linha e pela borda da foto. Os três últimos se mexem. */
+.c4 {
+  background: var(--ceu);
+}
+.ce-ranking {
+  display: grid;
+  gap: calc(var(--u) * 0.8);
+}
+.ce-ranking li {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: calc(var(--u) * 4.8) 1fr auto;
+  align-items: center;
+  gap: calc(var(--u) * 1.4);
+  height: calc(var(--u) * 5.4);
+  padding: 0 calc(var(--u) * 2);
+}
+.ce-ranking li::before,
+.ce-ranking li > .tema {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 10px;
+  background-color: #fff;
+  transform: var(--corte);
+}
+.ce-ranking b {
+  font: var(--t3);
+}
+.ce-ranking time {
+  font-weight: 700;
+}
+.ce-ranking .foto {
+  aspect-ratio: 1;
+}
+.ce-ranking .eu {
+  height: calc(var(--u) * 6.6);
+}
+.eu .foto .tema {
+  position: absolute;
+  inset: 0;
+}
+.eu .foto::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 13%;
+  border-radius: 20% 6%;
+  background: #fff;
+}
+.eu .foto .mico {
+  z-index: 1;
+  width: 66%;
+}
+.tema.ciano {
+  background-color: var(--ciano) !important;
+}
+.tema.brasa {
+  background-color: var(--brasa) !important;
+}
+.tema.rosa {
+  background-color: var(--rosa) !important;
+}
+.tema.sol {
+  background-color: var(--sol) !important;
+}
+.tema.raio {
+  background: var(--sol)
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 24"><path d="M0 18 12 6 24 18 36 6 48 18" fill="none" stroke="%23ff8a3d" stroke-width="7"/></svg>')
+    0 50% / 48px 24px !important;
+}
+.tema.mata {
+  background: var(--ciano)
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60"><path d="M6 34Q14 12 40 8 38 30 14 38ZM40 58Q42 44 58 40 58 54 46 60Z" fill="%23fff"/></svg>')
+    0 0 / 46px 46px !important;
+}
+.tema.mare {
+  background: var(--rosa)
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60"><path d="M0 34Q15 20 30 34T60 34V60H0Z" fill="%236ea8ff"/></svg>')
+    0 100% / 60px 60px repeat-x !important;
+}
+.on .tema {
+  animation: tema 0.3s calc(0.95s + var(--i) * 0.42s)
+    cubic-bezier(0.3, 0.8, 0.3, 1) both;
+}
+.on .tema.raio {
+  animation:
+    tema 0.3s calc(0.95s + var(--i) * 0.42s) cubic-bezier(0.3, 0.8, 0.3, 1) both,
+    passa-raio 0.7s linear infinite;
+}
+.on .tema.mata {
+  animation:
+    tema 0.3s calc(0.95s + var(--i) * 0.42s) cubic-bezier(0.3, 0.8, 0.3, 1) both,
+    passa-mata 1.4s linear infinite;
+}
+.on .tema.mare {
+  animation:
+    tema 0.3s calc(0.95s + var(--i) * 0.42s) cubic-bezier(0.3, 0.8, 0.3, 1) both,
+    passa-mare 1.2s linear infinite;
+}
+@keyframes tema {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes passa-raio {
+  to {
+    background-position: 48px 50%;
+  }
+}
+@keyframes passa-mata {
+  to {
+    background-position: 46px 46px;
+  }
+}
+@keyframes passa-mare {
+  to {
+    background-position: 60px 100%;
+  }
+}
+.on .ce-ranking .eu {
+  animation: ultrapassa 0.6s 0.45s var(--mola) both;
+}
+.on .ce-ranking li:first-child {
+  animation: ultrapassada 0.6s 0.45s var(--mola) both;
+}
+.ce-ranking .eu {
+  z-index: 1;
+  transform: translateY(calc(var(--u) * -6.2));
+}
+.ce-ranking li:first-child {
+  transform: translateY(calc(var(--u) * 7.4));
+}
+@keyframes ultrapassa {
+  from {
+    transform: none;
+  }
+}
+@keyframes ultrapassada {
+  from {
+    transform: none;
+  }
+}
+.ce-quantos {
+  display: flex;
+  gap: calc(var(--u) * 0.5);
+  margin-top: calc(var(--u) * 2.6);
+}
+.ce-quantos i {
+  width: calc(var(--u) * 1.7);
+  height: calc(var(--u) * 2.8);
+  border-radius: 3px;
+  background: var(--mar);
+  transform: var(--corte);
+}
+.ce-quantos i:nth-child(n + 5) {
+  background: var(--sol);
+}
+.on .ce-quantos i {
+  animation: acesa 0.2s calc(0.95s + var(--i) * 0.42s) both;
+}
+@keyframes acesa {
+  from {
+    background: #fff;
+  }
+}
+
+/* O nome dança e o ícone do app vira */
+.c5 {
+  background: var(--rosa);
+}
+.ce .ce-nome {
+  position: absolute;
+  z-index: 1;
+  right: calc(var(--u) * 2.4);
+  bottom: calc(var(--u) * 1.6);
+  font: var(--t1);
+  letter-spacing: -0.03em;
+}
+.ce-nome i {
+  display: inline-block;
+}
+.on .ce-nome i {
+  animation:
+    danca 0.8s calc(0.3s + var(--i) * 0.09s) ease-in-out 2,
+    gira 0.7s calc(2.2s + var(--i) * 0.08s) cubic-bezier(0.4, 0, 0.2, 1),
+    pinta 0.9s calc(3.2s + var(--i) * 0.1s) ease-in-out 2;
+}
+@keyframes gira {
+  50% {
+    transform: translateY(-14%) rotateY(180deg) scale(1.14);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
+}
+@keyframes pinta {
+  40% {
+    color: #fff;
+    transform: scale(1.18) rotate(6deg);
+  }
+}
+@keyframes danca {
+  0%,
+  60%,
+  to {
+    transform: none;
+  }
+  25% {
+    transform: translateY(-32%) rotate(-8deg);
+  }
+  42% {
+    transform: translateY(0) scale(1.1, 0.86);
+  }
+}
+.ce-telinha {
+  display: grid;
+  grid-template-columns: repeat(3, calc(var(--u) * 8.4));
+  justify-content: center;
+  gap: calc(var(--u) * 2);
+}
+.ce-telinha > i {
+  aspect-ratio: 1;
+  border-radius: 27%;
+  background: #fff;
+  opacity: 0.55;
+}
+.ce-icone {
+  position: absolute;
+  top: calc(var(--u) * 5);
+  left: calc(var(--u) * 10.4);
+  width: calc(var(--u) * 14);
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  transform: rotateY(180deg);
+}
+.ce-icone b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: calc(var(--u) * 0.5) solid var(--fundo);
+  border-radius: 27%;
+  background: var(--ciano);
+  backface-visibility: hidden;
+}
+.ce-icone .mico {
+  width: 82%;
+}
+.ce-icone .frente {
+  --faixa: #fff;
+}
+.ce-icone .verso {
+  background: var(--sol);
+  transform: rotateY(180deg);
+}
+.ce-icone .verso .selo {
+  position: absolute;
+  right: -14%;
+  bottom: -12%;
+  width: 48%;
+  --faixa: #fff;
+}
+.on .ce-icone {
+  animation: vira 0.9s 1.1s cubic-bezier(0.4, 0.1, 0.2, 1) both;
+}
+@keyframes vira {
+  from {
+    transform: rotateY(0);
+  }
+  50% {
+    transform: rotateY(90deg) scale(1.16);
+  }
+}
+.on .ce-telinha > i {
+  animation: estala-meio 0.4s calc(0.1s + var(--i, 0) * 0.05s) var(--mola)
+    backwards;
+}
+@keyframes estala-meio {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+/* No celular, os benefícios são as faixinhas dos stories, com o texto de quem está no palco embaixo delas.
+   No computador eles viram uma lista do lado. */
+.fo-ganhos {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+  margin-top: 16px;
+  padding-bottom: 42px;
+  color: var(--mar);
+  font-weight: 700;
+  line-height: 1.24;
+}
+.fo-ganhos button {
+  display: grid;
+  align-items: center;
+  width: 100%;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+.fo-ganhos button > i {
+  overflow: hidden;
+  height: 10px;
+  border-radius: 3px;
+  background: #fff;
+  transform: var(--corte);
+}
+.fo-ganhos u {
+  display: block;
+  height: 100%;
+  background: var(--mar);
+  transform: scaleX(var(--p, 0));
+  transform-origin: 0 0;
+}
+.fo-ganhos span {
+  position: absolute;
+  inset: 38px 0 0;
+  text-wrap: balance;
+  opacity: 0;
+  pointer-events: none;
+}
+.fo-ganhos [aria-current] span {
+  opacity: 1;
+}
+.anima .fo-ganhos [aria-current] span {
+  animation: surge 0.4s var(--mola) both;
+}
+
+@media (min-width: 900px) {
+  .founder {
+    padding: 84px 0 116px;
+  }
+  .fo-grade {
+    display: grid;
+    grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(40px, 5vw, 84px);
+    align-items: start;
+  }
+  .fo-relogio {
+    grid-template-columns: repeat(4, minmax(0, 128px));
+    gap: 16px;
+    margin-top: 28px;
+  }
+  .fo-relogio span {
+    padding: 16px 0 12px;
+  }
+  .fo-palco {
+    grid-area: 1 / 2 / 3 / 3;
+    margin: 0;
+  }
+  .fo-cenas,
+  .fo-boca {
+    border-width: 5px;
+    border-radius: 56px 14px;
+  }
+  .fo-mico {
+    bottom: 5px;
+  }
+  .fo-ganhos {
+    grid-template-columns: none;
+    gap: 0;
+    margin-top: 26px;
+    padding: 0 0 0 5px;
+  }
+  .fo-ganhos button {
+    grid-template-columns: auto 1fr;
+    gap: 20px;
+    height: 58px;
+  }
+  .fo-ganhos button > i {
+    width: 13px;
+    height: 26px;
+    border-radius: 4px;
+    background: var(--mar);
+    transition: width 0.4s var(--mola);
+  }
+  .fo-ganhos [aria-current] > i {
+    width: 52px;
+  }
+  .fo-ganhos u {
+    background: var(--ciano);
+    opacity: 0;
+  }
+  .fo-ganhos [aria-current] u {
+    opacity: 1;
+  }
+  .fo-ganhos span {
+    position: static;
+    opacity: 1;
+  }
+  .anima .fo-ganhos [aria-current] span {
+    animation: none;
+  }
+  .cena.fo-ganhos li {
+    animation: encaixa 0.5s calc(var(--i) * 0.06s) var(--mola) both;
+  }
+}
+@media (min-width: 900px) and (hover: hover) {
+  .fo-ganhos button:not([aria-current]):hover > i {
+    width: 24px;
+  }
+}

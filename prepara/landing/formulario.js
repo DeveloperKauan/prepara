@@ -1,7 +1,9 @@
 // O caminho único da página: entrar na lista de espera com o e-mail. O mesmo formulário aparece na abertura,
 // no fim e na janela que os outros botões abrem. Quem entra numa ponta entra em todas.
 import { corpo, poses } from './mico.js';
-import { beira, folhas } from './cenario.js';
+import { balanca, beira, folhas, solta } from './cenario.js';
+import { calmo } from './movimento.js';
+import { vivo } from './vivo.js';
 import { estado, guarda, origem, aberto, provas, esc } from './dados.js';
 import { lista, LUGARES, lerEmail, lerZap, gravar, marcaPasso } from './lista.js';
 
@@ -32,9 +34,10 @@ const MATA = [
   ['costela', -230, -60, -34, 0.82, 'sol'],
   ['costela', 240, -60, 32, 0.76, 'brasa'],
 ];
+const CAIXA = '-450 -545 900 436';
 const POSES = { entrar: 'acena', conversa: 'festa', fim: 'valeu' };
 export const htmlJanela = () => `<dialog class="janela" aria-labelledby="ja-titulo">
-  <svg class="mico ja-mico" viewBox="-450 -545 900 436" aria-hidden="true">${folhas(MATA)}<g class="ja-corpo"></g></svg>
+  <div class="ja-alto" aria-hidden="true"><svg class="ja-mata" viewBox="${CAIXA}">${folhas(MATA)}</svg><svg class="mico ja-mico" viewBox="${CAIXA}">${corpo(poses.acena)}</svg></div>
   <div class="ja-dentro">${beira('branco', 11)}<button type="button" class="ja-fecha" data-fecha aria-label="Fechar">${x}</button>
   <div class="ja-parte" data-parte="entrar"><h2></h2><p class="ja-texto"></p>${htmlLista()}</div>
   <form class="ja-parte" data-parte="conversa" novalidate><h2>Pré-inscrição confirmada</h2><p class="ja-texto"></p>
@@ -69,17 +72,22 @@ const avisa = (el, texto, erro) => {
   el.classList.toggle('erro', Boolean(erro));
   el.textContent = texto;
 };
+// O Mico que está perto do formulário reage ao que aconteceu nele. O gesto é um nome de vivo.js.
+const reage = (form, gesto) => form.dispatchEvent(new CustomEvent('lista', { bubbles: true, detail: gesto }));
 
 // Liga todos os formulários da página e a janela. aoEntrar avisa o resto da página que a pessoa está na lista.
 export function ligaListas(main, janela, sinal, aoEntrar = () => {}) {
   const parte = (nome) => janela.querySelector(`[data-parte="${nome}"]`),
     conversa = parte('conversa'),
-    aviso = (de) => de.querySelector('.aviso');
+    aviso = (de) => de.querySelector('.aviso'),
+    mico = vivo(janela.querySelector('.ja-mico'), 'acena', { sinal });
   let voltaPara = null;
+  balanca(janela.querySelector('.ja-mata'), MATA, sinal);
+  janela.addEventListener('lista', ({ detail }) => mico.gesto(detail), { signal: sinal });
 
   const mostra = (nome) => {
     for (const p of janela.querySelectorAll('.ja-parte')) p.hidden = p.dataset.parte !== nome;
-    janela.querySelector('.ja-corpo').innerHTML = corpo(poses[POSES[nome]]);
+    mico.pose(POSES[nome]);
     const titulo = parte(nome).querySelector('h2');
     janela.querySelector('#ja-titulo')?.removeAttribute('id');
     titulo.id = 'ja-titulo';
@@ -90,6 +98,7 @@ export function ligaListas(main, janela, sinal, aoEntrar = () => {}) {
     if (!janela.open) {
       voltaPara = document.activeElement;
       janela.showModal();
+      mico.entra(330);
     }
     janela.scrollTop = 0;
     (nome === 'entrar' ? parte(nome).querySelector('input') : titulo).focus({ preventScroll: true });
@@ -129,6 +138,7 @@ export function ligaListas(main, janela, sinal, aoEntrar = () => {}) {
     if (lido.erro) {
       campo.setAttribute('aria-invalid', 'true');
       avisa(aviso(form), lido.erro, true);
+      reage(form, 'nega');
       campo.focus();
       return;
     }
@@ -143,6 +153,7 @@ export function ligaListas(main, janela, sinal, aoEntrar = () => {}) {
         entra(form);
       });
       a.append(b, '?');
+      reage(form, 'concorda');
       return;
     }
     const { email } = lido;
@@ -168,6 +179,10 @@ export function ligaListas(main, janela, sinal, aoEntrar = () => {}) {
     marcaPasso('entrou');
     vesteTodas();
     mostra('conversa');
+    // a pré-inscrição é o que a pessoa veio fazer, e merece festa
+    if (calmo()) return;
+    mico.gesto('pula');
+    solta(janela);
   }
 
   main.addEventListener(
@@ -186,8 +201,14 @@ export function ligaListas(main, janela, sinal, aoEntrar = () => {}) {
       if (!f || !e.target.matches('.campo input')) return;
       e.target.removeAttribute('aria-invalid');
       delete f.dataset.teimou;
-      if (f.matches('.lista')) avisa(aviso(f), f.dataset.custo);
-      else if (f === conversa) avisa(aviso(f), '');
+      if (f.matches('.lista')) {
+        avisa(aviso(f), f.dataset.custo);
+        // o botão acorda quando o e-mail fica inteiro
+        const { erro, sugestao } = lerEmail(e.target.value),
+          pronto = !erro && !sugestao;
+        if (pronto && !f.classList.contains('pronto')) reage(f, 'estica');
+        f.classList.toggle('pronto', pronto);
+      } else if (f === conversa) avisa(aviso(f), '');
     },
     { signal: sinal },
   );
