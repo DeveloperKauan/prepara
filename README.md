@@ -38,6 +38,10 @@ Importe este repositório em um novo projeto e selecione a branch `main`. O `net
 
 A capa (`prepara/landing.js`) coleta e-mail ou WhatsApp. **Antes de divulgar**, preencha em `prepara/lista.js` o `endereco` que vai guardar os contatos: um endereço https que aceite POST em JSON e responda 2xx quando gravar (por exemplo, um formulário do Formspree). Sem ele, o formulário avisa que nada foi salvo.
 
+- O limite de 500 Founders precisa ser contado por quem recebe os contatos. A oferta some sozinha da página em 15/01/2027.
+- Depoimentos entram na lista `depoimentos` e professores na lista `equipe`, no mesmo arquivo. Enquanto uma lista estiver vazia, o bloco dela não aparece.
+- As datas das provas ficam em `prepara/landing-dados.js`, cada uma com o documento oficial. Troque quando sair a data da próxima edição.
+
 ## Testes
 
 ```sh

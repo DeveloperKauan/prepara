@@ -1,7 +1,7 @@
 import { questions, topics } from './demo.js';
 import { state, fresh, save, load, persistent, diagnostic, record, overview, tentativaHistorica, escolhaValida, rascunhoObjeto } from './state.js';
 import { $, safe, frame, home, action } from './ui.js';
-import { acaoLanding, enviarLista, reiniciarExemplo } from './landing.js';
+import { acaoLanding, enviarLista, ligarLanding } from './landing.js';
 import { dashboard, hasFirstDiagnosticDraft, praticasEmAndamento, catalog, matches, lesson, progress, writing, words, filters } from './workspace.js';
 import { practice, tutorContent } from './practice.js';
 
@@ -102,7 +102,6 @@ function render() {
     Object.assign(filters, { subject: '', status: '', search: '', page });
   const content = {
     inicio: () => {
-      reiniciarExemplo();
       const etapa = etapaDaRodada();
       return home(state.answers.length || state.read.length || etapa === 'concluida',
         hasFirstDiagnosticDraft(), etapa === 'em-andamento', praticasEmAndamento());
@@ -189,8 +188,9 @@ function render() {
       return;
     }
   }
+  if (page === 'inicio') ligarLanding();
   main.focus({ preventScroll: true });
-  if (page === 'inicio' && ['experimentar', 'plano', 'como', 'dentro', 'comunidade', 'founder', 'duvidas'].includes(route)) $('#' + route).scrollIntoView();
+  if (page === 'inicio' && ['experimentar', 'semanas', 'comunidade', 'agentes', 'plano', 'aprovados', 'founder', 'duvidas'].includes(route)) $('#' + route)?.scrollIntoView();
   else window.scrollTo(0, 0);
 }
 function showPractice() {
@@ -306,7 +306,7 @@ document.addEventListener('click', (event) => {
       b.setAttribute('aria-expanded', String(aberto));
       // O nav precede o botão no DOM. Ao abrir por teclado (ou AT),
       // entrar na lista de links; clique de ponteiro não desloca o foco.
-      if (aberto && event.detail === 0) menu.querySelector('a[href]')?.focus();
+      if (aberto && event.detail === 0) menu.querySelector('a[href], button')?.focus();
       return;
     }
     case 'lp': {

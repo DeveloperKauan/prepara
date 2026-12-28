@@ -28,11 +28,12 @@ const links = [
 export function frame(page) {
   const capa = page === 'inicio';
   document.body.classList.toggle('landing', capa);
+  $('meta[name=theme-color]').content = capa ? '#ffd02e' : '#00474c';
   $('header').innerHTML = `<div class="wrap bar">${capa ? brandLanding('simbolo') : brand}
  ${
    capa
-     ? `<nav id="menu">${[['como', 'Como funciona'], ['dentro', 'O que tem dentro'], ['comunidade', 'Comunidade'], ...(founderAberto() ? [['founder', 'Founder']] : []), ['duvidas', 'Dúvidas']].map(([alvo, t]) => `<button type="button" data-act="lp-ir-${alvo}">${t}</button>`).join('')}</nav>
- <div class="row"><button type="button" class="btn outline small" data-act="lp-ir-plano">Montar meu plano</button><button class="menu" aria-label="Menu" aria-controls="menu" aria-expanded="false" data-act="menu">${icon('menu')}</button></div>`
+     ? `<nav id="menu">${[['questao', 'Diagnóstico'], ['agentes', 'Agentes de IA'], ['comunidade', 'Salas'], ...(founderAberto() ? [['founder', 'Founder']] : []), ['duvidas', 'Dúvidas']].map(([alvo, t]) => `<button type="button" data-act="lp-ir-${alvo}">${t}</button>`).join('')}</nav>
+ <div class="row"><button type="button" class="lp-btn lp-segue" data-act="lp-seguir">Montar meu plano</button><button class="menu" aria-label="Menu" aria-controls="menu" aria-expanded="false" data-act="menu">${icon('menu')}</button></div>`
      : `<nav aria-label="Cursinho">${links.map(([url, title, i]) => `<a ${page === url ? 'aria-current="page"' : ''} href="#${url}">${icon(i)}${title}</a>`).join('')}</nav>${action('tutor', 'Miolo', 'sparkles', 'mint small')}`
  }</div>`;
   $('footer').innerHTML = capa
@@ -68,5 +69,6 @@ export function home(resume, firstDraft = false, rodadaEmCurso = false, praticas
     secundario,
     antes: rodadaPrioritaria ? '' : blocoPraticas,
     depois: rodadaPrioritaria ? blocoPraticas : '',
+    voltando: Boolean(rodadaPrioritaria || resume || praticas.length),
   });
 }

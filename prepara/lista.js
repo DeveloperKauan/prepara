@@ -6,6 +6,13 @@ export const lista = {
   endereco: null,
 };
 
+// Depoimentos e professores reais, com autorização de cada pessoa. Enquanto a lista estiver vazia, o bloco não aparece.
+// Com exemplo: true, a peça ganha a etiqueta “Exemplo”. Use só para mostrar o layout, nunca na página publicada.
+// { nome: 'Ana', detalhe: 'passou em Física', mensagens: [['texto do print', '21:47']] }
+export const depoimentos = [];
+// { nome: 'Ana', aula: 'Redação', credencial: 'corrigiu redações do Enem por 6 anos' }
+export const equipe = [];
+
 // Aceita e-mail ou telefone brasileiro com DDD. Devolve o contato limpo ou null.
 export function lerContato(texto) {
   const t = String(texto).trim();
