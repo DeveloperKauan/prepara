@@ -1,8 +1,9 @@
 // A abertura: a dor, a promessa e o e-mail na primeira tela. A dor troca sozinha, e o Mico passa por cada uma.
 import { corpo, micoRosto, poses } from './mico.js';
 import { balanca, beira, folhas } from './cenario.js';
+import { htmlVer } from './filme.js';
 import { htmlLista } from './formulario.js';
-import { calmo, palavras } from './movimento.js';
+import { calmo, palavras, seguro } from './movimento.js';
 import { olhem, vivo } from './vivo.js';
 import { esc } from './dados.js';
 
@@ -47,7 +48,7 @@ const MATA_CELULAR = [
 ];
 const mataDe = (lista, classe) => `<svg class="ab-mata ${classe}" viewBox="${CAIXA}">${folhas(lista)}</svg>`;
 export const htmlAbertura = () => `<section class="abertura" id="inicio">
-  <div class="ab-texto">${titulo}<p>O app que explica cada erro seu e te junta com quem também quer passar</p></div>
+  <div class="ab-texto">${titulo}<p>O app que explica cada erro seu e te junta com quem também quer passar</p>${htmlVer()}</div>
   <div class="ab-cena" aria-hidden="true">${mataDe(MATA_LARGA, 'so-larga')}${mataDe(MATA_CELULAR, 'so-celular')}<svg class="mico ab-mico" viewBox="${CAIXA}">${corpo(poses[ganchos[0][2]])}</svg></div>
   <div class="ab-lista">${beira('mar', 10)}${htmlLista()}</div></section>`;
 
@@ -94,7 +95,7 @@ export function ligaAbertura(main, sinal) {
   const olho = new IntersectionObserver(([e]) => (naTela = e.isIntersecting));
   olho.observe(caixa);
   const relogio = setInterval(() => {
-    if (!naTela || document.hidden || escrevendo) return;
+    if (!naTela || seguro || document.hidden || escrevendo) return;
     frases[vez].className = 'gancho ja';
     vez = (vez + 1) % ganchos.length;
     frases[vez].className = 'gancho on';

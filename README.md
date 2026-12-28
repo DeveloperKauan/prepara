@@ -58,6 +58,7 @@ A capa fica em `prepara/landing/` e tem um caminho só: deixar o e-mail e entrar
 - As frases que trocam na abertura ficam em `ganchos`, em `prepara/landing/abertura.js`: a primeira linha, a segunda e a pose do Mico. Cada linha tem até 20 letras, contando os espaços e o “você”.
 - Na sala de estudo da capa, só o cronômetro de quem visita é real, e a página diz isso. Quem aparece nela fica em `COLEGAS`, em `prepara/landing/sala.js`.
 - Cada benefício de Founder é uma cena de `CENAS`, em `prepara/landing/founder.js`: o texto da lista, o que aparece no palco e o que o Mico faz, com o tempo de cada coisa.
+- O vídeo de 30 segundos da abertura está em `prepara/assets/`, num arquivo para cada formato de tela: `filme-em-pe.mp4`, `filme-deitado.mp4` e `filme-largo.mp4`. Nenhum é baixado antes de a pessoa tocar, e no fim aparece o formulário de verdade. Trocou o vídeo? Ajuste também, no começo de `prepara/landing/filme.js`, a duração e a cor que fica em volta de cada cena. Ele sai da página junto com a oferta de Founder.
 - O movimento da capa sai de `movimento.js` (molas e o que espera entrar na tela) e de `vivo.js` (o Mico). Quem pede menos movimento no aparelho recebe a mesma página, pronta e parada.
 - A capa usa duas fontes e cinco tamanhos, definidos no começo de `prepara/landing/landing.css`. Um teste barra qualquer letra fora deles.
 - A capa e o app têm folhas de estilo separadas em `index.html` (`data-de="capa"` e `data-de="app"`), e `ui.js` liga só as da tela aberta. Arquivo novo da capa também entra na lista de `servidor/web.mjs`.

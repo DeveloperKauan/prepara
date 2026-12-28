@@ -17,8 +17,11 @@ const [
   { CENAS },
   { GESTOS },
   { molas },
+  { htmlFilme },
 ] = await Promise.all(
-  ['abertura', 'telas', 'sala', 'conversas', 'fim', 'formulario', 'mico', 'founder', 'vivo', 'movimento'].map(capa),
+  ['abertura', 'telas', 'sala', 'conversas', 'fim', 'formulario', 'mico', 'founder', 'vivo', 'movimento', 'filme'].map(
+    capa,
+  ),
 );
 const { restam, aberto, leEstado } = await capa('dados');
 const { depoimentos, equipe, lista, lerEmail, lerZap, gravar } = await capa('lista');
@@ -33,6 +36,7 @@ const pagina = () =>
     htmlDuvidas(),
     htmlFim(),
     htmlJanela(),
+    htmlFilme(),
   ].join('');
 // o que a pessoa lê, sem os desenhos nem as marcas em volta de cada palavra
 const texto = (html) => html.replace(/<svg[\s\S]*?<\/svg>|<[^>]+>/g, '');
@@ -59,7 +63,7 @@ test('a página não anuncia preço, vaga restante nem promessa de aprovação',
 
 test('todo caminho da página leva à lista de espera', () => {
   const html = em('2026-12-28T12:00:00-03:00', pagina);
-  assert.equal(html.match(/<form class="lista"/g).length, 3);
+  assert.equal(html.match(/<form class="lista"/g).length, 4);
   assert.match(htmlAbertura(), /type="email".*Entrar na lista de espera/s);
   assert.ok(!/href="#(?:painel|questoes|diagnostico)"/.test(html));
 });
@@ -77,6 +81,21 @@ test('a abertura troca de gancho, e quem usa leitor de tela ouve uma frase só',
   );
   assert.equal(html.match(/class="gancho on"/g).length, 1);
   assert.equal(html.match(/class="gancho(?: on)?"/g).length, ganchos.length);
+});
+
+test('o filme só é baixado quando a pessoa pede, termina no e-mail e sai da página com a oferta de Founder', () => {
+  em('2026-12-28T12:00:00-03:00', () => {
+    assert.match(
+      htmlAbertura(),
+      /<button type="button" class="fi-ver" data-filme>.*<span class="so-leitor">Ver em 30 segundos<\/span>/,
+    );
+    const html = htmlFilme();
+    assert.match(html, /<video playsinline preload="none"><\/video>/);
+    assert.match(html, /class="fi-fim" tabindex="-1" hidden>.*<form class="lista"/s);
+    // o vídeo não tem fala, então a descrição conta o que aparece nele
+    assert.match(html, /aria-describedby="fi-conta">\s*<p class="so-leitor" id="fi-conta">Vídeo com música e sem fala/);
+  });
+  em('2027-01-15T00:00:00-03:00', () => assert.ok(!/data-filme|<video/.test(pagina())));
 });
 
 test('a oferta de Founder conta até 15/01 e some depois', () => {
@@ -384,6 +403,46 @@ test('o servidor entrega cada arquivo da capa, e o HTML liga todas as folhas del
       assert.ok(html.includes(`href="landing/${f}" data-de="capa" media="not all"`), f);
       for (const [, arquivo] of (await readFile(new URL(f, pasta), 'utf8')).matchAll(/url\(\.\.\/(assets\/[^)]+)\)/g))
         assert.equal((await fetch(`${base}/${arquivo}`)).status, 200, arquivo);
+    }
+  } finally {
+    web.closeAllConnections();
+    web.close();
+  }
+});
+
+test('o servidor entrega o filme em pedaços, que é como o iPhone pede', async () => {
+  const web = await criarWeb();
+  await new Promise((pronto) => web.listen(0, '127.0.0.1', pronto));
+  const base = `http://127.0.0.1:${web.address().port}/assets/filme-`;
+  const pede = async (arquivo, range) => {
+    const r = await fetch(`${base}${arquivo}.mp4`, { headers: range ? { range } : {} });
+    return { r, corpo: Buffer.from(await r.arrayBuffer()), faixa: r.headers.get('content-range') };
+  };
+  try {
+    for (const arquivo of ['em-pe', 'deitado', 'largo']) {
+      const inteiro = await pede(arquivo);
+      assert.deepEqual(
+        [inteiro.r.status, inteiro.r.headers.get('content-type'), inteiro.r.headers.get('accept-ranges')],
+        [200, 'video/mp4', 'bytes'],
+      );
+      // o começo do arquivo traz o índice, então o filme toca antes de chegar inteiro
+      assert.ok(inteiro.corpo.indexOf('moov') < inteiro.corpo.indexOf('mdat'), arquivo);
+      assert.ok(inteiro.corpo.length < 8e6, `${arquivo} pesa ${inteiro.corpo.length}`);
+      const n = inteiro.corpo.length;
+      for (const [range, de, ate] of [
+        ['bytes=0-1', 0, 1],
+        ['bytes=1000-1999', 1000, 1999],
+        [`bytes=${n - 10}-`, n - 10, n - 1],
+        ['bytes=-5', n - 5, n - 1],
+        [`bytes=${n - 3}-${n + 50}`, n - 3, n - 1],
+      ]) {
+        const { r, corpo, faixa } = await pede(arquivo, range);
+        assert.deepEqual([r.status, faixa], [206, `bytes ${de}-${ate}/${n}`], range);
+        assert.ok(corpo.equals(inteiro.corpo.subarray(de, ate + 1)), range);
+      }
+      const { r, faixa } = await pede(arquivo, `bytes=${n}-`);
+      assert.deepEqual([r.status, faixa], [416, `bytes */${n}`]);
+      assert.equal((await pede(arquivo, 'linhas=1-2')).r.status, 200);
     }
   } finally {
     web.closeAllConnections();

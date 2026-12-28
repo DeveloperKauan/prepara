@@ -1,0 +1,397 @@
+/* O filme de 30 segundos: o selo na abertura, a tela cheia e o e-mail no fim. */
+
+/* As tiras coloridas do começo do filme, correndo. No selo elas são pequenas, e ao abrir tomam a tela.
+   São duas camadas para, na hora de começar, umas saírem para um lado e as outras para o outro. */
+.tiras {
+  --tira: 9px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.tiras::before,
+.tiras::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 calc(var(--tira) * -6);
+  background: repeating-linear-gradient(
+    var(--ciano) 0 calc(var(--tira) * 2),
+    var(--mar) 0 calc(var(--tira) * 4),
+    var(--brasa) 0 calc(var(--tira) * 6)
+  );
+}
+.tiras::after {
+  background: repeating-linear-gradient(
+    #0000 0 var(--tira),
+    var(--sol) 0 calc(var(--tira) * 2),
+    #0000 0 calc(var(--tira) * 3),
+    var(--rosa) 0 calc(var(--tira) * 4),
+    #0000 0 calc(var(--tira) * 5),
+    var(--ceu) 0 calc(var(--tira) * 6)
+  );
+}
+.anima .tiras::before,
+.anima .tiras::after {
+  animation: passa-tiras 2.6s linear infinite;
+}
+/* Só corre o que está à vista. */
+.lp:has(.filme[open]) .fi-ver .tiras::before,
+.lp:has(.filme[open]) .fi-ver .tiras::after,
+.filme:not([data-estado="abre"], [data-estado="falhou"]) .fi-cortina::before,
+.filme:not([data-estado="abre"], [data-estado="falhou"]) .fi-cortina::after,
+.filme:not([data-estado="busca"]) .fi-toque .tiras::before,
+.filme:not([data-estado="busca"]) .fi-toque .tiras::after {
+  animation-play-state: paused;
+}
+@keyframes passa-tiras {
+  to {
+    transform: translateY(calc(var(--tira) * -6));
+  }
+}
+.tiras svg {
+  width: 24px;
+  overflow: visible;
+  fill: #fff;
+  stroke: var(--fundo);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  transform: skewX(12deg);
+}
+
+/* O selo. No celular ele mora no canto livre ao lado do Mico, e a página não cresce. */
+.fi-ver {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: calc(var(--lado) - 2px);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 44px;
+  padding: 0 8px 0 0;
+  border: 0;
+  background: none;
+  color: var(--mar);
+  font: var(--mini);
+  font-weight: 700;
+  text-align: left;
+}
+.fi-ver .tiras {
+  flex: none;
+  width: 50px;
+  height: 42px;
+  border-radius: 10px;
+  transform: var(--corte);
+  transition: transform 0.4s var(--mola);
+}
+.fi-chama {
+  width: min-content;
+}
+.fi-chama span {
+  display: none;
+}
+.fi-ver:active .tiras {
+  transform: var(--corte) scale(0.92);
+}
+.anima .fi-ver {
+  animation: chega 0.5s 0.9s var(--mola) both;
+}
+
+/* A tela cheia. O que sobra dela fica em cima, porque o Mico sai sempre da borda de baixo, e filme.js pinta essa sobra
+   com a cor da cena. --faixa é a altura da faixa do e-mail desenhada no fim do filme. */
+.capa:has(.filme[open]) {
+  overflow: hidden;
+}
+.filme {
+  --foco: #fff;
+  --faixa: calc(min(100dvh, 177.78vw) * 0.2875);
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #fff;
+  color: #fff;
+  touch-action: none;
+}
+.filme::backdrop {
+  background: none;
+}
+/* Com o filme na frente, a página de trás para de ser desenhada, e o celular cuida só dele. */
+.lp:has(.filme[open]:not([data-estado="abre"], [data-estado="sai"]))
+  > :not(.filme) {
+  visibility: hidden;
+  transition: visibility 0s 0.5s;
+}
+.filme video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+@media (min-aspect-ratio: 1/1) {
+  .filme {
+    --faixa: calc(min(100dvh, 56.25vw) * 0.331);
+  }
+}
+@media (min-aspect-ratio: 19/10) {
+  .filme {
+    --faixa: calc(min(100dvh, 48.22vw) * 0.331);
+  }
+}
+/* Quando a tela tem quase o formato do filme, ele perde uma beirada, mais embaixo que em cima, e ocupa tudo. */
+@media (min-aspect-ratio: 53/100) and (max-aspect-ratio: 60/100) {
+  .filme {
+    --faixa: calc(75dvh - max(100dvh, 177.78vw) * 0.4625);
+  }
+}
+@media (min-aspect-ratio: 168/100) and (max-aspect-ratio: 189/100) {
+  .filme {
+    --faixa: calc(75dvh - max(100dvh, 56.25vw) * 0.419);
+  }
+}
+@media (min-aspect-ratio: 196/100) and (max-aspect-ratio: 220/100) {
+  .filme {
+    --faixa: calc(75dvh - max(100dvh, 48.22vw) * 0.419);
+  }
+}
+@media (min-aspect-ratio: 53/100) and (max-aspect-ratio: 60/100),
+  (min-aspect-ratio: 168/100) and (max-aspect-ratio: 189/100),
+  (min-aspect-ratio: 196/100) and (max-aspect-ratio: 220/100) {
+  .filme video {
+    object-fit: cover;
+    object-position: 50% 25%;
+  }
+}
+
+/* As tiras cobrem a tela enquanto o filme chega, e saem quando ele começa. */
+.fi-cortina {
+  --tira: 11.2dvh;
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+.filme:is([data-estado="abre"], [data-estado="falhou"]) .fi-cortina {
+  visibility: visible;
+}
+.anima .fi-cortina {
+  transition: visibility 0s 0.52s;
+}
+.anima .fi-cortina::before,
+.anima .fi-cortina::after {
+  transition: translate 0.4s 0.12s cubic-bezier(0.6, 0, 0.8, 0.4);
+  translate: -100% 0;
+}
+.anima .fi-cortina::after {
+  translate: 100% 0;
+}
+.filme:is([data-estado="abre"], [data-estado="falhou"]) .fi-cortina::before,
+.filme:is([data-estado="abre"], [data-estado="falhou"]) .fi-cortina::after {
+  transition: none;
+  translate: none;
+}
+
+/* O filme inteiro é o botão de parar e continuar. */
+.fi-toque {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.fi-toque:focus-visible {
+  outline-offset: -8px;
+}
+.fi-toque .tiras {
+  --tira: 17px;
+  width: 104px;
+  height: 86px;
+  border: 5px solid var(--fundo);
+  border-radius: 20px;
+  transform: var(--corte);
+  visibility: hidden;
+}
+.fi-toque svg {
+  width: 46px;
+}
+.filme[data-estado="para"] .fi-toque .tiras {
+  visibility: visible;
+}
+.anima .filme[data-estado="para"] .fi-toque .tiras {
+  animation: estala 0.35s var(--mola);
+}
+/* a internet não acompanhou: o mesmo selo, sem o triângulo e correndo */
+.filme[data-estado="busca"] .fi-toque .tiras {
+  visibility: visible;
+  transition: visibility 0s 0.35s;
+}
+.filme[data-estado="busca"] .fi-toque svg {
+  display: none;
+}
+
+.fi-cantos {
+  position: absolute;
+  z-index: 4;
+  top: calc(8px + env(safe-area-inset-top));
+  right: calc(12px + env(safe-area-inset-right));
+  display: flex;
+  gap: 8px;
+}
+.fi-cantos button {
+  position: relative;
+  isolation: isolate;
+  width: 44px;
+  height: 44px;
+  padding: 12px;
+  border: 0;
+  background: none;
+  color: #fff;
+}
+.fi-cantos button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  border-radius: 9px;
+  background: var(--fundo);
+  box-shadow: 0 0 0 2px #fff;
+  transform: var(--corte);
+}
+.fi-cantos [aria-pressed="true"] .fi-onda,
+.fi-cantos [aria-pressed="false"] .fi-corta,
+.filme:is([data-estado="fim"], [data-estado="falhou"])
+  :is([data-som], .fi-anda),
+.filme:not([data-estado="fim"], [data-estado="falhou"]) [data-denovo] {
+  display: none;
+}
+/* Os botões saem enquanto um título do filme passa no canto deles. Em tela que sobra em cima isso não acontece. */
+@media (min-aspect-ratio: 53/100) and (max-aspect-ratio: 1/1),
+  (min-aspect-ratio: 168/100) {
+  .anima .fi-cantos {
+    transition: translate 0.35s cubic-bezier(0.3, 0.8, 0.3, 1);
+  }
+  .filme.titulo[data-estado="toca"] .fi-cantos:not(:focus-within) {
+    translate: 0 calc(-76px - env(safe-area-inset-top));
+  }
+}
+
+/* O tanto que já passou, na borda de baixo. Engrossa quando a pessoa para o filme ou chega perto com o mouse. */
+.fi-anda {
+  --ate: 0%;
+  --grossa: 7px;
+  appearance: none;
+  position: absolute;
+  left: 0;
+  bottom: env(safe-area-inset-bottom);
+  width: 100%;
+  height: 36px;
+  margin: 0;
+  background: linear-gradient(90deg, var(--ciano) var(--ate), var(--fundo) 0) 0
+    100% / 100% var(--grossa) no-repeat;
+  cursor: pointer;
+}
+.fi-anda:is(:hover, :focus-visible),
+.filme[data-estado="para"] .fi-anda {
+  --grossa: 14px;
+}
+/* a barra já mostra onde o filme está, e o puxador do navegador só atrapalha */
+.fi-anda::-webkit-slider-thumb {
+  appearance: none;
+  width: 1px;
+}
+.fi-anda::-moz-range-thumb {
+  width: 1px;
+  border: 0;
+  background: none;
+}
+
+/* O fim: o e-mail de verdade cobre a faixa desenhada no filme. */
+.fi-fim {
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 0;
+  min-height: calc(var(--faixa) + 8px);
+  padding: 22px var(--lado) calc(18px + env(safe-area-inset-bottom));
+  outline: 0;
+  background: var(--mar);
+}
+.fi-fim .lista > .aviso {
+  min-height: 1lh;
+}
+.anima .fi-fim:not([hidden]) {
+  animation: sobe 0.6s var(--mola) both;
+}
+/* deitado, o formulário fica numa linha só e na margem dos títulos do filme */
+@media (min-aspect-ratio: 1/1) {
+  .fi-fim {
+    padding-inline: 5.2vw;
+  }
+  .fi-fim .lista {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .fi-fim .aviso {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 430px) {
+  .fi-fim {
+    padding-block: 14px 10px;
+  }
+}
+
+@media (min-width: 900px) {
+  .ab-texto:has(.fi-ver) {
+    padding-bottom: 44px;
+  }
+  .fi-ver {
+    position: relative;
+    top: auto;
+    left: -4px;
+    gap: 18px;
+    margin-top: 24px;
+    font: var(--corpo);
+    font-weight: 700;
+  }
+  .fi-ver .tiras {
+    --tira: 12px;
+    width: 74px;
+    height: 56px;
+    border-radius: 13px;
+  }
+  .fi-ver svg {
+    width: 32px;
+  }
+  .fi-chama {
+    width: auto;
+    padding: 4px 0;
+    background: linear-gradient(var(--ciano), var(--ciano)) 0 100% / 0 4px
+      no-repeat;
+  }
+  .fi-chama span {
+    display: inline;
+  }
+  .fi-ver:hover .fi-chama {
+    background-size: 100% 4px;
+  }
+  .fi-ver:hover .tiras {
+    transform: var(--corte) scale(1.08);
+  }
+  .fi-cantos {
+    top: 20px;
+    right: 24px;
+    gap: 12px;
+  }
+  .fi-fim {
+    padding-block: 34px 28px;
+  }
+}

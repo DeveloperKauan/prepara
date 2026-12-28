@@ -6,21 +6,29 @@ export const entre = (v, a, b) => Math.max(a, Math.min(b, v));
 const passos = new Set();
 let quadro = 0,
   antes = 0;
+export let seguro = false;
 function roda(agora) {
   // aba que ficou escondida volta sem dar um salto
   const dt = Math.min(0.05, (agora - antes) / 1000);
   antes = agora;
   for (const passo of passos) passo(dt, agora / 1000);
-  quadro = passos.size ? requestAnimationFrame(roda) : 0;
+  quadro = passos.size && !seguro ? requestAnimationFrame(roda) : 0;
+}
+function comeca() {
+  if (quadro || seguro || !passos.size) return;
+  antes = performance.now();
+  quadro = requestAnimationFrame(roda);
 }
 // Chama passo(dt, t), em segundos, a cada quadro. Devolve a função que para.
 export function anima(passo) {
   passos.add(passo);
-  if (!quadro) {
-    antes = performance.now();
-    quadro = requestAnimationFrame(roda);
-  }
+  comeca();
   return () => passos.delete(passo);
+}
+// Segura o relógio da página inteira enquanto alguma coisa cobre ela toda, como o filme.
+export function segura(sim) {
+  seguro = sim;
+  comeca();
 }
 
 // Uma fila de molas. Cada valor persegue o alvo com a sua rigidez, que é a pressa, e o seu freio, que é o quanto balança

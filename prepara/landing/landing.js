@@ -7,6 +7,7 @@ import { htmlConversas, ligaConversas } from './conversas.js';
 import { htmlDuvidas, htmlFim, ligaFim } from './fim.js';
 import { ligaFounder } from './founder.js';
 import { htmlJanela, ligaListas } from './formulario.js';
+import { htmlFilme, ligaFilme } from './filme.js';
 import { htmlBarra, ligaBarra } from './barra.js';
 import { calmo, ligaVento } from './movimento.js';
 import { ligaOlhar, pisca } from './vivo.js';
@@ -46,6 +47,7 @@ export async function monta(main, { sinal = new AbortController().signal, volta 
     htmlDuvidas(),
     htmlFim(entradas),
     htmlJanela(),
+    htmlFilme(),
     htmlBarra(),
   ].join('');
   const janela = main.querySelector('.janela'),
@@ -60,8 +62,13 @@ export async function monta(main, { sinal = new AbortController().signal, volta 
   ligaFounder(main, sinal);
   ligaBarra(main, sinal);
   pisca(topo.querySelector('.marca svg'), sinal);
-  // Quem entra na lista ganha o lugar dela na sala.
-  ligaListas(main, janela, sinal, ligaSala(main, sinal));
+  // Quem entra na lista ganha o lugar dela na sala. Se entrou pelo filme, ele fecha antes de a conversa começar.
+  const naSala = ligaSala(main, sinal),
+    fechaFilme = ligaFilme(main, sinal);
+  ligaListas(main, janela, sinal, () => {
+    fechaFilme();
+    naSala();
+  });
 
   // Os links desta página só rolam até a seção. O endereço não muda, porque depois do # ficam as rotas do app.
   main.addEventListener(
