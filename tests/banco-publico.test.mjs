@@ -25,23 +25,23 @@ test('Banco público abre diretamente, filtra e separa enunciado de resolução'
     assert.equal(fora.total,0);
     assert.equal(fora.questao,null);
   }
-  for(const [prova,total] of [['Enem',376],['Provão Paulista',285],['Fuvest',313],['Unicamp',1000]]){
+  for(const [prova,total] of [['Enem',376],['Provão Paulista',275],['Fuvest',313],['Unicamp',1000]]){
     assert.equal((await ler({tipo:'Catálogo',prova})).total,total);
   }
-  assert.deepEqual(tipos.map(x=>x.total),[4244,63,108,101,1974]);
-  assert.equal(total,4244);
+  assert.deepEqual(tipos.map(x=>x.total),[4254,63,108,101,1964]);
+  assert.equal(total,4254);
   assert.ok(q.texto&&q.inicio&&q.dica1&&q.dica2&&q.temResolucao);
   const r=await (await fetch(banco+'/'+q.meta.id+'/resolucao')).json();
   assert.ok(r.explicacao&&Array.from('ABCDE').includes(r.alternativa));
   assert.deepEqual((await Promise.all(['Enem','Fuvest','Provão Paulista','Unicamp','Prepara']
-    .map(prova=>ler({prova})))).map(x=>x.total),[1485,566,1820,254,119]);
+    .map(prova=>ler({prova})))).map(x=>x.total),[1485,566,1830,254,119]);
   const {questao:enem}=await ler({prova:'Enem',ano:2026});
   assert.equal(enem.opcoesNaImagem,'ABCDE');
   assert.equal(enem.opcoes,undefined);
   assert.ok(enem.figuras.some(f=>f.inteira));
   const solucao=await (await fetch(banco+'/'+enem.meta.id+'/resolucao')).json();
   assert.ok(solucao.explicacao&&Array.from('ABCDE').includes(solucao.alternativa));
-  assert.equal((await ler({origem:'Prova'})).total,3907);
+  assert.equal((await ler({origem:'Prova'})).total,3917);
   const originais=await ler({origem:'Prova',prova:'Unicamp'});
   assert.equal(originais.questao.meta.origem,'Prova');
   assert.equal(originais.total,121);
@@ -160,6 +160,43 @@ test('Banco público abre diretamente, filtra e separa enunciado de resolução'
     assert.equal(imagens,recortes);
     assert.equal((await ler({...azul,materia:'Matemática'})).total,cancelada?44:45);
     if(!cancelada)continue;
+  }
+  const c211={prova:'Provão Paulista',ano:2025,dia:1,caderno:'V1',grupo:'Série 2; aplicação extra',origem:'Prova'};
+  const c211Imagens=new Set(), c211Questoes=new Map();
+  for(const [numero,id,letra,visivel] of [
+    [27,'5b3977c933f3a94f69','C',true],[28,'c2bfe1fdef20edc93b','E',true],
+    [31,'3d02e3f3b03c948a42','C',false],[34,'372703ef197e9bfc38','A',false],
+    [35,'3ef9d03ddbee56d882','B',true],[39,'77ece7f95e9831772a','B',false],
+    [40,'2207b048e64e7970cb','D',true],[41,'d024301d351c12e3c6','C',true],
+    [43,'b67260f84bdde06152','D',false],[47,'4b97b353f6527e6492','A',true]
+  ]){
+    const filtro={...c211,q:numero};
+    const {total,questao:item}=await ler(filtro);
+    assert.equal(total,1);
+    assert.equal(item.meta.id,id);
+    assert.ok(item.meta.materia&&item.meta.tema&&item.meta.fonte&&item.texto&&item.inicio&&item.dica1&&item.dica2);
+    assert.equal(item.opcoes.length,5);
+    assert.equal(!!item.figuras?.length,visivel);
+    assert.equal((await ler({...filtro,tipo:'Catálogo',origem:''})).total,0);
+    const resposta=await (await fetch(banco+'/'+id+'/resolucao')).json();
+    assert.equal(resposta.alternativa,letra);
+    assert.equal(resposta.validade,'DEFINITIVIDADE_NAO_CONFIRMADA');
+    assert.ok(resposta.explicacao&&resposta.erro);
+    for(const f of item.figuras||[]){
+      assert.ok(f.alt&&f.antes&&!f.inteira);
+      const img=await fetch(banco+'/imagem/'+f.id);
+      assert.equal(img.status,200);
+      assert.equal(img.headers.get('content-type'),'image/webp');
+      assert.equal(Buffer.from(await img.arrayBuffer()).toString('ascii',8,12),'WEBP');
+      c211Imagens.add(f.id);
+    }
+    c211Questoes.set(numero,item);
+  }
+  assert.equal(c211Imagens.size,5);
+  assert.equal(c211Questoes.get(27).figuras[0].id,c211Questoes.get(28).figuras[0].id);
+  for(const numero of [36,38,48]){
+    assert.equal((await ler({...c211,q:numero})).total,0);
+    assert.equal((await ler({...c211,q:numero,tipo:'Catálogo',origem:''})).total,1);
   }
   const sp={prova:'Provão Paulista',ano:2025,dia:2,caderno:'V1',origem:'Prova'};
   for(const [ano,grupo,numeros] of [
