@@ -65,5 +65,5 @@ export function home(resume, firstDraft = false, rodadaEmCurso = false, praticas
     ? ['questoes', 'Treinar por assunto']
     : ['diagnostico', 'Experimentar agora']);
   return `<nav class="fi-app" aria-label="Prévia do app">${rodadaPrioritaria ? '' : blocoPraticas}${principal}${secundario}
- ${atalho(['redacao', 'Redação'])}${atalho(['progresso', 'Meus dados'])}${rodadaPrioritaria ? blocoPraticas : ''}</nav>`;
+ ${atalho(['redacao', 'Redação'])}${atalho(['painel', 'Meu painel'])}${atalho(['progresso', 'Meus dados'])}${rodadaPrioritaria ? blocoPraticas : ''}</nav>`;
 }
