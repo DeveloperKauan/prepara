@@ -27,7 +27,7 @@ const opcoes = (nome, tipo, lista) =>
 const x =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg>';
 export const htmlJanela = () => `<dialog class="janela" aria-labelledby="ja-titulo">
-  <svg class="mico ja-mico" viewBox="-300 -60 1100 470" aria-hidden="true"><g transform="rotate(-4 250 340)">${cabeca({ olhos: 'curioso', olhar: [-0.2, 0.95] })}</g><path class="fita-beira" transform="translate(250 352)" d="${faixa(-1500, 1500, { semente: 31, grossura: 58 })}"/>${dedosNaBeira(44, 332, -4)}${dedosNaBeira(436, 330, 5)}</svg>
+  <svg class="mico ja-mico" viewBox="-300 -74 1100 484" aria-hidden="true"><g transform="translate(0 -14) rotate(-4 250 340)">${cabeca({ olhos: 'curioso', olhar: [-0.2, 0.95] })}</g><path class="fita-beira" transform="translate(250 352)" d="${faixa(-1500, 1500, { semente: 31, grossura: 58 })}"/>${dedosNaBeira(44, 332, -4)}${dedosNaBeira(436, 330, 5)}</svg>
   <div class="ja-dentro"><button type="button" class="ja-fecha" data-fecha aria-label="Fechar">${x}</button>
   <div class="ja-parte" data-parte="entrar"><h2></h2><p class="ja-texto"></p>${htmlLista()}</div>
   <form class="ja-parte" data-parte="conversa" novalidate><h2>Seu lugar está guardado</h2><p class="ja-texto"></p>
