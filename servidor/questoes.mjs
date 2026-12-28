@@ -49,7 +49,7 @@ export async function carregarQuestoes() {
       if(porId.has(m.id)||!tipos.includes(m.tipo))throw Error('Ocorrência inconsistente');
       if(m.tipo==='Objetivas') {
         const raster=q.opcoesNaImagem==='ABCDE' && q.opcoes===undefined &&
-          ['Enem','Provão Paulista'].includes(m.prova) && !m.autoral &&
+          ['Enem','Provão Paulista','Fuvest'].includes(m.prova) && !m.autoral &&
           q.figuras?.some(im=>im.inteira && !im.antes && !im.opcao);
         const textual=q.opcoesNaImagem===undefined && q.texto?.trim() &&
           Array.isArray(q.opcoes) && [4,5].includes(q.opcoes.length) &&
