@@ -25,23 +25,23 @@ test('Banco público abre diretamente, filtra e separa enunciado de resolução'
     assert.equal(fora.total,0);
     assert.equal(fora.questao,null);
   }
-  for(const [prova,total] of [['Enem',376],['Provão Paulista',275],['Fuvest',269],['Unicamp',1000]]){
+  for(const [prova,total] of [['Enem',376],['Provão Paulista',254],['Fuvest',159],['Unicamp',1000]]){
     assert.equal((await ler({tipo:'Catálogo',prova})).total,total);
   }
-  assert.deepEqual(tipos.map(x=>x.total),[4299,63,108,100,1920]);
-  assert.equal(total,4299);
+  assert.deepEqual(tipos.map(x=>x.total),[4438,63,108,92,1789]);
+  assert.equal(total,4438);
   assert.ok(q.texto&&q.inicio&&q.dica1&&q.dica2&&q.temResolucao);
   const r=await (await fetch(banco+'/'+q.meta.id+'/resolucao')).json();
   assert.ok(r.explicacao&&Array.from('ABCDE').includes(r.alternativa));
   assert.deepEqual((await Promise.all(['Enem','Fuvest','Provão Paulista','Unicamp','Prepara']
-    .map(prova=>ler({prova})))).map(x=>x.total),[1485,611,1830,254,119]);
+    .map(prova=>ler({prova})))).map(x=>x.total),[1485,729,1851,254,119]);
   const {questao:enem}=await ler({prova:'Enem',ano:2026});
   assert.equal(enem.opcoesNaImagem,'ABCDE');
   assert.equal(enem.opcoes,undefined);
   assert.ok(enem.figuras.some(f=>f.inteira));
   const solucao=await (await fetch(banco+'/'+enem.meta.id+'/resolucao')).json();
   assert.ok(solucao.explicacao&&Array.from('ABCDE').includes(solucao.alternativa));
-  assert.equal((await ler({origem:'Prova'})).total,3962);
+  assert.equal((await ler({origem:'Prova'})).total,4101);
   const originais=await ler({origem:'Prova',prova:'Unicamp'});
   assert.equal(originais.questao.meta.origem,'Prova');
   assert.equal(originais.total,121);
@@ -198,6 +198,61 @@ test('Banco público abre diretamente, filtra e separa enunciado de resolução'
     assert.equal((await ler({...c211,q:numero})).total,0);
     assert.equal((await ler({...c211,q:numero,tipo:'Catálogo',origem:''})).total,1);
   }
+  // Provão: 21 ocorrências originais fornecidas pelo titular, chaves não definitivas.
+  const prov21Imagens=new Set(), prov21Questoes=new Map();
+  for(const [ano,grupo,dia,numero,id,letra,nfig] of [
+    [2023,"Série 1; aplicação principal",1,37,"3085a46c3ac4b836c0","E",0],
+    [2023,"Série 2; aplicação reaplicacao",2,3,"85364c6a9547e0da94","E",0],
+    [2024,"Série 2; aplicação extra",1,40,"c999d19f2c3abc645f","B",0],
+    [2024,"Série 2; aplicação principal",1,35,"54b3b2ba2ec50e55b2","A",0],
+    [2024,"Série 2; aplicação principal",1,36,"579596b62d634c5ee2","E",0],
+    [2024,"Série 2; aplicação principal",1,37,"a787a68f48c124bdb6","C",0],
+    [2024,"Série 2; aplicação principal",1,40,"97ef50dbb8f1954be4","A",0],
+    [2024,"Série 2; aplicação principal",1,44,"006e05a7238e86b6d6","B",0],
+    [2024,"Série 3; aplicação principal",1,35,"b968756a2e14916984","A",0],
+    [2024,"Série 3; aplicação principal",1,37,"b7486fe22f10fb1fc4","E",0],
+    [2024,"Série 3; aplicação principal",1,38,"a8c16421d37bf6eedb","E",0],
+    [2025,"Série 1; aplicação extra",1,28,"36bdd22a8582672aae","D",0],
+    [2025,"Série 1; aplicação extra",1,35,"15717c39c27f4c9662","A",0],
+    [2025,"Série 2; aplicação principal",1,31,"537363073599380e49","A",0],
+    [2025,"Série 2; aplicação principal",1,48,"43fb9259fb3ced0282","D",0],
+    [2025,"Série 3; aplicação principal",1,41,"73eecde43b3f24e8f9","D",0],
+    [2024,"Série 3; aplicação extra",1,33,"27f6ae915b2c088d9c","B",1],
+    [2024,"Série 3; aplicação principal",1,43,"b56aa15850662240df","D",2],
+    [2025,"Série 1; aplicação extra",1,26,"67f90a42c899903e2e","B",6],
+    [2025,"Série 1; aplicação extra",1,34,"e4cac1e509ae45e58e","D",1],
+    [2025,"Série 3; aplicação extra",1,31,"6b3cffef20797eef2b","E",1],
+  ]){
+    const filtro={prova:'Provão Paulista',ano,grupo,dia,caderno:'V1',q:numero,origem:'Prova'};
+    const {total,questao:item}=await ler(filtro);
+    assert.equal(total,1);
+    assert.equal(item.meta.id,id);
+    assert.ok(item.meta.materia&&item.meta.tema&&item.meta.fonte&&item.texto&&item.inicio&&item.dica1&&item.dica2&&item.temResolucao);
+    assert.equal(item.opcoes.length,5);
+    assert.equal(item.figuras?.length||0,nfig);
+    assert.equal((await ler({...filtro,tipo:'Catálogo',origem:''})).total,0);
+    const resposta=await (await fetch(banco+'/'+id+'/resolucao')).json();
+    assert.equal(resposta.alternativa,letra);
+    assert.equal(resposta.validade,'DEFINITIVIDADE_NAO_CONFIRMADA');
+    assert.ok(resposta.explicacao&&resposta.erro);
+    for(const f of item.figuras||[]){
+      assert.ok(f.alt&&!f.inteira);
+      const img=await fetch(banco+'/imagem/'+f.id);
+      assert.equal(img.status,200);
+      assert.equal(img.headers.get('content-type'),'image/webp');
+      assert.equal(Buffer.from(await img.arrayBuffer()).toString('ascii',8,12),'WEBP');
+      prov21Imagens.add(f.id);
+    }
+    prov21Questoes.set(id,item);
+  }
+  assert.equal(prov21Imagens.size,11);
+  const q26=prov21Questoes.get('67f90a42c899903e2e');
+  assert.ok(q26.figuras[0].antes&&!q26.figuras[0].opcao);
+  assert.deepEqual(q26.figuras.slice(1).map(f=>f.opcao),['A','B','C','D','E']);
+  assert.deepEqual(q26.opcoes,q26.figuras.slice(1).map(f=>f.alt));
+  assert.equal(prov21Questoes.get('b56aa15850662240df').figuras.length,2);
+  assert.ok(prov21Questoes.get('b56aa15850662240df').figuras.every(f=>f.antes));
+  assert.ok(prov21Questoes.get('6b3cffef20797eef2b').figuras[0].antes);
   const sp={prova:'Provão Paulista',ano:2025,dia:2,caderno:'V1',origem:'Prova'};
   for(const [ano,grupo,numeros] of [
     [2026,'Série 1; aplicação extra',[34,36]],
