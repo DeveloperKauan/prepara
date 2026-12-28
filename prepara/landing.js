@@ -1,305 +1,309 @@
 import { lista, lerContato, gravar } from './lista.js';
 
-// Questão do Enem 2024 (número 137), copiada do banco em servidor/questoes.
+// Questão de exemplo "porcentagem-1" de demo.js. Cada alternativa errada tem um diagnóstico próprio.
 export const exemplo = {
-  id: 'e9dac3325ca778b0a7',
-  legenda: 'Enem 2024 · Matemática · Questão 137',
-  texto: 'Ao calcular a média de suas notas em 4 provas, um estudante dividiu, por engano, a soma das notas por 5. Com isso, a média obtida foi 1 unidade menor do que deveria ser, caso fosse calculada corretamente.',
-  pergunta: 'O valor correto da média das notas desse estudante é',
-  opcoes: ['4.', '5.', '6.', '19.', '21.'],
-  certa: 'B',
-  dicas: [
-    ['Como começar', 'Chame de S a soma das quatro notas.'],
-    ['Dica 1', 'A média correta vale S/4 e a obtida por engano vale S/5.'],
-    ['Dica 2', 'Subtraia as médias usando denominador 20.'],
-  ],
-  resolucao: 'Como S/4 − S/5 = 1, temos (5S − 4S)/20 = 1. A soma das notas é 20. Dividindo por quatro provas, a média correta é 5.',
+  id: 'porcentagem-1',
+  texto: 'Uma livraria oferece 25% de desconto em uma coleção de R$ 80. Quanto o cliente paga, em reais?',
+  opcoes: ['20', '55', '60', '100'],
+  certa: '60',
+  erros: {
+    20: ['Você parou um passo antes', 'R$ 20 é o que a loja tirou. A conta estava certa, e a pergunta era quanto sai do seu bolso'],
+    55: ['Você tratou porcentagem como dinheiro', 'Tirou R$ 25 de R$ 80, mas 25% é um quarto do preço, e um quarto de 80 é 20'],
+    100: ['Você andou para o lado contrário', 'Somou R$ 20 ao preço. Desconto sempre diminui o que você paga'],
+  },
+  certaTexto: 'Um quarto de 80 é 20, e 80 menos 20 dá 60. O próximo passo é ver se você acerta quando a pergunta muda',
+  dica: 'A pergunta pede o desconto ou o valor que sobra depois dele?',
 };
+
+// Leitura inicial: o tempo de resposta ajuda a separar pressa de dúvida. É só um primeiro indício.
+export function diagnosticar(opcao, segundos, usouDica) {
+  const certa = opcao === exemplo.certa;
+  const [titulo, texto] = certa ? ['Essa você domina', exemplo.certaTexto] : exemplo.erros[opcao];
+  const s = `${segundos} ${segundos === 1 ? 'segundo' : 'segundos'}`;
+  const ritmo = certa
+    ? usouDica ? `Acertou em ${s} com a dica. No dia da prova ela não vai estar lá` : `Acertou em ${s} sem ajuda`
+    : segundos < 12
+      ? `Respondeu em ${s}. Erro rápido assim costuma ser leitura com pressa`
+      : `Respondeu em ${s}. Quem pensa e ainda erra costuma precisar rever a ideia`;
+  return { certa, titulo, texto, ritmo };
+}
+
+export const perguntas = {
+  prova: ['Qual é a sua prova?', ['Enem', 'Fuvest', 'Unicamp', 'Provão Paulista']],
+  tempo: ['Quanto tempo você tem por dia, de verdade?', ['20 minutos', '1 hora', '2 horas', '3 horas ou mais']],
+};
+const minutos = { '20 minutos': 20, '1 hora': 60, '2 horas': 120, '3 horas ou mais': 180 };
+
+// Semana de exemplo. O erro da questão abre a segunda-feira.
+export function semanaDe({ tempo = '1 hora', prova = 'Enem' } = {}, errou = true) {
+  const m = minutos[tempo];
+  const redacao = prova === 'Provão Paulista' ? 'Redação do Provão' : `Redação no formato ${prova === 'Enem' ? 'do Enem' : 'da ' + prova}`;
+  return [
+    ['Seg', errou ? 'Porcentagem, do jeito que você errou' : 'Porcentagem com a pergunta trocada'],
+    ['Ter', 'Diagnóstico de Matemática'],
+    ['Qua', redacao],
+    ['Qui', 'Diagnóstico de Linguagens'],
+    ['Sex', 'Refazer o que errou na semana'],
+    ['Sáb', `Questões ${prova === 'Enem' || prova === 'Provão Paulista' ? 'no ritmo do ' : 'no ritmo da '}${prova}`],
+    ['Dom', 'Folga, porque descanso entra no plano'],
+  ].map(([dia, tarefa]) => [dia, tarefa, dia === 'Dom' ? 0 : m]);
+}
+const htmlSemana = (r, errou) => semanaDe(r, errou).map(([d, t, m], i) =>
+  `<li class="${i === 0 ? 'hoje' : ''}"><b>${d}</b><span>${t}</span><small>${m ? m + ' min' : 'livre'}</small></li>`).join('');
+
+// O Enem costuma cair no começo de novembro. A data de cada ano é a do edital.
+export function semanasAteNovembro(hoje = new Date()) {
+  let alvo = new Date(hoje.getFullYear(), 10, 1);
+  if (alvo <= hoje) alvo = new Date(hoje.getFullYear() + 1, 10, 1);
+  return Math.floor((alvo - hoje) / 604800000);
+}
 
 export const botaoLanding = (url, texto) => `<a class="lp-atalho" href="#${url}">${texto}</a>`;
 const mico = (pose, classe = '', lazy = true) =>
   `<img class="${classe}" src="assets/mico-${pose}.svg" alt=""${lazy ? ' loading="lazy"' : ''}>`;
 const ir = (alvo, texto, classe = 'lp-btn') => `<button type="button" class="${classe}" data-act="lp-ir-${alvo}">${texto}</button>`;
-
-export const perguntas = {
-  prova: ['Qual prova você vai fazer?', ['Enem', 'Fuvest', 'Unicamp', 'Provão Paulista']],
-  tempo: ['Quanto tempo você tem por dia?', ['20 minutos', '1 hora', '2 horas', '3 horas ou mais']],
-  trava: ['O que mais te trava?', ['Erro por distração', 'Branco na prova', 'Redação', 'Não sei por onde começar']],
-};
-
-// O que o dia de estudo mostra para cada dificuldade. É um exemplo do que o produto vai fazer.
-const focos = {
-  '': ['Diagnóstico curto', 'Poucas questões para descobrir por onde começar, ajustando a cada resposta'],
-  'Erro por distração': ['Leitura do comando', 'Questões em que a pergunta muda no final, até você pegar o detalhe de primeira'],
-  'Branco na prova': ['Revisão sem consulta', 'O assunto volta dias depois, sem aviso, até você lembrar sem ajuda'],
-  'Redação': ['Um parágrafo por dia', 'Você escreve pouco, recebe a correção e reescreve no mesmo dia'],
-  'Não sei por onde começar': ['Primeiro o que mais cai', 'A ordem sai da sua prova e do que o diagnóstico mostrar que falta'],
-};
-const minutos = { '': 60, '20 minutos': 20, '1 hora': 60, '2 horas': 120, '3 horas ou mais': 180 };
-
-const analises = {
-  sabe: ['Para Ana, isso parece distração', 'Ana acertou 7 das últimas 8 de porcentagem, inclusive mais difíceis. Em vez de rever a aula, vêm questões curtas em que a pergunta muda no final'],
-  nao: ['Para Léo, falta um pedaço da matéria', 'Léo errou 5 das últimas 8, quase sempre ao passar do desconto para o preço final. Vem uma explicação curta e três questões fáceis desse ponto'],
-};
-
-export function diaDe({ tempo = '', trava = '' } = {}) {
-  const total = minutos[tempo];
-  const [titulo, texto] = focos[trava];
-  const foco = Math.round(total * 0.5 / 5) * 5;
-  const questoes = Math.round(total * 0.3 / 5) * 5;
-  return [
-    [foco, titulo, texto],
-    [questoes, 'Questões no seu nível', 'Escolhidas pelo que você errou nos últimos dias'],
-    [total - foco - questoes, 'Revisão dos seus erros', 'Só o que ainda não ficou, para não repetir o que você já sabe'],
-  ];
-}
-const htmlDia = (r) => diaDe(r).map(([m, t, d]) => `<li style="--peso:${m / minutos[r.tempo || '']}"><b>${m} min</b><div><h3>${t}</h3><p>${d}</p></div></li>`).join('');
-
-function formulario(id, rotulo) {
-  return `<form class="lp-form" id="lp-form-${id}" novalidate>
-  <label for="lp-contato-${id}">Seu e-mail ou WhatsApp</label>
-  <input id="lp-contato-${id}" name="contato" autocomplete="email" placeholder="voce@email.com" maxlength="120" required aria-describedby="lp-aviso-${id}">
-  <button class="lp-btn">${rotulo}</button>
-  <input class="lp-mel" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <p class="lp-aviso" id="lp-aviso-${id}" role="status">É de graça, e o contato só serve para falar do Prepara</p>
-  </form>`;
-}
+const CTA = 'Montar meu plano';
 
 const escolha = (chave) => {
   const [titulo, opcoes] = perguntas[chave];
-  return `<fieldset data-chave="${chave}"><legend>${titulo}</legend><div>${opcoes.map((o) =>
+  return `<fieldset><legend>${titulo}</legend><div>${opcoes.map((o) =>
     `<button type="button" data-act="lp-escolha-${chave}" aria-pressed="false">${o}</button>`).join('')}</div></fieldset>`;
 };
 
-function questao() {
-  return `<article class="lp-prova" aria-labelledby="lp-legenda">
-  ${mico('pensa', 'lp-espia')}
-  <p class="lp-legenda" id="lp-legenda">${exemplo.legenda}</p>
-  <div class="lp-enunciado"><p>${exemplo.texto}</p><p>${exemplo.pergunta}</p></div>
-  <div class="lp-alts" role="group" aria-label="Alternativas">
-  ${exemplo.opcoes.map((texto, i) => {
-    const letra = 'ABCDE'[i];
-    return `<button type="button" class="lp-alt" data-act="lp-alt-${letra}" aria-pressed="false"><b>${letra}</b><span>${texto}</span></button>`;
-  }).join('')}
-  </div>
-  <p class="lp-fala" id="lp-fala" role="status">Marque uma alternativa ou peça a primeira dica</p>
-  <ol class="lp-pistas" id="lp-pistas" aria-live="polite"></ol>
-  <div class="lp-acoes">
-    <button type="button" class="lp-dica" data-act="lp-dica">Pedir uma dica</button>
-    <button type="button" class="lp-link" data-act="lp-resolucao">Ver a resolução</button>
-  </div>
-  <div id="lp-fim" hidden>${ir('lista', 'Quero o meu Prepara')}</div>
-  </article>`;
+const abas = [
+  ['questoes', 'Questões', 'Já funciona', 'Dica antes da resposta', 'Provas anteriores com três níveis de dica e resolução comentada, para você terminar a conta com a sua cabeça', 'feliz'],
+  ['plano', 'Plano', 'Em construção', 'Você abre e já sabe o que fazer', 'O plano vai nascer do seu diagnóstico e se refazer quando você perder um dia', 'aberto'],
+  ['redacao', 'Redação', 'Em construção', 'Correção que mostra o que consertar', 'Palavra repetida, argumento pela metade e estrutura, apontados no seu texto. Hoje já dá para escrever com um roteiro de revisão', 'pensa'],
+  ['tutor', 'Tutor', 'Em construção', 'Sua dúvida sem começar do zero', 'O tutor vai saber qual questão você errou e o que marcou antes de você perguntar', 'aberto'],
+  ['evolucao', 'Evolução', 'Em construção', 'Seu nível medido com TRI', 'A mesma teoria usada na nota do Enem, para você saber onde está antes do dia da prova', 'feliz'],
+];
+
+// Founder: as primeiras 500 pessoas, e só até o lançamento. A oferta some da página quando a data chega.
+// O limite de 500 precisa ser contado por quem recebe os contatos; a página não mostra vagas restantes.
+export const LANCAMENTO = new Date('2027-01-15T00:00:00-03:00');
+export const founderAberto = (hoje = new Date()) => hoje < LANCAMENTO;
+export function contagem(hoje = new Date()) {
+  const s = Math.max(0, Math.floor((LANCAMENTO - hoje) / 1000));
+  const d = Math.floor(s / 86400);
+  return `${d} ${d === 1 ? 'dia' : 'dias'} e ${relogio(s % 86400)}`;
 }
 
-const colegas = [['pensa', 'Redação', 4980], ['feliz', 'Matemática', 3125], ['aberto', 'Biologia', 1867], ['nervoso', 'Física', 742]];
-export const relogio = (s) => [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map((n) => String(n).padStart(2, '0')).join(':');
+// O que o Founder ganha quando o Prepara abrir. As prévias são ilustrativas.
+const temas = ['Ciano', 'Mata', 'Noite', 'Listras', 'Onda', 'Pulso', 'Brilho'];
+const animados = ['Onda', 'Pulso', 'Brilho'];
+const emojis = ['🔥', '🚀', '🧠', '⚡', '🎯', '🐒'];
+const founder = (hoje) => `<section class="lp-founder" id="founder"><div class="wrap">
+  <h2>500 lugares de Founder, e nenhum depois do lançamento</h2>
+  <p class="lp-lide">As primeiras 500 pessoas da lista ficam com o que os outros não vão ter. Monte agora a sua linha no Ranking</p>
+  <p class="lp-relogio">Fecha em <time class="lp-contagem">${contagem(hoje)}</time></p>
+  <ul class="lp-ganha">
+    <li><b>Acesso antecipado</b><span>Você começa a usar antes de todo mundo</span></li>
+    <li><b>Desconto de fundador</b><span>Um preço que é só de quem acreditou no começo</span></li>
+    <li><b>Selo 1ST</b><span>No seu perfil, no Ranking e na carteira que você compartilha</span></li>
+  </ul>
+  <div class="lp-ficha">
+    <div class="lp-linha" id="lp-linha" data-tema="Ciano">
+      <b>#1</b><img src="assets/mico-feliz.svg" alt="" loading="lazy"><span>Você <i id="lp-emoji">🔥</i></span><em>1ST</em>
+    </div>
+    <fieldset><legend>7 temas para a linha e a borda da foto, 3 deles animados</legend><div>${temas.map((t, i) =>
+      `<button type="button" data-act="lp-tema-${t}" aria-pressed="${i === 0}">${t}${animados.includes(t) ? '<small>animado</small>' : ''}</button>`).join('')}</div></fieldset>
+    <fieldset><legend>6 emojis animados ao lado do seu nome</legend><div class="lp-emojis">${emojis.map((e, i) =>
+      `<button type="button" data-act="lp-emoji-${e}" aria-pressed="${i === 0}"><span>${e}</span></button>`).join('')}</div></fieldset>
+    <p class="lp-miudo">Prévia ilustrativa de como vai ficar</p>
+  </div>
+  <div class="lp-mais">
+    <p>E também contato direto com a equipe que está criando o Prepara, novidades que só Founders recebem e um ícone exclusivo quando os apps tiverem essa função</p>
+    <p class="lp-urgencia">A partir de 15/01, dia do lançamento, não dá mais para virar Founder</p>
+    ${ir('plano', CTA)}
+  </div>
+</div></section>`;
 
-export function landing({ principal = '', secundario = '', antes = '', depois = '' }) {
+export function landing({ principal = '', secundario = '', antes = '', depois = '', hoje = new Date() }) {
+  const aberto = founderAberto(hoje);
+  const semanas = semanasAteNovembro();
   return `<div class="lp">
-<section class="hero lp-topo" id="lista"><div class="wrap">
+<section class="hero lp-topo" id="experimentar"><div class="wrap">
   <div class="lp-chamada">
-    <h1>Descubra por que você erra e estude só o que falta</h1>
-    <p class="lp-lide">O Prepara vai aprender com cada resposta sua, medir seu nível com TRI e montar o que você estuda hoje, no tempo que você tem. Entre na lista para ter o seu quando abrir</p>
+    <h1>Errou de novo por bobeira? Aqui você descobre por quê</h1>
+    <p class="lp-lide">Responda a questão. Em segundos o Mico diz o que aconteceu na sua cabeça e monta a sua primeira semana de estudo</p>
     ${antes}
-    ${formulario('topo', 'Quero o meu Prepara')}
-    <p class="lp-passaram"><b>${lista.aprovados}</b> alunos que estudaram com a gente já passaram no vestibular</p>
+    <p class="lp-prova-social"><b>200 aprovados</b> já fazem parte da nossa comunidade</p>
+    ${aberto ? `<p class="lp-oferta">Founder só para as primeiras 500 pessoas, até o lançamento em 15/01. Fecha em <time class="lp-contagem">${contagem(hoje)}</time></p>` : ''}
+    <p class="lp-miudo">Grátis, sem cadastro para começar</p>
     <p class="lp-atalhos">${principal}${secundario}</p>
     ${depois}
   </div>
-  <div class="lp-lado">
-    ${mico('aberto', 'lp-cara', false)}
-    <div class="lp-ficha">
-      <h2>Monte o seu aqui</h2>
-      ${Object.keys(perguntas).map(escolha).join('')}
-      ${ir('dia', 'Ver o meu dia de estudo', 'lp-btn lp-ver')}
+  <article class="lp-prova" aria-labelledby="lp-legenda">
+    ${mico('pensa', 'lp-espia', false)}
+    <p class="lp-legenda" id="lp-legenda">Sua vez, sem caneta e sem pressa</p>
+    <p class="lp-enunciado">${exemplo.texto}</p>
+    <div class="lp-alts" role="group" aria-label="Alternativas">
+    ${exemplo.opcoes.map((o, i) => `<button type="button" class="lp-alt" data-act="lp-alt-${o}" aria-pressed="false"><b>${'ABCD'[i]}</b><span>R$ ${o}</span></button>`).join('')}
     </div>
-  </div>
-</div></section>
-
-<section class="lp-historia" id="historia"><div class="wrap">
-  <h2>Como eu estudava, por Mico</h2>
-  <ul>${[['celular', 'Videoaula no ônibus, todo santo dia'], ['prova', 'Na prova me dava branco'], ['corre', 'Errava por distração uma que eu sabia']]
-    .map(([pose, t]) => `<li>${mico(pose)}<p>${t}</p></li>`).join('')}</ul>
-  <p class="lp-virada">E o gabarito eu só conferia e guardava</p>
-</div></section>
-
-<section class="lp-erros" id="erros"><div class="wrap">
-  <div>
-    <h2>Faltava alguém olhar para os meus erros</h2>
-    <p class="lp-lide">A mesma alternativa errada pode ser pressa para um aluno e matéria que faltou para outro, e é essa diferença que o Prepara vai olhar</p>
-    <div class="lp-troca" role="group" aria-label="Comparar dois alunos">
-      <button type="button" data-act="lp-ana-sabe" aria-pressed="true">Ana sabe a matéria</button>
-      <button type="button" data-act="lp-ana-nao" aria-pressed="false">Léo ainda não sabe</button>
+    <p class="lp-pista" id="lp-pista" role="status" hidden></p>
+    <button type="button" class="lp-link" data-act="lp-dica">Me dá uma dica</button>
+    <div class="lp-laudo" id="lp-laudo" role="status" hidden>
+      <h2></h2><p></p><p class="lp-ritmo"></p>
+      ${ir('plano', CTA)}
     </div>
-  </div>
-  <div class="lp-caso">
-    <p>Uma livraria oferece 25% de desconto em uma coleção de R$ 80. Quanto o cliente paga?</p>
-    <p class="lp-marcou">Os dois marcaram <b>R$ 20</b>, e a resposta é R$ 60</p>
-    <div class="lp-bilhete" id="lp-bilhete" aria-live="polite">${mico('pensa')}<div><h3>${analises.sabe[0]}</h3><p>${analises.sabe[1]}</p></div></div>
-    <p class="lp-miudo">Exemplo de como a análise vai funcionar</p>
-  </div>
+  </article>
 </div></section>
 
-<section class="lp-dia" id="dia"><div class="wrap">
-  <div class="lp-cabeca">
-    <h2>Um dia seu no Prepara</h2>
-    <p class="lp-lide">Mude suas escolhas e o dia muda junto. Quando a plataforma abrir, as suas respostas também vão mudar</p>
-  </div>
-  <ol id="lp-plano">${htmlDia({})}</ol>
-  <p class="lp-miudo">Exemplo de como o plano vai funcionar</p>
-</div></section>
-
-<section class="lp-teste" id="experimentar"><div class="wrap">
+<section class="lp-plano" id="plano"><div class="wrap">
   <div>
-    <h2>Travou? Peça uma dica antes da resposta</h2>
-    <p class="lp-lide">Esta parte já funciona. É uma questão de prova de verdade, com três níveis de dica</p>
+    <h2>Pare de gastar a noite decidindo o que estudar</h2>
+    <p class="lp-lide">Duas respostas e a sua semana aparece, começando pelo que você acabou de mostrar na questão</p>
+    ${Object.keys(perguntas).map(escolha).join('')}
   </div>
-  ${questao()}
+  <div class="lp-ficha">
+    <h3 id="lp-titulo-semana">Sua primeira semana</h3>
+    <ol id="lp-semana">${htmlSemana()}</ol>
+    <p class="lp-miudo">Exemplo de como o plano vai funcionar. Depois do diagnóstico completo ele muda com as suas respostas</p>
+    <form class="lp-form" id="lp-form-topo" novalidate>
+      <label for="lp-contato-topo">Não perca este plano. Deixe seu e-mail ou WhatsApp</label>
+      <input id="lp-contato-topo" name="contato" autocomplete="email" placeholder="voce@email.com" maxlength="120" required aria-describedby="lp-aviso-topo">
+      <button class="lp-btn">${CTA}</button>
+      <input class="lp-mel" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="lp-aviso" id="lp-aviso-topo" role="status">Você entra na lista de espera com este plano. É de graça${aberto ? ', e entre os 500 primeiros você é Founder' : ''}. O contato só serve para falar do Prepara</p>
+    </form>
+  </div>
+</div></section>
+
+${aberto ? founder(hoje) : ''}
+
+<section class="lp-dor"><div class="wrap">
+  <h2>Você conhece essa noite</h2>
+  <ul>${[['corre', 'Era uma que você sabia', 'Leu rápido, marcou e só percebeu no gabarito'], ['prova', 'Deu branco na hora', 'Você viu a aula, entendeu, e na prova não veio'], ['celular', 'Três abas abertas e nada feito', 'Videoaula, lista, resumo, e a dúvida de por onde começar']]
+    .map(([pose, t, d]) => `<li>${mico(pose)}<h3>${t}</h3><p>${d}</p></li>`).join('')}</ul>
+  <p class="lp-virada">${semanas > 1 ? `Faltam cerca de ${semanas} semanas até novembro, quando o Enem costuma cair. Cada uma gasta revisando o que você já sabe não volta` : 'A prova está chegando, e cada hora gasta no que você já sabe não volta'}</p>
+</div></section>
+
+<section class="lp-como" id="como"><div class="wrap">
+  <h2>Do primeiro erro ao dia da prova</h2>
+  <ol>${[['Você responde', 'Um diagnóstico curto mostra o que você domina, o que só parece dominar e o que ainda não viu'], ['O plano aparece', 'Cada dia tem poucas tarefas, na ordem do que mais pesa para a sua prova'], ['Você treina', 'Questões no seu nível, com dica antes da resposta e o erro explicado'], ['Tudo se ajusta', 'Acertou, o assunto sai da frente. Errou, ele volta de outro jeito dias depois']]
+    .map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>
+</div></section>
+
+<section class="lp-dentro" id="dentro"><div class="wrap">
+  <h2>Um lugar só, do primeiro diagnóstico à redação</h2>
+  <div class="lp-abas" role="tablist" aria-label="Partes do Prepara">${abas.map(([id, nome], i) => `<button type="button" role="tab" id="lp-t-${id}" aria-controls="lp-p-${id}" aria-selected="${i === 0}" data-act="lp-aba-${id}">${nome}</button>`).join('')}</div>
+  ${abas.map(([id, , estado, titulo, texto, pose], i) => `<div class="lp-painel" role="tabpanel" id="lp-p-${id}" aria-labelledby="lp-t-${id}"${i ? ' hidden' : ''}>${mico(pose)}<div><p class="lp-estado${i ? '' : ' pronto'}">${estado}</p><h3>${titulo}</h3><p>${texto}</p></div></div>`).join('')}
 </div></section>
 
 <section class="lp-sala" id="comunidade"><div class="wrap">
-  <div class="lp-cabeca">
-    <h2>Ninguém estuda para o vestibular sozinho aqui</h2>
-    <p class="lp-lide">A ideia é ter salas de estudo com cronômetro e gente de verdade junto, no espírito do study twitter</p>
-  </div>
+  <h2>Estudar sozinho cansa, então não estude</h2>
+  <p class="lp-lide">Salas com cronômetro, gente do mesmo vestibular e aquele empurrão de ver o outro estudando, como no study twitter</p>
   <ul class="lp-mesas">
     <li class="voce">${mico('feliz')}<span>Você, nesta página</span><time id="lp-tempo">00:00:00</time></li>
-    ${colegas.map(([pose, materia, s]) => `<li>${mico(pose)}<span>${materia}</span><time data-base="${s}">${relogio(s)}</time></li>`).join('')}
+    ${[['pensa', 'Redação', 4980], ['feliz', 'Matemática', 3125], ['aberto', 'Biologia', 1867], ['nervoso', 'Física', 742]].map(([pose, materia, s]) => `<li>${mico(pose)}<span>${materia}</span><time data-base="${s}">${relogio(s)}</time></li>`).join('')}
   </ul>
   <p class="lp-miudo">Só o seu cronômetro é real. Os outros mostram como a sala vai ser</p>
 </div></section>
 
-<section class="lp-mais" id="vaiter"><div class="wrap">
-  <h2>E o que mais vem junto</h2>
-  <div class="lp-linhas">
-    <article><div><h3>Seu nível, do jeito que o Enem mede</h3><p>Com Teoria de Resposta ao Item, acertar uma difícil pesa diferente de acertar uma fácil, e você sabe onde está antes do dia da prova</p></div>
-      <div class="lp-regua" role="img" aria-label="Exemplo de evolução de nível de 434 para 612"><i style="--p:28%"><b>434</b>primeira semana</i><i style="--p:74%"><b>612</b>depois</i></div></article>
-    <article><div><h3>Redação devolvida com o que consertar</h3><p>Palavra repetida, argumento pela metade e estrutura, apontados no seu próprio texto para você reescrever</p></div>
-      <p class="lp-texto">A leitura é <mark>importante</mark> para a escola e também é <mark>importante</mark> para o futuro<span>Repetiu duas vezes. Diga o efeito: a leitura amplia o vocabulário</span></p></article>
-    <article><div><h3>Um tutor que já sabe o que você errou</h3><p>Ele parte da questão e da alternativa que você marcou, então você não precisa explicar tudo de novo</p></div>
-      <div class="lp-papo"><p>não entendi pq não é 20</p><p>20 é quanto a loja tirou. Se custava 80, quanto você entrega no caixa?</p></div></article>
-  </div>
-</div></section>
-
 <section class="lp-compara"><div class="wrap">
-  <h2>E o curso de videoaula que eu já pago?</h2>
-  <p class="lp-lide">Aula boa ajuda, e o Prepara quer cuidar do que acontece depois dela</p>
-  <table><thead><tr><td></td><th scope="col">Curso de videoaula, em geral</th><th scope="col">Prepara, quando abrir</th></tr></thead><tbody>
-  ${[['Você errou uma questão', 'Mostra o gabarito e a resolução', 'Descobre se foi pressa ou matéria e muda o treino'],
-    ['Você já sabe o assunto', 'Você decide se pula a aula', 'Tira da frente e traz de volta para revisar'],
-    ['Você perdeu um dia', 'As aulas vão acumulando', 'Refaz a semana com o que pesa mais']]
-    .map(([a, b, c]) => `<tr><th scope="row">${a}</th><td data-rotulo="Videoaula">${b}</td><td data-rotulo="Prepara">${c}</td></tr>`).join('')}
+  <h2>Quem olha para o seu erro hoje?</h2>
+  <table><thead><tr><td></td><th scope="col">Sozinho</th><th scope="col">Cursinho tradicional</th><th scope="col">Prepara, quando abrir</th></tr></thead><tbody>
+  ${[['O que estudar hoje', 'Você decide, toda noite', 'O cronograma da turma', 'O seu plano, pronto'],
+    ['Quando você erra', 'Confere o gabarito', 'Depende de sobrar tempo para perguntar', 'Explicação do seu erro na hora'],
+    ['Quando perde um dia', 'O atraso acumula', 'A turma segue', 'A semana se refaz'],
+    ['Quem estuda com você', 'Ninguém', 'Colegas, no horário da aula', 'A sala, na hora que você sentar']]
+    .map(([a, b, c, d]) => `<tr><th scope="row">${a}</th><td data-rotulo="Sozinho">${b}</td><td data-rotulo="Cursinho">${c}</td><td data-rotulo="Prepara">${d}</td></tr>`).join('')}
   </tbody></table>
-  <div class="lp-centro">${ir('lista', 'Quero o meu Prepara')}</div>
-</div></section>
-
-<section class="lp-prova-social"><div class="wrap">
-  <p class="lp-numero">${lista.aprovados}</p>
-  <div><h2>alunos que estudaram com a gente já passaram no vestibular</h2>
-  <p class="lp-lide">O Prepara nasce para levar esse acompanhamento para quem não está do nosso lado todo dia</p></div>
 </div></section>
 
 <section class="lp-duvidas" id="duvidas"><div class="wrap">
-  <h2>Antes de entrar na lista</h2>
+  <h2>Antes que você feche a aba</h2>
   <div>${[
-    ['Já dá para usar?', 'A plataforma completa ainda está sendo construída. Hoje dá para resolver questões com dicas e resolução, sem cadastro'],
-    ['Quando abre e quanto vai custar?', 'Ainda não temos data nem preço. Entrar na lista é de graça e não é compromisso de compra'],
-    ['Já pago outro curso, preciso trocar?', 'Não precisa. Você pode usar o Prepara junto, para treinar e entender o que errou'],
-    ['A inteligência artificial pode errar?', 'Pode. Por isso a explicação vai mostrar a questão de onde saiu, e você vai poder avisar quando algo não fizer sentido'],
-    ['Vocês garantem que eu passo?', 'Não, e ninguém consegue garantir. Cada aluno que passou precisou de um caminho diferente'],
+    ['Minha base é fraca, vou acompanhar?', 'O plano vai partir do que o diagnóstico mostrar, sem supor que você já viu a matéria'],
+    ['Quase não tenho tempo, adianta?', 'O plano parte do tempo que você disser, a partir de 20 minutos por dia'],
+    ['Quanto custa?', `O preço ainda não foi definido${aberto ? ', e Founder vai ter desconto' : ''}. Entrar na lista é de graça e não é compromisso de compra`],
+    ['Já dá para usar?', 'Dá para resolver questões com dicas e resolução agora, sem cadastro. O lançamento está marcado para 15/01. Plano, correção de redação, tutor e salas ainda estão em construção'],
+    ['A redação é corrigida?', 'Ainda não. Hoje existe um roteiro para você revisar o próprio texto, e a correção está em construção'],
+    ['Vocês garantem que eu passo?', 'Não, e desconfie de quem garante. O que dá para prometer é mostrar onde você está errando'],
   ].map(([p, r]) => `<details><summary>${p}</summary><p>${r}</p></details>`).join('')}</div>
 </div></section>
 
 <section class="lp-final"><div class="wrap">
-  <div><h2>Eu passei, e continuo indo de ônibus</h2><p class="lp-lide">Conta qual é a sua prova e deixa seu contato, que eu aviso quando o Prepara abrir</p>
-  ${formulario('fim', 'Quero o meu Prepara')}</div>
+  <div><h2>Na próxima, você não marca a errada por bobeira</h2>
+  <p class="lp-lide">Comece pela sua semana${aberto ? ' e pegue um dos 500 lugares de Founder antes de 15/01' : ' e guarde o seu lugar na lista'}</p>
+  ${ir('plano', CTA)}</div>
   ${mico('pula', 'lp-salto', false)}
 </div></section>
-<div class="lp-barra"><p id="lp-progresso">Seu Prepara está esperando</p>${ir('lista', 'Quero o meu Prepara')}</div>
+<div class="lp-barra"><p id="lp-progresso">Seu plano começa em uma questão</p>${ir('plano', CTA)}</div>
 </div>`;
 }
 
+export const relogio = (s) => [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map((n) => String(n).padStart(2, '0')).join(':');
+
 // Estado da capa. Vive só nesta visita; só o formulário envia dados.
-let pistas = 0, respostas = {}, cronometro;
+let respostas = {}, resultado = null, usouDica = false, inicio = 0, cronometro;
 const $ = (s) => document.querySelector(s);
 export function reiniciarExemplo() {
-  pistas = 0;
   respostas = {};
-  if (typeof document === 'undefined' || cronometro) return;
-  const inicio = Date.now();
+  resultado = null;
+  usouDica = false;
+  if (typeof document === 'undefined') return;
+  inicio = Date.now();
+  if (cronometro) return;
+  const chegada = Date.now();
   cronometro = setInterval(() => {
+    document.querySelectorAll('.lp-contagem').forEach((t) => (t.textContent = contagem()));
     const tempo = $('#lp-tempo');
     if (!tempo) return;
-    const s = Math.floor((Date.now() - inicio) / 1000);
+    const s = Math.floor((Date.now() - chegada) / 1000);
     tempo.textContent = relogio(s);
     document.querySelectorAll('.lp-mesas time[data-base]').forEach((t) => (t.textContent = relogio(Number(t.dataset.base) + s)));
   }, 1000);
 }
-const humor = (seletor, pose) => {
-  $(seletor).src = `assets/mico-${pose}.svg`;
-};
-function mostrarPista(titulo, texto) {
-  const li = document.createElement('li');
-  const b = document.createElement('b');
-  b.textContent = titulo;
-  li.append(b, ' ', texto);
-  $('#lp-pistas').append(li);
-}
-function encerrar(fala) {
-  $('.lp-prova').classList.add('lp-resolvida');
-  document.querySelectorAll('.lp-alt').forEach((alt) => {
-    if (alt.dataset.act === 'lp-alt-' + exemplo.certa) alt.classList.add('lp-certa');
-    alt.setAttribute('aria-disabled', 'true');
-  });
-  $('#lp-pistas').replaceChildren();
-  mostrarPista('Resolução', exemplo.resolucao);
-  $('#lp-fala').textContent = fala;
-  $('#lp-fim').hidden = false;
-  $('.lp-acoes').hidden = true;
-  humor('.lp-espia', 'feliz');
-}
+const rolar = (id) => document.getElementById(id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+
 export function acaoLanding(acao, arg, alvo) {
-  if (acao === 'ir') {
-    // Rolagem sem trocar o hash, para não redesenhar a página e apagar o que foi digitado.
-    document.getElementById(arg).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-    if (arg === 'lista') $('#lp-contato-topo')?.focus({ preventScroll: true });
+  // Rolagem sem trocar o hash, para não redesenhar a página e apagar o que foi respondido.
+  if (acao === 'ir') return rolar(arg);
+  if (acao === 'aba') {
+    document.querySelectorAll('.lp-abas button').forEach((b) => b.setAttribute('aria-selected', String(b === alvo)));
+    document.querySelectorAll('.lp-painel').forEach((p) => (p.hidden = p.id !== 'lp-p-' + arg));
     return;
   }
-  if (acao === 'ana') {
+  if (acao === 'tema' || acao === 'emoji') {
     alvo.parentElement.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === alvo)));
-    $('#lp-bilhete h3').textContent = analises[arg][0];
-    $('#lp-bilhete p').textContent = analises[arg][1];
+    if (acao === 'tema') $('#lp-linha').dataset.tema = arg;
+    else $('#lp-emoji').textContent = arg;
     return;
   }
   if (acao === 'escolha') {
     respostas[arg] = alvo.textContent;
     alvo.parentElement.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === alvo)));
-    humor('.lp-cara', arg === 'trava' ? 'nervoso' : 'feliz');
-    $('#lp-plano').innerHTML = htmlDia(respostas);
-    if (arg === 'prova') document.querySelectorAll('.lp-form .lp-btn, .lp-barra .lp-btn').forEach((b) => (b.textContent = `Quero o meu Prepara para ${alvo.textContent.startsWith('F') || alvo.textContent.startsWith('U') ? 'a' : 'o'} ${alvo.textContent}`));
-    const n = Object.keys(respostas).length;
-    $('#lp-progresso').textContent = n === 3 ? 'Seu Prepara está montado' : `Seu Prepara: ${n} de 3 escolhas`;
+    $('#lp-semana').innerHTML = htmlSemana(respostas, !resultado?.certa);
+    const pronto = Object.keys(respostas).length === 2;
+    $('#lp-titulo-semana').textContent = pronto ? `Sua primeira semana para ${respostas.prova}` : 'Sua primeira semana';
+    $('#lp-progresso').textContent = pronto ? 'Seu plano está pronto para guardar' : 'Falta uma resposta para o seu plano';
     return;
   }
-  if ($('.lp-resolvida')) return;
+  if (resultado) return;
   if (acao === 'dica') {
-    const [titulo, texto] = exemplo.dicas[pistas++];
-    mostrarPista(titulo, texto);
-    $('#lp-fala').textContent = 'Agora tente de novo';
-    humor('.lp-espia', 'aberto');
-    if (pistas === exemplo.dicas.length) $('.lp-dica').hidden = true;
-  } else if (acao === 'resolucao') {
-    encerrar(`A resposta é a alternativa ${exemplo.certa}`);
-  } else if (acao === 'alt') {
-    if (arg === exemplo.certa) return encerrar('Acertou, a média correta é 5');
-    alvo.classList.add('lp-errada');
-    alvo.setAttribute('aria-pressed', 'true');
-    $('#lp-fala').textContent = pistas < exemplo.dicas.length
-      ? `Ainda não é a ${arg}. Peça uma dica e tente outra`
-      : `Ainda não é a ${arg}. Veja a resolução ou tente outra`;
-    humor('.lp-espia', 'nervoso');
+    usouDica = true;
+    $('#lp-pista').textContent = exemplo.dica;
+    $('#lp-pista').hidden = false;
+    alvo.hidden = true;
+    return;
   }
+  resultado = diagnosticar(arg, Math.max(1, Math.round((Date.now() - inicio) / 1000)), usouDica);
+  alvo.setAttribute('aria-pressed', 'true');
+  alvo.classList.add(resultado.certa ? 'lp-certa' : 'lp-errada');
+  document.querySelectorAll('.lp-alt').forEach((b) => {
+    if (b.dataset.act === 'lp-alt-' + exemplo.certa) b.classList.add('lp-certa');
+    b.setAttribute('aria-disabled', 'true');
+  });
+  $('.lp-prova .lp-link').hidden = true;
+  const laudo = $('#lp-laudo');
+  laudo.querySelector('h2').textContent = resultado.titulo;
+  laudo.querySelector('p').textContent = resultado.texto;
+  laudo.querySelector('.lp-ritmo').textContent = resultado.ritmo;
+  laudo.hidden = false;
+  $('.lp-espia').src = `assets/mico-${resultado.certa ? 'feliz' : 'nervoso'}.svg`;
+  $('#lp-semana').innerHTML = htmlSemana(respostas, !resultado.certa);
+  $('#lp-progresso').textContent = resultado.certa ? 'Agora monte a sua semana' : 'Seu erro já abre a segunda-feira';
 }
 
 export async function enviarLista(form) {
@@ -325,6 +329,8 @@ export async function enviarLista(form) {
   const pronto = document.createElement('p');
   pronto.className = 'lp-pronto';
   pronto.setAttribute('role', 'status');
-  pronto.textContent = 'Seu lugar está guardado. A gente avisa quando o Prepara abrir';
+  pronto.textContent = founderAberto()
+    ? 'Contato guardado. Se você estiver entre os 500 primeiros, é Founder'
+    : 'Contato guardado. A gente fala com você sobre o Prepara';
   form.replaceChildren(pronto);
 }

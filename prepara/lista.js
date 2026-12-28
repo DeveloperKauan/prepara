@@ -4,8 +4,6 @@
 // avisa que a lista não está recebendo e não mostra sucesso.
 export const lista = {
   endereco: null,
-  // Número informado pelo Kauan: alunos acompanhados por ele antes do Prepara.
-  aprovados: 200,
 };
 
 // Aceita e-mail ou telefone brasileiro com DDD. Devolve o contato limpo ou null.

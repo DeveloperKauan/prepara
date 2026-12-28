@@ -1,22 +1,38 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readdir, readFile} from 'node:fs/promises';
-import {exemplo} from '../prepara/landing.js';
+import {exemplo, diagnosticar, landing, semanasAteNovembro, founderAberto, contagem} from '../prepara/landing.js';
+import {bank} from '../prepara/demo.js';
 import {lerContato, gravar} from '../prepara/lista.js';
 
-const base = new URL('../servidor/questoes/', import.meta.url);
-const banco = [];
-for (const nome of await readdir(base))
-  if (!nome.startsWith('figuras-')) banco.push(...JSON.parse(await readFile(new URL(nome, base), 'utf8')));
+test('a questão da capa é a da demonstração, e cada erro tem a sua explicação', () => {
+  const q = bank.find(x => x.id === exemplo.id);
+  assert.ok(exemplo.texto === q.text);
+  assert.deepEqual([...exemplo.opcoes].sort(), q.choices.map(c => c.text).sort());
+  assert.equal(exemplo.certa, q.choices[q.correct].text);
+  for (const o of exemplo.opcoes.filter(o => o !== exemplo.certa)) assert.ok(exemplo.erros[o]);
+});
 
-test('a questão da capa é a mesma do banco', () => {
-  const q = banco.find(x => x.meta.id === exemplo.id);
-  assert.ok(q && !q.meta.autoral);
-  assert.equal(q.texto.replace(/\s+/g, ' '), exemplo.texto + ' ' + exemplo.pergunta);
-  assert.deepEqual(q.opcoes, exemplo.opcoes);
-  assert.equal(q.resolucao.alternativa, exemplo.certa);
-  assert.deepEqual([q.inicio, q.dica1, q.dica2], exemplo.dicas.map(d => d[1]));
-  assert.equal(q.resolucao.explicacao, exemplo.resolucao);
+test('o laudo separa pressa de dúvida e lembra a dica', () => {
+  assert.match(diagnosticar('20', 4, false).ritmo, /pressa/);
+  assert.match(diagnosticar('20', 30, false).ritmo, /rever/);
+  assert.match(diagnosticar('60', 30, true).ritmo, /dica/);
+  assert.equal(diagnosticar('60', 1, false).certa, true);
+});
+
+test('a capa não anuncia preço, prazo nem vagas que não existem', () => {
+  const html = landing({hoje: new Date('2026-12-28T12:00:00Z')});
+  assert.ok(!/R\$\s?\d+\s*(por mês|\/mês)|últimas vagas|vagas restantes/i.test(html));
+  assert.match(html, /200 aprovados<\/b> já fazem parte/);
+  assert.equal(semanasAteNovembro(new Date(2026, 11, 28)), 44);
+});
+
+test('a oferta de Founder conta até 15/01 e some depois', () => {
+  const antes = new Date('2027-01-14T12:00:00-03:00'), depois = new Date('2027-01-15T00:00:00-03:00');
+  assert.equal(contagem(antes), '0 dias e 12:00:00');
+  assert.equal(founderAberto(antes), true);
+  assert.equal(founderAberto(depois), false);
+  assert.match(landing({hoje: antes}), /id="founder"/);
+  assert.ok(!/Founder/.test(landing({hoje: depois})));
 });
 
 test('o contato precisa ser um e-mail ou um telefone com DDD', () => {

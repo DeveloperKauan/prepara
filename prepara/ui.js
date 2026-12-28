@@ -1,4 +1,4 @@
-import { landing, botaoLanding } from './landing.js';
+import { landing, botaoLanding, founderAberto } from './landing.js';
 export const $ = (selector) => document.querySelector(selector);
 export const safe = (s) =>
   String(s)
@@ -31,8 +31,8 @@ export function frame(page) {
   $('header').innerHTML = `<div class="wrap bar">${capa ? brandLanding('simbolo') : brand}
  ${
    capa
-     ? `<nav id="menu">${[['historia', 'Minha história'], ['dia', 'Um dia no Prepara'], ['experimentar', 'Testar'], ['comunidade', 'Comunidade'], ['duvidas', 'Dúvidas']].map(([alvo, t]) => `<button type="button" data-act="lp-ir-${alvo}">${t}</button>`).join('')}</nav>
- <div class="row"><button type="button" class="btn outline small" data-act="lp-ir-lista">Entrar na lista</button><button class="menu" aria-label="Menu" aria-controls="menu" aria-expanded="false" data-act="menu">${icon('menu')}</button></div>`
+     ? `<nav id="menu">${[['como', 'Como funciona'], ['dentro', 'O que tem dentro'], ['comunidade', 'Comunidade'], ...(founderAberto() ? [['founder', 'Founder']] : []), ['duvidas', 'Dúvidas']].map(([alvo, t]) => `<button type="button" data-act="lp-ir-${alvo}">${t}</button>`).join('')}</nav>
+ <div class="row"><button type="button" class="btn outline small" data-act="lp-ir-plano">Montar meu plano</button><button class="menu" aria-label="Menu" aria-controls="menu" aria-expanded="false" data-act="menu">${icon('menu')}</button></div>`
      : `<nav aria-label="Cursinho">${links.map(([url, title, i]) => `<a ${page === url ? 'aria-current="page"' : ''} href="#${url}">${icon(i)}${title}</a>`).join('')}</nav>${action('tutor', 'Miolo', 'sparkles', 'mint small')}`
  }</div>`;
   $('footer').innerHTML = capa
