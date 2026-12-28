@@ -288,9 +288,6 @@ nav a[aria-current] {
 nav .ico {
   width: 17px;
 }
-.landing nav {
-  gap: 14px;
-}
 .foot {
   justify-content: space-between;
   flex-wrap: wrap;
@@ -1228,16 +1225,13 @@ dialog h2 {
   }
 }
 @media (max-width: 850px) {
-  body:not(.landing) {
+  body {
     padding-bottom: calc(74px + env(safe-area-inset-bottom));
   }
   .bar {
     height: 70px;
   }
-  .landing nav {
-    display: none;
-  }
-  body:not(.landing) nav {
+  .bar nav {
     position: fixed;
     z-index: 10;
     inset: auto 0 0;
@@ -1685,41 +1679,9 @@ dialog h2 {
 .full + .full {
   margin-top: 14px;
 }
-.menu {
-  display: none;
-}
 @media (max-width: 850px) {
   .bar > .row {
     gap: 8px;
-  }
-  .menu {
-    display: grid;
-    place-items: center;
-    width: 42px;
-    height: 44px;
-    border-radius: 10px;
-  }
-  .menu[aria-expanded='true'] {
-    background: #b1f4da;
-  }
-  .landing #menu.open {
-    display: grid;
-    position: absolute;
-    top: 68px;
-    right: 4%;
-    z-index: 10;
-    width: min(280px, 92%);
-    background: white;
-    border: var(--border);
-    box-shadow: var(--shadow);
-    border-radius: 16px;
-    padding: 8px;
-    animation: rise 0.23s var(--ease);
-  }
-  .landing nav a {
-    align-items: start;
-    font-size: 1rem;
-    padding: 12px;
   }
 }
 @media (max-width: 560px) {
@@ -1748,9 +1710,6 @@ dialog h2 {
   }
   .brand .face {
     width: 34px;
-  }
-  .menu {
-    width: 36px;
   }
 }
 

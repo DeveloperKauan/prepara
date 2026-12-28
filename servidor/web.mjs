@@ -15,14 +15,14 @@ const tipos = {
 const arquivos = [
   'index.html','app.js','demo.js','state.js','ui.js','workspace.js','practice.js','report.js',
   'plano-semanal.js','plano-ui.js','acervo.js','acervo-indice.js','acervo-provao-indice.js',
-  'banco.js','landing.js','lista.js',
-  'style.css','motion.css','acervo.css','landing.css','acervo-enem.json','acervo-provao.json',
+  'banco.js',
+  'style.css','motion.css','acervo.css','acervo-enem.json','acervo-provao.json',
+  ...['landing','telas','gente','founder'].map(n=>'landing/'+n+'.css'),
+  ...['landing','abertura','barra','cenario','conversas','dados','fim','formulario','founder','lista','mico','movimento','sala','telas','vivo'].map(n=>'landing/'+n+'.js'),
   'assets/icons.svg','assets/miolo.svg','assets/studio.svg','assets/inter.woff2',
   'assets/plus-jakarta-sans.woff2','assets/OFL-inter.txt','assets/OFL-plus-jakarta-sans.txt',
   'assets/lucide-LICENSE.txt',
-  'assets/simbolo.svg','assets/icone.svg','assets/dela.woff2','assets/figtree.woff2','assets/source-serif.woff2',
-  'assets/OFL-dela.txt','assets/OFL-figtree.txt','assets/OFL-source-serif.txt',
-  ...['pensa','nervoso','feliz','aberto','oi','celular','pula','prova','corre'].map(p=>'assets/mico-'+p+'.svg')
+  'assets/icone.svg','assets/mico-barra.svg','assets/rubik.woff2','assets/OFL-rubik.txt'
 ];
 const rotasApi = new Set(['/v1/catalog','/v1/tentativas','/v1/tentativas/responder','/v1/tentativas/consultar']);
 const cabecalhos = {
