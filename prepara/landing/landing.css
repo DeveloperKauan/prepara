@@ -430,6 +430,26 @@ section {
   overflow-wrap: anywhere;
 }
 
+/* Etiqueta do que é de mentira: depoimento de exemplo e aviso de prévia. */
+.exemplo {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--fundo);
+  color: #fff;
+  font-weight: 700;
+  font-size: 12.5px;
+}
+:is(.ja-texto, .guardada) .exemplo {
+  display: block;
+  width: fit-content;
+  margin-bottom: 8px;
+}
+.guardada .exemplo {
+  background: var(--sol);
+  color: var(--fundo);
+}
+
 /* Topo */
 .topo {
   position: sticky;

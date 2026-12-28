@@ -45,6 +45,8 @@ export const htmlJanela = () => `<dialog class="janela" aria-labelledby="ja-titu
     ${botao('Mandar para a equipe', '', 'type="submit"')}<button type="button" class="liga" data-fecha>Agora não</button><p class="aviso" id="ja-aviso" role="status"></p></form>
   <div class="ja-parte" data-parte="fim"><h2>Combinado</h2><p class="ja-texto"></p>${botao('Chamar um amigo', '', 'type="button" data-chama')}<button type="button" class="liga" data-fecha>Voltar para a página</button><p class="aviso" role="status"></p></div></div></dialog>`;
 
+// Na prévia nada é guardado, e a página diz isso assim que a pessoa manda o e-mail.
+const avisoPrevia = () => (lista.previa ? '<span class="exemplo">Prévia: nada foi guardado</span>' : '');
 // Só fala da posição quando a planilha disse qual é.
 const posicao = () => {
   const n = estado.lugar;
@@ -79,7 +81,7 @@ export function ligaListas(main, janela, sinal, aoEntrar = () => {}) {
     titulo.tabIndex = -1;
     if (nome === 'conversa')
       parte(nome).querySelector('.ja-texto').innerHTML =
-        `${posicao()}A gente vai escrever para <b>${esc(estado.email)}</b> <button type="button" class="liga" data-troca>Trocar</button><br>Se quiser adiantar a conversa, conta um pouco de você`;
+        `${avisoPrevia()}${posicao()}A gente vai escrever para <b>${esc(estado.email)}</b> <button type="button" class="liga" data-troca>Trocar</button><br>Se quiser adiantar a conversa, conta um pouco de você`;
     if (!janela.open) {
       voltaPara = document.activeElement;
       janela.showModal();
@@ -107,7 +109,7 @@ export function ligaListas(main, janela, sinal, aoEntrar = () => {}) {
       f.replaceWith(
         Object.assign(document.createElement('div'), {
           className: 'lista guardada',
-          innerHTML: `<p><b>Seu lugar está guardado</b><span>A gente escreve para ${esc(estado.email)}</span></p>${botao('Chamar um amigo', '', 'type="button" data-chama')}<p class="aviso" role="status"></p>`,
+          innerHTML: `<p>${avisoPrevia()}<b>Seu lugar está guardado</b><span>A gente escreve para ${esc(estado.email)}</span></p>${botao('Chamar um amigo', '', 'type="button" data-chama')}<p class="aviso" role="status"></p>`,
         }),
       );
     }
@@ -210,9 +212,8 @@ export function ligaListas(main, janela, sinal, aoEntrar = () => {}) {
     marcaPasso('contou');
     aoEntrar();
     parte('fim').querySelector('h2').textContent = nome ? `Combinado, ${nome.split(' ')[0]}` : 'Combinado';
-    parte('fim').querySelector('.ja-texto').textContent =
-      'A equipe já chega na conversa sabendo disso. Quer chamar alguém que também vai fazer a prova?';
-    if (lista.previa) avisa(aviso(parte('fim')), 'Prévia: nada foi guardado');
+    parte('fim').querySelector('.ja-texto').innerHTML =
+      `${avisoPrevia()}A equipe já chega na conversa sabendo disso. Quer chamar alguém que também vai fazer a prova?`;
     mostra('fim');
   }
 
@@ -225,6 +226,7 @@ export function ligaListas(main, janela, sinal, aoEntrar = () => {}) {
         url: `${location.origin}${location.pathname}?de=convite`,
       },
       a = aviso(b.closest('.lista,.ja-parte'));
+    if (lista.previa) return avisa(a, 'Isto é uma prévia. O convite funciona quando a página estiver no ar');
     marcaPasso('chamou');
     // Sem o menu de compartilhar do celular, ou se ele falhar, o convite vai para a área de transferência.
     try {
