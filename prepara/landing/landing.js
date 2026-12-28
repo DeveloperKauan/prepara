@@ -1,12 +1,12 @@
 // A capa: uma página de leitura, com rolagem normal e um caminho só, que é entrar na lista de espera.
 // Este módulo monta as seções na ordem, liga o que responde ao toque e desliga tudo quando a pessoa vai para o app.
 import { htmlTopo, htmlAbertura, ligaAbertura } from './abertura.js';
-import { htmlDores, htmlTelas, ligaTelas } from './telas.js';
-import { htmlGente, htmlConversas, ligaGente } from './gente.js';
-import { htmlFounder, ligaFounder } from './founder.js';
-import { htmlDuvidas, htmlFim, escreveFaixa } from './fim.js';
+import { htmlTelas, ligaTelas } from './telas.js';
+import { htmlSala, ligaSala } from './sala.js';
+import { htmlConversas } from './conversas.js';
+import { htmlDuvidas, htmlFim, ligaFim } from './fim.js';
 import { htmlJanela, ligaListas } from './formulario.js';
-import { estado, guarda } from './dados.js';
+import { htmlBarra, ligaBarra } from './barra.js';
 
 // As folhas da capa ficam desligadas enquanto a pessoa está no app. Nada aparece antes de elas chegarem.
 const folhas = () =>
@@ -37,43 +37,23 @@ export async function monta(main, { sinal = new AbortController().signal, volta 
   main.innerHTML = [
     htmlTopo(volta),
     htmlAbertura(),
-    htmlDores(),
     htmlTelas(),
-    htmlGente(),
+    htmlSala(),
     htmlConversas(),
-    htmlFounder(),
     htmlDuvidas(),
     htmlFim(entradas),
     htmlJanela(),
+    htmlBarra(),
   ].join('');
   const janela = main.querySelector('.janela'),
-    topo = main.querySelector('.topo'),
-    nomes = main.querySelectorAll('[data-nome]');
-
-  // O nome vale na página inteira: Ranking, faixa e conversa com a equipe.
-  const nomeia = (de) => {
-    for (const c of nomes) if (c !== de) c.value = estado.nome || '';
-    escreveFaixa(main);
-  };
-  main.addEventListener(
-    'input',
-    (e) => {
-      if (!e.target.matches('[data-nome]')) return;
-      guarda({ nome: e.target.value.trim() });
-      nomeia(e.target);
-    },
-    { signal: sinal },
-  );
-  nomeia();
+    topo = main.querySelector('.topo');
 
   ligaAbertura(main, sinal);
   ligaTelas(main, sinal);
-  ligaFounder(main, sinal);
-  const desenhaTurma = ligaGente(main, sinal);
-  ligaListas(main, janela, sinal, () => {
-    nomeia();
-    desenhaTurma();
-  });
+  ligaFim(main, sinal);
+  ligaBarra(main, sinal);
+  // Quem entra na lista ganha o lugar dela na sala.
+  ligaListas(main, janela, sinal, ligaSala(main, sinal));
 
   // Os links desta página só rolam até a seção. O endereço não muda, porque depois do # ficam as rotas do app.
   main.addEventListener(

@@ -9,7 +9,7 @@ const marca = `<span class="marca">${micoRosto()}<b>Prepara</b></span>`;
 export const htmlTopo = (
   volta,
 ) => `<header class="topo${volta ? ' com-volta' : ''}"><a class="topo-marca" href="#inicio" aria-label="Prepara, início">${marca}</a>
-  <nav aria-label="Nesta página"><a href="#por-dentro">Por dentro</a><a href="#aprovados">Aprovados</a><a href="#founder">Founder</a><a href="#duvidas">Dúvidas</a></nav>
+  <nav aria-label="Nesta página"><a href="#por-dentro">Por dentro</a><a href="#comunidade">Comunidade</a><a href="#duvidas">Dúvidas</a><a href="#founder">Founder</a></nav>
   ${volta ? `<a class="bt pequeno" href="#${volta[0]}"><span>${esc(volta[1])}</span></a>` : '<button type="button" class="bt pequeno" data-entrar><span>Entrar na lista</span></button>'}</header>`;
 
 // O que vem depois de "Descubra por que você", sempre em duas linhas, e como o Mico fica em cada situação.
@@ -50,7 +50,7 @@ const MATA_CELULAR = [
 ];
 const mataDe = (lista, classe) => `<svg class="ab-mata ${classe}" viewBox="${CAIXA}">${folhas(lista)}</svg>`;
 export const htmlAbertura = () => `<section class="abertura" id="inicio">
-  <div class="ab-texto">${titulo}<p>O app que mostra o motivo de cada erro e deixa pronto o estudo de hoje</p></div>
+  <div class="ab-texto">${titulo}<p>O app que explica cada erro seu e te junta com quem também quer passar</p></div>
   <div class="ab-cena" aria-hidden="true">${mataDe(MATA_LARGA, 'so-larga')}${mataDe(MATA_CELULAR, 'so-celular')}<svg class="mico ab-mico" viewBox="${CAIXA}">${corpo(poses[ganchos[0][2]])}</svg></div>
   <div class="ab-lista">${beira('mar', 10)}${htmlLista()}</div></section>`;
 

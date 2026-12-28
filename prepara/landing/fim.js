@@ -1,70 +1,98 @@
-// Perguntas e fechamento: a faixa com o nome da pessoa, pendurada na rua, e o último convite.
-import { micoCorpo } from './mico.js';
-import { beira, mata } from './cenario.js';
+// O fim da página: as perguntas, a oferta de Founder com o último formulário e o rodapé.
+import { micoCorpo, micoFigurinha, micoRosto } from './mico.js';
+import { beira, folhas } from './cenario.js';
+import { icone } from './icones.js';
 import { htmlLista } from './formulario.js';
-import { provas, semanasAte, aberto, estado } from './dados.js';
+import { LUGARES, equipe } from './lista.js';
+import { restam, aberto, esc } from './dados.js';
 
 const perguntas = () => [
   [
-    'Quanto vai custar?',
+    'Quanto custa?',
     aberto()
-      ? 'O preço sai no lançamento, dia 15/01. Entrar na lista não custa nada, e quem é Founder paga menos'
-      : 'Entrar na lista não custa nada. O preço aparece antes de você assinar qualquer coisa',
+      ? 'Entrar na lista é de graça. O preço sai no lançamento, dia 15/01, e Founder paga menos'
+      : 'Entrar na lista é de graça. O preço aparece antes de você assinar qualquer coisa',
   ],
   [
-    'O que acontece depois que eu deixo o <span class="junto">e-mail?</span>',
-    'Alguém da equipe te escreve para entender como você estuda e o que está te travando. Quando o Prepara abrir, você é avisado antes de todo mundo',
+    'O que chega no meu <span class="junto">e-mail?</span>',
+    'A confirmação da pré-inscrição, na hora. Depois alguém da equipe te escreve para saber como você estuda e o que está te travando. Para sair da lista, é só responder',
   ],
   [
-    'Minha base é fraca. Dá tempo?',
-    `Você começa do ponto em que erra hoje, mesmo que seja porcentagem. Faltam ${semanasAte('Enem')} semanas pro Enem, e o Prepara gasta elas no que mais pesa pra você`,
-  ],
-  [
-    'Já pago cursinho. Por que mais um?',
-    'O cursinho dá a matéria inteira pra turma inteira. O Prepara mostra qual pedaço dela está derrubando a sua nota, e aí você usa a aula que já paga',
+    'Já pago cursinho, preciso disso?',
+    'O cursinho dá a matéria inteira pra turma inteira. O Prepara acha o pedaço que está derrubando a sua nota',
   ],
   [
     'E se eu só tiver 20 minutos por dia?',
-    'O estudo de hoje sai com 20 minutos. No dia em que der menos, a semana se ajeita',
+    'O estudo de hoje cabe em 20 minutos. No dia em que nem isso der, o que faltou vai pros outros',
   ],
   [
     'A IA inventa resposta?',
-    'Toda resposta vem com o link do edital, da aula ou da questão de onde ela saiu, e você confere na hora',
+    'Toda resposta vem com o link do edital, da aula ou da questão de onde saiu, e você confere na hora',
   ],
-  [
-    'O que vocês fazem com o meu contato?',
-    'A gente usa só para falar com você sobre o Prepara. Ninguém te liga pra vender, e você sai da lista quando quiser, é só responder o e-mail',
-  ],
+  ...(equipe.length
+    ? [
+        [
+          'Quem faz o Prepara?',
+          equipe
+            .map(
+              (p) =>
+                `<span class="du-gente"><b>${esc(p.nome)}</b> ${esc(p.detalhe)}${p.exemplo ? ' <span class="exemplo">Exemplo</span>' : ''}</span>`,
+            )
+            .join(''),
+        ],
+      ]
+    : []),
 ];
 export const htmlDuvidas =
   () => `<section class="duvidas" id="duvidas">${beira('branco', 9)}<div class="miolo du-grade">
-  <div class="du-lado"><h2>O que você deve estar pensando</h2>${micoCorpo('joia')}</div>
+  <div class="du-lado"><h2>Antes que você pergunte</h2>${micoCorpo('joia')}</div>
   <div class="du-lista">${perguntas()
     .map(
-      ([p, r], i) =>
-        `<details${i ? '' : ' open'}><summary><span>${p}</span><i aria-hidden="true"></i></summary><p>${r}</p></details>`,
+      ([p, r]) =>
+        `<details name="duvida"><summary><span>${p}</span><i aria-hidden="true"></i></summary><p>${r}</p></details>`,
     )
     .join('')}</div></div></section>`;
 
-// A faixa de pano que a família pendura na rua quando alguém passa.
-const pano = `<div class="fi-faixa"><svg viewBox="0 0 400 150" preserveAspectRatio="none"><path d="M12 20-90-18M388 14 490-26M18 128-90 168M382 120 490 160"/><path class="fi-pano" d="M12 20Q120 44 210 36T388 14Q394 62 382 120 300 138 200 138T18 128Q6 74 12 20Z"/><path class="fi-dobra" d="M24 32Q34 48 34 66M30 116Q40 106 42 92M376 28Q364 42 364 60M370 110Q360 100 358 88"/></svg><b></b></div>`;
+const ganhos = [
+  ['chave', 'Entra antes e recebe novidades só de Founder'],
+  ['etiqueta', 'Paga menos, com desconto de fundador'],
+  ['balao', 'Fala direto com quem faz o Prepara'],
+  ['selo', 'Usa o selo 1ST no perfil, na carteira e no Ranking'],
+  ['estrela', 'Escolhe entre 7 temas e 6 ícones pro nome, e muda até o ícone do app'],
+];
+const doNome = ['fogo', 'foguete', 'cerebro', 'raio', 'alvo'];
+// Folhas dos dois lados do Mico, como os louros de quem chegou primeiro.
+const LOUROS = folhas([
+  ['curta', -60, 60, -146, 0.86, 'ciano'],
+  ['curta', 60, 60, -34, 0.86, 'ciano'],
+  ['curta', -50, 110, -176, 0.66, 'brasa'],
+  ['curta', 50, 110, -4, 0.66, 'brasa'],
+]);
+const founder = () => `<section class="founder" id="founder">${beira('sol', 14)}<div class="miolo fo-grade">
+  <div class="fo-texto"><h2>Os ${LUGARES} primeiros viram Founder</h2><p>Só até o lançamento, dia 15/01</p>
+    <div class="fo-relogio" role="timer" aria-label="Tempo até o lançamento">${['dias', 'horas', 'min', 'seg'].map((n) => `<span><b>00</b><small>${n}</small></span>`).join('')}</div></div>
+  <div class="fo-mico">${micoFigurinha('founder', '', LOUROS)}</div>
+  <div class="fo-ganhos"><ul>${ganhos.map(([i, t]) => `<li>${icone(i)}<span>${t}</span></li>`).join('')}</ul><p aria-hidden="true">${doNome.map((i) => icone(i)).join('')}${micoRosto({ olhos: 'feliz', boca: 'riso' })}</p></div></div></section>`;
+const convite = () =>
+  `<section class="founder" id="founder">${beira('sol', 14)}<div class="miolo fo-texto"><h2>Falta só o seu e-mail</h2><p>A gente te chama assim que abrir uma vaga</p></div></section>`;
+
 // entradas: os links do app, que ui.js monta conforme o que a pessoa já fez.
-export function htmlFim(entradas = '') {
-  const fontes = Object.entries(provas).map(([n, p]) => `<a href="${p.fonte}" target="_blank" rel="noopener">${n}</a>`);
-  return `<section class="fim">${beira('ciano', 4)}${mata([
-    ['curta', 'e', 16, 14, 1, 'longe'],
-    ['costela', 'd', 34, -58, 1.05, 'sol'],
-    ['larga', 'e', 66, -40, 1.1, 'brasa'],
-    ['curta', 'd', 70, 200, 1],
-  ])}
-  <div class="miolo fi-texto"><h2>Já imaginou o seu nome na faixa?</h2><label class="fi-nome"><span class="so-leitor">Seu nome na faixa</span><input data-nome maxlength="16" placeholder="Escreve seu nome" autocomplete="given-name" enterkeyhint="done"></label></div>
-  <div class="fi-rua" aria-hidden="true">${pano}${micoCorpo('pula', 'fi-mico')}</div>
-  <div class="fi-lista">${beira('mar', 12)}<div class="miolo">${htmlLista()}</div></div></section>
-  <footer class="rodape">${beira('fundo', 13)}<div class="miolo"><p class="ro-marca" aria-hidden="true">Prepara</p><div class="ro-linhas">${entradas}<p>As semanas até o Enem contam até a mesma época da última edição, e mudam quando a data oficial sair. Datas das últimas edições: ${fontes.join(', ')}</p></div></div></footer>`;
-}
-// O nome da pessoa entra na faixa enquanto ela digita, aqui ou no Ranking.
-export function escreveFaixa(main) {
-  const faixa = main.querySelector('.fi-faixa b');
-  faixa.textContent = `${(estado.nome || '').split(' ')[0].slice(0, 14) || 'Você'} passou!`;
-  faixa.style.setProperty('--letras', faixa.textContent.length);
+export const htmlFim = (entradas = '') => `${aberto() ? founder() : convite()}
+  <div class="fecho">${beira('mar', 12)}<div class="miolo"><h3>Guarda o seu lugar</h3>${htmlLista(aberto() ? `É grátis, sem cartão, e os ${LUGARES} lugares são por ordem de chegada` : undefined)}
+  <footer class="rodape">${entradas}</footer></div></div>`;
+
+// A contagem é até a data do lançamento, de verdade, e a oferta some quando ela chega.
+export function ligaFim(main, sinal) {
+  const numeros = [...main.querySelectorAll('.fo-relogio b')];
+  if (!numeros.length) return;
+  const conta = () => {
+    const r = restam();
+    [r.d, r.h, r.m, r.s].forEach((v, i) => {
+      const s = String(v).padStart(2, '0');
+      if (numeros[i].textContent !== s) numeros[i].textContent = s;
+    });
+  };
+  conta();
+  const relogio = setInterval(conta, 1000);
+  sinal.addEventListener('abort', () => clearInterval(relogio));
 }

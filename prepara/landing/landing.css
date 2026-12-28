@@ -12,7 +12,16 @@
   font-weight: 200 800;
   font-display: swap;
 }
+/* A letra da capa: Rubik 900 em título e número, Jakarta 500 no texto e 700 no que precisa de força.
+   São cinco tamanhos, e nada na página usa letra fora deles. */
 :root {
+  --t1:
+    900 clamp(27px, calc((100vw - 40px) / 10.1), 46px) / 1.04 Rubik, sans-serif;
+  --t2: 900 clamp(34px, 9.6vw, 46px) / 1 Rubik, sans-serif;
+  --t3: 900 clamp(18px, 5.64vw, 22px) / 1.1 Rubik, sans-serif;
+  --corpo: 500 17px/1.42 Jakarta, system-ui, sans-serif;
+  --mini: 500 14px/1.4 Jakarta, system-ui, sans-serif;
+
   --branco: #fff;
   --ciano: #00d9f0;
   --mar: #0a2463;
@@ -24,10 +33,25 @@
   --sol: #ffd02f;
   --brasa: #ff8a3d;
   --ceu: #6ea8ff;
+  --rosa: #ff9db0;
+
+  --corte: skewX(-12deg);
   --borda: env(safe-area-inset-top, 0px);
   --topo: calc(62px + var(--borda));
-  color-scheme: only light;
   --lado: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
+  color-scheme: only light;
+}
+@media (min-width: 900px) {
+  :root {
+    --t1: 900 clamp(40px, min(4.7vw, 9.4svh), 80px) / 0.98 Rubik, sans-serif;
+    --t2: 900 clamp(46px, 4.5vw, 68px) / 1 Rubik, sans-serif;
+    --t3: 900 28px/1.1 Rubik, sans-serif;
+    --corpo: 500 clamp(18px, 1.4vw, 21px) / 1.45 Jakarta, system-ui, sans-serif;
+    --mini: 500 16px/1.4 Jakarta, system-ui, sans-serif;
+    --topo: calc(84px + var(--borda));
+    /* o conteúdo para de crescer em 1320px, e o topo e a abertura seguem a mesma margem */
+    --lado: max(56px, (100vw - 1320px) / 2);
+  }
 }
 *,
 *::before,
@@ -42,25 +66,8 @@ body {
   margin: 0;
   background: #fff;
   color: var(--fundo);
-  font:
-    500 17px/1.5 Jakarta,
-    system-ui,
-    sans-serif;
+  font: var(--corpo);
   -webkit-font-smoothing: antialiased;
-}
-.skip {
-  position: absolute;
-  z-index: 30;
-  top: 9px;
-  left: 14px;
-  padding: 11px 18px;
-  border-radius: 9px;
-  background: var(--mar);
-  color: #fff;
-  font-weight: 800;
-}
-.skip:not(:focus) {
-  transform: translateY(-200%);
 }
 main {
   overflow-x: clip;
@@ -75,9 +82,7 @@ h4,
 p,
 ul,
 ol,
-figure,
-fieldset,
-blockquote {
+fieldset {
   margin: 0;
   padding: 0;
   border: 0;
@@ -86,25 +91,35 @@ ul,
 ol {
   list-style: none;
 }
-p {
-  text-wrap: pretty;
-}
 h1,
 h2,
 h3,
 h4 {
-  font-family: Rubik, sans-serif;
-  font-weight: 900;
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
-h2 {
-  font-size: clamp(36px, 10vw, 46px);
-  line-height: 1;
+h1 {
+  font: var(--t1);
 }
-h3 {
-  font-size: clamp(27px, 7.4vw, 34px);
-  line-height: 1.06;
+h2 {
+  font: var(--t2);
+}
+h3,
+h4 {
+  font: var(--t3);
+}
+p {
+  text-wrap: pretty;
+}
+b {
+  font-weight: 700;
+}
+i,
+em {
+  font-style: normal;
+}
+small {
+  font: var(--mini);
 }
 button,
 input {
@@ -121,14 +136,27 @@ svg {
 section {
   position: relative;
 }
+.skip {
+  position: absolute;
+  z-index: 30;
+  top: 9px;
+  left: 14px;
+  padding: 11px 18px;
+  border-radius: 9px;
+  background: var(--mar);
+  color: #fff;
+  font-weight: 700;
+}
+.skip:not(:focus) {
+  transform: translateY(-200%);
+}
 .lp :focus-visible {
   outline: 3px solid var(--foco, var(--mar));
   outline-offset: 4px;
   border-radius: 6px;
 }
 /* Seção e título recebem o foco por código, e o campo já mostra o foco na moldura dele. */
-.lp
-  :is(section, h2, .campo input, .fi-nome input, .ra-voce input):focus-visible {
+.lp :is(section, h2, .campo input):focus-visible {
   outline: 0;
 }
 .miolo {
@@ -151,6 +179,87 @@ section {
   width: 100%;
   height: 24px;
   pointer-events: none;
+}
+
+/* A barra de rolagem é um cipó com o Mico descendo. No computador ela é a do navegador, com outra roupa,
+   então arrastar continua funcionando. No celular quem desenha é barra.js. */
+@media (pointer: fine) {
+  .capa::-webkit-scrollbar,
+  .janela::-webkit-scrollbar {
+    width: 24px;
+    background: #fff;
+  }
+  .capa::-webkit-scrollbar-track,
+  .janela::-webkit-scrollbar-track {
+    background: linear-gradient(var(--ciano, #00d9f0) 0 0) 50% / 4px 100%
+      no-repeat #fff;
+  }
+  .capa::-webkit-scrollbar-thumb,
+  .janela::-webkit-scrollbar-thumb {
+    min-height: 60px;
+    background: url(../assets/mico-barra.svg) 50% / 24px no-repeat;
+  }
+  /* em volta da janela o fundo é o ciano da página, e o cipó muda de cor */
+  .janela::-webkit-scrollbar,
+  .janela::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
+  .janela::-webkit-scrollbar-track {
+    background-image: linear-gradient(var(--mar) 0 0);
+  }
+  .barra {
+    display: none;
+  }
+}
+@supports not selector(::-webkit-scrollbar) {
+  .capa,
+  .janela {
+    scrollbar-color: var(--ciano) #fff;
+  }
+}
+@media (pointer: coarse) {
+  .capa,
+  .janela {
+    scrollbar-width: none;
+  }
+  .capa::-webkit-scrollbar,
+  .janela::-webkit-scrollbar {
+    display: none;
+  }
+}
+.barra {
+  position: fixed;
+  z-index: 19;
+  top: calc(var(--topo) + 10px);
+  right: 2px;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  width: 28px;
+  clip-path: inset(0 -4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+.barra.anda {
+  opacity: 1;
+  transition-duration: 0.12s;
+}
+.barra i::before {
+  content: "";
+  position: absolute;
+  inset: -100vh 12px 60%;
+  background: var(--ciano);
+  box-shadow: 0 0 0 2px #fff;
+}
+.barra i {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: 28px;
+  height: 26px;
+}
+.barra .mico {
+  position: relative;
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);
 }
 
 /* Mico */
@@ -187,32 +296,25 @@ section {
 }
 .lt,
 .lp-osso,
-.lc path,
-.cc path,
+.lm,
 .fita {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.lt,
-.lc path {
+.lt {
   stroke: var(--tinta);
 }
 .lp-osso {
   stroke: var(--pelo);
 }
-.lc circle {
-  fill: var(--tinta);
-}
-.cc path {
+.lm {
   stroke: var(--cara);
-}
-.cc circle {
-  fill: var(--cara);
 }
 .fita {
   stroke: #fff;
 }
+/* o 1ST da medalha é desenho: a medida é a do Mico, não a da página */
 .placa {
   font: 900 34px Rubik;
 }
@@ -220,8 +322,16 @@ section {
   fill: #fff;
   stroke: #fff;
 }
-.figurinha :is(.n, .lt:not(.cauda), .lp-osso, .fita, .lc path, .cc path) {
+.figurinha :is(.n, .lt:not(.cauda), .lp-osso, .lm, .fita) {
   fill: none;
+}
+.icone {
+  width: 44px;
+  overflow: visible;
+  stroke: var(--fundo);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
 }
 
 /* A mata. Sem cor no nome, a folha é um tom do próprio fundo do bloco. */
@@ -250,28 +360,6 @@ section {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.mata {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-.planta {
-  position: absolute;
-  left: -14px;
-  overflow: visible;
-  transform: scale(0.56);
-  transform-origin: 0 0;
-}
-.planta.d {
-  left: auto;
-  right: -14px;
-}
-@media (min-width: 900px) {
-  .planta {
-    transform: none;
-  }
-}
 
 /* Botão e campo: o corte inclinado das telas do app, com a faixa do Mico aparecendo do lado. */
 .bt {
@@ -289,9 +377,7 @@ section {
   border: 0;
   background: none;
   color: var(--x);
-  font:
-    800 17px/1 Jakarta,
-    sans-serif;
+  font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -303,7 +389,7 @@ section {
   z-index: -1;
   inset: 0;
   border-radius: 12px;
-  transform: skewX(-12deg);
+  transform: var(--corte);
 }
 .bt::before {
   background: var(--l);
@@ -324,7 +410,8 @@ section {
   --salto: 6px;
   height: 42px;
   padding: 0 18px 0 24px;
-  font-size: 14.5px;
+  font: var(--mini);
+  font-weight: 700;
 }
 .bt.pequeno::before,
 .bt.pequeno::after {
@@ -371,14 +458,12 @@ section {
   border-radius: 12px;
   background: none;
   font-weight: 700;
-  font-size: 17px;
 }
 .campo label {
   position: absolute;
   left: 26px;
   top: 50%;
   color: #4a5b8c;
-  font-weight: 600;
   transform: translateY(-50%);
   transform-origin: 0 0;
   transition: transform 0.14s;
@@ -386,7 +471,7 @@ section {
 }
 .campo input:focus + label,
 .campo input:not(:placeholder-shown) + label {
-  transform: translateY(-21px) scale(0.72);
+  transform: translateY(-23px) scale(0.82);
 }
 .campo:focus-within::before {
   box-shadow: 0 0 0 4px var(--ciano);
@@ -405,9 +490,8 @@ section {
   color: #fff;
 }
 .aviso {
-  font-size: 14px;
-  line-height: 1.45;
   color: var(--nevoa);
+  font: var(--mini);
 }
 .aviso.erro {
   color: #fff;
@@ -418,13 +502,10 @@ section {
 }
 .guardada p:first-child {
   display: grid;
-  gap: 2px;
+  gap: 4px;
 }
 .guardada b {
-  font:
-    900 24px/1.1 Rubik,
-    sans-serif;
-  letter-spacing: -0.02em;
+  font: var(--t3);
 }
 .guardada span {
   overflow-wrap: anywhere;
@@ -433,12 +514,12 @@ section {
 /* Etiqueta do que é de mentira: depoimento de exemplo e aviso de prévia. */
 .exemplo {
   display: inline-block;
-  padding: 3px 9px;
+  padding: 2px 9px;
   border-radius: 6px;
   background: var(--fundo);
   color: #fff;
+  font: var(--mini);
   font-weight: 700;
-  font-size: 12.5px;
 }
 :is(.ja-texto, .guardada) .exemplo {
   display: block;
@@ -478,9 +559,7 @@ section {
   align-items: center;
   gap: 9px;
   color: var(--mar);
-  font:
-    900 23px/1 Rubik,
-    sans-serif;
+  font: var(--t3);
   letter-spacing: -0.03em;
 }
 .marca svg {
@@ -516,8 +595,6 @@ section {
 }
 /* a linha mais longa dos ganchos mede 10 vezes o tamanho da letra */
 h1 {
-  font-size: clamp(27px, calc((100vw - 40px) / 10.1), 46px);
-  line-height: 1.04;
   color: var(--mar);
 }
 /* A segunda parte do título cai palavra por palavra. O espaço é sempre o da frase mais longa. */
@@ -533,7 +610,6 @@ h1 {
 }
 .gancho i {
   display: inline-block;
-  font-style: normal;
 }
 .gancho.on,
 .gancho.ja {
@@ -578,10 +654,8 @@ h1 {
   }
 }
 .ab-texto p {
-  max-width: 36ch;
+  max-width: 38ch;
   margin-top: 10px;
-  font-size: 16.5px;
-  line-height: 1.42;
   color: var(--texto);
 }
 .ab-cena {
@@ -610,20 +684,6 @@ h1 {
 }
 
 @media (min-width: 900px) {
-  :root {
-    --topo: calc(84px + var(--borda));
-    /* o conteúdo para de crescer em 1320px, e o topo e a abertura seguem a mesma margem */
-    --lado: max(56px, (100vw - 1320px) / 2);
-  }
-  body {
-    font-size: 18px;
-  }
-  h2 {
-    font-size: clamp(48px, 4.7vw, 72px);
-  }
-  h3 {
-    font-size: clamp(34px, 3.1vw, 46px);
-  }
   .beira {
     height: 38px;
   }
@@ -636,8 +696,8 @@ h1 {
   .topo nav a {
     padding: 10px 2px;
     color: var(--mar);
+    font: var(--mini);
     font-weight: 700;
-    font-size: 16.5px;
     text-decoration: none;
     background: linear-gradient(var(--ciano), var(--ciano)) 0 88% / 0 4px
       no-repeat;
@@ -645,16 +705,12 @@ h1 {
   .topo nav a:hover {
     background-size: 100% 4px;
   }
-  .marca {
-    font-size: 28px;
-  }
   .marca svg {
     width: 46px;
   }
   .bt.pequeno {
     height: 48px;
     padding: 0 22px 0 30px;
-    font-size: 16px;
   }
   .abertura {
     --m: clamp(360px, calc((100svh - 300px) * 1.22), min(48vw, 690px));
@@ -667,13 +723,8 @@ h1 {
     width: 66%;
     padding: 12px 0 72px var(--lado);
   }
-  h1 {
-    font-size: clamp(40px, min(4.7vw, 9.4svh), 80px);
-    line-height: 0.98;
-  }
   .ab-texto p {
     margin-top: 18px;
-    font-size: clamp(18px, 1.5vw, 22px);
   }
   .ab-cena {
     grid-area: 1 / 1;
@@ -700,21 +751,18 @@ h1 {
   .lista .campo,
   .lista .bt {
     height: 66px;
-    font-size: 19px;
   }
   .lista .bt {
     padding: 0 40px 0 48px;
   }
   .campo input {
     padding-inline: 32px;
-    font-size: 19px;
   }
   .campo label {
     left: 32px;
   }
   .lista .aviso {
     grid-column: 1 / -1;
-    font-size: 15.5px;
   }
 }
 
@@ -762,13 +810,10 @@ h1 {
 .ja-parte h2 {
   max-width: 9em;
   color: var(--mar);
-  font-size: 32px;
 }
 .ja-texto {
   margin: 8px 0 18px;
   color: var(--texto);
-  font-size: 16px;
-  line-height: 1.45;
 }
 .ja-texto .liga {
   margin: -6px -2px;
@@ -811,8 +856,7 @@ h1 {
 .ja-parte legend {
   margin-bottom: 9px;
   padding: 0;
-  font-weight: 800;
-  font-size: 16.5px;
+  font-weight: 700;
 }
 .opcoes {
   display: flex;
@@ -828,7 +872,6 @@ h1 {
   padding: 0 17px;
   color: var(--mar);
   font-weight: 700;
-  font-size: 15.5px;
   cursor: pointer;
 }
 .opcao::before {
@@ -838,7 +881,7 @@ h1 {
   inset: 0;
   border-radius: 10px;
   background: var(--gelo);
-  transform: skewX(-12deg);
+  transform: var(--corte);
 }
 .opcao input {
   position: absolute;
@@ -870,7 +913,7 @@ h1 {
 }
 @media (min-width: 600px) {
   .janela {
-    max-width: 620px;
+    max-width: 640px;
     margin: auto;
   }
   .ja-mico {
@@ -885,8 +928,7 @@ h1 {
     right: 28px;
   }
   .ja-parte h2 {
-    max-width: none;
-    font-size: 40px;
+    max-width: 11em;
   }
   .ja-dupla {
     grid-template-columns: 1fr 1fr;

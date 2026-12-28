@@ -39,13 +39,6 @@ const BOCAS = {
     pinta('M264 338Q286 322 310 332 304 350 288 351 270 350 264 338Z', 'l'),
   oh: risca('M272 322q16-10 26 2 6 20-10 24-20 2-16-26Z', 8, 'e'),
 };
-// Tinta no rosto de quem passou.
-export const PINTURAS = [
-  '<path class="f" d="M196 296l44 10-3 13-44-10ZM194 320l38 9-3 12-34-8Z"/>',
-  '<path class="f" d="M318 286l44-10 3 13-44 10ZM322 309l36-8 2 13-36 8Z"/>',
-  '<path class="f" d="M196 296l44 10-3 13-44-10ZM318 286l44-10 3 13-44 10Z"/>',
-  '<path class="p" d="M194 300l40 9-3 12-40-9ZM320 290l40-9 3 12-40 9Z"/>',
-];
 // olhar vai de -1 a 1 em x e y: o rosto anda um pouco e o brilho do olho corre para o lado.
 function rosto({ olhos = 'aberto', boca = 'sorriso', olhar: [ox, oy] = [0, 0] }) {
   const brilho = `translate(${n((ox + 1) * 5 - 1)} ${n(oy * (oy > 0 ? 34 : 3))})`;
@@ -71,13 +64,9 @@ export const cabeca = (o = {}) => {
     pinta(ROSTO, 'c') +
     pinta(FAIXA, 'f') +
     `${ponta}${pinta(PONTA, 'f')}</g>` +
-    (o.pintura || '') +
     rosto(o)
   );
 };
-
-// Só o contorno da cabeça, para o lugar que ainda está vazio.
-export const contorno = `<path d="${ORELHA_E}"/><path d="${ORELHA_D}"/><path d="${TUFO}"/><path d="${CRANIO}"/>`;
 
 // Medidas do corpo, na unidade da cabeça. O braço inteiro, do ombro à ponta do dedo,
 // não passa de 1,2 vez a largura dos ombros. O teste da capa confere em todas as poses.
@@ -115,35 +104,59 @@ function membro(o, alvo, osso, lado) {
   };
 }
 const tubo = (d, largura, cor) => `<path class="${cor}" d="${d}" stroke-width="${largura}"/>`;
-const dedo = (a, c) => `M20 0L${n(20 + Math.cos(a * RAD) * c)} ${n(Math.sin(a * RAD) * c)}`;
-// Mãos e pés: o punho fica em (0,0) e os dedos apontam para +x. A borda vai embaixo do pelo, e a cor, por cima.
-const cheia = (d, linhas) => ({
-  borda: `<path class="t e" stroke-width="${BORDA}" d="${d}"/>`,
-  cor: `<path class="c" d="${d}"/><path class="t n" stroke-width="7" d="${linhas}"/>`,
+// Mãos e pés: o punho fica em (0,0) e os dedos apontam para +x. Cada parte é um risco grosso: [x, y, ângulo, comprimento, grossura].
+// Toda mão tem três dedos e o polegar, e todo pé tem quatro dedos. O teste da capa confere.
+const riscos = (partes, classe, mais = 0) =>
+  partes
+    .map(
+      ([x, y, a, c, w]) =>
+        `<path class="${classe}" d="M${x} ${y}l${n(Math.cos(a * RAD) * c)} ${n(Math.sin(a * RAD) * c)}" stroke-width="${w + mais}"/>`,
+    )
+    .join('');
+// A borda vai embaixo do pelo, e a cor, por cima. frente é o dedo que passa na frente da mão fechada.
+const monta = ({ palma, dedos, frente = [], linhas = '' }) => ({
+  borda: riscos([palma, ...dedos], 'lt', BORDA),
+  cor: riscos([palma, ...dedos], 'lm') + (linhas && risca(linhas, 7)) + riscos(frente, 'lt', 14) + riscos(frente, 'lm'),
 });
-const deDedos = (d, w, r, cx, linhas) => ({
-  borda: `<g class="lc"><path d="${d}" stroke-width="${w + BORDA}"/><circle cx="${cx}" r="${r + BORDA / 2}"/></g>`,
-  cor: `<g class="cc"><path d="${d}" stroke-width="${w}"/><circle cx="${cx}" r="${r}"/></g><path class="t n" stroke-width="7" d="${linhas}"/>`,
-});
-const MAOS = {
-  aberta: deDedos([dedo(-78, 34), dedo(-32, 44), dedo(2, 45), dedo(36, 40)].join(''), 26, 28, 18, 'M10 16q12 2 17-9'),
-  solta: cheia(
-    'M-14-20C-2-34 26-32 42-24 58-24 70-12 66-2 70 8 62 18 52 18 48 28 32 30 18 26-2 30-22 10-14-20Z',
-    'M66-3Q52-4 44-8M53 18Q44 14 38 6',
-  ),
-  punho: cheia(
-    'M-14-22C2-38 38-36 46-14 54 14 40 36 14 34-12 34-24 10-14-22Z',
-    'M45-10q-18-2-24 6M47 8q-18-4-26 6M36 26q-14-6-20 2',
-  ),
-  joia: cheia(
-    'M-14-20C-4-32 6-34 8-50 10-70 34-68 34-48 34-38 32-32 30-28 48-26 52-12 48-4 54 14 40 36 14 34-12 34-24 6-14-20Z',
-    'M48-4q-18-4-26 2M47 11q-18-4-24 3M36 26q-12-6-18 1',
-  ),
+const FECHADA = [
+  [14, -13, 0, 18, 25],
+  [16, 4, 0, 21, 24],
+  [13, 20, -4, 18, 22],
+];
+const NOS = 'M26-4l15-1M26 13l14-2';
+export const MAOS = {
+  aberta: {
+    palma: [2, 2, 0, 20, 46],
+    dedos: [
+      [6, -8, -84, 30, 23],
+      [20, -9, -36, 36, 23],
+      [25, 3, 2, 39, 23],
+      [19, 14, 40, 35, 23],
+    ],
+  },
+  solta: {
+    palma: [2, 2, 0, 18, 46],
+    dedos: [
+      [6, -10, -50, 26, 21],
+      [22, -9, -4, 32, 21],
+      [22, 6, 6, 36, 21],
+      [16, 19, 14, 32, 20],
+    ],
+    linhas: 'M42-2l16 1M38 14l18 4',
+  },
+  punho: { palma: [0, 2, 0, 18, 50], dedos: FECHADA, frente: [[2, -20, -14, 22, 17]], linhas: NOS },
+  joia: { palma: [0, 2, 0, 18, 50], dedos: [[8, -14, -78, 34, 23], ...FECHADA], linhas: NOS },
 };
-const PE = cheia(
-  'M-24 18C-36-8-16-30 16-28 50-28 78-14 78 6 76 24 52 30 22 28 0 28-18 28-24 18Z',
-  'M74 4q-12-8-22 2M66 22q-8-10-20-4',
-);
+export const PE = {
+  palma: [0, 2, 0, 30, 52],
+  dedos: [
+    [34, -9, -6, 30, 22],
+    [36, 4, 0, 34, 22],
+    [33, 16, 6, 31, 20],
+    [20, 23, 8, 30, 16],
+  ],
+  linhas: 'M54-3l13-1M54 11l13 1M46 22l12 3',
+};
 const RABO = [
   [-20, 26],
   [-86, 58],
@@ -210,7 +223,7 @@ export function corpo(pose = {}) {
   const braco = (lado, sinal) => {
     const o = C(sinal * (M.ombro - 6), 14),
       m = membro(o, p['mao' + lado], M.osso, p['cot' + lado]),
-      mao = poe(m, MAOS[p['tipo' + lado]], p['ang' + lado], sinal, M.mao);
+      mao = poe(m, monta(MAOS[p['tipo' + lado]]), p['ang' + lado], sinal, M.mao);
     return {
       camada: p['braco' + lado],
       tudo: tubo(m.d, M.grossura, 'lt') + mao.borda + tubo(m.d, M.grossura - BORDA, 'lp-osso') + mao.cor,
@@ -220,7 +233,7 @@ export function corpo(pose = {}) {
   const perna = (lado, sinal) => {
     const m = membro([sinal * 30, 14], p['pe' + lado], M.perna, p['joe' + lado]),
       ang = p['angPe' + lado],
-      pe = poe(m, PE, ang, Math.cos(ang * RAD) < 0 ? -1 : 1, 1);
+      pe = poe(m, monta(PE), ang, Math.cos(ang * RAD) < 0 ? -1 : 1, 1);
     return { borda: tubo(m.d, 58, 'lt') + pe.borda, cor: tubo(m.d, 58 - BORDA, 'lp-osso') + pe.cor };
   };
   const bracos = [braco('D', 1), braco('E', -1)],
@@ -258,37 +271,6 @@ const medalha =
   '<path class="t n" stroke-width="26" d="M-34-106Q-10-60 0-40 12-60 34-106"/><path class="n fita" stroke-width="13" d="M-34-106Q-10-60 0-40 12-60 34-106"/>' +
   '<g transform="translate(0 0)"><path class="t f" stroke-width="13" d="M0-52L30-40 48-14 44 18 20 40-14 42-42 22-48-10-32-38Z"/><text class="e placa" y="9" text-anchor="middle">1ST</text></g>';
 export const poses = {
-  oi: { maoD: [140, -96], tipoD: 'aberta', angD: -52, cotD: -1, bracoD: 'frente', cab: 3, rosto: { boca: 'riso' } },
-  nervoso: {
-    maoE: [-34, -82],
-    tipoE: 'punho',
-    angE: -30,
-    bracoE: 'frente',
-    maoD: [36, -80],
-    tipoD: 'punho',
-    angD: 210,
-    bracoD: 'frente',
-    peE: [-40, 136],
-    peD: [40, 136],
-    rosto: { olhos: 'nervoso', boca: 'onda' },
-  },
-  pula: {
-    maoE: [-138, -146],
-    tipoE: 'aberta',
-    angE: -128,
-    bracoE: 'frente',
-    maoD: [138, -146],
-    tipoD: 'aberta',
-    angD: -52,
-    bracoD: 'frente',
-    peE: [-92, 92],
-    peD: [92, 66],
-    angPeE: 196,
-    angPeD: -24,
-    cab: -3,
-    rabo: 14,
-    rosto: { olhos: 'feliz', boca: 'riso' },
-  },
   // Peito estufado e mãos para trás: quem aparece é a medalha.
   founder: {
     maoE: [-26, -26],
@@ -299,24 +281,8 @@ export const poses = {
     frente: medalha,
     rosto: { olhos: 'feliz', boca: 'riso' },
   },
-  // Sentado numa beirada, com as pernas penduradas e a mão no ar.
-  senta: {
-    peE: [-44, 92],
-    peD: [44, 88],
-    angPeE: 150,
-    angPeD: 30,
-    maoE: [-84, 10],
-    maoD: [136, -108],
-    tipoD: 'aberta',
-    angD: -56,
-    cotD: -1,
-    bracoD: 'frente',
-    rabo: -26,
-    cab: -3,
-    rosto: { olhos: 'feliz', boca: 'riso' },
-  },
-  // Atrás de uma tela, da cintura para cima e de olho no que está nela.
-  espia: { rabo: null, rosto: { olhos: 'curioso', olhar: [-0.1, 0.95] } },
+  // No pé de uma tela, do peito para cima e de olho no que está acima dele.
+  espia: { rabo: null, cab: 4, rosto: { boca: 'sorriso', olhar: [0.6, -0.9] } },
   acena: {
     maoD: [132, -170],
     tipoD: 'aberta',
@@ -445,7 +411,6 @@ export const micoRosto = (o, classe) => svg('-24 -60 490 450', cabeca(o), classe
 export const micoCorpo = (pose, classe, caixa = '-270 -530 540 700') => svg(caixa, corpo(poses[pose]), classe);
 // Contorno branco em volta do desenho, como numa figurinha. Sem ele, o pelo some no fundo azul-marinho.
 const figurinha = (desenho) =>
-  `<g class="figurinha">${desenho.replace(/stroke-width="([\d.]+)"/g, (_, v) => `stroke-width="${Number(v) + 31}"`)}</g>${desenho}`;
+  `<g class="figurinha">${desenho.replace(/stroke-width="([\d.]+)"/g, (_, v) => `stroke-width="${Number(v) + 40}"`)}</g>${desenho}`;
 export const micoFigurinha = (pose, classe, atras = '') =>
   svg('-270 -530 540 700', atras + figurinha(corpo(poses[pose])), classe);
-export const pe = (x, y, giro) => `<g transform="translate(${x} ${y}) rotate(${giro})">${PE.borda}${PE.cor}</g>`;

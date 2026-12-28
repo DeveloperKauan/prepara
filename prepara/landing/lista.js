@@ -1,6 +1,6 @@
 // Lista de espera. FALTA PREENCHER o endereço que guarda os contatos.
-// É o endereço da planilha que roda servidor/lista-de-espera.gs. Ele responde { "lugar": 37 } quando grava,
-// e a página diz a posição da pessoa. Enquanto for null, o formulário avisa que nada foi guardado.
+// É o endereço da planilha que roda servidor/lista-de-espera.gs. Ela guarda o contato, manda o e-mail de confirmação
+// e responde { "lugar": 37, "confirmou": true }. Enquanto o endereço for null, o formulário avisa que nada foi guardado.
 // medicao é opcional: um endereço que recebe os passos do funil, sem nada que identifique a pessoa.
 export const lista = { endereco: null, medicao: null, previa: false };
 export const LUGARES = 500;

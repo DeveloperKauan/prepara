@@ -1,12 +1,12 @@
 // O caminho único da página: entrar na lista de espera com o e-mail. O mesmo formulário aparece na abertura,
-// no Founder, no fim e na janela que o botão do topo abre. Quem entra numa ponta entra em todas.
+// no fim e na janela que os outros botões abrem. Quem entra numa ponta entra em todas.
 import { corpo, poses } from './mico.js';
 import { beira, folhas } from './cenario.js';
 import { estado, guarda, origem, aberto, provas, esc } from './dados.js';
 import { lista, LUGARES, lerEmail, lerZap, gravar, marcaPasso } from './lista.js';
 
 export const ENTRAR = 'Entrar na lista de espera';
-const CUSTO = 'É grátis, sem cartão, e depois a gente te escreve para conversar sobre o seu estudo';
+const CUSTO = 'É grátis, sem cartão, e a confirmação chega na hora no seu e-mail';
 export const botao = (texto, classe = '', attrs = 'type="button"') =>
   `<button class="bt ${classe}" ${attrs}><span>${texto}</span></button>`;
 
@@ -37,16 +37,16 @@ export const htmlJanela = () => `<dialog class="janela" aria-labelledby="ja-titu
   <svg class="mico ja-mico" viewBox="-450 -545 900 436" aria-hidden="true">${folhas(MATA)}<g class="ja-corpo"></g></svg>
   <div class="ja-dentro">${beira('branco', 11)}<button type="button" class="ja-fecha" data-fecha aria-label="Fechar">${x}</button>
   <div class="ja-parte" data-parte="entrar"><h2></h2><p class="ja-texto"></p>${htmlLista()}</div>
-  <form class="ja-parte" data-parte="conversa" novalidate><h2>Seu lugar está guardado</h2><p class="ja-texto"></p>
-    <fieldset><legend>Que prova você vai fazer?</legend>${opcoes('prova', 'radio', [...Object.keys(provas), 'Outra'])}</fieldset>
+  <form class="ja-parte" data-parte="conversa" novalidate><h2>Pré-inscrição confirmada</h2><p class="ja-texto"></p>
+    <fieldset><legend>Que prova você vai fazer?</legend>${opcoes('prova', 'radio', [...provas, 'Outra'])}</fieldset>
     <fieldset><legend>O que mais te derruba?</legend>${opcoes('trava', 'checkbox', ['Matemática', 'Redação', 'Natureza', 'Humanas', 'Linguagens'])}</fieldset>
-    <div class="ja-dupla"><div class="campo"><input id="ja-nome" name="nome" data-nome autocomplete="given-name" maxlength="40" placeholder=" "><label for="ja-nome">Seu nome</label></div>
+    <div class="ja-dupla"><div class="campo"><input id="ja-nome" name="nome" autocomplete="given-name" maxlength="40" placeholder=" "><label for="ja-nome">Seu nome</label></div>
     <div class="campo"><input id="ja-zap" name="zap" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder=" " aria-describedby="ja-aviso"><label for="ja-zap">WhatsApp, se preferir</label></div></div>
     ${botao('Mandar para a equipe', '', 'type="submit"')}<button type="button" class="liga" data-fecha>Agora não</button><p class="aviso" id="ja-aviso" role="status"></p></form>
   <div class="ja-parte" data-parte="fim"><h2>Combinado</h2><p class="ja-texto"></p>${botao('Chamar um amigo', '', 'type="button" data-chama')}<button type="button" class="liga" data-fecha>Voltar para a página</button><p class="aviso" role="status"></p></div></div></dialog>`;
 
 // Na prévia nada é guardado, e a página diz isso assim que a pessoa manda o e-mail.
-const avisoPrevia = () => (lista.previa ? '<span class="exemplo">Prévia: nada foi guardado</span>' : '');
+const avisoPrevia = () => (lista.previa ? '<span class="exemplo">Prévia: nada foi guardado nem enviado</span>' : '');
 // Só fala da posição quando a planilha disse qual é.
 const posicao = () => {
   const n = estado.lugar;
@@ -56,6 +56,11 @@ const posicao = () => {
     ? `Você é a pessoa <b>${n}</b> da lista, então entra como Founder. `
     : `Os ${LUGARES} lugares de Founder já foram, e você é a pessoa <b>${n}</b> da lista. `;
 };
+// O e-mail de confirmação sai da planilha. Se a cota do dia acabou, ele sai depois, e a página não diz que já foi.
+const correio = (negrito = (t) => t) =>
+  estado.confirmou === false
+    ? `A confirmação chega mais tarde em ${negrito(esc(estado.email))}`
+    : `A confirmação foi para ${negrito(esc(estado.email))}`;
 const naTela = (el) => {
   const r = el.getBoundingClientRect();
   return r.height > 0 && r.top >= 0 && r.bottom <= innerHeight;
@@ -81,7 +86,7 @@ export function ligaListas(main, janela, sinal, aoEntrar = () => {}) {
     titulo.tabIndex = -1;
     if (nome === 'conversa')
       parte(nome).querySelector('.ja-texto').innerHTML =
-        `${avisoPrevia()}${posicao()}A gente vai escrever para <b>${esc(estado.email)}</b> <button type="button" class="liga" data-troca>Trocar</button><br>Se quiser adiantar a conversa, conta um pouco de você`;
+        `${avisoPrevia()}${posicao()}${correio((t) => `<b>${t}</b>`)} <button type="button" class="liga" data-troca>Trocar</button><br>Se não aparecer, olha no spam. Depois a equipe te chama, e isto aqui já adianta a conversa`;
     if (!janela.open) {
       voltaPara = document.activeElement;
       janela.showModal();
@@ -109,7 +114,7 @@ export function ligaListas(main, janela, sinal, aoEntrar = () => {}) {
       f.replaceWith(
         Object.assign(document.createElement('div'), {
           className: 'lista guardada',
-          innerHTML: `<p>${avisoPrevia()}<b>Seu lugar está guardado</b><span>A gente escreve para ${esc(estado.email)}</span></p>${botao('Chamar um amigo', '', 'type="button" data-chama')}<p class="aviso" role="status"></p>`,
+          innerHTML: `<p>${avisoPrevia()}<b>Pré-inscrição confirmada</b><span>${correio()}</span></p>${botao('Chamar um amigo', '', 'type="button" data-chama')}<p class="aviso" role="status"></p>`,
         }),
       );
     }
@@ -159,7 +164,7 @@ export function ligaListas(main, janela, sinal, aoEntrar = () => {}) {
       return;
     }
     if (lista.previa) Object.assign(estado, { email });
-    else guarda({ email, lugar: Number(r.lugar) || 0 });
+    else guarda({ email, lugar: Number(r.lugar) || 0, confirmou: r.confirmou !== false });
     marcaPasso('entrou');
     vesteTodas();
     mostra('conversa');
@@ -221,8 +226,8 @@ export function ligaListas(main, janela, sinal, aoEntrar = () => {}) {
     const d = {
         title: 'Prepara',
         text: aberto()
-          ? 'Achei um app que mostra por que a gente erra cada questão. A lista de Founder vai até 15/01, entra comigo'
-          : 'Achei um app que mostra por que a gente erra cada questão. Entra comigo',
+          ? `Entra comigo na lista do Prepara. Ele explica cada erro seu e tem sala pra gente estudar junto. Os ${LUGARES} primeiros ganham desconto, só até 15/01`
+          : 'Entra comigo na lista do Prepara. Ele explica cada erro seu e tem sala pra gente estudar junto',
         url: `${location.origin}${location.pathname}?de=convite`,
       },
       a = aviso(b.closest('.lista,.ja-parte'));

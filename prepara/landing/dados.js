@@ -6,27 +6,7 @@ export function restam(hoje = new Date()) {
   return { d: Math.floor(s / 86400), h: Math.floor(s / 3600) % 24, m: Math.floor(s / 60) % 60, s: s % 60 };
 }
 
-// Primeiro dia da última edição de cada prova, com a página oficial de onde a data saiu.
-// Quando uma edição nova tiver data, troque aqui.
-export const provas = {
-  Enem: {
-    ultima: '2026-11-08',
-    fonte: 'https://www.in.gov.br/web/dou/-/edital-n-64-de-21-de-maio-de-2026-707325396',
-  },
-  Fuvest: { ultima: '2026-11-01', fonte: 'https://www.fuvest.br/vestibular-da-usp' },
-  Unicamp: { ultima: '2026-10-18', fonte: 'https://www.comvest.unicamp.br/ingresso-2027/vestibular-2027/' },
-  'Provão Paulista': {
-    ultima: '2026-11-04',
-    fonte: 'https://www.agenciasp.sp.gov.br/educacao/provao-paulista-380-k-3-serie-em/',
-  },
-};
-// A mesma semana na próxima edição. Serve de estimativa enquanto a data oficial não sai.
-function proximaEdicao(prova, hoje = new Date()) {
-  const alvo = new Date(provas[prova].ultima + 'T12:00:00-03:00');
-  while (alvo <= hoje) alvo.setUTCDate(alvo.getUTCDate() + 364);
-  return alvo;
-}
-export const semanasAte = (prova, hoje = new Date()) => Math.floor((proximaEdicao(prova, hoje) - hoje) / 604800000);
+export const provas = ['Enem', 'Fuvest', 'Unicamp', 'Provão Paulista'];
 
 // O que derruba quem estuda. A letra liga cada uma à tela que resolve.
 export const dores = {
@@ -74,10 +54,5 @@ export function guarda(novo) {
   }
 }
 
-export const $ = (h) => {
-  const t = document.createElement('template');
-  t.innerHTML = h.trim();
-  return t.content.firstElementChild;
-};
 export const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
