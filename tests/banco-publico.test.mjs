@@ -18,7 +18,17 @@ test('Banco público abre diretamente, filtra e separa enunciado de resolução'
     return d;
   }
   const {tipos,total,questao:q}=await ler();
-  assert.deepEqual(tipos.map(x=>x.total),[4115,31,109,104,2045]);
+  const catalogo=await ler({tipo:'Catálogo'});
+  assert.ok(!catalogo.filtros.origem.includes('Anulada'));
+  for(const {tipo} of tipos){
+    const fora=await ler({tipo,origem:'Anulada'});
+    assert.equal(fora.total,0);
+    assert.equal(fora.questao,null);
+  }
+  for(const [prova,total] of [['Enem',376],['Provão Paulista',286],['Fuvest',330],['Unicamp',1032]]){
+    assert.equal((await ler({tipo:'Catálogo',prova})).total,total);
+  }
+  assert.deepEqual(tipos.map(x=>x.total),[4115,31,109,104,2024]);
   assert.equal(total,4115);
   assert.ok(q.texto&&q.inicio&&q.dica1&&q.dica2&&q.temResolucao);
   const r=await (await fetch(banco+'/'+q.meta.id+'/resolucao')).json();
@@ -84,9 +94,6 @@ test('Banco público abre diretamente, filtra e separa enunciado de resolução'
     assert.equal(imagens,recortes);
     assert.equal((await ler({...azul,materia:'Matemática'})).total,cancelada?44:45);
     if(!cancelada)continue;
-    const anulada=await ler({tipo:'Catálogo',prova:'Enem',ano,origem:'Anulada',dia:2});
-    assert.equal(anulada.questao.meta.numero,cancelada);
-    assert.equal(anulada.questao.temResolucao,false);
   }
   const sp={prova:'Provão Paulista',ano:2025,dia:2,caderno:'V1',origem:'Prova'};
   for(const [ano,grupo,numeros] of [
@@ -119,7 +126,7 @@ test('Banco público abre diretamente, filtra e separa enunciado de resolução'
   for(const q of ['5','34']){
     const params={...sp,grupo:'Série 2; aplicação principal',q};
     assert.equal((await ler(params)).total,0);
-    assert.equal((await ler({...params,tipo:'Catálogo',origem:'Anulada'})).questao.temResolucao,false);
+    assert.equal((await ler({...params,tipo:'Catálogo',origem:''})).total,0);
   }
   for(const [ano,grupo,q] of [
     ...['28','29','42'].map(n=>[2024,'Série 2; aplicação extra',n]),

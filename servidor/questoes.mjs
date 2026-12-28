@@ -45,6 +45,7 @@ export async function carregarQuestoes() {
     }
     for(const q of lote) {
       const m=q.meta;
+      if(m.condicao==='Anulada')continue;
       if(porId.has(m.id)||!tipos.includes(m.tipo))throw Error('Ocorrência inconsistente');
       if(m.tipo==='Objetivas') {
         const raster=q.opcoesNaImagem==='ABCDE' && q.opcoes===undefined &&

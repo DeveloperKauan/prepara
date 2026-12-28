@@ -57,6 +57,36 @@ function ajuda(titulo, conteudo) {
   return d;
 }
 
+function montarDicas(card,d,id){
+  const pistas=[['Como começar',d.inicio,'compass'],['Dica 1',d.dica1,'lightbulb'],['Dica 2',d.dica2,'sparkles']].filter(([,t])=>t);
+  if(!pistas.length)return;
+  const caixa=el('div','bq-dicas'),cab=el('div','bq-dicas-topo');
+  const titulo=el('strong','bq-miolo','Dicas do Miolo');
+  const atalhos=el('div','bq-passos'),fala=el('p','bq-pista');
+  fala.id=id;
+  fala.setAttribute('aria-live','polite');
+  fala.setAttribute('aria-atomic','true');
+  atalhos.setAttribute('role','group');
+  atalhos.setAttribute('aria-label','Dicas do Miolo');
+  for(const [nome,conteudo,icone] of pistas){
+    const b=el('button','bq-passo');
+    b.type='button';
+    b.innerHTML=icon(icone);
+    b.append(el('span',null,nome));
+    b.setAttribute('aria-controls',id);
+    b.setAttribute('aria-expanded','false');
+    b.onclick=()=>{
+      const abrir=b.getAttribute('aria-expanded')==='false';
+      for(const outro of atalhos.children)outro.setAttribute('aria-expanded',String(abrir&&outro===b));
+      fala.textContent=abrir?conteudo:'';
+    };
+    atalhos.append(b);
+  }
+  cab.append(titulo,atalhos);
+  caixa.append(cab,fala);
+  card.append(caixa);
+}
+
 export function montarBanco(raiz,prova='') {
   const filtro = preferencias.get(prova)||{prova,tipo:'Objetivas',pos:1};
   preferencias.set(prova,filtro);
@@ -236,7 +266,7 @@ function montarParte(card,d,m,signal,falhou,bloqueios,i) {
   if(integral&&d.texto)card.append(ajuda('Ler em texto',d.texto));
   if(i==null&&!d.texto&&!integral&&!d.partes?.length) {
     const info=m.tipo==='Catálogo'?'Este registro ainda não tem enunciado.':'Material para revisão. O enunciado ainda não está disponível.';
-    card.append(el('p','fine',m.condicao==='Anulada'?'Questão anulada.':info));
+    card.append(el('p','fine',info));
   }
   const conjunto=el('fieldset'),acoes=el('div','row bq-acoes'),saida=el('section','bq-retorno');
   saida.setAttribute('aria-live','polite');saida.tabIndex=-1;
@@ -303,14 +333,7 @@ function montarParte(card,d,m,signal,falhou,bloqueios,i) {
     campo.append(area,el('small','fine','Rascunho nesta aba até recarregar. Sem nota automática.'));
     card.append(campo);
   }
-  const dicas=el('div','bq-dicas');
-  for(const [nome,t] of [['Como começar',d.inicio],['Dica 1',d.dica1],['Dica 2',d.dica2]]){
-    if(!t)continue;
-    const detalhe=ajuda(nome,t);
-    detalhe.ontoggle=()=>{if(detalhe.open)for(const outra of dicas.children)if(outra!==detalhe)outra.open=false;};
-    dicas.append(detalhe);
-  }
-  if(dicas.childElementCount)card.append(dicas);
+  montarDicas(card,d,'pista-'+m.id+'-'+(i??'geral'));
   if(d.temResolucao)acoes.append(revelar);
   if(acoes.childElementCount)card.append(acoes,saida);
 
@@ -334,7 +357,7 @@ function montarParte(card,d,m,signal,falhou,bloqueios,i) {
         const bate=rascunho.marcada===certa;
         const preliminar=r.validade==='PRELIMINAR_NAO_DEFINITIVA';
         const titulo=marcar?(bate?(preliminar?'Sua escolha coincide com o gabarito preliminar':'Você acertou!'):'Vamos rever?'):'Resolução comentada';
-        saida.append(el('h3',null,titulo));
+        saida.append(el('h3',marcar&&!bate?'bq-rever':null,titulo));
         if(objetiva){
           for(const l of conjunto.querySelectorAll('label')){
             const radio=l.querySelector('input');
@@ -346,7 +369,10 @@ function montarParte(card,d,m,signal,falhou,bloqueios,i) {
         }
         const referencia=r.validade==='REFERENCIA'||r.validade==='PROVISORIA';
         const tipo=preliminar?'Gabarito preliminar':m.autoral?'Resposta do modelo':referencia?'Resposta de referência':'Gabarito publicado';
-        saida.append(el('b',null,(marcar?'Você marcou '+rascunho.marcada+' · ':'')+tipo+' · '+certa));
+        const resumo=el('div','bq-resultado');
+        if(marcar&&!bate)resumo.append(el('span','bq-escolha','Você marcou '+rascunho.marcada));
+        resumo.append(el('b',null,tipo+' · '+certa));
+        saida.append(resumo);
         if(r.validade==='INEP_PUBLICADO'&&m.prova==='Enem'&&m.ano>=2017&&m.ano<=2025&&m.dia===2&&m.caderno==='C7-Azul') {
           saida.append(el('small','fine','Gabarito do Inep · Enem '+m.ano+' · 2º dia · caderno 7 azul'));
         }else if(!m.autoral)saida.append(el('small','fine',preliminar?'A banca pode alterar esta resposta.':referencia?'Correção para estudo. Gabarito definitivo ainda não confirmado.':'A versão definitiva do gabarito não foi confirmada.'));
