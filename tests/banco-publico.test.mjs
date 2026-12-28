@@ -28,8 +28,8 @@ test('Banco público abre diretamente, filtra e separa enunciado de resolução'
   for(const [prova,total] of [['Enem',151],['Provão Paulista',193],['Fuvest',149],['Unicamp',578]]){
     assert.equal((await ler({tipo:'Catálogo',prova})).total,total);
   }
-  assert.deepEqual(tipos.map(x=>x.total),[5201,288,108,87,1071]);
-  assert.equal(total,5201);
+  assert.deepEqual(tipos.map(x=>x.total),[5209,298,108,87,1071]);
+  assert.equal(total,5209);
   assert.ok(q.texto&&q.inicio&&q.dica1&&q.dica2&&q.temResolucao);
   const r=await (await fetch(banco+'/'+q.meta.id+'/resolucao')).json();
   assert.ok(r.explicacao&&Array.from('ABCDE').includes(r.alternativa));
@@ -41,7 +41,9 @@ test('Banco público abre diretamente, filtra e separa enunciado de resolução'
   assert.ok(enem.figuras.some(f=>f.inteira));
   const solucao=await (await fetch(banco+'/'+enem.meta.id+'/resolucao')).json();
   assert.ok(solucao.explicacao&&Array.from('ABCDE').includes(solucao.alternativa));
-  assert.equal((await ler({origem:'Prova'})).total,4864);
+  assert.equal((await ler({origem:'Prova'})).total,4872);
+  assert.equal((await ler({origem:'Prova',prova:'Unesp'})).total,8);
+  assert.ok((await ler()).filtros.prova.includes('Unesp'));
   const originais=await ler({origem:'Prova',prova:'Unicamp'});
   assert.equal(originais.questao.meta.origem,'Prova');
   assert.equal(originais.total,579);
@@ -310,7 +312,7 @@ test('Banco público abre diretamente, filtra e separa enunciado de resolução'
   assert.notEqual((await ler({pos:2})).questao.meta.id,q.meta.id);
   assert.equal((await ler({ano:1500})).questao,null);
   const uni=await ler({tipo:'Discursivas',prova:'Unicamp'});
-  assert.equal(uni.total,285);
+  assert.equal(uni.total,295);
   for(const [ano,dia,caderno,numeros] of [
     [2018,2,'COMUM',[13,14,15,16]],[2019,2,'COMUM',[9,11,12]],
     [2018,3,'COMUM',[4,7,8]],[2019,3,'COMUM',[3,7,8,15]],
