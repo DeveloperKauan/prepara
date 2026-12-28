@@ -368,13 +368,15 @@ function montarParte(card,d,m,signal,falhou,bloqueios,i) {
           rascunhos.delete(m.id);
         }
         const referencia=r.validade==='REFERENCIA'||r.validade==='PROVISORIA';
-        const tipo=preliminar?'Gabarito preliminar':m.autoral?'Resposta do modelo':referencia?'Resposta de referência':'Gabarito publicado';
+        const uelDef=r.validade==='UEL_DEFINITIVO_PUBLICADO'&&m.prova==='UEL'&&m.ano===2027&&m.dia===1&&m.caderno==='T1-INGLES';
+        const tipo=preliminar?'Gabarito preliminar':m.autoral?'Resposta do modelo':referencia?'Resposta de referência':uelDef?'Gabarito definitivo':'Gabarito publicado';
         const resumo=el('div','bq-resultado');
         if(marcar&&!bate)resumo.append(el('span','bq-escolha','Você marcou '+rascunho.marcada));
         resumo.append(el('b',null,tipo+' · '+certa));
         saida.append(resumo);
         if(r.validade==='INEP_PUBLICADO'&&m.prova==='Enem'&&m.ano>=2017&&m.ano<=2025&&m.dia===2&&m.caderno==='C7-Azul') {
           saida.append(el('small','fine','Gabarito do Inep · Enem '+m.ano+' · 2º dia · caderno 7 azul'));
+        }else if(uelDef){saida.append(el('small','fine','Gabarito definitivo da UEL · Vestibular 2027 · Tipo 1 (Inglês)'));
         }else if(!m.autoral)saida.append(el('small','fine',preliminar?'A banca pode alterar esta resposta.':referencia?'Correção para estudo. Gabarito definitivo ainda não confirmado.':'A versão definitiva do gabarito não foi confirmada.'));
       }else saida.append(el('h3',null,'Resolução comentada'));
       if(r.explicacao)saida.append(el('p','bq-texto',r.explicacao));

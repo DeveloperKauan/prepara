@@ -3,7 +3,7 @@ import {readdir,readFile} from 'node:fs/promises';
 const normal = v => String(v??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
 const campos = ['prova','ano','materia','fase','dia','grupo','caderno','idioma','origem'];
 const tipos = ['Objetivas','Discursivas','Outros enunciados','Apoio de estudo','Catálogo'];
-const ordem = ['Provão Paulista','Enem','Fuvest','Unicamp','Unesp','Prepara'];
+const ordem = ['Provão Paulista','Enem','Fuvest','Unicamp','Unesp','UEL','Prepara'];
 const base = new URL('./questoes/',import.meta.url);
 
 function descrever({meta, texto, opcoes, opcoesNaImagem, figuras, inicio, dica1, dica2, partes, rotulo, resolucao}) {
