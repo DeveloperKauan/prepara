@@ -28,7 +28,7 @@ test('Banco público abre diretamente, filtra e separa enunciado de resolução'
   for(const [prova,total] of [['Enem',151],['Provão Paulista',193],['Fuvest',149],['Unicamp',578]]){
     assert.equal((await ler({tipo:'Catálogo',prova})).total,total);
   }
-  assert.deepEqual(tipos.map(x=>x.total),[5201,141,108,87,1071]);
+  assert.deepEqual(tipos.map(x=>x.total),[5201,163,108,87,1071]);
   assert.equal(total,5201);
   assert.ok(q.texto&&q.inicio&&q.dica1&&q.dica2&&q.temResolucao);
   const r=await (await fetch(banco+'/'+q.meta.id+'/resolucao')).json();
@@ -310,7 +310,7 @@ test('Banco público abre diretamente, filtra e separa enunciado de resolução'
   assert.notEqual((await ler({pos:2})).questao.meta.id,q.meta.id);
   assert.equal((await ler({ano:1500})).questao,null);
   const uni=await ler({tipo:'Discursivas',prova:'Unicamp'});
-  assert.equal(uni.total,138);
+  assert.equal(uni.total,160);
   for(const [ano,dia,caderno,numeros] of [
     [2018,2,'COMUM',[13,14,15,16]],[2019,2,'COMUM',[9,11,12]],
     [2018,3,'COMUM',[4,7,8]],[2019,3,'COMUM',[3,7,8,15]],
@@ -384,7 +384,8 @@ test('Banco público abre diretamente, filtra e separa enunciado de resolução'
     }
   }
   assert.deepEqual(uni.questao.partes.map(p=>p.rotulo),['a','b']);
-  assert.ok(uni.questao.figuras.some(im=>im.inteira));
+  const integral=await ler({tipo:'Discursivas',prova:'Unicamp',ano:2018,fase:2,dia:2,caderno:'COMUM',q:13});
+  assert.ok(integral.questao.figuras.some(im=>im.inteira));
   const url=banco+'/'+uni.questao.meta.id+'/resolucao/';
   assert.ok((await (await fetch(url+'0')).json()).explicacao);
   assert.equal((await fetch(url+'2')).status,404);
