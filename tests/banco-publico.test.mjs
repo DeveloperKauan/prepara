@@ -18,28 +18,28 @@ test('Banco público abre diretamente, filtra e separa enunciado de resolução'
     return d;
   }
   const {tipos,total,questao:q}=await ler();
-  assert.deepEqual(tipos.map(x=>x.total),[3896,31,109,98,2270]);
-  assert.equal(total,3896);
+  assert.deepEqual(tipos.map(x=>x.total),[3912,31,109,98,2254]);
+  assert.equal(total,3912);
   assert.ok(q.texto&&q.inicio&&q.dica1&&q.dica2&&q.temResolucao);
   const r=await (await fetch(banco+'/'+q.meta.id+'/resolucao')).json();
   assert.ok(r.explicacao&&Array.from('ABCDE').includes(r.alternativa));
   assert.deepEqual((await Promise.all(['Enem','Fuvest','Provão Paulista','Unicamp','Prepara']
-    .map(prova=>ler({prova})))).map(x=>x.total),[1322,548,1760,147,119]);
+    .map(prova=>ler({prova})))).map(x=>x.total),[1338,548,1760,147,119]);
   const {questao:enem}=await ler({prova:'Enem',ano:2026});
   assert.equal(enem.opcoesNaImagem,'ABCDE');
   assert.equal(enem.opcoes,undefined);
   assert.ok(enem.figuras.some(f=>f.inteira));
   const solucao=await (await fetch(banco+'/'+enem.meta.id+'/resolucao')).json();
   assert.ok(solucao.explicacao&&Array.from('ABCDE').includes(solucao.alternativa));
-  assert.equal((await ler({origem:'Prova'})).total,3558);
+  assert.equal((await ler({origem:'Prova'})).total,3574);
   const originais=await ler({origem:'Prova',prova:'Unicamp'});
   assert.equal(originais.questao.meta.origem,'Prova');
   assert.equal(originais.total,13);
-  assert.equal((await ler({origem:'Prova',prova:'Enem'})).total,1282);
+  assert.equal((await ler({origem:'Prova',prova:'Enem'})).total,1298);
   const semOriginais=await ler({origem:'Prova',prova:'Prepara'});
   assert.equal(semOriginais.total,0);
   assert.ok(semOriginais.filtros.origem.includes('Prova'));
-  for(const [ano,esperado,cancelada,comGraficos,recortes] of [[2023,89,164,5,51],[2024,88,129,7,54]]){
+  for(const [ano,esperado,cancelada,comGraficos,recortes] of [[2022,89,157,60,84],[2023,89,164,5,51],[2024,88,129,7,54]]){
     const azul={origem:'Prova',prova:'Enem',ano,dia:2,caderno:'C7-Azul'};
     const numeros=new Set();
     let graficas=0, imagens=0;
