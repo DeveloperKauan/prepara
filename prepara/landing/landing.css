@@ -1,5 +1,5 @@
 /* A capa. Estas folhas só valem com ela aberta: ui.js liga e desliga pelo atributo media, e o app tem as dele.
-   Três cores: branco na frente, ciano e azul-marinho. O resto são tons das três. */
+   Branco na frente, ciano e azul-marinho mandam. Amarelo, laranja e azul claro entram para separar um assunto do outro. */
 @font-face {
   font-family: Rubik;
   src: url(../assets/rubik.woff2) format("woff2");
@@ -21,7 +21,12 @@
   --agua: #c9f3fa;
   --texto: #2c3f78;
   --nevoa: #c4d3f5;
-  --topo: 62px;
+  --sol: #ffd02f;
+  --brasa: #ff8a3d;
+  --ceu: #6ea8ff;
+  --borda: env(safe-area-inset-top, 0px);
+  --topo: calc(62px + var(--borda));
+  color-scheme: only light;
   --lado: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
 }
 *,
@@ -81,6 +86,9 @@ ul,
 ol {
   list-style: none;
 }
+p {
+  text-wrap: pretty;
+}
 h1,
 h2,
 h3,
@@ -119,7 +127,8 @@ section {
   border-radius: 6px;
 }
 /* Seção e título recebem o foco por código, e o campo já mostra o foco na moldura dele. */
-.lp :is(section, h2, .campo input, .fi-nome input, .ra-voce input):focus-visible {
+.lp
+  :is(section, h2, .campo input, .fi-nome input, .ra-voce input):focus-visible {
   outline: 0;
 }
 .miolo {
@@ -211,22 +220,28 @@ section {
   fill: #fff;
   stroke: #fff;
 }
-.figurinha :is(.n, .lt, .lp-osso, .fita, .lc path, .cc path) {
+.figurinha :is(.n, .lt:not(.cauda), .lp-osso, .fita, .lc path, .cc path) {
   fill: none;
 }
-.fita-beira {
-  fill: var(--faixa, var(--ciano));
-  stroke: var(--fundo);
-  stroke-width: 13;
-  stroke-linejoin: round;
-}
 
-/* A mata. No claro ela é água, no ciano e no marinho ela é um tom do próprio fundo. */
+/* A mata. Sem cor no nome, a folha é um tom do próprio fundo do bloco. */
 .fo-perto {
   fill: var(--folha, var(--agua));
 }
 .fo-longe {
   fill: var(--folha-longe, var(--gelo));
+}
+.fo-ciano {
+  fill: var(--ciano);
+}
+.fo-sol {
+  fill: var(--sol);
+}
+.fo-brasa {
+  fill: var(--brasa);
+}
+.fo-ceu {
+  fill: var(--ceu);
 }
 .fo-risco {
   fill: none;
@@ -425,7 +440,7 @@ section {
   justify-content: space-between;
   gap: 16px;
   height: var(--topo);
-  padding: 0 var(--lado);
+  padding: var(--borda) var(--lado) 0;
   transition: background 0.16s;
 }
 .topo.rolou {
@@ -462,7 +477,11 @@ section {
 
 /* Abertura. O Mico cresce ou encolhe com a altura da tela, para o e-mail caber sempre sem rolar. */
 .abertura {
-  --m: clamp(212px, calc((100svh - 432px) * 1.08), min(82vw, 350px));
+  --m: clamp(
+    230px,
+    calc((100svh - var(--borda) - 446px) * 1.3),
+    min(92vw, 400px)
+  );
   isolation: isolate;
   overflow: hidden;
   display: grid;
@@ -475,10 +494,68 @@ section {
   z-index: 4;
   padding: 2px var(--lado) 0;
 }
+/* a linha mais longa dos ganchos mede 10 vezes o tamanho da letra */
 h1 {
-  font-size: clamp(32px, 9.6vw, 46px);
-  line-height: 1;
+  font-size: clamp(27px, calc((100vw - 40px) / 10.1), 46px);
+  line-height: 1.04;
   color: var(--mar);
+}
+/* A segunda parte do título cai palavra por palavra. O espaço é sempre o da frase mais longa. */
+.ganchos {
+  display: grid;
+}
+.gancho {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+.gancho b {
+  font-weight: inherit;
+}
+.gancho i {
+  display: inline-block;
+  font-style: normal;
+}
+.gancho.on,
+.gancho.ja {
+  visibility: visible;
+}
+.gancho.ja b {
+  visibility: hidden;
+}
+.trocou .on i {
+  animation: chega 0.55s calc(0.18s + var(--i) * 0.055s)
+    cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+.ja i {
+  animation: despenca 0.5s calc(var(--i) * 0.03s) cubic-bezier(0.6, 0, 0.9, 0.6)
+    both;
+}
+@keyframes chega {
+  from {
+    opacity: 0;
+    transform: translateY(-1.1em) rotate(-7deg);
+  }
+}
+@keyframes despenca {
+  to {
+    opacity: 0;
+    transform: translateY(2.2em) rotate(14deg);
+  }
+}
+.pulo {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: pulo 0.42s 0.16s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+@keyframes pulo {
+  from {
+    transform: translateY(4%) scale(1.03, 0.94);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulo {
+    animation: none;
+  }
 }
 .ab-texto p {
   max-width: 36ch;
@@ -489,22 +566,16 @@ h1 {
 }
 .ab-cena {
   position: relative;
-  height: calc(var(--m) * 0.8 + 16px);
+  height: calc(var(--m) * 0.76);
   pointer-events: none;
 }
 .ab-cena svg {
   position: absolute;
-  z-index: 3;
-  left: min(50% - var(--m) * 0.34, 100% - var(--m) * 1.04);
-  bottom: calc(var(--m) * -0.0776);
+  z-index: 1;
+  left: calc(50% - var(--m) * 0.47);
+  bottom: calc(var(--m) * -0.05);
   width: var(--m);
   overflow: visible;
-}
-.ab-cena .ab-mata {
-  z-index: 1;
-}
-.ab-rosto {
-  transform: translateY(-6px);
 }
 .so-larga {
   display: none;
@@ -513,13 +584,13 @@ h1 {
   --foco: #fff;
   position: relative;
   z-index: 2;
-  padding: calc(var(--m) * 0.13 + 8px) var(--lado) 48px;
+  padding: 18px var(--lado) 48px;
   background: var(--mar);
 }
 
 @media (min-width: 900px) {
   :root {
-    --topo: 84px;
+    --topo: calc(84px + var(--borda));
     /* o conteúdo para de crescer em 1320px, e o topo e a abertura seguem a mesma margem */
     --lado: max(56px, (100vw - 1320px) / 2);
   }
@@ -547,7 +618,8 @@ h1 {
     font-weight: 700;
     font-size: 16.5px;
     text-decoration: none;
-    background: linear-gradient(var(--ciano), var(--ciano)) 0 88% / 0 4px no-repeat;
+    background: linear-gradient(var(--ciano), var(--ciano)) 0 88% / 0 4px
+      no-repeat;
   }
   .topo nav a:hover {
     background-size: 100% 4px;
@@ -564,7 +636,7 @@ h1 {
     font-size: 16px;
   }
   .abertura {
-    --m: clamp(330px, calc((100svh - 322px) * 1.14), min(41vw, 640px));
+    --m: clamp(360px, calc((100svh - 300px) * 1.22), min(48vw, 690px));
     grid-template-rows: 1fr auto;
     min-height: min(100svh, 940px);
   }
@@ -575,7 +647,7 @@ h1 {
     padding: 12px 0 72px var(--lado);
   }
   h1 {
-    font-size: clamp(44px, min(5vw, 9.4svh), 88px);
+    font-size: clamp(40px, min(4.7vw, 9.4svh), 80px);
     line-height: 0.98;
   }
   .ab-texto p {
@@ -588,10 +660,7 @@ h1 {
   }
   .ab-cena svg {
     left: auto;
-    right: max(5vw, var(--lado) - 90px);
-  }
-  .ab-rosto {
-    transform: translateY(-34px);
+    right: max(0px, var(--lado) - 150px);
   }
   .so-larga {
     display: block;
@@ -600,7 +669,7 @@ h1 {
     display: none;
   }
   .ab-lista {
-    padding-block: calc(var(--m) * 0.128 + 10px) 66px;
+    padding-block: 34px 66px;
   }
   .lista {
     grid-template-columns: minmax(0, 1fr) auto;
@@ -627,7 +696,7 @@ h1 {
   }
 }
 
-/* Janela da lista: o Mico olha por cima dela, com as mãos na faixa. */
+/* Janela da lista: o Mico aparece atrás dela, no meio das folhas da abertura. */
 .janela {
   --foco: var(--mar);
   width: 100%;
@@ -646,21 +715,20 @@ h1 {
 }
 .ja-mico {
   --faixa: #fff;
-  position: relative;
-  z-index: 1;
+  --risco: var(--ciano);
   width: 100%;
-  margin-bottom: -5.6%;
+  height: min(49vw, 25svh);
   pointer-events: none;
 }
 .ja-dentro {
   position: relative;
-  padding: 52px 22px calc(30px + env(safe-area-inset-bottom));
+  padding: 26px 22px calc(30px + env(safe-area-inset-bottom));
   background: #fff;
 }
 .ja-fecha {
   position: absolute;
   z-index: 2;
-  top: 34px;
+  top: 14px;
   right: 14px;
   width: 44px;
   height: 44px;
@@ -783,12 +851,15 @@ h1 {
     max-width: 620px;
     margin: auto;
   }
+  .ja-mico {
+    height: clamp(150px, 25svh, 240px);
+  }
   .ja-dentro {
-    padding: 60px 44px 38px;
+    padding: 34px 44px 38px;
     border-radius: 0 0 20px 20px;
   }
   .ja-fecha {
-    top: 44px;
+    top: 24px;
     right: 28px;
   }
   .ja-parte h2 {

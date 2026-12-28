@@ -1,6 +1,6 @@
 // Os 200 aprovados da comunidade: 200 Micos de cara pintada, e um lugar vazio, que é o de quem está lendo.
-import { cabeca, contorno, dedosNaBeira, PINTURAS } from './mico.js';
-import { beira, faixa } from './cenario.js';
+import { cabeca, contorno, PINTURAS } from './mico.js';
+import { beira } from './cenario.js';
 import { botao } from './formulario.js';
 import { estado, esc } from './dados.js';
 import { depoimentos, equipe } from './lista.js';
@@ -17,7 +17,6 @@ const CARAS = [
 const semente = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647;
 // A foto da turma, de ponta a ponta: 200 Micos e o lugar vazio, que fica na frente, no meio.
 // As filas de trás são menores e têm mais gente. A soma dá sempre 201, em qualquer largura.
-// A fila da frente segura uma faixa, e é nela que fica o botão.
 export function turma(largura, entrou = false) {
   const celular = largura < 700,
     [menor, maior, cresce] = celular ? [35, 112, 1.085] : [46, 158, 1.17],
@@ -36,8 +35,7 @@ export function turma(largura, entrou = false) {
     ideal = 0,
     y = 0,
     html = '',
-    vaga = '',
-    maos = '';
+    vaga = '';
   filas.forEach(({ lado, cabem }, f) => {
     ideal += (cabem / total) * lugares;
     const frente = f === filas.length - 1,
@@ -63,23 +61,13 @@ export function turma(largura, entrou = false) {
         (sorte() - 0.5) * 16,
         sorte() < 0.4 ? -1 : 1,
       );
-      if (frente)
-        maos += [-1, 1]
-          .map(
-            (s) =>
-              `<g transform="translate(${n1(x + s * lado * 0.36)} ${n1(y + lado * 0.36)}) scale(${(e * 0.78).toFixed(3)})">${dedosNaBeira(0, 0, s * 5)}</g>`,
-          )
-          .join('');
     }
   });
-  const grossura = celular ? 86 : 108,
-    altura = Math.round(y + filas.at(-1).lado * 0.32 + grossura / 2);
-  html += `${vaga}<path class="fita-beira tu-fita" transform="translate(0 ${altura})" d="${faixa(-80, largura + 120, { grossura, alto: celular ? 6 : 9, passo: celular ? 62 : 96, semente: 9 })}"/>${maos}`;
-  return { html, altura };
+  return { html: html + vaga, altura: Math.round(y + filas.at(-1).lado * 0.42) };
 }
 const n1 = (v) => Math.round(v * 10) / 10;
 export const htmlGente =
-  () => `<section class="gente" id="aprovados">${beira('ciano', 6)}<svg width="0" height="0" class="so-simbolos" aria-hidden="true">${CARAS.map((c, i) => `<symbol id="mico-${i}" overflow="visible">${cabeca(c)}</symbol>`).join('')}<symbol id="mico-vaga" overflow="visible"><g class="tu-luz">${contorno}</g><g class="tu-traco">${contorno}</g><g class="tu-miolo">${contorno}</g><text class="tu-nome" x="242" y="250" text-anchor="middle">você</text></symbol></svg>
+  () => `<section class="gente" id="aprovados">${beira('brasa', 6)}<svg width="0" height="0" class="so-simbolos" aria-hidden="true">${CARAS.map((c, i) => `<symbol id="mico-${i}" overflow="visible">${cabeca(c)}</symbol>`).join('')}<symbol id="mico-vaga" overflow="visible"><g class="tu-luz">${contorno}</g><g class="tu-traco">${contorno}</g><g class="tu-miolo">${contorno}</g><text class="tu-nome" x="242" y="250" text-anchor="middle">você</text></symbol></svg>
   <div class="miolo ge-texto"><h2>200 aprovados já são da nossa comunidade</h2><p>Falta você nessa foto</p></div>
   <div class="ge-turma"><svg class="mico" aria-hidden="true"></svg>${botao('Guardar o meu lugar', 'ge-voce', 'type="button" data-entrar')}</div></section>`;
 

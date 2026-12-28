@@ -52,10 +52,10 @@ const pano = `<div class="fi-faixa"><svg viewBox="0 0 400 150" preserveAspectRat
 export function htmlFim(entradas = '') {
   const fontes = Object.entries(provas).map(([n, p]) => `<a href="${p.fonte}" target="_blank" rel="noopener">${n}</a>`);
   return `<section class="fim">${beira('ciano', 4)}${mata([
-    ['curta', 'e', 16, 14, 1, 1],
-    ['costela', 'd', 34, -58, 1.05],
-    ['larga', 'e', 66, -40, 1.1],
-    ['curta', 'd', 70, 200, 1, 1],
+    ['curta', 'e', 16, 14, 1, 'longe'],
+    ['costela', 'd', 34, -58, 1.05, 'sol'],
+    ['larga', 'e', 66, -40, 1.1, 'brasa'],
+    ['curta', 'd', 70, 200, 1],
   ])}
   <div class="miolo fi-texto"><h2>Já imaginou o seu nome na faixa?</h2><label class="fi-nome"><span class="so-leitor">Seu nome na faixa</span><input data-nome maxlength="16" placeholder="Escreve seu nome" autocomplete="given-name" enterkeyhint="done"></label></div>
   <div class="fi-rua" aria-hidden="true">${pano}${micoCorpo('pula', 'fi-mico')}</div>

@@ -1,4 +1,4 @@
-// O cenário da capa: a mata do Mico, recortada em ângulos, e a faixa dele em ziguezague, que separa um assunto do outro.
+// O cenário da capa: a mata do Mico, recortada em ângulos, e o ziguezague que separa um assunto do outro.
 const n = (v) => Math.round(v * 10) / 10;
 const pontos = (l) => l.map((p) => p.map(n).join(' ')).join('L');
 
@@ -39,44 +39,28 @@ const costela = {
   risco:
     'M0 70V-270M0-30L-104 2M0-30L104 2M0-84L-140-78M0-84L140-78M0-138L-128-160M0-138L128-160M0-190L-88-226M0-190L88-226',
 };
-// Coisas de quem estuda, escondidas no meio das folhas.
+// Um lápis escondido no meio das folhas.
 const lapis = { forma: 'M-24 0H24V-250L0-306-24-250Z', risco: 'M-24-250H24M-8-40V-236M10-40V-236M-24-30H24' };
-const fone = {
-  forma: 'M-92 0C-104-150 104-150 92 0L112 6 112 74 66 84 60-6 70-10C74-104-74-104-70-10L-60-6-66 84-112 74-112 6Z',
-  risco: 'M-88 14V70M88 14V70',
-};
-const relogio = { forma: 'M0-90L64-64 90 0 64 64 0 90-64 64-90 0-64-64Z', risco: 'M0-46V4L34 26' };
-const PLANTAS = { larga, curta, costela, lapis, fone, relogio };
-// Cada item é [planta, x, y, giro, tamanho, de fundo]. As de fundo são mais claras.
+const PLANTAS = { larga, curta, costela, lapis };
+// Cada item é [planta, x, y, giro, tamanho, cor]. As cores estão em landing.css: perto, longe, ciano, sol, brasa e ceu.
 export const folhas = (lista) =>
   lista
     .map(
-      ([nome, x, y, giro = 0, tam = 1, fundo]) =>
-        `<g class="${fundo ? 'fo-longe' : 'fo-perto'}" transform="translate(${x} ${y}) rotate(${giro}) scale(${tam})"><path d="${PLANTAS[nome].forma}"/><path class="fo-risco" d="${PLANTAS[nome].risco}"/></g>`,
+      ([nome, x, y, giro = 0, tam = 1, cor = 'perto']) =>
+        `<g class="fo-${cor}" transform="translate(${x} ${y}) rotate(${giro}) scale(${tam})"><path d="${PLANTAS[nome].forma}"/><path class="fo-risco" d="${PLANTAS[nome].risco}"/></g>`,
     )
     .join('');
-// Folhas que saem das bordas de um bloco: [planta, borda ('e' ou 'd'), altura em %, giro, tamanho, de fundo].
+// Folhas que saem das bordas de um bloco: [planta, borda ('e' ou 'd'), altura em %, giro, tamanho, cor].
 export const mata = (lista) =>
-  `<div class="mata" aria-hidden="true">${lista.map(([nome, borda, y, giro, tam, fundo]) => `<svg class="planta ${borda}" style="top:${y}%" width="1" height="1">${folhas([[nome, 0, 0, giro, tam, fundo]])}</svg>`).join('')}</div>`;
+  `<div class="mata" aria-hidden="true">${lista.map(([nome, borda, y, giro, tam, cor]) => `<svg class="planta ${borda}" style="top:${y}%" width="1" height="1">${folhas([[nome, 0, 0, giro, tam, cor]])}</svg>`).join('')}</div>`;
 
-// Ziguezague irregular, como o da faixa na testa do Mico. A mesma semente dá sempre o mesmo desenho.
-function dentes(de, ate, { alto = 22, passo = 92, semente = 7 } = {}) {
-  let r = semente;
-  const sorte = () => (r = (r * 16807) % 2147483647) / 2147483647;
-  const p = [];
-  for (let x = de, i = 0; x < ate; x += passo * (0.72 + sorte() * 0.62), i++)
-    p.push([x, (i % 2 ? alto : -alto) * (0.7 + sorte() * 0.5), sorte(), sorte()]);
-  return p;
-}
-// A faixa inteira, com as duas beiras.
-export function faixa(de, ate, { grossura = 62, ...o } = {}) {
-  const p = dentes(de, ate, o);
-  const cima = p.map(([x, y, a]) => [x, y - grossura / 2 - a * 6]),
-    baixo = p.map(([x, y, a, b]) => [x + (b - 0.5) * 18, y + grossura / 2 + a * 8]).reverse();
-  return `M${pontos(cima)}L${pontos(baixo)}Z`;
-}
-// O alto de um bloco: morde o fim do bloco de cima, na cor deste. Assim a ordem dos blocos pode mudar.
+// O alto de um bloco: um ziguezague irregular, como o da testa do Mico, que morde o fim do bloco de cima na cor deste.
+// Assim a ordem dos blocos pode mudar. A mesma semente dá sempre o mesmo desenho.
 export function beira(cor, semente = 1) {
-  const p = dentes(-20, 2920, { alto: 13, passo: 84, semente: semente * 37 + 11 });
-  return `<svg class="beira" viewBox="0 0 2880 40" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="var(--${cor})" d="M-20 42L${pontos(p.map(([x, y]) => [x, y + 20]))}L2920 42Z"/></svg>`;
+  let r = semente * 37 + 11;
+  const sorte = () => (r = (r * 16807) % 2147483647) / 2147483647,
+    p = [];
+  for (let x = -20, i = 0; x < 2920; x += 84 * (0.72 + sorte() * 0.62), i++)
+    p.push([x, 20 + (i % 2 ? 13 : -13) * (0.7 + sorte() * 0.5)]);
+  return `<svg class="beira" viewBox="0 0 2880 40" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="var(--${cor})" d="M-20 42L${pontos(p)}L2920 42Z"/></svg>`;
 }

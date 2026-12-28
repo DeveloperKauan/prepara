@@ -1,7 +1,7 @@
 // O caminho único da página: entrar na lista de espera com o e-mail. O mesmo formulário aparece na abertura,
 // no Founder, no fim e na janela que o botão do topo abre. Quem entra numa ponta entra em todas.
-import { cabeca, dedosNaBeira } from './mico.js';
-import { faixa } from './cenario.js';
+import { corpo, poses } from './mico.js';
+import { beira, folhas } from './cenario.js';
 import { estado, guarda, origem, aberto, provas, esc } from './dados.js';
 import { lista, LUGARES, lerEmail, lerZap, gravar, marcaPasso } from './lista.js';
 
@@ -26,9 +26,16 @@ const opcoes = (nome, tipo, lista) =>
   `<div class="opcoes">${lista.map((o) => `<label class="opcao"><input type="${tipo}" name="${nome}" value="${o}"><span>${o}</span></label>`).join('')}</div>`;
 const x =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg>';
+// Atrás da janela, as mesmas folhas da abertura. O Mico acena, comemora e dá joia conforme a conversa anda.
+const MATA = [
+  ['larga', 70, -90, -36, 0.66, 'ceu'],
+  ['costela', -230, -60, -34, 0.82, 'sol'],
+  ['costela', 240, -60, 32, 0.76, 'brasa'],
+];
+const POSES = { entrar: 'acena', conversa: 'festa', fim: 'valeu' };
 export const htmlJanela = () => `<dialog class="janela" aria-labelledby="ja-titulo">
-  <svg class="mico ja-mico" viewBox="-300 -74 1100 484" aria-hidden="true"><g transform="translate(0 -14) rotate(-4 250 340)">${cabeca({ olhos: 'curioso', olhar: [-0.2, 0.95] })}</g><path class="fita-beira" transform="translate(250 352)" d="${faixa(-1500, 1500, { semente: 31, grossura: 58 })}"/>${dedosNaBeira(44, 332, -4)}${dedosNaBeira(436, 330, 5)}</svg>
-  <div class="ja-dentro"><button type="button" class="ja-fecha" data-fecha aria-label="Fechar">${x}</button>
+  <svg class="mico ja-mico" viewBox="-450 -545 900 436" aria-hidden="true">${folhas(MATA)}<g class="ja-corpo"></g></svg>
+  <div class="ja-dentro">${beira('branco', 11)}<button type="button" class="ja-fecha" data-fecha aria-label="Fechar">${x}</button>
   <div class="ja-parte" data-parte="entrar"><h2></h2><p class="ja-texto"></p>${htmlLista()}</div>
   <form class="ja-parte" data-parte="conversa" novalidate><h2>Seu lugar está guardado</h2><p class="ja-texto"></p>
     <fieldset><legend>Que prova você vai fazer?</legend>${opcoes('prova', 'radio', [...Object.keys(provas), 'Outra'])}</fieldset>
@@ -65,6 +72,7 @@ export function ligaListas(main, janela, sinal, aoEntrar = () => {}) {
 
   const mostra = (nome) => {
     for (const p of janela.querySelectorAll('.ja-parte')) p.hidden = p.dataset.parte !== nome;
+    janela.querySelector('.ja-corpo').innerHTML = corpo(poses[POSES[nome]]);
     const titulo = parte(nome).querySelector('h2');
     janela.querySelector('#ja-titulo')?.removeAttribute('id');
     titulo.id = 'ja-titulo';
@@ -79,9 +87,10 @@ export function ligaListas(main, janela, sinal, aoEntrar = () => {}) {
     janela.scrollTop = 0;
     (nome === 'entrar' ? parte(nome).querySelector('input') : titulo).focus({ preventScroll: true });
   };
-  const pede = (titulo, texto) => {
+  const pede = (titulo, texto, acao = ENTRAR) => {
     parte('entrar').querySelector('h2').textContent = titulo;
     parte('entrar').querySelector('.ja-texto').textContent = texto;
+    parte('entrar').querySelector('.bt span').textContent = acao;
     mostra('entrar');
   };
   const fecha = () => janela.close();
@@ -217,14 +226,17 @@ export function ligaListas(main, janela, sinal, aoEntrar = () => {}) {
       },
       a = aviso(b.closest('.lista,.ja-parte'));
     marcaPasso('chamou');
+    // Sem o menu de compartilhar do celular, ou se ele falhar, o convite vai para a área de transferência.
     try {
-      if (navigator.share) await navigator.share(d);
-      else {
-        await navigator.clipboard.writeText(`${d.text}: ${d.url}`);
-        avisa(a, 'Link copiado, é só colar na conversa');
-      }
+      if (navigator.share) return await navigator.share(d);
     } catch (e) {
-      if (e.name !== 'AbortError') avisa(a, 'Não deu para copiar daqui. Copia o endereço da página');
+      if (e.name === 'AbortError') return;
+    }
+    try {
+      await navigator.clipboard.writeText(`${d.text}: ${d.url}`);
+      avisa(a, 'Link copiado, é só colar na conversa');
+    } catch {
+      avisa(a, 'Não deu para copiar daqui. Copia o endereço da página');
     }
   }
 
@@ -238,7 +250,7 @@ export function ligaListas(main, janela, sinal, aoEntrar = () => {}) {
       else if ('chama' in b.dataset) chama(b);
       else if ('troca' in b.dataset) {
         parte('entrar').querySelector('input').value = estado.email;
-        pede('Digitou errado?', 'A gente troca o e-mail na hora');
+        pede('Digitou errado?', 'A gente troca na hora', 'Trocar o e-mail');
       } else if ('entrar' in b.dataset) {
         e.preventDefault();
         if (estado.email) return mostra('conversa');

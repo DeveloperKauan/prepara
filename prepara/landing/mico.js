@@ -229,7 +229,7 @@ export function corpo(pose = {}) {
   const cauda = p.rabo === null ? '' : curva(RABO.map((v) => gira(v, p.rabo * RAD)));
   return (
     p.atras +
-    (cauda && tubo(cauda, 46, 'lt') + tubo(cauda, 46 - BORDA, 'lp-osso')) +
+    (cauda && tubo(cauda, 46, 'lt cauda') + tubo(cauda, 46 - BORDA, 'lp-osso')) +
     na('atras')
       .map((x) => x.tudo)
       .join('') +
@@ -289,13 +289,13 @@ export const poses = {
     rabo: 14,
     rosto: { olhos: 'feliz', boca: 'riso' },
   },
+  // Peito estufado e mãos para trás: quem aparece é a medalha.
   founder: {
-    maoE: [-62, -4],
-    tipoE: 'punho',
-    angE: 20,
-    maoD: [64, -4],
-    tipoD: 'punho',
-    angD: 160,
+    maoE: [-26, -26],
+    bracoE: 'atras',
+    maoD: [26, -26],
+    bracoD: 'atras',
+    cab: 3,
     frente: medalha,
     rosto: { olhos: 'feliz', boca: 'riso' },
   },
@@ -315,6 +315,120 @@ export const poses = {
     cab: -3,
     rosto: { olhos: 'feliz', boca: 'riso' },
   },
+  // Atrás de uma tela, da cintura para cima e de olho no que está nela.
+  espia: { rabo: null, rosto: { olhos: 'curioso', olhar: [-0.1, 0.95] } },
+  acena: {
+    maoD: [132, -170],
+    tipoD: 'aberta',
+    angD: -58,
+    bracoD: 'frente',
+    cab: 3,
+    rabo: null,
+    rosto: { boca: 'riso', olhar: [-0.3, 0.7] },
+  },
+  valeu: {
+    maoD: [140, -150],
+    tipoD: 'joia',
+    angD: -22,
+    bracoD: 'frente',
+    cab: -3,
+    rabo: null,
+    rosto: { olhos: 'feliz', boca: 'riso' },
+  },
+  festa: {
+    maoE: [-132, -168],
+    tipoE: 'aberta',
+    angE: -122,
+    bracoE: 'frente',
+    maoD: [132, -168],
+    tipoD: 'aberta',
+    angD: -58,
+    bracoD: 'frente',
+    cab: -3,
+    rabo: null,
+    rosto: { olhos: 'feliz', boca: 'riso' },
+  },
+  // Na abertura, uma para cada situação.
+  desespero: {
+    maoE: [-104, -176],
+    angE: -72,
+    bracoE: 'frente',
+    maoD: [100, -176],
+    angD: -108,
+    bracoD: 'frente',
+    rabo: null,
+    rosto: { olhos: 'nervoso', boca: 'onda', olhar: [0, -0.4] },
+  },
+  testa: {
+    maoE: [-78, -2],
+    maoD: [60, -196],
+    tipoD: 'aberta',
+    angD: -128,
+    bracoD: 'frente',
+    cab: 5,
+    rabo: null,
+    rosto: { olhos: 'forca', boca: 'onda' },
+  },
+  unha: {
+    maoE: [-34, -112],
+    tipoE: 'punho',
+    angE: -40,
+    bracoE: 'frente',
+    maoD: [44, -112],
+    tipoD: 'punho',
+    angD: 220,
+    bracoD: 'frente',
+    rabo: null,
+    rosto: { olhos: 'nervoso', boca: 'reta', olhar: [-1, 0.5] },
+  },
+  susto: {
+    maoE: [-112, -168],
+    tipoE: 'aberta',
+    angE: -76,
+    bracoE: 'frente',
+    maoD: [112, -168],
+    tipoD: 'aberta',
+    angD: -104,
+    bracoD: 'frente',
+    rabo: null,
+    rosto: { olhos: 'curioso', boca: 'oh', olhar: [0, -0.8] },
+  },
+  disfarca: {
+    maoE: [-60, 0],
+    tipoE: 'punho',
+    angE: 30,
+    maoD: [60, 0],
+    tipoD: 'punho',
+    angD: 150,
+    cab: 6,
+    rabo: null,
+    rosto: { olhos: 'curioso', boca: 'oh', olhar: [1, -1] },
+  },
+  seila: {
+    maoE: [-140, -132],
+    tipoE: 'aberta',
+    angE: 226,
+    cotE: -1,
+    bracoE: 'frente',
+    maoD: [142, -138],
+    tipoD: 'aberta',
+    angD: -46,
+    cotD: 1,
+    bracoD: 'frente',
+    cab: -6,
+    rabo: null,
+    rosto: { olhos: 'curioso', boca: 'reta', olhar: [0.8, 0.2] },
+  },
+  dorme: {
+    maoE: [-78, -2],
+    maoD: [112, -162],
+    tipoD: 'punho',
+    angD: -96,
+    bracoD: 'frente',
+    cab: 11,
+    rabo: null,
+    rosto: { olhos: 'dorme', boca: 'oh' },
+  },
   joia: {
     maoD: [126, -78],
     tipoD: 'joia',
@@ -331,10 +445,7 @@ export const micoRosto = (o, classe) => svg('-24 -60 490 450', cabeca(o), classe
 export const micoCorpo = (pose, classe, caixa = '-270 -530 540 700') => svg(caixa, corpo(poses[pose]), classe);
 // Contorno branco em volta do desenho, como numa figurinha. Sem ele, o pelo some no fundo azul-marinho.
 const figurinha = (desenho) =>
-  `<g class="figurinha">${desenho.replace(/stroke-width="([\d.]+)"/g, (_, v) => `stroke-width="${Number(v) + 26}"`)}</g>${desenho}`;
-export const micoFigurinha = (pose, classe, caixa = '-270 -530 540 700') =>
-  svg(caixa, figurinha(corpo(poses[pose])), classe);
+  `<g class="figurinha">${desenho.replace(/stroke-width="([\d.]+)"/g, (_, v) => `stroke-width="${Number(v) + 31}"`)}</g>${desenho}`;
+export const micoFigurinha = (pose, classe, atras = '') =>
+  svg('-270 -530 540 700', atras + figurinha(corpo(poses[pose])), classe);
 export const pe = (x, y, giro) => `<g transform="translate(${x} ${y}) rotate(${giro})">${PE.borda}${PE.cor}</g>`;
-// Mão agarrada numa beirada, com os dedos por cima.
-export const dedosNaBeira = (x, y, giro = 0) =>
-  `<g transform="translate(${x} ${y}) rotate(${giro})">${risca('M-58 22C-70-8-60-38-30-46-8-52 22-50 42-38 64-24 66 4 60 26 58 44 33 46 30 28L30 38C29 58 3 58 1 38L1 40C0 60-26 60-28 40L-28 32C-31 48-54 44-58 22Z', 13, 'c')}${risca('M30 32C31 18 29 8 25-2M1 40C2 22 0 10-2 0M-28 34C-28 20-28 10-29 2', 8)}</g>`;

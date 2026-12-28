@@ -1,4 +1,27 @@
-/* As dores, marcadas como numa questão, e as telas do app que resolvem cada uma. */
+/* As dores, marcadas como numa questão, e as telas do app que resolvem cada uma.
+   A cor de cada dor é a mesma na lista, na letra e na tela que resolve. */
+[data-dor="A"],
+.so-a {
+  --cor: var(--ciano);
+}
+[data-dor="B"],
+.so-b {
+  --cor: var(--brasa);
+}
+[data-dor="C"],
+.so-c {
+  --cor: var(--sol);
+}
+[data-dor="D"],
+.so-d {
+  --cor: var(--ceu);
+}
+[data-dor="E"] {
+  --cor: var(--mar);
+}
+.so-e {
+  --cor: var(--ciano);
+}
 .alternativas {
   display: grid;
   gap: 10px;
@@ -60,8 +83,22 @@
   display: none;
   width: 28px;
 }
+[data-dor] {
+  --b: var(--cor);
+}
+[data-dor="E"] b {
+  color: #fff;
+}
+/* marcar pinta a linha inteira com a cor dela */
 [data-dor][aria-pressed="true"] {
-  --a: var(--mar);
+  --a: var(--cor);
+  --b: var(--fundo);
+  color: var(--fundo);
+}
+[data-dor][aria-pressed="true"] b {
+  color: #fff;
+}
+[data-dor="E"][aria-pressed="true"] {
   color: #fff;
 }
 [data-dor][aria-pressed="true"] b i {
@@ -162,20 +199,24 @@
 }
 .solucao {
   position: relative;
-  padding: 62px 0 26px;
+  padding: 58px 0 82px;
 }
-.so-a {
+.so-a,
+.so-e {
   padding: 0;
 }
-.so-d {
-  padding-bottom: 84px;
+.so-c {
+  --folha: #ffc414;
+  --folha-longe: #ffd957;
+  --risco: var(--sol);
+  background: var(--sol);
 }
 .so-grade {
   display: grid;
   gap: 34px;
 }
 .letra {
-  --a: var(--ciano);
+  --a: var(--cor);
   display: grid;
   grid-template-columns: 46px 1fr;
   align-items: center;
@@ -218,11 +259,17 @@
 .so-ciano .letra em {
   color: var(--fundo);
 }
-.so-ciano .letra {
+:is(.so-ciano, .so-c) .letra {
   --a: #fff;
 }
+.so-c .letra {
+  color: var(--fundo);
+}
+.so-c .so-texto h3 + p {
+  color: var(--fundo);
+}
 
-/* A tela veste a faixa do Mico na testa. */
+/* A tela tem o corte de uma folha: dois cantos redondos e dois quase retos. */
 .so-tela {
   position: relative;
 }
@@ -231,43 +278,21 @@
   z-index: 1;
   padding: 0 18px 22px;
   border: 3px solid var(--fundo);
-  border-radius: 6px 6px 18px 18px;
+  border-radius: 28px 8px;
   background: #fff;
   color: var(--fundo);
 }
 .te-testa {
-  position: relative;
-  display: flex;
-  align-items: center;
-  height: 62px;
-  margin: -22px -31px 14px;
-  padding: 0 32px 2px;
-  isolation: isolate;
-}
-.te-testa svg {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-.te-testa path {
-  fill: var(--ciano);
-  stroke: var(--fundo);
-  stroke-width: 3.5;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
+  margin: 0 -18px 14px;
+  padding: 15px 20px 25px;
+  border-radius: 24px 4px 0 0;
+  background: var(--cor);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), 0 100%);
 }
 .te-testa h4 {
   color: var(--fundo);
   font-size: 20px;
-  line-height: 1;
-}
-.te-meta {
-  color: var(--texto);
-  font-weight: 700;
-  font-size: 14px;
+  line-height: 1.1;
 }
 .te-enunciado {
   margin: 4px 0 16px;
@@ -279,19 +304,15 @@
 
 .so-a .so-tela {
   --p: min(250px, 62vw);
-  margin-top: calc(var(--p) * 0.63);
+  margin-top: calc(var(--p) * 0.6);
 }
-.te-espia,
-.te-dedos {
+.te-espia {
   position: absolute;
   left: 50%;
-  bottom: calc(100% - 12px);
+  bottom: calc(100% - 3px);
   width: var(--p);
   transform: translateX(-50%);
   pointer-events: none;
-}
-.te-dedos {
-  z-index: 2;
 }
 .te-questao .alternativa {
   min-height: 56px;
@@ -316,7 +337,7 @@
   width: 34px;
 }
 .banana path {
-  fill: #fff;
+  fill: var(--sol);
   stroke: var(--fundo);
   stroke-width: 3;
   stroke-linecap: round;
@@ -413,10 +434,10 @@
   transform: skewX(-12deg);
 }
 .te-fila em .x {
-  background: var(--mar);
+  background: var(--brasa);
 }
 .te-fila em .d {
-  background: linear-gradient(var(--mar) 50%, var(--ciano) 50%);
+  background: linear-gradient(var(--brasa) 50%, var(--ciano) 50%);
 }
 .te-fila li:first-child {
   min-height: 78px;
@@ -433,7 +454,7 @@
 }
 .te-fila li:first-child .te-vez::before {
   border-radius: 12px 3px 3px 12px;
-  background: var(--ciano);
+  background: var(--cor);
 }
 .te-fila li:first-child > span {
   color: var(--nevoa);
@@ -441,9 +462,6 @@
 .te-fila li:first-child > span b {
   color: #fff;
   font-size: 19px;
-}
-.te-fila li:first-child .x {
-  background: #fff;
 }
 .te-comeca {
   margin-top: 14px;
@@ -544,6 +562,9 @@
   width: 100%;
   margin-top: -3px;
 }
+.te-pano {
+  fill: var(--brasa);
+}
 
 .te-paragrafo {
   margin: 12px 0 18px;
@@ -560,7 +581,7 @@
 }
 .te-paragrafo mark ~ mark {
   background: none;
-  text-decoration: underline wavy var(--ciano) 3px;
+  text-decoration: underline wavy var(--brasa) 3px;
   text-underline-offset: 5px;
 }
 .te-paragrafo sup {
@@ -570,8 +591,7 @@
   height: 21px;
   margin: 0 2px;
   border-radius: 6px;
-  background: var(--mar);
-  color: #fff;
+  background: var(--ciano);
   font:
     900 13px/1 Rubik,
     sans-serif;
@@ -600,11 +620,15 @@
   width: 25px;
   height: 25px;
   border-radius: 7px;
-  background: var(--mar);
-  color: #fff;
+  background: var(--ciano);
+  color: var(--fundo);
   font:
     900 14px/1 Rubik,
     sans-serif;
+}
+.te-paragrafo sup ~ sup,
+.te-redacao li + li::before {
+  background: var(--brasa);
 }
 .te-redacao li b {
   display: block;
@@ -729,7 +753,9 @@
   }
   .do-grade {
     display: grid;
-    grid-template: "texto lista" auto "mico lista" 1fr "mico fim" auto / minmax(0, 5fr) minmax(0, 6fr);
+    grid-template:
+      "texto lista" auto "mico lista" 1fr "mico fim" auto / minmax(0, 5fr)
+      minmax(0, 6fr);
     column-gap: clamp(48px, 6vw, 96px);
   }
   .do-texto {
@@ -764,7 +790,11 @@
     padding: 78px 0 104px;
   }
   .solucao {
-    padding: 84px 0 34px;
+    padding: 92px 0 124px;
+  }
+  .so-a,
+  .so-e {
+    padding: 0;
   }
   .so-a .so-texto {
     align-self: start;
@@ -774,9 +804,6 @@
     margin-bottom: 56px;
     font-size: clamp(56px, 6vw, 92px);
     line-height: 0.94;
-  }
-  .so-d {
-    padding-bottom: 128px;
   }
   .so-grade {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -806,9 +833,9 @@
     padding: 0 30px 30px;
   }
   .te-testa {
-    height: 76px;
-    margin: -28px -49px 20px;
-    padding: 0 50px 2px;
+    margin: 0 -30px 20px;
+    padding: 20px 32px 34px;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), 0 100%);
   }
   .te-testa h4 {
     font-size: 25px;
@@ -844,7 +871,7 @@
     width: min(230px, 38%);
   }
   .so-noite {
-    padding: 44px 0 130px;
+    padding: 104px 0 130px;
   }
   .so-chama {
     margin-top: 72px;

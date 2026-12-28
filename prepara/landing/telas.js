@@ -1,5 +1,6 @@
 // As dores de quem estuda, marcadas como numa questão, e a tela do Prepara que resolve cada uma.
-import { cabeca, dedosNaBeira, micoCorpo, micoFigurinha, pe } from './mico.js';
+// Cada dor tem uma cor, e a mesma cor volta na tela dela. As cores estão no começo de telas.css.
+import { cabeca, corpo, micoCorpo, micoFigurinha, pe, poses } from './mico.js';
 import { beira, mata } from './cenario.js';
 import { botao, CERTO, ENTRAR } from './formulario.js';
 import { dores, estado, guarda } from './dados.js';
@@ -25,9 +26,7 @@ export const htmlDores = () => `<section class="dores">${beira('branco', 1)}<div
 
 const cabeco = (l, titulo, texto, antes = '') =>
   `<div class="so-texto">${antes}<p class="letra"><b><i>${l}</i></b><span>${dores[l]}<em>Você marcou essa</em></span></p><h3>${titulo}</h3><p>${texto}</p></div>`;
-// Toda tela do app usa a faixa do Mico na testa, com o nome da tela dentro.
-const testa = (nome = '') =>
-  `<div class="te-testa"><svg viewBox="0 0 400 72" preserveAspectRatio="none" aria-hidden="true"><path d="M1 13 52 3 118 14 186 3 251 13 326 2 399 11 396 59 338 69 279 57 208 70 147 58 86 69 34 57 3 66Z"/></svg>${nome && `<h4>${nome}</h4>`}</div>`;
+const testa = (nome) => `<div class="te-testa"><h4>${nome}</h4></div>`;
 
 const alternativas = [
   ['A', 20, 'Achou o desconto e parou nele', 'Falta tirar os R$ 20 do preço'],
@@ -35,7 +34,7 @@ const alternativas = [
   ['C', 60, 'É essa', 'Um quarto de R$ 80 é R$ 20, e sobram R$ 60'],
   ['D', 100, 'Somou o desconto em vez de tirar', 'Desconto sempre deixa o preço menor'],
 ];
-const telaQuestao = `<div class="tela te-questao">${testa()}<p class="te-meta">Matemática, porcentagem</p>
+const telaQuestao = `<div class="tela te-questao">${testa('Matemática, porcentagem')}
   <p class="te-enunciado">Um livro de R$ 80 está com 25% de desconto. Quanto você paga?</p>
   <div class="alternativas" role="group" aria-label="Alternativas">${alternativas
     .map(
@@ -78,7 +77,7 @@ const telaSemana = `<div class="tela te-semana">${testa('Sua semana')}
 // O domingo livre: uma rede pendurada no quadro da semana.
 const rede = `<svg class="mico te-rede" viewBox="0 0 640 344" aria-hidden="true"><path class="t n" stroke-width="10" d="M12-4 66 144M628-4 574 144"/><path class="t n" stroke-width="6" d="M64 140 62 196M66 140 96 204M66 140 124 218M576 140 578 196M574 140 544 204M574 140 516 218"/>
   ${pe(474, 216, -60)}${pe(440, 224, -104)}<g transform="translate(108 66) rotate(-14) scale(.6)">${cabeca({ olhos: 'dorme', ponta: 10 })}</g>
-  <path class="t f" stroke-width="12" d="M54 188Q110 232 186 232 262 264 330 260 420 254 474 234 540 226 586 188 566 334 320 340 74 334 54 188Z"/><path class="t n" stroke-width="8" d="M112 272l46 20 48-14 52 30 56-16 56 16 54-28 50 8 44-24"/><g transform="translate(346 240) scale(.72)">${dedosNaBeira(0, 0, 4)}</g></svg>`;
+  <path class="t te-pano" stroke-width="12" d="M54 188Q110 232 186 232 262 264 330 260 420 254 474 234 540 226 586 188 566 334 320 340 74 334 54 188Z"/><path class="t n" stroke-width="8" d="M112 272l46 20 48-14 52 30 56-16 56 16 54-28 50 8 44-24"/></svg>`;
 
 const telaRedacao = `<div class="tela te-redacao">${testa('Seu parágrafo, comentado')}
   <p class="te-paragrafo"><mark>A leitura precisa caber na rotina da escola.</mark><sup>1</sup> Muitos alunos só encontram livros na biblioteca, que fica fechada no intervalo. <mark>Por isso, é importante mudar essa situação.</mark><sup>2</sup></p>
@@ -94,10 +93,10 @@ const bloco = (classe, texto, tela, alto = '') =>
   `<article class="solucao ${classe}">${alto}<div class="miolo so-grade">${texto}<div class="so-tela">${tela}</div></div></article>`;
 export const htmlTelas = () => `<section class="telas" id="por-dentro">
   <div class="so-ciano">${beira('ciano', 2)}${mata([
-    ['curta', 'e', 20, 16, 0.9, 1],
+    ['curta', 'e', 20, 16, 0.9, 'longe'],
     ['larga', 'e', 88, -48, 1.05],
-    ['costela', 'd', 34, -62, 1.05],
-    ['curta', 'd', 74, 196, 1, 1],
+    ['costela', 'd', 50, -52, 1.05, 'sol'],
+    ['curta', 'd', 74, 196, 1, 'longe'],
   ])}
   ${bloco(
     'so-a',
@@ -107,22 +106,36 @@ export const htmlTelas = () => `<section class="telas" id="por-dentro">
       'Toda alternativa errada existe para pegar alguém. Responde essa e vê qual delas pegaria você',
       '<h2>O Prepara resolve uma por uma</h2>',
     ),
-    `<svg class="mico te-espia" viewBox="-60 -60 620 420" aria-hidden="true"><g data-rosto transform="translate(0 -34)">${cabeca({ olhos: 'curioso', olhar: [-0.1, 0.95] })}</g></svg>${telaQuestao}<svg class="mico te-dedos" viewBox="-60 -60 620 420" aria-hidden="true">${dedosNaBeira(48, 330, -4)}${dedosNaBeira(436, 328, 5)}</svg>`,
+    `<svg class="mico te-espia" viewBox="-300 -530 600 400" aria-hidden="true">${corpo(poses.espia)}</svg>${telaQuestao}`,
   )}</div>
   ${bloco('so-b', cabeco('B', 'O que mais derruba a sua nota vem primeiro', 'O Prepara junta seus erros e monta a fila. Você abre o app e já sabe por onde começar'), telaFila, beira('branco', 3))}
-  ${bloco('so-c', cabeco('C', 'A semana se ajeita em volta do seu dia', 'Hoje só sobraram 40 minutos? Muda o tempo e vê o resto se arrumar, com o domingo livre'), telaSemana + rede)}
-  ${bloco('so-d', cabeco('D', 'A redação volta comentada trecho por trecho', 'Você vê o que já está bom, o que falta e como deixar melhor'), telaRedacao)}
+  ${bloco(
+    'so-c',
+    cabeco(
+      'C',
+      'A semana se ajeita em volta do seu dia',
+      'Hoje só sobraram 40 minutos? Muda o tempo e vê o resto se arrumar, com o domingo livre',
+    ),
+    telaSemana + rede,
+    beira('sol', 14) +
+      mata([
+        ['larga', 'e', 96, -52, 1.15],
+        ['curta', 'e', 8, 20, 0.9, 'longe'],
+        ['costela', 'd', 84, -64, 1.1],
+      ]),
+  )}
+  ${bloco('so-d', cabeco('D', 'A redação volta comentada trecho por trecho', 'Você vê o que já está bom, o que falta e como deixar melhor'), telaRedacao, beira('branco', 15))}
   <div class="so-noite">${beira('mar', 5)}${mata([
-    ['curta', 'e', 14, 24, 0.9, 1],
+    ['curta', 'e', 14, 24, 0.9, 'longe'],
     ['larga', 'd', 36, 168, 1],
-    ['curta', 'e', 82, -34, 1.1],
-    ['costela', 'd', 92, -28, 1.15, 1],
+    ['curta', 'e', 82, -34, 1.1, 'longe'],
+    ['costela', 'd', 99, -28, 1.15, 'ceu'],
   ])}
   ${bloco('so-e', cabeco('E', 'Um tutor para cada assunto, na hora em que você trava', 'Ele responde com a fonte junto: o edital, a videoaula ou a questão. Você confere na hora'), telaTutor)}
   <p class="miolo so-chama">${botao(ENTRAR, 'claro', 'type="button" data-entrar')}</p></div></section>`;
 
 export function ligaTelas(main, sinal) {
-  const rosto = main.querySelector('[data-rosto]'),
+  const mico = main.querySelector('.te-espia'),
     questao = main.querySelector('.te-questao'),
     motivo = questao.querySelector('.te-motivo'),
     linhas = [...main.querySelectorAll('.te-semana li')],
@@ -156,9 +169,7 @@ export function ligaTelas(main, sinal) {
         motivo.textContent = certa
           ? `Boa, você escapou das três. ${porque}`
           : `${porque}. O Prepara guarda isso e te devolve uma parecida amanhã`;
-        rosto.innerHTML = cabeca(
-          certa ? { olhos: 'feliz', boca: 'riso' } : { olhos: 'nervoso', boca: 'onda', olhar: [-0.1, 0.9] },
-        );
+        mico.innerHTML = `<g class="pulo">${corpo(poses[certa ? 'festa' : 'desespero'])}</g>`;
       } else if (b.dataset.tempo) {
         minutos = Math.max(20, Math.min(100, minutos + Number(b.dataset.tempo)));
         relogio.textContent = `${minutos} min`;

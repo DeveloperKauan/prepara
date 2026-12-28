@@ -1,6 +1,6 @@
 // A capa: uma página de leitura, com rolagem normal e um caminho só, que é entrar na lista de espera.
 // Este módulo monta as seções na ordem, liga o que responde ao toque e desliga tudo quando a pessoa vai para o app.
-import { htmlTopo, htmlAbertura } from './abertura.js';
+import { htmlTopo, htmlAbertura, ligaAbertura } from './abertura.js';
 import { htmlDores, htmlTelas, ligaTelas } from './telas.js';
 import { htmlGente, htmlConversas, ligaGente } from './gente.js';
 import { htmlFounder, ligaFounder } from './founder.js';
@@ -66,6 +66,7 @@ export async function monta(main, { sinal = new AbortController().signal, volta 
   );
   nomeia();
 
+  ligaAbertura(main, sinal);
   ligaTelas(main, sinal);
   ligaFounder(main, sinal);
   const desenhaTurma = ligaGente(main, sinal);

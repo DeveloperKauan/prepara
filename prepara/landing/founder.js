@@ -1,6 +1,6 @@
 // Founder: 500 lugares, só até o lançamento. A pessoa se vê no Ranking antes de entrar.
 import { micoFigurinha, micoRosto } from './mico.js';
-import { beira, mata } from './cenario.js';
+import { beira, folhas, mata } from './cenario.js';
 import { CERTO, htmlLista } from './formulario.js';
 import { LUGARES } from './lista.js';
 import { restam, aberto } from './dados.js';
@@ -14,18 +14,24 @@ const ganhos = [
   ['Fala com quem faz', 'Contato direto com a equipe que cria o Prepara'],
   ['Vê primeiro', 'Novidades só de Founder e um ícone exclusivo no app'],
 ];
+// Folhas dos dois lados do Mico, como os louros de quem chegou primeiro.
+const LOUROS = folhas([
+  ['curta', -60, 60, -146, 0.86, 'sol'],
+  ['curta', 60, 60, -34, 0.86, 'sol'],
+  ['curta', -50, 110, -176, 0.66, 'brasa'],
+  ['curta', 50, 110, -4, 0.66, 'brasa'],
+]);
 const linha = (pos) => `<li class="ra-outra" aria-hidden="true"><b>${pos}</b><i></i><u></u></li>`;
 export const htmlFounder = () =>
   aberto()
     ? `<section class="founder" id="founder">${beira('mar', 8)}${mata([
-        ['curta', 'e', 30, 12, 1, 1],
+        ['curta', 'e', 30, 12, 1, 'longe'],
         ['larga', 'd', 22, 160, 1.2],
-        ['curta', 'd', 80, 204, 1.1, 1],
-        ['costela', 'e', 94, 30, 1.1],
+        ['curta', 'd', 80, 204, 1.1, 'longe'],
       ])}
   <div class="miolo fo-grade"><div class="fo-texto"><h2>Os ${LUGARES} primeiros viram Founder</h2><p>Só até o lançamento, dia 15/01</p>
     <div class="fo-relogio" role="timer" aria-label="Tempo até o lançamento">${['dias', 'horas', 'min', 'seg'].map((n) => `<span><b>00</b><small>${n}</small></span>`).join('')}</div></div>
-  <div class="fo-mico">${micoFigurinha('founder')}</div>
+  <div class="fo-mico">${micoFigurinha('founder', '', LOUROS)}</div>
   <ul class="fo-ganhos">${ganhos.map(([a, b]) => `<li><i>${CERTO}</i><b>${a}</b>${b}</li>`).join('')}</ul>
   <div class="ranking"><h3>É assim que te veem no Ranking</h3><p>São ${temas.length} temas, 3 deles animados, e ${emojis.length} emojis só de Founder. O selo 1ST também vai na sua carteira e no seu perfil</p>
     <ol>${linha(3)}<li class="ra-voce" data-tema="0"><b>4</b>${micoRosto({ boca: 'sorriso' })}<label class="so-leitor" for="ra-nome">Seu nome</label><input id="ra-nome" data-nome maxlength="16" placeholder="Seu nome" autocomplete="given-name" enterkeyhint="done"><em aria-hidden="true">🔥</em><strong>1ST</strong></li>${linha(5)}</ol>

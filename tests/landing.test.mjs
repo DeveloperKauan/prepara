@@ -6,7 +6,7 @@ import {criarWeb} from '../servidor/web.mjs';
 
 const pasta = new URL('../prepara/landing/', import.meta.url);
 const capa = f => import(`../prepara/landing/${f}.js`);
-const [{htmlTopo, htmlAbertura}, {htmlDores, htmlTelas, ajusta}, {htmlGente, htmlConversas, turma}, {htmlFounder}, {htmlDuvidas, htmlFim},
+const [{htmlTopo, htmlAbertura, ganchos}, {htmlDores, htmlTelas, ajusta}, {htmlGente, htmlConversas, turma}, {htmlFounder}, {htmlDuvidas, htmlFim},
   {htmlJanela}, {bracoInteiro, larguraOmbros, corpo, poses}] =
   await Promise.all(['abertura', 'telas', 'gente', 'founder', 'fim', 'formulario', 'mico'].map(capa));
 const {provas, semanasAte, restam, aberto, leEstado} = await capa('dados');
@@ -39,6 +39,18 @@ test('todo caminho da página leva à lista de espera', () => {
   assert.equal(html.match(/<form class="lista"/g).length, 4);
   assert.match(htmlAbertura(), /type="email".*Entrar na lista de espera/s);
   assert.ok(!/href="#(?:painel|questoes|diagnostico)"/.test(html));
+});
+
+test('a abertura troca de gancho, e quem usa leitor de tela ouve uma frase só', () => {
+  const html = htmlAbertura();
+  assert.ok(ganchos.length >= 5);
+  for (const [linha1, linha2, pose] of ganchos) {
+    assert.ok(`você ${linha1}`.length <= 20 && linha2.length <= 20, linha1);
+    assert.ok(poses[pose], pose);
+  }
+  assert.match(html, /<h1><span class="so-leitor">Descubra por que você estuda tanto e a nota não sobe<\/span><span aria-hidden="true">/);
+  assert.equal(html.match(/class="gancho on"/g).length, 1);
+  assert.equal(html.match(/class="gancho(?: on)?"/g).length, ganchos.length);
 });
 
 test('a oferta de Founder conta até 15/01 e some depois', () => {
