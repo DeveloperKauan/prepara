@@ -1,83 +1,79 @@
-import test from 'node:test';
+import test, {mock} from 'node:test';
 import assert from 'node:assert/strict';
-import {landing, prints, banca, preenchidas, founderAberto} from '../prepara/landing.js';
-import {questoes, corrigir, semanaDe, semanasAte, quando, perda, agentes, respostaDaRotina, contagem} from '../prepara/landing-dados.js';
-import {bank} from '../prepara/demo.js';
-import {depoimentos, equipe, lerContato, gravar} from '../prepara/lista.js';
+import {readdir, readFile} from 'node:fs/promises';
+import {criarWeb} from '../servidor/web.mjs';
+
+// Os módulos da capa perguntam ao navegador o tamanho da tela e se a pessoa prefere menos movimento.
+globalThis.matchMedia = () => ({matches: false});
+const capa = f => import(`../prepara/landing/${f}.js`);
+const [{htmlRua, htmlFita}, {htmlPilha}, {htmlCelular}, {htmlGente, htmlConversas}, {htmlFounder}, {htmlFaq, htmlFim}, {htmlPlano}] =
+  await Promise.all(['landing', 'pilha', 'celular', 'gente', 'founder', 'fim', 'plano'].map(capa));
+const {passos, provas, semanasAte, semanaDe, conta, restam, aberto, leEstado} = await capa('dados');
+const {depoimentos, equipe, lista, lerContato, gravar} = await capa('lista');
 
 const dezembro = new Date('2026-12-28T12:00:00-03:00');
-
-test('cada questão da capa é a da demonstração, e cada distrator tem o seu motivo', () => {
-  assert.equal(Object.keys(questoes).length, 6);
-  for (const q of Object.values(questoes)) {
-    const original = bank.find(x => x.id === q.id);
-    assert.equal(q.texto, original.text);
-    assert.deepEqual([...q.opcoes].sort(), original.choices.map(c => c.text).sort());
-    assert.equal(q.certa, original.choices[original.correct].text);
-    assert.deepEqual(Object.keys(q.motivos).sort(), q.opcoes.filter(o => o !== q.certa).sort());
-  }
-});
-
-test('o mesmo erro ou acerto muda conforme a certeza', () => {
-  const titulo = (escolha, certeza) => corrigir('porcentagem', escolha, certeza).titulo;
-  assert.equal(titulo('55', 'certeza'), 'Erro teimoso');
-  assert.equal(titulo('55', 'duvida'), 'Faltou um passo');
-  assert.equal(titulo('55', 'chute'), 'Matéria nova');
-  assert.equal(titulo('60', 'certeza'), 'Domina');
-  assert.equal(titulo('60', 'duvida'), 'Quase sua');
-  assert.equal(titulo('60', 'chute'), 'Sorte');
-  assert.equal(corrigir('porcentagem', '60', 'chute').letra, 'C');
-});
-
-test('a segunda-feira só é preenchida pela questão respondida', () => {
-  assert.equal(semanaDe()[0].tarefa, '');
-  const laudo = corrigir('ecologia', 'Sapo', 'chute');
-  const [segunda, , quarta] = semanaDe({prova: 'Fuvest', tempo: '20 min', tema: 'ecologia', laudo});
-  assert.equal(segunda.tarefa, laudo.tarefa);
-  assert.equal(segunda.min, 20);
-  assert.match(quarta.tarefa, /da Fuvest/);
-});
+const pagina = () => [htmlRua(null), htmlPilha, htmlCelular, htmlGente(), htmlConversas(), htmlFounder(), htmlFaq(), htmlFim(),
+  htmlFita(), htmlPlano()].join('');
+const em = (data, fn) => {
+  mock.timers.enable({apis: ['Date'], now: new Date(data)});
+  try { return fn(); } finally { mock.timers.reset(); }
+};
 
 test('as semanas contam até a mesma semana da próxima edição', () => {
   assert.equal(semanasAte('Enem', dezembro), 44);
-  assert.deepEqual(perda({prova: 'Enem', tempo: '1 hora', sabe: 4}, dezembro), {total: 44, perdidas: 18, sobram: 26, horas: 126});
-  assert.equal(quando(dezembro), 'em 2027');
-  assert.equal(quando(new Date('2027-02-01T12:00:00-03:00')), 'este ano');
-});
-
-test('a capa não anuncia preço nem vagas que não existem', () => {
-  const html = landing({hoje: dezembro});
-  assert.ok(!/R\$\s?\d+\s*(por mês|\/mês)|últimas vagas|vagas restantes|já entraram/i.test(html));
-  assert.match(html, /200 <\/span>aprovados da comunidade/);
-  assert.equal(new Set(preenchidas.map(String)).size, 200);
-});
-
-test('toda resposta de agente leva à fonte', () => {
-  for (const a of agentes) {
-    const {fonte} = a.resposta ? a : respostaDaRotina();
-    assert.ok(fonte.trecho[1] && fonte.titulo && fonte.timbre && fonte.abrir, a.id);
-    assert.ok(fonte.ir || /^(#questoes\/|https:\/\/www\.in\.gov\.br\/)/.test(fonte.url), a.id);
+  assert.deepEqual(conta({prova: 'Enem', tempo: '1 hora'}, dezembro), {semanas: 44, horas: 264});
+  for (const [nome, p] of Object.entries(provas)) {
+    assert.ok(semanasAte(nome, dezembro) > 0, nome);
+    assert.match(p.fonte, /^https:\/\//, nome);
   }
-  assert.match(respostaDaRotina({tema: 'ecologia', escolha: 'Sapo', certeza: 'chute'}).fonte.trecho.join(''), /“Sapo”, no chute/);
 });
 
-test('depoimento só aparece quando existe, e exemplo não entra na página publicada', () => {
-  assert.equal(prints([]) + banca([]), '');
-  assert.ok([...depoimentos, ...equipe].every(d => !d.exemplo));
-  const d = {nome: 'Ana <b>', detalhe: 'passou', mensagens: [['oi', '21:47']], aula: 'Redação', credencial: 'dez anos'};
-  for (const bloco of [prints, banca]) {
-    assert.match(bloco([{...d, exemplo: true}]), /<mark>Exemplo<\/mark>/);
-    assert.ok(!/Exemplo|Ana <b>/.test(bloco([d])));
+test('a semana começa pelo que mais derruba, cabe no tempo e não repete assunto', () => {
+  const [prova, tempo, trava] = passos.map(p => p.op.map(([o]) => o));
+  for (const t of trava) for (const m of tempo) for (const p of prova) {
+    const semana = semanaDe({prova: p, tempo: m, trava: t});
+    assert.equal(semana.length, 6);
+    assert.equal(new Set(semana.map(d => d.o)).size, 6, t);
+    assert.equal(new Set(semana.map(d => d.m)).size, 1);
   }
+  assert.equal(semanaDe({trava: 'Humanas'})[0].o, 'Era Vargas');
+  assert.equal(semanaDe({prova: 'Fuvest'})[5].o, 'Prova da Fuvest');
+});
+
+test('a página não anuncia preço, vaga restante nem promessa de aprovação', () => {
+  const html = pagina();
+  assert.ok(!/R\$\s?\d+\s*(por mês|\/mês)|últimas vagas|vagas restantes|já entraram|garantid|garantimos/i.test(html));
+  assert.match(html, /<b>200<\/b> da nossa comunidade/);
+  assert.match(html, /sem cadastro e sem cartão/);
 });
 
 test('a oferta de Founder conta até 15/01 e some depois', () => {
-  const antes = new Date('2027-01-14T12:00:00-03:00'), depois = new Date('2027-01-15T00:00:00-03:00');
-  assert.equal(contagem(antes), '0 dias e 12:00:00');
-  assert.equal(founderAberto(antes), true);
-  assert.equal(founderAberto(depois), false);
-  assert.match(landing({hoje: antes}), /id="founder"/);
-  assert.ok(!/Founder|15\/01/.test(landing({hoje: depois})));
+  const antes = '2027-01-14T12:00:00-03:00', depois = '2027-01-15T00:00:00-03:00';
+  assert.deepEqual(restam(new Date(antes)), {d: 0, h: 12, m: 0, s: 0});
+  assert.equal(aberto(new Date(depois)), false);
+  assert.match(em(antes, pagina), /Só os 500 primeiros viram Founder/);
+  assert.ok(!/Founder|15\/01/.test(em(depois, pagina)));
+});
+
+test('a resposta do tutor leva à fonte oficial', () => {
+  assert.match(htmlCelular, /<a href="https:\/\/www\.in\.gov\.br\/[^"]+" target="_blank" rel="noopener">/);
+});
+
+test('depoimento só aparece quando existe, e exemplo não entra na página publicada', () => {
+  assert.equal(htmlConversas(), '');
+  assert.equal(lista.previa, false);
+  const nome = 'Ana <b>';
+  depoimentos.push({nome, detalhe: 'passou', medo: 'Não dá tempo', mensagens: [['oi', '21:47']]});
+  equipe.push({nome, detalhe: 'corrige redação', exemplo: true});
+  try {
+    const html = htmlConversas();
+    assert.ok(!html.includes(nome));
+    assert.equal(html.split('>Exemplo<').length, 2);
+  } finally { depoimentos.length = equipe.length = 0; }
+});
+
+test('quem já usou o app volta por onde parou', () => {
+  assert.match(htmlRua(['painel', 'Continuar estudando']), /<a class="data" href="#painel">Continuar estudando<\/a>/);
 });
 
 test('o contato precisa ser um e-mail ou um telefone com DDD', () => {
@@ -87,9 +83,31 @@ test('o contato precisa ser um e-mail ou um telefone com DDD', () => {
 });
 
 test('a lista só confirma quando o servidor confirma', async () => {
-  const dados = {contato: 'ana@exemplo.com'};
+  const dados = {contato: 'ana@exemplo.com'}, url = 'https://exemplo.test';
   assert.equal(await gravar(dados, null, () => { throw Error('não deveria chamar'); }), false);
-  assert.equal(await gravar(dados, 'https://exemplo.test', async () => ({ok: false})), false);
-  assert.equal(await gravar(dados, 'https://exemplo.test', async () => { throw Error('rede'); }), false);
-  assert.equal(await gravar(dados, 'https://exemplo.test', async () => ({ok: true})), true);
+  assert.equal(await gravar(dados, url, async () => ({ok: false})), false);
+  assert.equal(await gravar(dados, url, async () => { throw Error('rede'); }), false);
+  assert.deepEqual(await gravar(dados, url, async () => ({ok: true, json: async () => ({founder: false})})), {founder: false});
+  assert.deepEqual(await gravar(dados, url, async () => ({ok: true, json: async () => { throw Error('sem corpo'); }})), {});
+});
+
+test('resposta guardada que não existe mais entre as opções não vale', () => {
+  assert.deepEqual(leEstado('{"prova":"Enem","tempo":"5 horas","nome":"Ana"}'), {prova: 'Enem', nome: 'Ana'});
+  for (const ruim of [null, '', '{"prova":', 'null']) assert.deepEqual(leEstado(ruim), {});
+});
+
+test('o servidor entrega cada arquivo da capa, e o HTML liga todas as folhas dela', async () => {
+  const pasta = new URL('../prepara/landing/', import.meta.url), arquivos = await readdir(pasta);
+  const html = await readFile(new URL('../index.html', pasta), 'utf8');
+  const web = await criarWeb();
+  await new Promise(pronto => web.listen(0, '127.0.0.1', pronto));
+  const base = `http://127.0.0.1:${web.address().port}`;
+  try {
+    for (const f of arquivos) assert.equal((await fetch(`${base}/landing/${f}`)).status, 200, f);
+    for (const f of arquivos.filter(f => f.endsWith('.css'))) {
+      assert.ok(html.includes(`href="landing/${f}" data-de="capa" media="not all"`), f);
+      for (const [, fonte] of (await readFile(new URL(f, pasta), 'utf8')).matchAll(/url\(\.\.\/(assets\/[^)]+)\)/g))
+        assert.equal((await fetch(`${base}/${fonte}`)).status, 200, fonte);
+    }
+  } finally { web.closeAllConnections(); web.close(); }
 });

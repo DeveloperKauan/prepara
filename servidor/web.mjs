@@ -15,14 +15,17 @@ const tipos = {
 const arquivos = [
   'index.html','app.js','demo.js','state.js','ui.js','workspace.js','practice.js','report.js',
   'plano-semanal.js','plano-ui.js','acervo.js','acervo-indice.js','acervo-provao-indice.js',
-  'banco.js','landing.js','landing-dados.js','mico.js','lista.js',
-  'style.css','motion.css','acervo.css','landing.css','acervo-enem.json','acervo-provao.json',
+  'banco.js',
+  'style.css','motion.css','acervo.css','acervo-enem.json','acervo-provao.json',
+  ...['landing','celular','plano','gente','fim'].map(n=>'landing/'+n+'.css'),
+  ...['landing','celular','dados','fim','founder','gente','janelas','lista','matter','mico','objetos','pecas','pilha',
+    'plano','rua','varal'].map(n=>'landing/'+n+'.js'),
+  'landing/matter-LICENSE.txt',
   'assets/icons.svg','assets/miolo.svg','assets/studio.svg','assets/inter.woff2',
   'assets/plus-jakarta-sans.woff2','assets/OFL-inter.txt','assets/OFL-plus-jakarta-sans.txt',
   'assets/lucide-LICENSE.txt',
-  'assets/simbolo.svg','assets/icone.svg','assets/figtree.woff2','assets/besley-500.woff2','assets/besley-900.woff2',
-  'assets/caveat-brush.woff2','assets/OFL-figtree.txt','assets/OFL-besley.txt','assets/OFL-caveat-brush.txt',
-  ...['celular','pula','prova','corre'].map(p=>'assets/mico-'+p+'.svg')
+  'assets/icone.svg','assets/figtree.woff2','assets/winky.woff2','assets/rubik.woff2',
+  'assets/OFL-figtree.txt','assets/OFL-winky.txt','assets/OFL-rubik.txt'
 ];
 const rotasApi = new Set(['/v1/catalog','/v1/tentativas','/v1/tentativas/responder','/v1/tentativas/consultar']);
 const cabecalhos = {

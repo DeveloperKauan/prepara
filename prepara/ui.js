@@ -1,4 +1,3 @@
-import { landing, botaoLanding, founderAberto } from './landing.js';
 export const $ = (selector) => document.querySelector(selector);
 export const safe = (s) =>
   String(s)
@@ -11,7 +10,6 @@ export const icon = (name) =>
   `<svg aria-hidden="true" class="ico"><use href="assets/icons.svg#${name}"></use></svg>`;
 export const mascot = '<img alt="" class="face" src="assets/miolo.svg">';
 const brand = `<a class="brand" href="#inicio">${mascot}Prepara</a>`;
-const brandLanding = (arquivo) => `<a class="brand" href="#inicio"><img alt="" class="lp-simbolo" src="assets/${arquivo}.svg">Prepara</a>`;
 export const link = (url, title, i = 'arrow-right', style = 'primary') =>
   `<a class="btn ${style}" href="#${url}">${title}${i ? icon(i) : ''}</a>`;
 export const action = (name, title, i = '', style = 'soft') =>
@@ -27,17 +25,15 @@ const links = [
 ];
 export function frame(page) {
   const capa = page === 'inicio';
-  document.body.classList.toggle('landing', capa);
-  $('meta[name=theme-color]').content = capa ? '#ffd02e' : '#00474c';
-  $('header').innerHTML = `<div class="wrap bar">${capa ? brandLanding('simbolo') : brand}
- ${
-   capa
-     ? `<nav id="menu">${[['questao', 'Diagnóstico'], ['agentes', 'Agentes de IA'], ['comunidade', 'Salas'], ...(founderAberto() ? [['founder', 'Founder']] : []), ['duvidas', 'Dúvidas']].map(([alvo, t]) => `<button type="button" data-act="lp-ir-${alvo}">${t}</button>`).join('')}</nav>
- <div class="row"><button type="button" class="lp-btn lp-segue" data-act="lp-seguir">Montar meu plano</button><button class="menu" aria-label="Menu" aria-controls="menu" aria-expanded="false" data-act="menu">${icon('menu')}</button></div>`
-     : `<nav aria-label="Cursinho">${links.map(([url, title, i]) => `<a ${page === url ? 'aria-current="page"' : ''} href="#${url}">${icon(i)}${title}</a>`).join('')}</nav>${action('tutor', 'Miolo', 'sparkles', 'mint small')}`
- }</div>`;
-  $('footer').innerHTML = capa
-    ? `<div class="wrap foot">${brandLanding('simbolo')}<span>Plataforma em construção · Prepara é independente das bancas das provas</span><div><a href="#questoes">Questões</a><a href="#redacao">Redação</a><a href="#painel">Meu painel</a><a href="#progresso">Meus dados</a></div></div>`
+  // A capa e o app têm folhas de estilo separadas: só valem as da tela aberta.
+  document.documentElement.classList.toggle('capa', capa);
+  for (const folha of document.querySelectorAll('link[data-de]'))
+    folha.media = (folha.dataset.de === 'capa') === capa ? 'all' : 'not all';
+  $('meta[name=theme-color]').content = capa ? '#00252a' : '#00474c';
+  // A capa traz o cabeçalho e o rodapé dentro das próprias seções.
+  $('header').innerHTML = capa ? '' : `<div class="wrap bar">${brand}
+ <nav aria-label="Cursinho">${links.map(([url, title, i]) => `<a ${page === url ? 'aria-current="page"' : ''} href="#${url}">${icon(i)}${title}</a>`).join('')}</nav>${action('tutor', 'Miolo', 'sparkles', 'mint small')}</div>`;
+  $('footer').innerHTML = capa ? ''
     : `<div class="wrap foot">${brand}<span>Prévia do cursinho · Conteúdo de demonstração</span><div><a href="#aulas">Aulas</a><a href="#questoes">Questões</a><a href="#progresso">Meus dados</a></div></div>`;
 }
 // Um link exato quando há um único rascunho. Vários: escolha explícita,
@@ -53,22 +49,21 @@ export function retomarPraticas(praticas = [], secundaria = false) {
         <p class="fine">Estas práticas ainda não foram conferidas.</p><div class="stack">${praticas.map(abrir).join('')}</div></details>`}
     </div>`;
 }
+// O próximo passo de quem já usou o app, como [rota, texto]. Nada para quem chega pela primeira vez.
+export const retomar = (resume, firstDraft, rodadaEmCurso) =>
+  firstDraft ? ['diagnostico', 'Retomar primeira questão']
+    : rodadaEmCurso ? ['diagnostico', 'Retomar rodada de exemplos']
+    : resume ? ['painel', 'Continuar estudando']
+    : null;
+// As entradas do app, no rodapé da capa.
 export function home(resume, firstDraft = false, rodadaEmCurso = false, praticas = []) {
   const rodadaPrioritaria = firstDraft || rodadaEmCurso;
   const blocoPraticas = retomarPraticas(praticas, rodadaPrioritaria);
-  const atalho = botaoLanding;
-  const principal = firstDraft ? atalho('diagnostico', 'Retomar primeira questão')
-    : rodadaEmCurso ? atalho('diagnostico', 'Retomar rodada de exemplos')
-    : resume ? atalho('painel', 'Continuar estudando')
-    : atalho('questoes', 'Abrir as questões');
-  const secundario = rodadaPrioritaria || resume
-    ? atalho('questoes', 'Treinar por assunto')
-    : atalho('diagnostico', 'Experimentar agora');
-  return landing({
-    principal,
-    secundario,
-    antes: rodadaPrioritaria ? '' : blocoPraticas,
-    depois: rodadaPrioritaria ? blocoPraticas : '',
-    voltando: Boolean(rodadaPrioritaria || resume || praticas.length),
-  });
+  const atalho = ([url, texto]) => `<a href="#${url}">${texto}</a>`;
+  const principal = atalho(retomar(resume, firstDraft, rodadaEmCurso) ?? ['questoes', 'Abrir as questões']);
+  const secundario = atalho(rodadaPrioritaria || resume
+    ? ['questoes', 'Treinar por assunto']
+    : ['diagnostico', 'Experimentar agora']);
+  return `<nav class="fi-app" aria-label="Prévia do app">${rodadaPrioritaria ? '' : blocoPraticas}${principal}${secundario}
+ ${atalho(['redacao', 'Redação'])}${atalho(['progresso', 'Meus dados'])}${rodadaPrioritaria ? blocoPraticas : ''}</nav>`;
 }

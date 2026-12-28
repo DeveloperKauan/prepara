@@ -2,17 +2,14 @@
 // Precisa ser um endereço https que aceite POST em JSON e responda 2xx quando gravar
 // (por exemplo, o de um formulário do Formspree). Enquanto for null, o formulário
 // avisa que a lista não está recebendo e não mostra sucesso.
-export const lista = {
-  endereco: null,
-};
-
-// Depoimentos e professores reais, com autorização de cada pessoa. Enquanto a lista estiver vazia, o bloco não aparece.
-// Com exemplo: true, a peça ganha a etiqueta “Exemplo”. Use só para mostrar o layout, nunca na página publicada.
-// { nome: 'Ana', detalhe: 'passou em Física', mensagens: [['texto do print', '21:47']] }
+// Se o servidor contar as vagas, ele responde { "founder": true } para os 500 primeiros e false para os outros.
+// medicao é opcional: um endereço que recebe os passos do funil, sem nada que identifique a pessoa.
+export const lista = { endereco: null, medicao: null, previa: false };
+// Depoimentos reais, com autorização de cada pessoa. Enquanto a lista estiver vazia, o bloco não aparece.
+// Com exemplo: true, a conversa ganha a etiqueta “Exemplo”. Use só para mostrar o layout, nunca na página publicada.
 export const depoimentos = [];
-// { nome: 'Ana', aula: 'Redação', credencial: 'corrigiu redações do Enem por 6 anos' }
+// Quem ensina e corrige: { nome, detalhe }. Mesma regra: vazia, o bloco não aparece.
 export const equipe = [];
-
 // Aceita e-mail ou telefone brasileiro com DDD. Devolve o contato limpo ou null.
 export function lerContato(texto) {
   const t = String(texto).trim();
@@ -20,7 +17,6 @@ export function lerContato(texto) {
   const d = t.replace(/\D/g, '');
   return /^[\d\s()+.-]+$/.test(t) && d.length >= 10 && d.length <= 13 ? d : null;
 }
-
 export async function gravar(dados, endereco = lista.endereco, buscar = globalThis.fetch) {
   if (!endereco) return false;
   try {
@@ -31,8 +27,11 @@ export async function gravar(dados, endereco = lista.endereco, buscar = globalTh
       credentials: 'omit',
       signal: AbortSignal.timeout(10000),
     });
-    return r.ok;
+    return r.ok ? { ...(await r.json().catch(() => ({}))) } : false;
   } catch {
     return false;
   }
+}
+export function marcaPasso(passo, extra = {}) {
+  if (lista.medicao) navigator.sendBeacon(lista.medicao, JSON.stringify({ passo, ...extra }));
 }

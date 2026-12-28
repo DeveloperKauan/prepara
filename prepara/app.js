@@ -1,13 +1,12 @@
 import { questions, topics } from './demo.js';
 import { state, fresh, save, load, persistent, diagnostic, record, overview, tentativaHistorica, escolhaValida, rascunhoObjeto } from './state.js';
-import { $, safe, frame, home, action } from './ui.js';
-import { acaoLanding, enviarLista, ligarLanding } from './landing.js';
+import { $, safe, frame, home, retomar, action } from './ui.js';
 import { dashboard, hasFirstDiagnosticDraft, praticasEmAndamento, catalog, matches, lesson, progress, writing, words, filters } from './workspace.js';
 import { practice, tutorContent } from './practice.js';
 
 const main = $('main');
 const dialog = $('#tutor');
-let page, context, options, toastTimer, acervo, fecharBanco;
+let page, context, options, toastTimer, acervo, fecharBanco, sairDaCapa;
 const has = (dict, key) => Object.hasOwn(dict, key);
 function toast(text) {
   clearTimeout(toastTimer);
@@ -55,6 +54,7 @@ function etapaDaRodada() {
 }
 function render() {
   fecharBanco?.(); fecharBanco = null;
+  sairDaCapa?.(); sairDaCapa = null;
   acervo?.sair();
   const [route, id, ...subrota] = location.hash.slice(1).split('/');
   const banco = route === 'questoes' && !subrota.length && [undefined, 'provao', 'enem'].includes(id);
@@ -63,7 +63,7 @@ function render() {
   if (dialog.open) dialog.close();
   context = {};
   const titles = {
-    inicio: 'Estude só o que falta',
+    inicio: 'Descubra por que a nota não sobe',
     painel: 'Meu painel',
     planejar: 'Meu plano semanal',
     aulas: 'Aulas',
@@ -101,11 +101,6 @@ function render() {
   if (['aulas', 'exemplos'].includes(page) && filters.page !== page)
     Object.assign(filters, { subject: '', status: '', search: '', page });
   const content = {
-    inicio: () => {
-      const etapa = etapaDaRodada();
-      return home(state.answers.length || state.read.length || etapa === 'concluida',
-        hasFirstDiagnosticDraft(), etapa === 'em-andamento', praticasEmAndamento());
-    },
     painel: () => dashboard(),
     resultado: () => dashboard(true),
     aulas: () => catalog(false),
@@ -122,6 +117,25 @@ function render() {
   if (page === 'historico') {
     $('header [data-act="tutor"]')?.remove();
     $('footer span').textContent = 'Histórico de exemplos · Só leitura';
+  }
+  if (page === 'inicio') {
+    const etapa = etapaDaRodada();
+    const uso = [state.answers.length || state.read.length || etapa === 'concluida',
+      hasFirstDiagnosticDraft(), etapa === 'em-andamento'];
+    const saida = new AbortController();
+    sairDaCapa = () => saida.abort();
+    main.innerHTML = '';
+    main.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+    import('./landing/landing.js').then(({ monta }) => monta(main, {
+      sinal: saida.signal,
+      volta: retomar(...uso),
+      entradas: home(...uso, praticasEmAndamento()),
+    })).catch(() => {
+      if (!saida.signal.aborted)
+        main.innerHTML = '<p role="alert" style="padding:20vh 20px;color:#f2fcf9">Não foi possível abrir a página. Recarregue, ou <a href="#questoes" style="color:inherit">vá direto para as questões</a>.</p>';
+    });
+    return;
   }
   if (page === 'planejar') {
     $('header [data-act="tutor"]')?.remove();
@@ -171,8 +185,7 @@ function render() {
     });
     return;
   }
-  main.innerHTML =
-    page === 'inicio' ? content[page]() : `<div class="wrap workspace">${content[page]()}</div>`;
+  main.innerHTML = `<div class="wrap workspace">${content[page]()}</div>`;
   if (page === 'historico') {
     const h = main.querySelector('h1');
     h.tabIndex = -1;
@@ -188,10 +201,8 @@ function render() {
       return;
     }
   }
-  if (page === 'inicio') ligarLanding();
   main.focus({ preventScroll: true });
-  if (page === 'inicio' && ['experimentar', 'semanas', 'comunidade', 'agentes', 'plano', 'aprovados', 'founder', 'duvidas'].includes(route)) $('#' + route)?.scrollIntoView();
-  else window.scrollTo(0, 0);
+  window.scrollTo(0, 0);
 }
 function showPractice() {
   main.querySelector('.workspace').innerHTML = practice(context);
@@ -265,11 +276,6 @@ document.addEventListener('change', ({ target: t }) => {
   persist();
 });
 document.addEventListener('submit', (e) => {
-  if (e.target.matches('.lp-form')) {
-    e.preventDefault();
-    enviarLista(e.target);
-    return;
-  }
   if (e.target.id !== 'answer') return;
   e.preventDefault();
   const { q, attempt, draft, key, exam } = context;
@@ -286,10 +292,6 @@ dialog.addEventListener('click', (event) => {
 });
 document.addEventListener('click', (event) => {
   const b = event.target.closest('[data-act]');
-  if ($('#menu.open') && b?.dataset.act !== 'menu') {
-    $('#menu').classList.remove('open');
-    $('.menu').setAttribute('aria-expanded', 'false');
-  }
   if (event.target.closest('.skip')) {
     event.preventDefault();
     main.focus();
@@ -300,20 +302,6 @@ document.addEventListener('click', (event) => {
   const [name, ...args] = b.dataset.act.split('-');
   const arg = args.join('-');
   switch (name) {
-    case 'menu': {
-      const menu = $('#menu');
-      const aberto = menu.classList.toggle('open');
-      b.setAttribute('aria-expanded', String(aberto));
-      // O nav precede o botão no DOM. Ao abrir por teclado (ou AT),
-      // entrar na lista de links; clique de ponteiro não desloca o foco.
-      if (aberto && event.detail === 0) menu.querySelector('a[href], button')?.focus();
-      return;
-    }
-    case 'lp': {
-      const [acao, valor] = args;
-      acaoLanding(acao, valor, b);
-      return;
-    }
     case 'tutor':
     case 'starthelp': {
       if (name === 'starthelp' && (!context.q || context.attempt || !context.draft)) return;
@@ -396,13 +384,6 @@ document.addEventListener('click', (event) => {
   }
   persist();
 });
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && $('#menu.open')) {
-    $('.menu').click();
-    $('.menu').focus();
-  }
-});
 load();
 window.addEventListener('hashchange', render);
-window.addEventListener('scroll', () => document.body.classList.toggle('lp-rolou', scrollY > 700), { passive: true });
 render();
