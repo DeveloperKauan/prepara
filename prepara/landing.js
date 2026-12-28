@@ -120,7 +120,7 @@ const questao = () => `<section class="lp-questao" id="questao"><div class="lp-m
 const secaoAgentes = () => `<section class="lp-agentes" id="agentes"><div class="lp-mesa">
   <div class="lp-abre">
     <h2>Ficou dúvida? Pergunte, e a resposta vem com a fonte</h2>
-    <p>São três agentes de IA, cada um na sua área. A resposta diz de onde saiu, e a fonte abre com um toque para você conferir</p>
+    <p>Cada agente de IA cuida de um assunto. A resposta diz de onde saiu, e a fonte abre com um toque para você conferir</p>
   </div>
   <div class="lp-perguntas" role="group" aria-label="Pergunte a um agente">
     ${agentes.map((a, i) => `<button type="button" id="lp-a-${a.id}" aria-controls="lp-resposta" aria-pressed="${!i}" data-act="lp-agente-${a.id}" style="--faixa:${a.cor}">${cabeca(...a.rosto)}<span><b>${a.nome}</b>${a.pergunta}</span></button>`).join('')}
