@@ -64,6 +64,7 @@
 .lugar:nth-child(n + 10) {
   display: none;
 }
+/* O botão inclina com o lugar e o que está dentro desinclina: tudo fica no meio do lugar, em qualquer altura dele. */
 .lugar button {
   display: grid;
   align-content: center;
@@ -73,6 +74,10 @@
   padding: 0;
   border: 0;
   background: none;
+  transform: skewX(var(--g));
+}
+.lugar button > * {
+  transform: skewX(calc(-1 * var(--g)));
 }
 .lugar .mico {
   width: 56px;

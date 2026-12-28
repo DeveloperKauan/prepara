@@ -183,7 +183,7 @@ section {
 
 /* A barra de rolagem é um cipó com o Mico descendo. No computador ela é a do navegador, com outra roupa,
    então arrastar continua funcionando. No celular quem desenha é barra.js. */
-@media (pointer: fine) {
+@media not all and (pointer: coarse) {
   .capa::-webkit-scrollbar,
   .janela::-webkit-scrollbar {
     width: 24px;
