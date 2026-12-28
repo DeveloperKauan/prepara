@@ -1,0 +1,487 @@
+[
+  {
+    "meta": {
+      "id": "0796eeb62578ee7ecb",
+      "tipo": "Somatórias",
+      "formato": "somatoria",
+      "prova": "UEM",
+      "ano": 2026,
+      "dia": 1,
+      "caderno": "Vestibular de Verão 2026 — Caderno de Prova",
+      "numero": 15,
+      "materia": "Artes",
+      "tema": "Arte contemporânea, happening e performance",
+      "origem": "Prova",
+      "fonte": "UEM/CVU · Vestibular de Verão 2026 · Caderno de Prova · questão 15"
+    },
+    "texto": "Sobre as correntes e os conceitos da Arte contemporânea no mundo, assinale o que for correto.",
+    "proposicoes": [
+      {
+        "codigo": "01",
+        "texto": "Durante o século XX diversos movimentos artísticos surgiram em diálogo com as transformações sociais da época. De modo geral tinham como premissa o caráter inovador, experimental e de expansão de valores e linguagens artísticas. Questionavam o papel da arte na sociedade, buscando a libertação e o rompimento com as tradições."
+      },
+      {
+        "codigo": "02",
+        "texto": "O filósofo John Dewey apresentou reflexões de arte como experiência, descrevendo-a como o resultado da interação entre um ser vivo e algum aspecto do mundo em que ele viva, estimulando pensamentos sobre o afastamento entre certas manifestações artísticas e a vida das pessoas."
+      },
+      {
+        "codigo": "04",
+        "texto": "Dentre as modalidades artísticas contemporâneas encontra-se o happening, forma de arte que combina linguagens artísticas distintas, caracterizando-se pela imprevisibilidade do acontecimento em tempo real, com eventos permeados por improvisações, acasos e espontaneidade."
+      },
+      {
+        "codigo": "08",
+        "texto": "A arte da performance foi criada em meio à efervescência artística no início do século XX, buscando abandonar as convenções e experimentar novos modos de criar e produzir arte, mesclando características de diferentes linguagens na criação de uma arte híbrida."
+      },
+      {
+        "codigo": "16",
+        "texto": "Contrárias aos movimentos que utilizavam a performance como objeto do fazer artístico, sem a relação entre corpo, espaço e obra, sem a utilização do próprio corpo do artista na criação da obra, encontram-se a artista portuguesa Helena Almeida e a brasileira Renata Felinto."
+      }
+    ],
+    "inicio": "Identifique as características que distinguem produções experimentais de convenções artísticas rígidas.",
+    "dica1": "Dewey aproxima experiência estética e cotidiano; o happening incorpora eventualidade e pluralidade.",
+    "dica2": "Corpo e espaço são elementos relevantes na performance, não relações necessariamente ausentes.",
+    "resolucao": {
+      "soma": 15,
+      "corretas": [
+        "01",
+        "02",
+        "04",
+        "08"
+      ],
+      "validade": "UEM_DEFINITIVO_PUBLICADO",
+      "explicacao": "Gabarito definitivo UEM/CVU, Edital 022/2026: 01 + 02 + 04 + 08 = 15.",
+      "porProposicao": [
+        {
+          "codigo": "01",
+          "correta": true,
+          "explicacao": "Verdadeira. Diversas vanguardas e movimentos do século XX questionaram convenções, explorando linguagens experimentais em diálogo com transformações sociais."
+        },
+        {
+          "codigo": "02",
+          "correta": true,
+          "explicacao": "Verdadeira. A arte como experiência, em Dewey, enfatiza a interação entre organismo e ambiente e o vínculo entre experiência estética e vida cotidiana."
+        },
+        {
+          "codigo": "04",
+          "correta": true,
+          "explicacao": "Verdadeira. O happening caracteriza-se pela natureza processual e eventual, frequentemente atravessada por improvisação e múltiplas linguagens."
+        },
+        {
+          "codigo": "08",
+          "correta": true,
+          "explicacao": "Verdadeira no recorte da banca: as experiências das vanguardas do início do século XX influenciaram a constituição posterior da performance como linguagem artística."
+        },
+        {
+          "codigo": "16",
+          "correta": false,
+          "explicacao": "Falsa. Os trabalhos dessas artistas exploram relações entre corpo, espaço, identidade e expressão artística; a negação categórica dessas relações não corresponde à sua produção."
+        }
+      ],
+      "erro": "Tratar toda produção contemporânea como técnica fixa ou reduzir performance a obra sem corpo e espaço."
+    }
+  },
+  {
+    "meta": {
+      "id": "8939a110425ff2ab8c",
+      "tipo": "Somatórias",
+      "formato": "somatoria",
+      "prova": "UEM",
+      "ano": 2026,
+      "dia": 1,
+      "caderno": "Vestibular de Verão 2026 — Caderno de Prova",
+      "numero": 17,
+      "materia": "Artes",
+      "tema": "Dança contemporânea e cultura corporal",
+      "origem": "Prova",
+      "fonte": "UEM/CVU · Vestibular de Verão 2026 · Caderno de Prova · questão 17"
+    },
+    "texto": "Sobre danças e seus elementos técnicos e teóricos, assinale o que for correto.",
+    "proposicoes": [
+      {
+        "codigo": "01",
+        "texto": "Os principais componentes da dança são o corpo, o movimento e o gesto. O movimento compreende os elementos fisiológicos e biomecânicos e possui uma capacidade expressiva; o gesto revela narrativas culturais e é carregado de sentidos construídos socialmente."
+      },
+      {
+        "codigo": "02",
+        "texto": "A dança contemporânea não apresenta um modelo fixo a ser seguido ou um modo de pensar e fazer homogêneos. É uma arte plural, sem a reprodução de uma técnica definida, tema ou método específico. Cada artista tem suas inquietações e estratégias de pesquisa e experimentação em arte."
+      },
+      {
+        "codigo": "04",
+        "texto": "Em dança, a pesquisa e a criação se limitam a ateliês, estúdios e salas de ensaio, com suas apresentações restritas aos teatros. O artista permanece concentrado enquanto realiza experimentações artísticas intensivamente, sem o impacto dos espaços externos."
+      },
+      {
+        "codigo": "08",
+        "texto": "A dança contemporânea em domicílio é uma dança “entregue” em locais cotidianos, de forma inesperada e criada pela coreógrafa Cláudia Müller. Nela, qualquer pessoa pode solicitar a dança contemporânea em domicílio, que pode acontecer em espaços diversos, como casas, escritórios, lojas, mercados, praças, entre outros."
+      },
+      {
+        "codigo": "16",
+        "texto": "Na dança contemporânea muitas práticas corporais podem ser utilizadas durante o processo de pesquisa para que se construam movimentos e gestos integrados ao que se pretende discutir. Entre essas práticas estão as diferentes abordagens da própria dança, das artes marciais, da ioga, do Pilates, da capoeira, do esporte, do teatro, da meditação."
+      }
+    ],
+    "inicio": "Compare as afirmações sobre pluralidade de linguagens e espaços de apresentação.",
+    "dica1": "Dança não é apenas movimento biomecânico: o gesto pode carregar sentidos culturais.",
+    "dica2": "A afirmação que restringe toda criação e apresentação ao teatro contradiz a experimentação contemporânea.",
+    "resolucao": {
+      "soma": 27,
+      "corretas": [
+        "01",
+        "02",
+        "08",
+        "16"
+      ],
+      "validade": "UEM_DEFINITIVO_PUBLICADO",
+      "explicacao": "Gabarito definitivo UEM/CVU, Edital 022/2026: 01 + 02 + 08 + 16 = 27.",
+      "porProposicao": [
+        {
+          "codigo": "01",
+          "correta": true,
+          "explicacao": "Verdadeira. A dança envolve ação corporal e significados expressivos produzidos socialmente."
+        },
+        {
+          "codigo": "02",
+          "correta": true,
+          "explicacao": "Verdadeira. A dança contemporânea valoriza a pluralidade de técnicas, processos e propostas de criação."
+        },
+        {
+          "codigo": "04",
+          "correta": false,
+          "explicacao": "Falsa. A pesquisa e apresentação em dança podem incorporar espaços urbanos, cotidianos e alternativos, não apenas estúdios e teatros."
+        },
+        {
+          "codigo": "08",
+          "correta": true,
+          "explicacao": "Verdadeira segundo o exemplo apresentado pela banca: a proposta de Cláudia Müller aproxima a dança de espaços cotidianos de maneira não convencional."
+        },
+        {
+          "codigo": "16",
+          "correta": true,
+          "explicacao": "Verdadeira. A pesquisa artística pode dialogar com diversas práticas corporais para criar gestos expressivos, sem restringir-se a uma técnica única."
+        }
+      ],
+      "erro": "Confundir dança com uma única técnica ou um espaço obrigatório de apresentação."
+    }
+  },
+  {
+    "meta": {
+      "id": "efd55ea491ae3bf4c7",
+      "tipo": "Somatórias",
+      "formato": "somatoria",
+      "prova": "UEM",
+      "ano": 2026,
+      "dia": 1,
+      "caderno": "Vestibular de Verão 2026 — Caderno de Prova",
+      "numero": 20,
+      "materia": "Educação Física",
+      "tema": "Tipos de exercício e cultura corporal",
+      "origem": "Prova",
+      "fonte": "UEM/CVU · Vestibular de Verão 2026 · Caderno de Prova · questão 20"
+    },
+    "texto": "Sobre a relação entre a prática regular de exercícios físicos, atividade física e seus benefícios para a saúde, assinale o que for correto.",
+    "proposicoes": [
+      {
+        "codigo": "01",
+        "texto": "Os exercícios aeróbicos estimulam o sistema cardiovascular e respiratório; são de longa duração, contínuos, e de baixa e moderada intensidade, a exemplo do caminhar, do correr, do pedalar, do nadar, do dançar."
+      },
+      {
+        "codigo": "02",
+        "texto": "Os exercícios anaeróbicos envolvem um esforço intenso, realizado por um número limitado de músculos, e tem a produção do ácido lático, a exemplo dos saltos, do arremesso de peso, de exercícios resistidos com peso, do Pilates, da ioga."
+      },
+      {
+        "codigo": "04",
+        "texto": "As práticas corporais de aventura na natureza trabalham o sistema musculoesquelético de seus praticantes, possibilitando ganhos de resistência e força muscular, além de trabalhar a capacidade de equilíbrio e a consciência corporal."
+      },
+      {
+        "codigo": "08",
+        "texto": "O trekking é uma experiência de caminhada na qual os aventureiros caminham por trilhas exclusivamente nas cidades, como uma opção de prática de atividade física aeróbica praticada na forma de competição."
+      },
+      {
+        "codigo": "16",
+        "texto": "Os jogos ativos, exergames e eSports, exigem movimentação do corpo combinando exercício físico com videogame."
+      }
+    ],
+    "inicio": "Leia os termos aeróbico, anaeróbico, aventura e jogos ativos como categorias de estudo.",
+    "dica1": "As classificações fisiológicas dependem da intensidade e duração das atividades.",
+    "dica2": "A palavra “exclusivamente” torna a descrição do trekking inadequada; a banca adota uma classificação ampla dos jogos ativos.",
+    "resolucao": {
+      "soma": 23,
+      "corretas": [
+        "01",
+        "02",
+        "04",
+        "16"
+      ],
+      "validade": "UEM_DEFINITIVO_PUBLICADO",
+      "explicacao": "Gabarito definitivo UEM/CVU, Edital 022/2026: 01 + 02 + 04 + 16 = 23.",
+      "porProposicao": [
+        {
+          "codigo": "01",
+          "correta": true,
+          "explicacao": "Verdadeira no contexto escolar: atividades sustentadas com predominância de metabolismo aeróbico podem trabalhar os sistemas cardiovascular e respiratório. A intensidade varia conforme a prática."
+        },
+        {
+          "codigo": "02",
+          "correta": true,
+          "explicacao": "Verdadeira segundo a chave oficial e a classificação simplificada apresentada; esforços de alta intensidade podem ter participação relevante do metabolismo anaeróbico, mas a classificação de Pilates e ioga varia conforme a modalidade e a intensidade."
+        },
+        {
+          "codigo": "04",
+          "correta": true,
+          "explicacao": "Verdadeira. Práticas corporais de aventura podem mobilizar força, equilíbrio, coordenação e percepção corporal; isso é uma caracterização geral, não recomendação individual."
+        },
+        {
+          "codigo": "08",
+          "correta": false,
+          "explicacao": "Falsa. Trekking não é uma modalidade exclusivamente urbana ou necessariamente competitiva; associa-se frequentemente a trajetos em ambientes naturais."
+        },
+        {
+          "codigo": "16",
+          "correta": true,
+          "explicacao": "Verdadeira segundo a banca no contexto dos jogos ativos. Convém distinguir exergames, que envolvem movimento corporal, de eSports convencionais, que não necessariamente exigem exercício físico."
+        }
+      ],
+      "erro": "Generalizar a classificação de atividades ou interpretar categorias escolares como prescrição de exercícios."
+    }
+  },
+  {
+    "meta": {
+      "id": "5ce3d23e5768e4ae2e",
+      "tipo": "Somatórias",
+      "formato": "somatoria",
+      "prova": "UEM",
+      "ano": 2026,
+      "dia": 1,
+      "caderno": "Vestibular de Verão 2026 — Caderno de Prova",
+      "numero": 23,
+      "materia": "Sociologia",
+      "tema": "Teoria crítica e indústria cultural",
+      "origem": "Prova",
+      "fonte": "UEM/CVU · Vestibular de Verão 2026 · Caderno de Prova · questão 23"
+    },
+    "texto": "Acerca do conceito de indústria cultural e de sua utilização, assinale o que for correto.",
+    "proposicoes": [
+      {
+        "codigo": "01",
+        "texto": "O conceito de indústria cultural foi elaborado na década de 1940 com o objetivo de demonstrar o impacto da massificação cultural nos processos de dominação."
+      },
+      {
+        "codigo": "02",
+        "texto": "Na perspectiva conceitual da indústria cultural, a cultura massificada afasta a possibilidade de reflexão crítica."
+      },
+      {
+        "codigo": "04",
+        "texto": "O conceito de indústria cultural adota o termo “massa” em suas análises porque ele indica algo moldável, manipulável, homogêneo."
+      },
+      {
+        "codigo": "08",
+        "texto": "O conceito de indústria cultural problematiza a produção de bens culturais voltados à distorção da realidade."
+      },
+      {
+        "codigo": "16",
+        "texto": "Na perspectiva da indústria cultural, os veículos de comunicação de massa convertem o lazer em um prolongamento das relações de trabalho, incentivando o consumo em suas mais diferentes formas."
+      }
+    ],
+    "inicio": "Identifique a escola de pensamento que formulou o conceito e leia as afirmativas pela perspectiva teórica indicada.",
+    "dica1": "Indústria cultural não significa apenas uma atividade econômica neutra: é uma crítica à cultura sob lógica mercantil.",
+    "dica2": "No modelo crítico, lazer, consumo e produção cultural padronizada são relacionados.",
+    "resolucao": {
+      "soma": 31,
+      "corretas": [
+        "01",
+        "02",
+        "04",
+        "08",
+        "16"
+      ],
+      "validade": "UEM_DEFINITIVO_PUBLICADO",
+      "explicacao": "Gabarito definitivo UEM/CVU, Edital 022/2026: 01 + 02 + 04 + 08 + 16 = 31.",
+      "porProposicao": [
+        {
+          "codigo": "01",
+          "correta": true,
+          "explicacao": "Verdadeira. Adorno e Horkheimer desenvolvem o conceito na década de 1940 como crítica à mercantilização cultural e à sua relação com a dominação social."
+        },
+        {
+          "codigo": "02",
+          "correta": true,
+          "explicacao": "Verdadeira na perspectiva da teoria crítica: a padronização de produtos culturais pode restringir a autonomia reflexiva."
+        },
+        {
+          "codigo": "04",
+          "correta": true,
+          "explicacao": "Verdadeira segundo a banca. A formulação conceitual problematiza homogeneização e moldagem dos públicos; não descreve uma natureza imutável de grupos humanos."
+        },
+        {
+          "codigo": "08",
+          "correta": true,
+          "explicacao": "Verdadeira. A teoria crítica investiga a reprodução ideológica e as representações que podem obscurecer conflitos sociais."
+        },
+        {
+          "codigo": "16",
+          "correta": true,
+          "explicacao": "Verdadeira. O lazer pode ser integrado à lógica da produção e do consumo no argumento de Adorno e Horkheimer."
+        }
+      ],
+      "erro": "Confundir uma teoria sociológica crítica com uma recomendação de manipulação de públicos."
+    }
+  },
+  {
+    "meta": {
+      "id": "79377f33286933b236",
+      "tipo": "Somatórias",
+      "formato": "somatoria",
+      "prova": "UEM",
+      "ano": 2026,
+      "dia": 1,
+      "caderno": "Vestibular de Verão 2026 — Caderno de Prova",
+      "numero": 45,
+      "materia": "Química",
+      "tema": "Crioscopia e propriedades coligativas",
+      "origem": "Prova",
+      "fonte": "UEM/CVU · Vestibular de Verão 2026 · Caderno de Prova · questão 45"
+    },
+    "texto": "Uma prática comum para se resfriarem bebidas mais rapidamente é colocá-las em uma caixa térmica junto com uma mistura de gelo e sal de cozinha (cloreto de sódio). O rápido resfriamento ocorre devido a um processo denominado crioscopia.\n\nConsiderando essas informações, assinale o que for correto.",
+    "proposicoes": [
+      {
+        "codigo": "01",
+        "texto": "Ao ser dissolvido em água, o sal sofre dissociação iônica."
+      },
+      {
+        "codigo": "02",
+        "texto": "Um sal insolúvel em água (BaSO₄) causa o mesmo efeito crioscópico que o cloreto de sódio."
+      },
+      {
+        "codigo": "04",
+        "texto": "O processo de mistura de cloreto de sódio com água é um processo endotérmico."
+      },
+      {
+        "codigo": "08",
+        "texto": "Na presença de sal, ocorre abaixamento da temperatura de fusão da água."
+      },
+      {
+        "codigo": "16",
+        "texto": "O resfriamento das bebidas indica que houve aumento de sua entropia."
+      }
+    ],
+    "inicio": "Relacione a crioscopia à presença de partículas dissolvidas no solvente.",
+    "dica1": "O efeito coligativo depende da concentração das partículas; baixa solubilidade limita esse efeito.",
+    "dica2": "Diferencie dissolução endotérmica, queda da temperatura de fusão e entropia de um corpo que se resfria.",
+    "resolucao": {
+      "soma": 13,
+      "corretas": [
+        "01",
+        "04",
+        "08"
+      ],
+      "validade": "UEM_DEFINITIVO_PUBLICADO",
+      "explicacao": "Gabarito definitivo UEM/CVU, Edital 022/2026: 01 + 04 + 08 = 13.",
+      "porProposicao": [
+        {
+          "codigo": "01",
+          "correta": true,
+          "explicacao": "Verdadeira. NaCl dissolvido em água forma íons Na⁺ e Cl⁻ hidratados."
+        },
+        {
+          "codigo": "02",
+          "correta": false,
+          "explicacao": "Falsa. O efeito coligativo depende da concentração de partículas efetivamente dissolvidas. Um sal pouco solúvel não produz o mesmo efeito em condições comparáveis."
+        },
+        {
+          "codigo": "04",
+          "correta": true,
+          "explicacao": "Verdadeira. A dissolução do cloreto de sódio em água é ligeiramente endotérmica nas condições usualmente consideradas."
+        },
+        {
+          "codigo": "08",
+          "correta": true,
+          "explicacao": "Verdadeira. A crioscopia é o abaixamento da temperatura de congelamento/fusão do solvente devido às partículas de soluto dissolvidas."
+        },
+        {
+          "codigo": "16",
+          "correta": false,
+          "explicacao": "Falsa. O resfriamento tende a reduzir a entropia da bebida considerada isoladamente; aumento da entropia total do sistema e do ambiente é uma questão diferente."
+        }
+      ],
+      "erro": "Confundir presença de um sólido com sua dissolução ou atribuir à bebida a entropia total do sistema."
+    }
+  },
+  {
+    "meta": {
+      "id": "bfb1c85897781504c4",
+      "tipo": "Somatórias",
+      "formato": "somatoria",
+      "prova": "UEM",
+      "ano": 2026,
+      "dia": 1,
+      "caderno": "Vestibular de Verão 2026 — Caderno de Prova",
+      "numero": 46,
+      "materia": "Química",
+      "tema": "Equilíbrio ácido-base e estequiometria escolar",
+      "origem": "Prova",
+      "fonte": "UEM/CVU · Vestibular de Verão 2026 · Caderno de Prova · questão 46"
+    },
+    "texto": "Um procedimento simples para a remoção de manchas de uma superfície consiste em utilizar uma mistura de vinagre com bicarbonato de sódio. O vinagre contém 4% de ácido acético (H₃CCOOH) em massa, e sua densidade é de 1,0 g/cm³. Preparou-se uma solução com 5,0 g de bicarbonato de sódio em volume suficiente de vinagre para que todo o ácido acético fosse neutralizado.\n\nA partir dessas informações, assinale o que for correto.",
+    "proposicoes": [
+      {
+        "codigo": "01",
+        "texto": "Na mistura de vinagre com bicarbonato haverá reação com formação de um gás."
+      },
+      {
+        "codigo": "02",
+        "texto": "Na reação haverá formação de uma base orgânica conjugada."
+      },
+      {
+        "codigo": "04",
+        "texto": "O número de oxidação do oxigênio passa de −2 no ânion bicarbonato para zero na molécula de dióxido de carbono."
+      },
+      {
+        "codigo": "08",
+        "texto": "Não haverá reação entre o ácido e o bicarbonato porque o ácido acético é um ácido fraco."
+      },
+      {
+        "codigo": "16",
+        "texto": "O volume de vinagre necessário para neutralizar todo o bicarbonato é de aproximadamente 0,09 L."
+      }
+    ],
+    "inicio": "Reconheça os pares ácido-base e a proporção estequiométrica do exemplo.",
+    "dica1": "A base conjugada do ácido acético é acetato; não há mudança do número de oxidação do oxigênio.",
+    "dica2": "Para a afirmação numérica, converta massa em mol e aplique a fração de ácido no vinagre e a densidade fornecida.",
+    "resolucao": {
+      "soma": 19,
+      "corretas": [
+        "01",
+        "02",
+        "16"
+      ],
+      "validade": "UEM_DEFINITIVO_PUBLICADO",
+      "explicacao": "Gabarito definitivo UEM/CVU, Edital 022/2026: 01 + 02 + 16 = 19.",
+      "porProposicao": [
+        {
+          "codigo": "01",
+          "correta": true,
+          "explicacao": "Verdadeira. No exemplo escolar de ácido acético e bicarbonato, o equilíbrio ácido-base está associado à liberação de dióxido de carbono."
+        },
+        {
+          "codigo": "02",
+          "correta": true,
+          "explicacao": "Verdadeira. O acetato é a base conjugada orgânica do ácido acético."
+        },
+        {
+          "codigo": "04",
+          "correta": false,
+          "explicacao": "Falsa. O oxigênio mantém número de oxidação −2 tanto no bicarbonato quanto no dióxido de carbono, portanto não ocorre a alteração indicada."
+        },
+        {
+          "codigo": "08",
+          "correta": false,
+          "explicacao": "Falsa. Um ácido fraco ainda participa de equilíbrios ácido-base; liberação de CO₂ favorece a transformação descrita."
+        },
+        {
+          "codigo": "16",
+          "correta": true,
+          "explicacao": "Verdadeira. Pela estequiometria 1:1, 5,0/84 ≈ 0,0595 mol de bicarbonato correspondem a aproximadamente 3,57 g de ácido acético (massa molar 60 g/mol). Com fração em massa 0,04, a massa de vinagre calculada é ≈89,3 g; com densidade de 1 g/mL, o volume teórico ≈0,089 L. É o cálculo idealizado do enunciado, não uma recomendação de preparo."
+        }
+      ],
+      "erro": "Interpretar ácido fraco como incapaz de reagir ou confundir neutralização com oxirredução."
+    }
+  }
+]

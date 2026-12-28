@@ -1838,7 +1838,9 @@ dialog h2 {
 .bq-imagem { display:block; max-width:100%; height:auto; margin:auto; }
 .bq-card fieldset { gap:.55rem; }
 .bq-opcao { display:grid; grid-template-columns:minmax(0,1fr) 44px; gap:.2rem; align-items:center; }
-.bq-opcao .option { min-width:0; padding:.6rem .8rem; min-height:54px; white-space:pre-wrap; }
+.bq-opcao .option,.bq-somatoria .option { min-width:0; padding:.6rem .8rem; min-height:54px; white-space:pre-wrap; }
+.bq-somatoria legend { margin-bottom:.5rem; }
+.bq-somatoria .option input { position:static; opacity:1; width:20px; height:20px; flex:none; accent-color:var(--green); }
 .bq-opcao .bq-riscada { text-decoration:line-through; color:var(--muted); background:#f4f4f4; }
 .bq-opcao button[aria-pressed=true] { background:var(--peach); }
 .bq-opcao button.btn { padding:0; width:44px; height:44px; }
@@ -1852,7 +1854,7 @@ dialog h2 {
   .banco .bq-filtros,.banco .bq-card { padding:1rem; }
   .bq-titulo { gap:.4rem; margin-bottom:.8rem; }
   .bq-barra { gap:.4rem; scroll-margin-top:5rem; }
-  .bq-opcao .option { gap:.5rem; padding:.5rem; }
+  .bq-opcao .option,.bq-somatoria .option { gap:.5rem; padding:.5rem; }
 }
 @media(max-width:480px) {
   .bq-barra .row .btn { padding-inline:.5rem; }

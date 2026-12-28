@@ -1,0 +1,957 @@
+[
+  {
+    "meta": {
+      "id": "f8f3406c815eaf3a7d",
+      "tipo": "Somatórias",
+      "formato": "somatoria",
+      "prova": "UEM",
+      "ano": 2026,
+      "dia": 1,
+      "caderno": "Vestibular de Verão 2026 — Caderno de Prova",
+      "numero": 18,
+      "materia": "Educação Física",
+      "tema": "Esportes como fenômeno social",
+      "origem": "Prova",
+      "fonte": "UEM/CVU · Vestibular de Verão 2026 · Caderno de Prova · questão 18"
+    },
+    "texto": "Sobre os esportes, assinale o que for correto.",
+    "proposicoes": [
+      {
+        "codigo": "01",
+        "texto": "O esporte é um dos fenômenos sociais de maior destaque na atualidade, e os eventos esportivos são um dos principais produtos da indústria cultural contemporânea."
+      },
+      {
+        "codigo": "02",
+        "texto": "O desenvolvimento das cidades e o crescimento populacional ao longo dos séculos provocaram um aumento da demanda por lazer e entretenimento, proporcionando o desenvolvimento de práticas artísticas, culturais e esportivas."
+      },
+      {
+        "codigo": "04",
+        "texto": "O futebol feminino, no século XXI, tem apresentado maior visibilidade, no entanto continua em desvantagem, refletindo a desigualdade de gênero, como salários menores, falta de patrocínio, luta diária contra o preconceito."
+      },
+      {
+        "codigo": "08",
+        "texto": "O esporte, como uma das práticas corporais, limita relações concretas de interação entre os participantes e interlocutores, excluindo contextos culturas e sociais dos atletas."
+      },
+      {
+        "codigo": "16",
+        "texto": "Os esportes, como integrantes das práticas corporais, podem reproduzir valores sociais e podem ser instrumentos de propagação de críticas e de novos valores culturais, sociais e econômicos."
+      }
+    ],
+    "inicio": "Leia cada afirmação pensando no esporte para além do desempenho físico.",
+    "dica1": "O esporte tem dimensão cultural, econômica e histórica.",
+    "dica2": "Maior visibilidade não significa igualdade de condições; identifique a afirmativa que exclui a interação social.",
+    "resolucao": {
+      "soma": 23,
+      "corretas": [
+        "01",
+        "02",
+        "04",
+        "16"
+      ],
+      "validade": "UEM_DEFINITIVO_PUBLICADO",
+      "explicacao": "Gabarito definitivo UEM/CVU, Edital 022/2026: 01 + 02 + 04 + 16 = 23.",
+      "porProposicao": [
+        {
+          "codigo": "01",
+          "correta": true,
+          "explicacao": "Verdadeira. Esporte e mídia participam da indústria cultural por meio de espetáculos, transmissões e consumo."
+        },
+        {
+          "codigo": "02",
+          "correta": true,
+          "explicacao": "Verdadeira. Urbanização e ampliação dos públicos de lazer contribuíram para organizar e diversificar práticas culturais e esportivas."
+        },
+        {
+          "codigo": "04",
+          "correta": true,
+          "explicacao": "Verdadeira. A ampliação da visibilidade não elimina a persistência de desigualdades de oportunidades, reconhecimento e remuneração."
+        },
+        {
+          "codigo": "08",
+          "correta": false,
+          "explicacao": "Falsa. O esporte constitui um espaço de interação social e envolve diferentes identidades, contextos e relações culturais."
+        },
+        {
+          "codigo": "16",
+          "correta": true,
+          "explicacao": "Verdadeira. Práticas esportivas podem tanto reproduzir normas e valores quanto questioná-los e favorecer mudanças."
+        }
+      ],
+      "erro": "Tratar o esporte como atividade isolada da vida social."
+    }
+  },
+  {
+    "meta": {
+      "id": "26eeea5e78973026f7",
+      "tipo": "Somatórias",
+      "formato": "somatoria",
+      "prova": "UEM",
+      "ano": 2026,
+      "dia": 1,
+      "caderno": "Vestibular de Verão 2026 — Caderno de Prova",
+      "numero": 19,
+      "materia": "Educação Física",
+      "tema": "Práticas corporais, regras e cultura",
+      "origem": "Prova",
+      "fonte": "UEM/CVU · Vestibular de Verão 2026 · Caderno de Prova · questão 19"
+    },
+    "texto": "Sobre práticas corporais, objeto de estudo e intervenção da Educação Física, assinale o que for correto.",
+    "proposicoes": [
+      {
+        "codigo": "01",
+        "texto": "São consideradas práticas corporais as manifestações culturais nas quais a linguagem corporal sobressai a outras linguagens do ser humano: esportes, danças, brincadeiras, lutas, ginásticas, matemática, filosofia, práticas corporais de aventura."
+      },
+      {
+        "codigo": "02",
+        "texto": "O esporte é uma prática corporal que envolve regras formais e universalmente conhecidas, definidas por instituições (federações internacionais das modalidades) e por comparação de desempenho, portanto sua prática deve seguir rigorosamente tais preceitos."
+      },
+      {
+        "codigo": "04",
+        "texto": "As brincadeiras são práticas corporais cujas regras são criadas pelos participantes, em um contexto de liberdade e criatividade. Assim, em diferentes regiões, pode haver diferentes formas de brincar o “pega-pega”, por exemplo."
+      },
+      {
+        "codigo": "08",
+        "texto": "As lutas são práticas corporais de confronto entre participantes, que usam movimentos para dominar, imobilizar, atingir, desequilibrar ou retirar o oponente de um espaço delimitado."
+      },
+      {
+        "codigo": "16",
+        "texto": "A ginástica, no século XXI, foi proibida às mulheres no Brasil por ser considerada prática corporal “incompatível com sua natureza”."
+      }
+    ],
+    "inicio": "Diferencie as categorias de práticas corporais e o modo de organização de suas regras.",
+    "dica1": "Brincadeiras permitem adaptações, e o esporte escolar também pode adaptar regras.",
+    "dica2": "A classificação conceitual de lutas não é indicação de condutas violentas.",
+    "resolucao": {
+      "soma": 12,
+      "corretas": [
+        "04",
+        "08"
+      ],
+      "validade": "UEM_DEFINITIVO_PUBLICADO",
+      "explicacao": "Gabarito definitivo UEM/CVU, Edital 022/2026: 04 + 08 = 12.",
+      "porProposicao": [
+        {
+          "codigo": "01",
+          "correta": false,
+          "explicacao": "Falsa. Matemática e filosofia não são, por si, manifestações da cultura corporal listadas nessa classificação."
+        },
+        {
+          "codigo": "02",
+          "correta": false,
+          "explicacao": "Falsa. Embora modalidades esportivas institucionalizadas possuam regras, a prática educativa/recreativa pode adaptá-las ao contexto."
+        },
+        {
+          "codigo": "04",
+          "correta": true,
+          "explicacao": "Verdadeira. Brincadeiras expressam criatividade e diversidade regional, com regras que podem ser negociadas pelos participantes."
+        },
+        {
+          "codigo": "08",
+          "correta": true,
+          "explicacao": "Verdadeira. A afirmativa caracteriza genericamente as lutas como práticas corporais de oposição regulamentada, sem ensinar técnicas de confronto."
+        },
+        {
+          "codigo": "16",
+          "correta": false,
+          "explicacao": "Falsa. Não existe uma proibição geral contemporânea de ginástica para mulheres no Brasil."
+        }
+      ],
+      "erro": "Confundir modalidades esportivas regulamentadas com toda prática recreativa."
+    }
+  },
+  {
+    "meta": {
+      "id": "f6dced407f9e585b93",
+      "tipo": "Somatórias",
+      "formato": "somatoria",
+      "prova": "UEM",
+      "ano": 2026,
+      "dia": 1,
+      "caderno": "Vestibular de Verão 2026 — Caderno de Prova",
+      "numero": 21,
+      "materia": "Filosofia",
+      "tema": "Origem da filosofia grega e pré-socráticos",
+      "origem": "Prova",
+      "fonte": "UEM/CVU · Vestibular de Verão 2026 · Caderno de Prova · questão 21"
+    },
+    "texto": "Sobre a Filosofia e o pensamento grego antigo, assinale o que for correto.",
+    "proposicoes": [
+      {
+        "codigo": "01",
+        "texto": "O mito é um dos primeiros discursos filosóficos da Grécia antiga, caracterizado pela coerência lógica, pelo rigor argumentativo e pela apresentação de provas racionalmente fundamentadas, produto de investigações metódicas dos acontecimentos e das forças da natureza."
+      },
+      {
+        "codigo": "02",
+        "texto": "Os filósofos pré-socráticos investigavam a origem, a ordem e as transformações da natureza e consideravam a physis o princípio natural, eterno e imutável da criação e do destino de todas as coisas, inclusive do ser humano."
+      },
+      {
+        "codigo": "04",
+        "texto": "Em sua filosofia, Platão divide o mundo em mundo sensível, o mundo das aparências e das mudanças, e mundo inteligível, o mundo das ideias eternas e imutáveis e fonte do verdadeiro conhecimento."
+      },
+      {
+        "codigo": "08",
+        "texto": "De acordo com Aristóteles, há duas noções distintas de causalidade no mundo: a causalidade segundo leis necessárias da natureza e a causalidade por liberdade como um poder da vontade dos seres humanos de se autodeterminar na escolha dos meios para a promoção da felicidade."
+      },
+      {
+        "codigo": "16",
+        "texto": "O Mito da Caverna, narrativa atribuída a Hesíodo, conta a história do Minotauro, um monstro com corpo de homem e cabeça de touro, que vivia em um labirinto no interior de uma caverna, situada no subsolo do palácio de Cnossos, na ilha de Creta, governada na época pelo rei Minos."
+      }
+    ],
+    "inicio": "Separe narrativa mítica, investigação da natureza e filosofia sistemática.",
+    "dica1": "A physis é central à investigação dos primeiros filósofos gregos; Platão destaca as Formas inteligíveis.",
+    "dica2": "Atenção à autoria da alegoria da caverna e à teoria das causas.",
+    "resolucao": {
+      "soma": 6,
+      "corretas": [
+        "02",
+        "04"
+      ],
+      "validade": "UEM_DEFINITIVO_PUBLICADO",
+      "explicacao": "Gabarito definitivo UEM/CVU, Edital 022/2026: 02 + 04 = 06.",
+      "porProposicao": [
+        {
+          "codigo": "01",
+          "correta": false,
+          "explicacao": "Falsa. A caracterização por demonstração racional metódica corresponde ao logos filosófico; o mito recorre a narrativas e tradições."
+        },
+        {
+          "codigo": "02",
+          "correta": true,
+          "explicacao": "Verdadeira segundo a banca. Os pré-socráticos buscavam compreender a physis e princípios naturais para explicar o cosmos; as respostas variavam entre escolas."
+        },
+        {
+          "codigo": "04",
+          "correta": true,
+          "explicacao": "Verdadeira. Platão distingue o domínio das aparências mutáveis e o das Formas inteligíveis que fundamentam conhecimento."
+        },
+        {
+          "codigo": "08",
+          "correta": false,
+          "explicacao": "Falsa. A formulação de duas causalidades, natural e por liberdade, é típica de uma distinção moderna, particularmente kantiana; Aristóteles desenvolve sua teoria das quatro causas."
+        },
+        {
+          "codigo": "16",
+          "correta": false,
+          "explicacao": "Falsa. A alegoria da caverna pertence a A República de Platão; a narrativa do Minotauro e do labirinto é outra tradição mítica."
+        }
+      ],
+      "erro": "Misturar narrativas míticas diferentes ou atribuir categorias modernas a Aristóteles."
+    }
+  },
+  {
+    "meta": {
+      "id": "99d30427c8b47a5782",
+      "tipo": "Somatórias",
+      "formato": "somatoria",
+      "prova": "UEM",
+      "ano": 2026,
+      "dia": 1,
+      "caderno": "Vestibular de Verão 2026 — Caderno de Prova",
+      "numero": 22,
+      "materia": "Filosofia",
+      "tema": "Ética aristotélica: justiça distributiva e corretiva",
+      "origem": "Prova",
+      "fonte": "UEM/CVU · Vestibular de Verão 2026 · Caderno de Prova · questão 22"
+    },
+    "texto": "“Alguns pensam que a reciprocidade é justa sem qualquer reserva, como diziam os pitagóricos; pois assim definiam eles a justiça. Ora, “reciprocidade” não se enquadra nem na justiça distributiva, nem na corretiva, e no entanto querem que a justiça do próprio Radamanto signifique isso: Se um homem sofre o que fez, a devida justiça será feita.”\n\nARISTÓTELES, Ética a Nicômaco, V, 1132b 21-26. São Paulo: Abril Cultural, 1979, p. 127. Os Pensadores.\n\nAcerca da noção de justiça em Aristóteles, assinale o que for correto.",
+    "proposicoes": [
+      {
+        "codigo": "01",
+        "texto": "A justiça deve ser proporcional e, portanto, a reciprocidade é sempre um critério correto e um justo meio ou meio termo (solução virtuosa) para alcançar um resultado justo na resolução de conflitos."
+      },
+      {
+        "codigo": "02",
+        "texto": "A justiça corretiva deve ser proporcional, pois é justo dar a cada um aquilo que é seu por direito e que iguais sejam tratados como iguais e que desiguais sejam tratados como desiguais, preservando a proporcionalidade."
+      },
+      {
+        "codigo": "04",
+        "texto": "Na justiça distributiva, é justo o que é o proporcional e é injusto o que viola a proporção, pois tratar iguais como desiguais e considerar desiguais como iguais é injusto e não virtuoso."
+      },
+      {
+        "codigo": "08",
+        "texto": "São justos os atos que tendem a produzir e a preservar, para a sociedade (citadina ou política), a felicidade e seus elementos, como as virtudes, o bem comum, as boas leis e as boas relações entre os cidadãos."
+      },
+      {
+        "codigo": "16",
+        "texto": "A igualdade é um meio termo entre dois extremos, portanto a equidade é sempre a abordagem justa e virtuosa, não importando quais pessoas, coisas ou bens e direitos estejam envolvidos."
+      }
+    ],
+    "inicio": "Diferencie justiça distributiva, corretiva e geral.",
+    "dica1": "A distributiva usa proporcionalidade; a corretiva busca reparar o desequilíbrio.",
+    "dica2": "O trecho questiona a reciprocidade automática, não a importância do contexto.",
+    "resolucao": {
+      "soma": 12,
+      "corretas": [
+        "04",
+        "08"
+      ],
+      "validade": "UEM_DEFINITIVO_PUBLICADO",
+      "explicacao": "Gabarito definitivo UEM/CVU, Edital 022/2026: 04 + 08 = 12.",
+      "porProposicao": [
+        {
+          "codigo": "01",
+          "correta": false,
+          "explicacao": "Falsa. O texto rejeita identificar reciprocidade como critério sempre suficiente para os diferentes tipos de justiça."
+        },
+        {
+          "codigo": "02",
+          "correta": false,
+          "explicacao": "Falsa. A descrição por mérito e proporção geométrica se refere à justiça distributiva. A corretiva busca restabelecer uma igualdade aritmética nas transações."
+        },
+        {
+          "codigo": "04",
+          "correta": true,
+          "explicacao": "Verdadeira. Na justiça distributiva, benefícios ou encargos são relacionados proporcionalmente aos critérios relevantes."
+        },
+        {
+          "codigo": "08",
+          "correta": true,
+          "explicacao": "Verdadeira. A justiça no sentido geral relaciona virtude, leis e bem comum da comunidade política."
+        },
+        {
+          "codigo": "16",
+          "correta": false,
+          "explicacao": "Falsa. A equidade considera circunstâncias particulares e corrige a aplicação excessivamente rígida de regras gerais; não é um critério indiferente ao contexto."
+        }
+      ],
+      "erro": "Usar proporcionalidade, igualdade e reciprocidade como termos intercambiáveis."
+    }
+  },
+  {
+    "meta": {
+      "id": "9e9ee8c17a8f50b02b",
+      "tipo": "Somatórias",
+      "formato": "somatoria",
+      "prova": "UEM",
+      "ano": 2026,
+      "dia": 1,
+      "caderno": "Vestibular de Verão 2026 — Caderno de Prova",
+      "numero": 24,
+      "materia": "Sociologia",
+      "tema": "Multiculturalismo e diversidade",
+      "origem": "Prova",
+      "fonte": "UEM/CVU · Vestibular de Verão 2026 · Caderno de Prova · questão 24"
+    },
+    "texto": "Sobre o conceito de multiculturalismo, assinale o que for correto.",
+    "proposicoes": [
+      {
+        "codigo": "01",
+        "texto": "É uma ferramenta contra a ideia de homogeneidade cultural que estabelece o modelo europeu como padrão universal de visão de mundo e estilo de vida."
+      },
+      {
+        "codigo": "02",
+        "texto": "Em uma acepção política, defende a coexistência e a convivência pacífica entre grupos culturalmente diversos."
+      },
+      {
+        "codigo": "04",
+        "texto": "Foi proposto no contexto da Guerra Fria como um instrumento de acomodação das tensões entre os interesses das potências capitalistas e socialistas."
+      },
+      {
+        "codigo": "08",
+        "texto": "Estabelece uma estrutura hierárquica para avaliação das diferentes culturas a partir da sua adequação aos princípios presentes na Declaração Universal dos Direitos Humanos."
+      },
+      {
+        "codigo": "16",
+        "texto": "Entende o encontro das diferenças tanto como oportunidades de convergência quanto como afirmação da pluralidade."
+      }
+    ],
+    "inicio": "Identifique o que distingue pluralidade cultural de hierarquização.",
+    "dica1": "O conceito não obriga grupos a se tornarem culturalmente homogêneos.",
+    "dica2": "Diferencie o debate sobre coexistência cultural do conflito entre blocos políticos.",
+    "resolucao": {
+      "soma": 19,
+      "corretas": [
+        "01",
+        "02",
+        "16"
+      ],
+      "validade": "UEM_DEFINITIVO_PUBLICADO",
+      "explicacao": "Gabarito definitivo UEM/CVU, Edital 022/2026: 01 + 02 + 16 = 19.",
+      "porProposicao": [
+        {
+          "codigo": "01",
+          "correta": true,
+          "explicacao": "Verdadeira. O multiculturalismo problematiza a adoção de um único padrão cultural como universal."
+        },
+        {
+          "codigo": "02",
+          "correta": true,
+          "explicacao": "Verdadeira. Sua dimensão política envolve reconhecimento e convivência de grupos culturalmente diversos."
+        },
+        {
+          "codigo": "04",
+          "correta": false,
+          "explicacao": "Falsa. O conceito trata primordialmente de diversidade cultural e das políticas de reconhecimento, não de mediação entre blocos da Guerra Fria."
+        },
+        {
+          "codigo": "08",
+          "correta": false,
+          "explicacao": "Falsa. Seu núcleo não é um sistema de hierarquização de culturas conforme um único padrão."
+        },
+        {
+          "codigo": "16",
+          "correta": true,
+          "explicacao": "Verdadeira. O diálogo e a coexistência das diferenças podem permitir convergência sem apagar a pluralidade."
+        }
+      ],
+      "erro": "Confundir multiculturalismo com imposição de um modelo cultural único."
+    }
+  },
+  {
+    "meta": {
+      "id": "a175db9448eeb04949",
+      "tipo": "Somatórias",
+      "formato": "somatoria",
+      "prova": "UEM",
+      "ano": 2026,
+      "dia": 1,
+      "caderno": "Vestibular de Verão 2026 — Caderno de Prova",
+      "numero": 25,
+      "materia": "Sociologia",
+      "tema": "Estado e religião na história brasileira",
+      "origem": "Prova",
+      "fonte": "UEM/CVU · Vestibular de Verão 2026 · Caderno de Prova · questão 25"
+    },
+    "texto": "Sobre as relações entre Estado e religião no Brasil, assinale o que for correto.",
+    "proposicoes": [
+      {
+        "codigo": "01",
+        "texto": "Durante o período colonial brasileiro, Estado e Igreja Católica disputaram politicamente a condução da vida nacional sem o estabelecimento de alianças e acordos de cooperação."
+      },
+      {
+        "codigo": "02",
+        "texto": "Por influência do pensamento positivista, a Constituição de 1891 inaugurou um período de laicidade nas relações entre Estado e igrejas no contexto nacional."
+      },
+      {
+        "codigo": "04",
+        "texto": "Durante o governo de Getúlio Vargas, as fronteiras entre Estado e religião foram borradas com a inclusão de artigos na constituição de 1934 que violavam a laicidade, como o reconhecimento oficial do casamento religioso e a proibição do divórcio."
+      },
+      {
+        "codigo": "08",
+        "texto": "A partir da Constituição de 1988 o papel das igrejas se tornou mais claro na vida partidária nacional, com atribuições de financiamento e recrutamento detalhadas."
+      },
+      {
+        "codigo": "16",
+        "texto": "Na estrutura do poder legislativo, Câmara e Senado regulamentaram na Constituição de 1988 a atuação das igrejas na atividade parlamentar por meio de bancadas pluripartidárias."
+      }
+    ],
+    "inicio": "Organize a cronologia: padroado, início republicano e Carta de 1934.",
+    "dica1": "Laicidade republicana pressupõe separação institucional, sem que isso elimine tensões ou aproximações históricas.",
+    "dica2": "Não confunda existência factual de bancadas políticas com previsão constitucional específica.",
+    "resolucao": {
+      "soma": 6,
+      "corretas": [
+        "02",
+        "04"
+      ],
+      "validade": "UEM_DEFINITIVO_PUBLICADO",
+      "explicacao": "Gabarito definitivo UEM/CVU, Edital 022/2026: 02 + 04 = 06.",
+      "porProposicao": [
+        {
+          "codigo": "01",
+          "correta": false,
+          "explicacao": "Falsa. O padroado colonial criou relações de cooperação e articulação entre Coroa e Igreja Católica, não ausência de alianças."
+        },
+        {
+          "codigo": "02",
+          "correta": true,
+          "explicacao": "Verdadeira. A República consolidou a separação entre Estado e religião oficial na Constituição de 1891, em contexto influenciado pelo positivismo."
+        },
+        {
+          "codigo": "04",
+          "correta": true,
+          "explicacao": "Verdadeira segundo o recorte histórico da banca. A Carta de 1934 aproximou Estado e Igreja em temas como efeitos civis do casamento religioso e indissolubilidade do vínculo matrimonial."
+        },
+        {
+          "codigo": "08",
+          "correta": false,
+          "explicacao": "Falsa. A Constituição de 1988 não atribui às igrejas oficialmente as funções partidárias descritas."
+        },
+        {
+          "codigo": "16",
+          "correta": false,
+          "explicacao": "Falsa. Ela não regulamenta bancadas religiosas pluripartidárias nos termos da afirmativa."
+        }
+      ],
+      "erro": "Tratar as relações religiosas e estatais como invariáveis em todas as constituições."
+    }
+  },
+  {
+    "meta": {
+      "id": "acc4cfe2fe608e61b9",
+      "tipo": "Somatórias",
+      "formato": "somatoria",
+      "prova": "UEM",
+      "ano": 2026,
+      "dia": 1,
+      "caderno": "Vestibular de Verão 2026 — Caderno de Prova",
+      "numero": 29,
+      "materia": "Geografia",
+      "tema": "Bacia do Paraná e geografia hidrográfica",
+      "origem": "Prova",
+      "fonte": "UEM/CVU · Vestibular de Verão 2026 · Caderno de Prova · questão 29"
+    },
+    "texto": "Sobre a bacia hidrográfica do rio Paraná, ou simplesmente Bacia do Paraná, assinale o que for correto.",
+    "proposicoes": [
+      {
+        "codigo": "01",
+        "texto": "A Bacia do Paraná, que possui área no estado homônimo, ocupa o primeiro lugar em produção hidrelétrica no Brasil. Esse tipo de aproveitamento foi favorecido pelo relevo de planaltos dissecados, característica marcante especialmente no alto curso das sub-bacias hidrográficas."
+      },
+      {
+        "codigo": "02",
+        "texto": "A Usina Hidrelétrica de Itaipu é um importante marco de cooperação estratégica trinacional, com construção e gestão compartilhadas entre Brasil, Paraguai e Argentina."
+      },
+      {
+        "codigo": "04",
+        "texto": "A Usina Hidrelétrica de Itaipu está instalada no rio Iguaçu e teve sua construção iniciada na década de 1960."
+      },
+      {
+        "codigo": "08",
+        "texto": "A Bacia do Paraná integra a Bacia Platina, que abrange também bacias dos rios Paraguai e Uruguai."
+      },
+      {
+        "codigo": "16",
+        "texto": "Os impactos com a construção da Usina Hidrelétrica de Itaipu incluíram a perda de geodiversidade fluvial, como o Salto de Sete Quedas."
+      }
+    ],
+    "inicio": "Localize a Bacia do Paraná em relação ao sistema hidrográfico platino.",
+    "dica1": "Diferencie o rio Paraná do Iguaçu e a natureza binacional da entidade Itaipu.",
+    "dica2": "Além do aproveitamento econômico, obras de reservatório alteram paisagens fluviais.",
+    "resolucao": {
+      "soma": 25,
+      "corretas": [
+        "01",
+        "08",
+        "16"
+      ],
+      "validade": "UEM_DEFINITIVO_PUBLICADO",
+      "explicacao": "Gabarito definitivo UEM/CVU, Edital 022/2026: 01 + 08 + 16 = 25.",
+      "porProposicao": [
+        {
+          "codigo": "01",
+          "correta": true,
+          "explicacao": "Verdadeira segundo o contexto geográfico da prova: a bacia tem grande aproveitamento hidrelétrico, favorecido pelas características do relevo de planalto."
+        },
+        {
+          "codigo": "02",
+          "correta": false,
+          "explicacao": "Falsa. Itaipu é uma entidade binacional entre Brasil e Paraguai, não trinacional."
+        },
+        {
+          "codigo": "04",
+          "correta": false,
+          "explicacao": "Falsa. Itaipu está no rio Paraná; sua construção ocorreu a partir da década de 1970."
+        },
+        {
+          "codigo": "08",
+          "correta": true,
+          "explicacao": "Verdadeira. As bacias dos rios Paraná, Paraguai e Uruguai compõem o grande sistema hidrográfico do Prata."
+        },
+        {
+          "codigo": "16",
+          "correta": true,
+          "explicacao": "Verdadeira. O reservatório de Itaipu inundou as Sete Quedas, causando perda paisagística e de geodiversidade."
+        }
+      ],
+      "erro": "Confundir o conjunto de países da Bacia Platina com a parceria institucional de Itaipu."
+    }
+  },
+  {
+    "meta": {
+      "id": "c933d409b6fed6f524",
+      "tipo": "Somatórias",
+      "formato": "somatoria",
+      "prova": "UEM",
+      "ano": 2026,
+      "dia": 1,
+      "caderno": "Vestibular de Verão 2026 — Caderno de Prova",
+      "numero": 30,
+      "materia": "Geografia",
+      "tema": "Formação socioespacial brasileira e demografia",
+      "origem": "Prova",
+      "fonte": "UEM/CVU · Vestibular de Verão 2026 · Caderno de Prova · questão 30"
+    },
+    "texto": "Sobre a formação socioespacial e a diversidade cultural brasileira, assinale o que for correto.",
+    "proposicoes": [
+      {
+        "codigo": "01",
+        "texto": "Franceses, holandeses e britânicos fizeram parte da composição da população inicial brasileira ao longo dos dois primeiros séculos de colonização."
+      },
+      {
+        "codigo": "02",
+        "texto": "A aprovação da denominada Lei de Terras fez que o fluxo de imigrantes diminuísse drasticamente no Brasil."
+      },
+      {
+        "codigo": "04",
+        "texto": "A população indígena do Brasil, que era estimada em mais de 1 milhão de habitantes no século XVI, foi reduzida a menos de 1 milhão até o início do século XXI. Todavia, os resultados do Censo Demográfico de 2022 demonstraram que essa população voltou a crescer."
+      },
+      {
+        "codigo": "08",
+        "texto": "A Constituição Federal assegura o direito à terra aos indígenas, alegando, no Art. 231, que “São reconhecidos aos índios [...] os direitos originários sobre as terras que tradicionalmente ocupam, competindo à União demarcá-las, proteger e fazer respeitar todos os seus bens.”"
+      },
+      {
+        "codigo": "16",
+        "texto": "Devido a questões culturais, movimentos migratórios internos têm pouca relevância dentre os aspectos demográficos do Brasil, e isso pode ser considerado tanto em relação ao presente quanto em relação à história de sua colonização e à formação socioespacial."
+      }
+    ],
+    "inicio": "Analise as mudanças históricas da composição populacional e distribuição do território.",
+    "dica1": "Colonização e migrações não se resumem a um único grupo ou período.",
+    "dica2": "O artigo constitucional citado reconhece direitos territoriais; migração interna é relevante na formação socioespacial.",
+    "resolucao": {
+      "soma": 13,
+      "corretas": [
+        "01",
+        "04",
+        "08"
+      ],
+      "validade": "UEM_DEFINITIVO_PUBLICADO",
+      "explicacao": "Gabarito definitivo UEM/CVU, Edital 022/2026: 01 + 04 + 08 = 13.",
+      "porProposicao": [
+        {
+          "codigo": "01",
+          "correta": true,
+          "explicacao": "Verdadeira segundo a banca. A formação histórica brasileira envolveu diferentes grupos europeus em graus distintos, além de indígenas e africanos."
+        },
+        {
+          "codigo": "02",
+          "correta": false,
+          "explicacao": "Falsa. A Lei de Terras de 1850 reorganizou o acesso à propriedade; a imigração cresceu nas décadas posteriores em associação a mudanças no trabalho e na economia."
+        },
+        {
+          "codigo": "04",
+          "correta": true,
+          "explicacao": "Verdadeira. A população indígena sofreu forte redução histórica e os dados censitários recentes registraram crescimento também ligado à autodeclaração e às formas de recenseamento."
+        },
+        {
+          "codigo": "08",
+          "correta": true,
+          "explicacao": "Verdadeira. O enunciado reproduz o reconhecimento constitucional dos direitos originários relativo às terras tradicionalmente ocupadas."
+        },
+        {
+          "codigo": "16",
+          "correta": false,
+          "explicacao": "Falsa. Migrações internas têm papel central na urbanização, ocupação de fronteiras econômicas e distribuição populacional brasileira."
+        }
+      ],
+      "erro": "Confundir fenômenos demográficos com a ideia de uma população estática e homogênea."
+    }
+  },
+  {
+    "meta": {
+      "id": "16a3070d0a5b1bca28",
+      "tipo": "Somatórias",
+      "formato": "somatoria",
+      "prova": "UEM",
+      "ano": 2026,
+      "dia": 1,
+      "caderno": "Vestibular de Verão 2026 — Caderno de Prova",
+      "numero": 41,
+      "materia": "Biologia",
+      "tema": "Conceitos de evolução, citologia, embriologia e método científico",
+      "origem": "Prova",
+      "fonte": "UEM/CVU · Vestibular de Verão 2026 · Caderno de Prova · questão 41"
+    },
+    "texto": "Assinale o que for correto.",
+    "proposicoes": [
+      {
+        "codigo": "01",
+        "texto": "De acordo com a hipótese de Oparin e Haldane, a atmosfera primitiva era rica em oxigênio e gás carbônico, o que permitia a oxidação imediata de moléculas orgânicas complexas, levando à formação de seres autotróficos nos oceanos primitivos."
+      },
+      {
+        "codigo": "02",
+        "texto": "No método científico, o pesquisador deve planejar um experimento a fim de isolar uma única variável que permita verificar se a hipótese formulada por ele é consistente com os resultados observados."
+      },
+      {
+        "codigo": "04",
+        "texto": "Nas células animais, as enzimas lisossomais são responsáveis pela digestão intracelular e pela autólise e atuam em pH ótimo neutro."
+      },
+      {
+        "codigo": "08",
+        "texto": "Dois embriões se originam de blastômeros provenientes de um mesmo zigoto. Nesse caso, os bebês são gêmeos univitelinos e, obrigatoriamente, do mesmo sexo."
+      },
+      {
+        "codigo": "16",
+        "texto": "A glicólise consiste na quebra da glicose em duas moléculas de ácido pirúvico e ocorre na matriz mitocondrial e na ausência de oxigênio."
+      }
+    ],
+    "inicio": "Classifique cada proposição em seu tópico: evolução, método, organela, embriologia e metabolismo.",
+    "dica1": "Lembre que a glicólise ocorre no citosol e que o ambiente lisossomal é ácido.",
+    "dica2": "Gêmeos monozigóticos partilham um zigoto de origem no modelo escolar.",
+    "resolucao": {
+      "soma": 10,
+      "corretas": [
+        "02",
+        "08"
+      ],
+      "validade": "UEM_DEFINITIVO_PUBLICADO",
+      "explicacao": "Gabarito definitivo UEM/CVU, Edital 022/2026: 02 + 08 = 10.",
+      "porProposicao": [
+        {
+          "codigo": "01",
+          "correta": false,
+          "explicacao": "Falsa. O modelo clássico Oparin–Haldane postulava atmosfera inicial com pouco oxigênio livre e formação de compostos orgânicos; não o mecanismo descrito."
+        },
+        {
+          "codigo": "02",
+          "correta": true,
+          "explicacao": "Verdadeira no contexto escolar do controle experimental: controlar fatores e distinguir a variável investigada ajuda a avaliar hipóteses em condições comparáveis."
+        },
+        {
+          "codigo": "04",
+          "correta": false,
+          "explicacao": "Falsa. Enzimas hidrolíticas dos lisossomos normalmente atuam melhor no ambiente ácido da organela, não em pH neutro."
+        },
+        {
+          "codigo": "08",
+          "correta": true,
+          "explicacao": "Verdadeira segundo a chave e o modelo embriológico simplificado: dois embriões derivados de um zigoto são monozigóticos e compartilham o mesmo conjunto cromossômico inicial. Casos biológicos excepcionais não são o foco do exercício."
+        },
+        {
+          "codigo": "16",
+          "correta": false,
+          "explicacao": "Falsa. A glicólise ocorre no citosol, e não na matriz mitocondrial, independentemente da utilização posterior de oxigênio em outras etapas."
+        }
+      ],
+      "erro": "Confundir localização de vias metabólicas ou ler uma sentença parcialmente correta como inteiramente verdadeira."
+    }
+  },
+  {
+    "meta": {
+      "id": "6e8a49abbbee1539b4",
+      "tipo": "Somatórias",
+      "formato": "somatoria",
+      "prova": "UEM",
+      "ano": 2026,
+      "dia": 1,
+      "caderno": "Vestibular de Verão 2026 — Caderno de Prova",
+      "numero": 43,
+      "materia": "Biologia",
+      "tema": "Genética mendeliana, ecologia e sucessão",
+      "origem": "Prova",
+      "fonte": "UEM/CVU · Vestibular de Verão 2026 · Caderno de Prova · questão 43"
+    },
+    "texto": "Assinale o que for correto.",
+    "proposicoes": [
+      {
+        "codigo": "01",
+        "texto": "Em uma espécie de roedor, o alelo dominante L determina pelagem de cor cinza, enquanto o alelo recessivo l determina a cor branca. No entanto, o alelo L em homozigose é letal. No cruzamento entre dois indivíduos cinzas heterozigotos, a proporção fenotípica esperada entre os descendentes vivos é de 3 cinzas para 1 branco."
+      },
+      {
+        "codigo": "02",
+        "texto": "As aneuploidias são alterações cromossômicas numéricas nas quais ocorrem perda ou acréscimo de um ou mais cromossomos da célula, por exemplo, na Síndrome de Down."
+      },
+      {
+        "codigo": "04",
+        "texto": "Em um experimento em áreas do Cerrado, parcelas foram protegidas contra incêndios por 15 anos, enquanto queimadas naturais periódicas foram mantidas em áreas adjacentes. Na área protegida foi observado aumento da densidade de espécies arbóreas lenhosas. Na área não protegida observou-se predomínio de gramíneas. Esse resultado é consistente com o papel do fogo como fator seletivo que mantém a fisionomia campestre desse bioma."
+      },
+      {
+        "codigo": "08",
+        "texto": "Em um lago foi verificado que a biomassa de peixes predadores de topo aumentou após a introdução de mais fitoplâncton, mostrando que a energia disponível foi transferida de forma eficiente entre esses dois níveis tróficos, o que permitiu o aumento proporcional da biomassa em todos os níveis superiores ao de base."
+      },
+      {
+        "codigo": "16",
+        "texto": "Sucessão ecológica é compreendida como um processo contínuo de colonização de um ambiente por seres vivos, que ocorre em resposta a modificações ambientais locais provocadas por organismos dos estágios serais e que termina com o estabelecimento de uma comunidade clímax."
+      }
+    ],
+    "inicio": "Trate a questão como cinco julgamentos independentes, não uma única cadeia de dados.",
+    "dica1": "Na genética, a proporção entre sobreviventes exclui o genótipo letal; em ecologia, energia não é integralmente conservada entre níveis tróficos.",
+    "dica2": "O modelo clássico de sucessão inclui mudanças de composição ao longo do tempo.",
+    "resolucao": {
+      "soma": 22,
+      "corretas": [
+        "02",
+        "04",
+        "16"
+      ],
+      "validade": "UEM_DEFINITIVO_PUBLICADO",
+      "explicacao": "Gabarito definitivo UEM/CVU, Edital 022/2026: 02 + 04 + 16 = 22.",
+      "porProposicao": [
+        {
+          "codigo": "01",
+          "correta": false,
+          "explicacao": "Falsa. No modelo matemático mendeliano Ll × Ll surgem classes 1/4 LL, 1/2 Ll e 1/4 ll; excluindo LL por letalidade, restam dois cinzas para um branco entre descendentes vivos."
+        },
+        {
+          "codigo": "02",
+          "correta": true,
+          "explicacao": "Verdadeira. Aneuploidia é alteração no número de cromossomos; a trissomia do cromossomo 21 é o exemplo citado."
+        },
+        {
+          "codigo": "04",
+          "correta": true,
+          "explicacao": "Verdadeira conforme a interpretação escolar do resultado ecológico descrito: regimes naturais de fogo influenciam a composição da vegetação no Cerrado e a seleção de espécies adaptadas. A conclusão é conceitual, não prescrição de queimadas."
+        },
+        {
+          "codigo": "08",
+          "correta": false,
+          "explicacao": "Falsa. Transferências de energia entre níveis tróficos envolvem perdas; o aumento da biomassa em um nível não implica aumento proporcional de todos os demais."
+        },
+        {
+          "codigo": "16",
+          "correta": true,
+          "explicacao": "Verdadeira segundo o modelo clássico de sucessão ecológica ensinado no vestibular, com estágios de transformação até uma comunidade relativamente estabilizada. Na ecologia moderna, trajetórias de sucessão podem ser variadas."
+        }
+      ],
+      "erro": "Aplicar a proporção 3:1 sem excluir o genótipo letal ou presumir transferência proporcional de biomassa."
+    }
+  },
+  {
+    "meta": {
+      "id": "54442b048fb62ef2d7",
+      "tipo": "Somatórias",
+      "formato": "somatoria",
+      "prova": "UEM",
+      "ano": 2026,
+      "dia": 1,
+      "caderno": "Vestibular de Verão 2026 — Caderno de Prova",
+      "numero": 47,
+      "materia": "Física",
+      "tema": "Gases ideais e flutuabilidade",
+      "origem": "Prova",
+      "fonte": "UEM/CVU · Vestibular de Verão 2026 · Caderno de Prova · questão 47"
+    },
+    "texto": "Balões de borracha comuns (bexigas) vendidos em parques de diversão são cheios de gás hélio. Ao serem soltos, eles sobem. Um balão foi preenchido com hélio até o volume de 5 L à temperatura de 23 °C e pressão 1,0 atm. Ele é solto e sobe até 2 km de altura, onde a pressão do ar é de 0,79 atm e a temperatura é de 14 °C. Esse balão não sofre nenhum vazamento. A partir dessas informações e dos dados a seguir, assinale o que for correto. Dados: R = 0,082 L·atm·mol⁻¹·K⁻¹ e T/K = t/°C + 273.",
+    "proposicoes": [
+      {
+        "codigo": "01",
+        "texto": "O balão contém menos do que 1,0 g de hélio."
+      },
+      {
+        "codigo": "02",
+        "texto": "Na altura de 2 km, a quantidade de hélio dentro do balão diminui porque a pressão e a temperatura são menores."
+      },
+      {
+        "codigo": "04",
+        "texto": "O abaixamento da pressão e da temperatura causa uma reação exotérmica dentro do balão."
+      },
+      {
+        "codigo": "08",
+        "texto": "O balão sobe porque a densidade do balão de hélio é menor do que a densidade do ar atmosférico ao nível do mar."
+      },
+      {
+        "codigo": "16",
+        "texto": "A 2 km de altura, o volume do balão é maior que seu volume inicial, mas inferior a 7 L."
+      }
+    ],
+    "inicio": "Converta as duas temperaturas para kelvin e lembre que não há vazamento.",
+    "dica1": "A equação PV=nRT ajuda a estimar quantidade de matéria e, para n fixo, comparar estados.",
+    "dica2": "Para o balão subir, considere a densidade média do conjunto comparada à do ar.",
+    "resolucao": {
+      "soma": 25,
+      "corretas": [
+        "01",
+        "08",
+        "16"
+      ],
+      "validade": "UEM_DEFINITIVO_PUBLICADO",
+      "explicacao": "Gabarito definitivo UEM/CVU, Edital 022/2026: 01 + 08 + 16 = 25.",
+      "porProposicao": [
+        {
+          "codigo": "01",
+          "correta": true,
+          "explicacao": "Verdadeira. No modelo ideal, n = PV/(RT) = 5/(0,082 × 296) ≈ 0,206 mol. Com massa molar do hélio de cerca de 4 g/mol, m ≈ 0,824 g, abaixo de 1 g."
+        },
+        {
+          "codigo": "02",
+          "correta": false,
+          "explicacao": "Falsa. A ausência de vazamento implica quantidade de matéria constante, apesar das mudanças de pressão e temperatura."
+        },
+        {
+          "codigo": "04",
+          "correta": false,
+          "explicacao": "Falsa. O hélio pode expandir-se e sofrer mudanças físicas sem reação química; o enunciado não indica reação exotérmica."
+        },
+        {
+          "codigo": "08",
+          "correta": true,
+          "explicacao": "Verdadeira. Em um balão de festa que sobe, a densidade média do conjunto é inferior à densidade do ar, produzindo empuxo superior ao peso."
+        },
+        {
+          "codigo": "16",
+          "correta": true,
+          "explicacao": "Verdadeira. Para a mesma quantidade de gás ideal, P₁V₁/T₁ = P₂V₂/T₂. Resulta V₂ ≈ 5 × 287/(0,79 × 296) ≈ 6,14 L, entre 5 L e 7 L."
+        }
+      ],
+      "erro": "Usar graus Celsius na equação dos gases ou confundir expansão com perda de matéria."
+    }
+  },
+  {
+    "meta": {
+      "id": "d70538cc3d840de9a7",
+      "tipo": "Somatórias",
+      "formato": "somatoria",
+      "prova": "UEM",
+      "ano": 2026,
+      "dia": 1,
+      "caderno": "Vestibular de Verão 2026 — Caderno de Prova",
+      "numero": 48,
+      "materia": "Física",
+      "tema": "Força eletrostática e estrutura atômica",
+      "origem": "Prova",
+      "fonte": "UEM/CVU · Vestibular de Verão 2026 · Caderno de Prova · questão 48"
+    },
+    "texto": "Uma partícula de massa mₑ e carga −e (mₑ e −e são a massa e a carga de um elétron, respectivamente) está inicialmente em repouso na origem (x = 0) de um sistema de coordenadas unidimensional. Em diferentes situações, essa partícula pode eventualmente interagir com cargas positivas fixas: um núcleo de hélio (He²⁺), de carga +2e, núcleos de hidrogênio (H⁺), com carga +e, ou um núcleo de flúor (F⁹⁺), com carga +9e.\n\nAssinale o que for correto.",
+    "proposicoes": [
+      {
+        "codigo": "01",
+        "texto": "Com o núcleo He²⁺ em x = d, o módulo da força elétrica que atua sobre a partícula é proporcional a 2emₑ/d."
+      },
+      {
+        "codigo": "02",
+        "texto": "Com dois núcleos H⁺, um em x = −d e outro em x = d, a força elétrica resultante sobre a partícula é nula, indicando que x = 0 é um ponto de equilíbrio."
+      },
+      {
+        "codigo": "04",
+        "texto": "Com um núcleo H⁺ em x = −d e um núcleo F⁹⁺ em x = d, a força elétrica resultante sobre a partícula aponta no sentido negativo do eixo x."
+      },
+      {
+        "codigo": "08",
+        "texto": "A energia para levar o elétron do He⁺ ao infinito, mantendo o He²⁺ fixo, corresponde à segunda energia de ionização do hélio."
+      },
+      {
+        "codigo": "16",
+        "texto": "Considerando-se o isótopo ¹⁹F do flúor, o íon F⁹⁺ possui 9 prótons, 9 nêutrons e 1 elétron."
+      }
+    ],
+    "inicio": "Use a lei de Coulomb e identifique sinal, distância e sentido das forças.",
+    "dica1": "Cargas de sinais opostos atraem; cargas iguais equidistantes podem equilibrar forças vetoriais.",
+    "dica2": "Na notação isotópica, nêutrons = número de massa − número atômico; carga +9e implica perda dos nove elétrons.",
+    "resolucao": {
+      "soma": 10,
+      "corretas": [
+        "02",
+        "08"
+      ],
+      "validade": "UEM_DEFINITIVO_PUBLICADO",
+      "explicacao": "Gabarito definitivo UEM/CVU, Edital 022/2026: 02 + 08 = 10.",
+      "porProposicao": [
+        {
+          "codigo": "01",
+          "correta": false,
+          "explicacao": "Falsa. Pela lei de Coulomb, o módulo é proporcional ao produto dos módulos das cargas e inversamente ao quadrado da distância; a massa do elétron não determina diretamente essa força."
+        },
+        {
+          "codigo": "02",
+          "correta": true,
+          "explicacao": "Verdadeira. Cargas positivas iguais à mesma distância atraem o elétron em sentidos opostos com forças de módulos iguais. A resultante é zero naquele ponto, sem afirmar estabilidade."
+        },
+        {
+          "codigo": "04",
+          "correta": false,
+          "explicacao": "Falsa. No modelo proposto, a carga maior está em x=d, de modo que a atração resultante aponta para o sentido positivo do eixo x."
+        },
+        {
+          "codigo": "08",
+          "correta": true,
+          "explicacao": "Verdadeira. A segunda energia de ionização representa a energia necessária para retirar o elétron restante do íon He⁺, produzindo He²⁺ e um elétron livre."
+        },
+        {
+          "codigo": "16",
+          "correta": false,
+          "explicacao": "Falsa. Flúor-19 tem 9 prótons e 10 nêutrons; a espécie F⁹⁺ idealizada, no modelo, está sem elétrons."
+        }
+      ],
+      "erro": "Confundir massa com carga ou somar módulos de forças de sentidos opostos."
+    }
+  }
+]
