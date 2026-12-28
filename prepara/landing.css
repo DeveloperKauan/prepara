@@ -529,6 +529,17 @@ body.landing {
   .lp-gabarito li span { display: none; }
   .lp-gabarito .lp-btn { padding-inline: 12px 16px; font-size: 1rem; }
 }
+/* Tablet em pé: a resposta certa cabe numa linha só, e a volta da caneta precisa de folga. */
+@media (min-width: 600px) and (max-width: 850px) {
+  .lp-impressa { font-size: 1.2rem; }
+  .lp-impressa .lp-mao { font-size: 1.4rem; }
+  .lp-certa strong { font-size: clamp(1.1rem, 2.9vw, 1.4rem); white-space: nowrap; }
+  .lp-certa .lp-volta { left: -46px; width: calc(100% + 78px); top: -64%; height: 228%; }
+  .lp-impressa .lp-certa .lp-mao { margin-left: 36px; font-size: 1.8rem; }
+}
+@media (max-width: 599px) {
+  .lp-certa strong { max-width: 13.5em; }
+}
 /* Celular estreito */
 @media (max-width: 374px) {
   .lp-gigante { right: 58px; width: 142px; top: 16px; }
