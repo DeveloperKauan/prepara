@@ -1,6 +1,7 @@
 import { questions, topics } from './demo.js';
 import { state, fresh, save, load, persistent, diagnostic, record, overview, tentativaHistorica, escolhaValida, rascunhoObjeto } from './state.js';
 import { $, safe, frame, home, action } from './ui.js';
+import { acaoLanding, enviarLista, reiniciarExemplo } from './landing.js';
 import { dashboard, hasFirstDiagnosticDraft, praticasEmAndamento, catalog, matches, lesson, progress, writing, words, filters } from './workspace.js';
 import { practice, tutorContent } from './practice.js';
 
@@ -62,7 +63,7 @@ function render() {
   if (dialog.open) dialog.close();
   context = {};
   const titles = {
-    inicio: 'Cursinho para o vestibular',
+    inicio: 'Estude só o que falta',
     painel: 'Meu painel',
     planejar: 'Meu plano semanal',
     aulas: 'Aulas',
@@ -101,6 +102,7 @@ function render() {
     Object.assign(filters, { subject: '', status: '', search: '', page });
   const content = {
     inicio: () => {
+      reiniciarExemplo();
       const etapa = etapaDaRodada();
       return home(state.answers.length || state.read.length || etapa === 'concluida',
         hasFirstDiagnosticDraft(), etapa === 'em-andamento', praticasEmAndamento());
@@ -188,7 +190,7 @@ function render() {
     }
   }
   main.focus({ preventScroll: true });
-  if (route === 'metodo') $('#metodo').scrollIntoView();
+  if (page === 'inicio' && ['lista', 'historia', 'experimentar', 'vaiter', 'duvidas'].includes(route)) $('#' + route).scrollIntoView();
   else window.scrollTo(0, 0);
 }
 function showPractice() {
@@ -263,6 +265,11 @@ document.addEventListener('change', ({ target: t }) => {
   persist();
 });
 document.addEventListener('submit', (e) => {
+  if (e.target.matches('.lp-form')) {
+    e.preventDefault();
+    enviarLista(e.target);
+    return;
+  }
   if (e.target.id !== 'answer') return;
   e.preventDefault();
   const { q, attempt, draft, key, exam } = context;
@@ -302,17 +309,11 @@ document.addEventListener('click', (event) => {
       if (aberto && event.detail === 0) menu.querySelector('a[href]')?.focus();
       return;
     }
-    case 'demo':
-      document
-        .querySelectorAll('.demo button')
-        .forEach((el) => el.setAttribute('aria-pressed', String(el === b)));
-      $('#explain').textContent = {
-        20: 'R$ 20 é a economia. Agora tire esse valor dos R$ 80.',
-        55: 'Você tirou R$ 25. A taxa é 25%, ou seja, um quarto de R$ 80.',
-        60: 'Acertou! Um quarto de R$ 80 é R$ 20. Tirando o desconto, você paga R$ 60.',
-        100: 'Você somou R$ 20. Como é um desconto, o preço precisa diminuir.',
-      }[arg];
+    case 'lp': {
+      const [acao, valor] = args;
+      acaoLanding(acao, valor, b);
       return;
+    }
     case 'tutor':
     case 'starthelp': {
       if (name === 'starthelp' && (!context.q || context.attempt || !context.draft)) return;
@@ -403,4 +404,5 @@ document.addEventListener('keydown', (e) => {
 });
 load();
 window.addEventListener('hashchange', render);
+window.addEventListener('scroll', () => document.body.classList.toggle('lp-rolou', scrollY > 700), { passive: true });
 render();

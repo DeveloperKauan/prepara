@@ -34,6 +34,10 @@ Veja [a integração segura da API](servidor/README.md#deploy-web-service) antes
 
 Importe este repositório em um novo projeto e selecione a branch `main`. O `netlify.toml` publica `prepara/` na raiz do domínio, sem build. Para configuração manual: deixe o diretório base e o comando de build vazios e use `prepara` como diretório de publicação.
 
+## Lista de espera
+
+A capa (`prepara/landing.js`) coleta e-mail ou WhatsApp. **Antes de divulgar**, preencha em `prepara/lista.js` o `endereco` que vai guardar os contatos: um endereço https que aceite POST em JSON e responda 2xx quando gravar (por exemplo, um formulário do Formspree). Sem ele, o formulário avisa que nada foi salvo. O mesmo arquivo guarda o número de alunos aprovados mostrado na capa.
+
 ## Testes
 
 ```sh
