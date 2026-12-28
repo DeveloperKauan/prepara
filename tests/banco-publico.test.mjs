@@ -18,20 +18,20 @@ test('Banco público abre diretamente, filtra e separa enunciado de resolução'
     return d;
   }
   const {tipos,total,questao:q}=await ler();
-  assert.deepEqual(tipos.map(x=>x.total),[4099,31,109,101,2064]);
-  assert.equal(total,4099);
+  assert.deepEqual(tipos.map(x=>x.total),[4115,31,109,104,2045]);
+  assert.equal(total,4115);
   assert.ok(q.texto&&q.inicio&&q.dica1&&q.dica2&&q.temResolucao);
   const r=await (await fetch(banco+'/'+q.meta.id+'/resolucao')).json();
   assert.ok(r.explicacao&&Array.from('ABCDE').includes(r.alternativa));
   assert.deepEqual((await Promise.all(['Enem','Fuvest','Provão Paulista','Unicamp','Prepara']
-    .map(prova=>ler({prova})))).map(x=>x.total),[1483,548,1802,147,119]);
+    .map(prova=>ler({prova})))).map(x=>x.total),[1483,548,1818,147,119]);
   const {questao:enem}=await ler({prova:'Enem',ano:2026});
   assert.equal(enem.opcoesNaImagem,'ABCDE');
   assert.equal(enem.opcoes,undefined);
   assert.ok(enem.figuras.some(f=>f.inteira));
   const solucao=await (await fetch(banco+'/'+enem.meta.id+'/resolucao')).json();
   assert.ok(solucao.explicacao&&Array.from('ABCDE').includes(solucao.alternativa));
-  assert.equal((await ler({origem:'Prova'})).total,3761);
+  assert.equal((await ler({origem:'Prova'})).total,3777);
   const originais=await ler({origem:'Prova',prova:'Unicamp'});
   assert.equal(originais.questao.meta.origem,'Prova');
   assert.equal(originais.total,13);
@@ -90,6 +90,9 @@ test('Banco público abre diretamente, filtra e separa enunciado de resolução'
   }
   const sp={prova:'Provão Paulista',ano:2025,dia:2,caderno:'V1',origem:'Prova'};
   for(const [ano,grupo,numeros] of [
+    [2026,'Série 1; aplicação extra',[34,36]],
+    [2026,'Série 2; aplicação principal',[7,18,25,30,31,33]],[2026,'Série 2; aplicação extra',[40]],
+    [2026,'Série 3; aplicação principal',[23,25,26,28,33,41]],[2026,'Série 3; aplicação extra',[27]],
     [2024,'Série 1; aplicação principal',[29,35,37,41,42]],[2024,'Série 1; aplicação extra',[32]],
     [2024,'Série 2; aplicação principal',[25,31,42]],[2024,'Série 2; aplicação extra',[16,17,31]],
     [2024,'Série 3; aplicação principal',[23,26,27,30]],[2024,'Série 3; aplicação extra',[24,30]],
@@ -110,7 +113,7 @@ test('Banco público abre diretamente, filtra e separa enunciado de resolução'
       assert.ok((await img.arrayBuffer()).byteLength>500);
       const r=await (await fetch(banco+'/'+item.meta.id+'/resolucao')).json();
       assert.ok(r.explicacao&&Array.from('ABCDE').includes(r.alternativa));
-      assert.equal(r.validade,'PROVISORIA');
+      assert.equal(r.validade,ano===2026?'PRELIMINAR_NAO_DEFINITIVA':'PROVISORIA');
     }
   }
   for(const q of ['5','34']){
@@ -118,8 +121,11 @@ test('Banco público abre diretamente, filtra e separa enunciado de resolução'
     assert.equal((await ler(params)).total,0);
     assert.equal((await ler({...params,tipo:'Catálogo',origem:'Anulada'})).questao.temResolucao,false);
   }
-  for(const q of ['28','29','42']){
-    const params={...sp,ano:2024,grupo:'Série 2; aplicação extra',q};
+  for(const [ano,grupo,q] of [
+    ...['28','29','42'].map(n=>[2024,'Série 2; aplicação extra',n]),
+    [2026,'Série 1; aplicação extra','11'],[2026,'Série 2; aplicação principal','29'],[2026,'Série 3; aplicação extra','23']
+  ]){
+    const params={...sp,ano,grupo,q};
     assert.equal((await ler(params)).total,0);
     const {questao:item}=await ler({...params,tipo:'Apoio de estudo'});
     assert.ok(item.figuras[0].inteira&&item.temResolucao&&item.dica2);
