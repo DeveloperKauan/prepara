@@ -374,7 +374,8 @@ export class Rua {
   mede() {
     const W = (this.W = this.palco.clientWidth),
       H = (this.H = this.palco.clientHeight),
-      D = (this.D = Math.min(2, devicePixelRatio || 1));
+      // em tela grande e muito nítida o desenho fica um pouco menor, para o amanhecer não engasgar
+      D = (this.D = Math.min(2, devicePixelRatio || 1, Math.sqrt(3.2e6 / (W * H))));
     this.largo = larga();
     const E = (this.E = this.largo
       ? Math.min(1.5, H / 640)
