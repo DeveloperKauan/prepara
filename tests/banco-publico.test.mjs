@@ -28,7 +28,7 @@ test('Banco público abre diretamente, filtra e separa enunciado de resolução'
   for(const [prova,total] of [['Enem',376],['Provão Paulista',286],['Fuvest',330],['Unicamp',1026]]){
     assert.equal((await ler({tipo:'Catálogo',prova})).total,total);
   }
-  assert.deepEqual(tipos.map(x=>x.total),[4162,49,109,104,2018]);
+  assert.deepEqual(tipos.map(x=>x.total),[4162,56,109,104,2018]);
   assert.equal(total,4162);
   assert.ok(q.texto&&q.inicio&&q.dica1&&q.dica2&&q.temResolucao);
   const r=await (await fetch(banco+'/'+q.meta.id+'/resolucao')).json();
@@ -182,7 +182,30 @@ test('Banco público abre diretamente, filtra e separa enunciado de resolução'
   assert.notEqual((await ler({pos:2})).questao.meta.id,q.meta.id);
   assert.equal((await ler({ano:1500})).questao,null);
   const uni=await ler({tipo:'Discursivas',prova:'Unicamp'});
-  assert.equal(uni.total,49);
+  assert.equal(uni.total,56);
+  for(const [ano,dia,caderno,numeros] of [
+    [2018,3,'COMUM',[4,7,8]],[2019,3,'COMUM',[3,7,8,15]],
+    [2025,2,'CET',[3,4,6,7,8,9,10,13]],[2026,2,'CBS',[4,6]]
+  ])for(const numero of numeros){
+    const {total,questao:doc}=await ler({tipo:'Discursivas',prova:'Unicamp',origem:'Prova',fase:2,ano,dia,caderno,q:numero});
+    assert.equal(total,1);
+    if(ano>=2025)continue;
+    assert.ok(doc.meta.fonte.includes('Comvest · Vestibular Unicamp '+ano));
+    assert.equal(doc.figuras.length,1);
+    const [img]=doc.figuras;
+    assert.ok(img.inteira&&img.alt);
+    const r=await fetch(banco+'/imagem/'+img.id);
+    assert.equal(r.headers.get('content-type'),'image/webp');
+    assert.ok((await r.arrayBuffer()).byteLength>500);
+    assert.equal(doc.temResolucao,false);
+    assert.deepEqual(doc.partes.map(p=>p.rotulo),['a','b']);
+    for(const [i,p] of doc.partes.entries()){
+      assert.ok(p.inicio&&p.dica1&&p.dica2&&p.temResolucao);
+      const sol=await (await fetch(banco+'/'+doc.meta.id+'/resolucao/'+i)).json();
+      assert.deepEqual(Object.keys(sol).sort(),['erro','explicacao']);
+      assert.ok(sol.explicacao&&sol.erro);
+    }
+  }
   const idsComum=new Set(), figurasComum=new Set();
   for(const [dia,numeros] of [[2,[13,14,15,16,17,18]],[3,[2,5,6,7,9,11,13,14,15,16,17,18]]]){
     const filtro={tipo:'Discursivas',prova:'Unicamp',ano:2017,fase:2,dia,caderno:'COMUM',origem:'Prova'};
