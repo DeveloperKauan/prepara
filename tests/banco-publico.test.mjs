@@ -18,28 +18,28 @@ test('Banco público abre diretamente, filtra e separa enunciado de resolução'
     return d;
   }
   const {tipos,total,questao:q}=await ler();
-  assert.deepEqual(tipos.map(x=>x.total),[3950,31,109,98,2216]);
-  assert.equal(total,3950);
+  assert.deepEqual(tipos.map(x=>x.total),[4057,31,109,98,2109]);
+  assert.equal(total,4057);
   assert.ok(q.texto&&q.inicio&&q.dica1&&q.dica2&&q.temResolucao);
   const r=await (await fetch(banco+'/'+q.meta.id+'/resolucao')).json();
   assert.ok(r.explicacao&&Array.from('ABCDE').includes(r.alternativa));
   assert.deepEqual((await Promise.all(['Enem','Fuvest','Provão Paulista','Unicamp','Prepara']
-    .map(prova=>ler({prova})))).map(x=>x.total),[1376,548,1760,147,119]);
+    .map(prova=>ler({prova})))).map(x=>x.total),[1483,548,1760,147,119]);
   const {questao:enem}=await ler({prova:'Enem',ano:2026});
   assert.equal(enem.opcoesNaImagem,'ABCDE');
   assert.equal(enem.opcoes,undefined);
   assert.ok(enem.figuras.some(f=>f.inteira));
   const solucao=await (await fetch(banco+'/'+enem.meta.id+'/resolucao')).json();
   assert.ok(solucao.explicacao&&Array.from('ABCDE').includes(solucao.alternativa));
-  assert.equal((await ler({origem:'Prova'})).total,3612);
+  assert.equal((await ler({origem:'Prova'})).total,3719);
   const originais=await ler({origem:'Prova',prova:'Unicamp'});
   assert.equal(originais.questao.meta.origem,'Prova');
   assert.equal(originais.total,13);
-  assert.equal((await ler({origem:'Prova',prova:'Enem'})).total,1336);
+  assert.equal((await ler({origem:'Prova',prova:'Enem'})).total,1443);
   const semOriginais=await ler({origem:'Prova',prova:'Prepara'});
   assert.equal(semOriginais.total,0);
   assert.ok(semOriginais.filtros.origem.includes('Prova'));
-  for(const [ano,esperado,cancelada,comGraficos,recortes] of [[2021,89,138,63,90],[2022,89,157,60,84],[2023,89,164,5,51],[2024,88,129,7,54],[2025,85,123,49,78]]){
+  for(const [ano,esperado,cancelada,comGraficos,recortes] of [[2017,90,null,85,91],[2018,89,163,78,93],[2019,90,null,80,96],[2020,88,135,80,97],[2021,89,138,63,90],[2022,89,157,60,84],[2023,89,164,5,51],[2024,88,129,7,54],[2025,85,123,49,78]]){
     const azul={origem:'Prova',prova:'Enem',ano,dia:2,caderno:'C7-Azul'};
     const numeros=new Set();
     let graficas=0, imagens=0;
@@ -52,13 +52,16 @@ test('Banco público abre diretamente, filtra e separa enunciado de resolução'
       numeros.add(m.numero);
       if(item.opcoesNaImagem){
         assert.equal(item.opcoesNaImagem,'ABCDE');
-        assert.ok(item.figuras.length);
+        assert.ok(item.figuras.some(f=>f.inteira));
         graficas++;
       }else{
         assert.ok(item.texto&&item.opcoes.length===5&&item.opcoes.every(x=>x.trim()));
       }
       for(const f of item.figuras||[]){
-        assert.ok(f.alt&&f.inteira);
+        assert.ok(f.alt);
+        if(ano===2019&&[130,145,161,176].includes(m.numero)&&f===item.figuras[0]){
+          assert.ok(f.antes&&!f.inteira);
+        }else assert.ok(f.inteira);
         const img=await fetch(banco+'/imagem/'+f.id);
         assert.equal(img.headers.get('content-type'),'image/webp');
         assert.equal(Buffer.from(await img.arrayBuffer()).toString('ascii',8,12),'WEBP');
@@ -74,12 +77,13 @@ test('Banco público abre diretamente, filtra e separa enunciado de resolução'
       assert.equal(unica.total,1);
       assert.equal(unica.questao.meta.numero,91);
     }
-    assert.equal((await ler({...azul,q:String(cancelada)})).total,0);
+    if(cancelada)assert.equal((await ler({...azul,q:String(cancelada)})).total,0);
     assert.equal((await ler({...azul,q:String(ano)})).total,esperado);
     assert.ok(!numeros.has(cancelada));
     assert.equal(graficas,comGraficos);
     assert.equal(imagens,recortes);
-    assert.equal((await ler({...azul,materia:'Matemática'})).total,44);
+    assert.equal((await ler({...azul,materia:'Matemática'})).total,cancelada?44:45);
+    if(!cancelada)continue;
     const anulada=await ler({tipo:'Catálogo',prova:'Enem',ano,origem:'Anulada',dia:2});
     assert.equal(anulada.questao.meta.numero,cancelada);
     assert.equal(anulada.questao.temResolucao,false);
