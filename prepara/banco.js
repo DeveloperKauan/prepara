@@ -1,5 +1,12 @@
 import {icon} from './ui.js';
 
+const fonteFinalUnesp2020 = 'https://vestibular.unesp.br/Home/2020/gabarito_apos_recursos_vnsp1901_prova_1a_fase_15nov2019.pdf';
+export function fonteAposRecursosUnesp(m, r) {
+  return !m.autoral && m.prova === 'Unesp' && m.ano === 2020 && m.fase === 1 && m.dia === 1
+    && m.caderno === 'Conhecimentos Gerais 001 — imprensa V1'
+    && r.validade === 'GABARITO_APOS_RECURSOS' && r.fonteGabarito === fonteFinalUnesp2020
+    ? fonteFinalUnesp2020 : null;
+}
 const rota = '/v1/questoes';
 const n = x => x.toLocaleString('pt-BR');
 const letras = 'ABCDE';
@@ -408,13 +415,18 @@ function montarParte(card,d,m,signal,falhou,bloqueios,i) {
         }
         const referencia=r.validade==='REFERENCIA'||r.validade==='PROVISORIA';
         const uelDef=r.validade==='UEL_DEFINITIVO_PUBLICADO'&&m.prova==='UEL'&&[2026,2027].includes(m.ano)&&m.dia===1&&m.caderno==='T1-INGLES';
-        const tipo=preliminar?'Gabarito preliminar':m.autoral?'Resposta do modelo':referencia?'Resposta de referência':uelDef?'Gabarito definitivo':'Gabarito publicado';
+        const unespFinal=fonteAposRecursosUnesp(m,r);
+        const tipo=preliminar?'Gabarito preliminar':m.autoral?'Resposta do modelo':referencia?'Resposta de referência':unespFinal?'Gabarito após recursos':uelDef?'Gabarito definitivo':'Gabarito publicado';
         const resumo=el('div','bq-resultado');
         if(marcar&&!bate)resumo.append(el('span','bq-escolha','Você marcou '+rascunho.marcada));
         resumo.append(el('b',null,tipo+' · '+certa));
         saida.append(resumo);
         if(r.validade==='INEP_PUBLICADO'&&m.prova==='Enem'&&m.ano>=2017&&m.ano<=2025&&m.dia===2&&m.caderno==='C7-Azul') {
           saida.append(el('small','fine','Gabarito do Inep · Enem '+m.ano+' · 2º dia · caderno 7 azul'));
+        }else if(unespFinal){
+          const nota=el('small','fine'),fonte=el('a',null,'Ver gabarito oficial da Unesp após os recursos');
+          fonte.href=unespFinal;fonte.target='_blank';fonte.rel='noopener noreferrer';
+          nota.append(fonte);saida.append(nota);
         }else if(uelDef){saida.append(el('small','fine','Gabarito definitivo da UEL · Vestibular '+m.ano+' · Tipo 1 (Inglês)'));
         }else if(!m.autoral)saida.append(el('small','fine',preliminar?'A banca pode alterar esta resposta.':referencia?'Correção para estudo. Gabarito definitivo ainda não confirmado.':'A versão definitiva do gabarito não foi confirmada.'));
       }else saida.append(el('h3',null,'Resolução comentada'));

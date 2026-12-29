@@ -15,7 +15,7 @@ test('Unesp 2020 Linguagens, 2021 Humanas e 2022 Natureza: lote 57 com Questões
    assert.ok(q.texto&&q.inicio&&q.dica1&&q.dica2&&q.temResolucao);
    if(raster){assert.equal(q.opcoesNaImagem,raster);assert.equal(q.opcoes,undefined);assert.ok(q.figuras[0].inteira);}
    else assert.equal(q.opcoes.length,['Unicamp','UERJ'].includes(prova)?4:5);
-   const resp=await(await fetch(base+'/'+id+'/resolucao')).json();assert.equal(resp.alternativa,letra);assert.equal(resp.validade,'DEFINITIVIDADE_NAO_CONFIRMADA');assert.ok(resp.explicacao&&resp.erro);
+   const resp=await(await fetch(base+'/'+id+'/resolucao')).json();assert.equal(resp.alternativa,letra);assert.equal(resp.validade,prova==='Unesp' && ano===2020 && fase===1 && dia===1 && caderno==='Conhecimentos Gerais 001 — imprensa V1'?'GABARITO_APOS_RECURSOS':'DEFINITIVIDADE_NAO_CONFIRMADA');assert.ok(resp.explicacao&&resp.erro);
    assert.equal((await get({...f,origem:'',tipo:'Catálogo'})).total,0);
   } else {
    assert.equal(q.opcoes,undefined);assert.equal(q.temResolucao,false);assert.equal((await fetch(base+'/'+id+'/resolucao')).status,404);
