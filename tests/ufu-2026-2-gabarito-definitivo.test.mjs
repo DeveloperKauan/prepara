@@ -12,7 +12,13 @@ test('UFU: mostra a fonte definitiva só para as questões e a folha corresponde
   assert.equal(fonteDefinitivaUfu(m24,{...r,fonteGabarito:u24}),u24);
   assert.equal(fonteDefinitivaUfu(m24,{...r,fonteGabarito:u25}),null);
   assert.equal(fonteDefinitivaUfu({...m24,numero:43},{...r,fonteGabarito:u24}),null);
-  assert.equal(fonteDefinitivaUfu({...m24,numero:43,idioma:'Inglês',caderno:'2024-2 — Tipo 1 — Inglês'},{...r,fonteGabarito:u24}),null);
+  const en24={...m24,numero:43,idioma:'Inglês',caderno:'2024-2 — Tipo 1 — Inglês'};
+  assert.equal(fonteDefinitivaUfu(en24,{...r,fonteGabarito:u24}),u24);
+  const es24={...en24,caderno:'2024-2 — Tipo 1 — Espanhol',idioma:'Espanhol'};
+  assert.equal(fonteDefinitivaUfu(es24,{...r,fonteGabarito:u24}),u24);
+  assert.equal(fonteDefinitivaUfu({...es24,idioma:'Inglês'},{...r,fonteGabarito:u24}),null);
+  assert.equal(fonteDefinitivaUfu({...en24,idioma:'Espanhol'},{...r,fonteGabarito:u24}),null);
+  assert.equal(fonteDefinitivaUfu({...en24,numero:65},{...r,fonteGabarito:u24}),null);
   const en25={...m25,numero:41,caderno:'2025-2 — Tipo 1 — Inglês',idioma:'Inglês'};
   assert.equal(fonteDefinitivaUfu(en25,{...r,fonteGabarito:u25}),u25);
   const es25={...en25,caderno:'2025-2 — Tipo 1 — Espanhol',idioma:'Espanhol'};
@@ -23,6 +29,10 @@ test('UFU: mostra a fonte definitiva só para as questões e a folha corresponde
   const fr25={...m25,caderno:'2025-2 — Francês (Tipo único)',idioma:'Francês',numero:41};
   const frurl='https://www.portalselecao.ufu.br/servicos/arquivo_administrativo/download/a2ac50785658b26c06e6764f412d2229';
   assert.equal(fonteDefinitivaUfu(fr25,{...r,fonteGabarito:frurl}),frurl);
+  const fr24={...fr25,ano:2024,caderno:'2024-2 — Francês (suplemento)'},frurl24='https://www.portalselecao.ufu.br/servicos/arquivo_administrativo/download/b42a895fb052aa5ec44b75d31af69a2a';
+  assert.equal(fonteDefinitivaUfu(fr24,{...r,fonteGabarito:frurl24}),frurl24);
+  for(const url of [u24,frurl]) assert.equal(fonteDefinitivaUfu(fr24,{...r,fonteGabarito:url}),null);
+  assert.equal(fonteDefinitivaUfu({...fr24,caderno:'2024-2 — Tipo 1 — Francês'},{...r,fonteGabarito:frurl24}),null);
   assert.equal(fonteDefinitivaUfu(fr25,{...r,fonteGabarito:u25}),null);
   assert.equal(fonteDefinitivaUfu({...fr25,caderno:'2025-2 — Tipo 1 — Francês'},{...r,fonteGabarito:frurl}),null);
   assert.equal(fonteDefinitivaUfu({...fr25,ano:2026},{...r,fonteGabarito:frurl}),null);

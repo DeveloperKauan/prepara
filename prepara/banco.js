@@ -8,14 +8,18 @@ export function fonteAposRecursosUnesp(m, r) {
     ? fonteFinalUnesp2020 : null;
 }
 const chavesUfutipo1=new Map([
-  [2024,{url:'https://www.portalselecao.ufu.br/servicos/arquivo_administrativo/download/4898db26f9e2d470f0d9931c4fc7b901',inicio:41,fim:48,idiomas:[]}],
+  [2024,{url:'https://www.portalselecao.ufu.br/servicos/arquivo_administrativo/download/4898db26f9e2d470f0d9931c4fc7b901',inicio:41,fim:48,idiomas:['Inglês','Espanhol']}],
   [2025,{url:'https://www.portalselecao.ufu.br/servicos/arquivo_administrativo/download/4c72c61607ee5069a12fc62b912c3bdc',inicio:41,fim:48,idiomas:['Inglês','Espanhol']}],
   [2026,{url:'https://www.portalselecao.ufu.br/servicos/arquivo_administrativo/download/b54b25d3e55ecd6033db40a728a21ca1',inicio:16,fim:20,idiomas:['Inglês','Espanhol','Francês']}],
 ]);
-const fonteFrancêsUfu2025='https://www.portalselecao.ufu.br/servicos/arquivo_administrativo/download/a2ac50785658b26c06e6764f412d2229';
+const suplementosFrancesUfu=new Map([
+  [2024,{caderno:'2024-2 — Francês (suplemento)',url:'https://www.portalselecao.ufu.br/servicos/arquivo_administrativo/download/b42a895fb052aa5ec44b75d31af69a2a'}],
+  [2025,{caderno:'2025-2 — Francês (Tipo único)',url:'https://www.portalselecao.ufu.br/servicos/arquivo_administrativo/download/a2ac50785658b26c06e6764f412d2229'}],
+]);
 export function fonteDefinitivaUfu(m,r) {
-  if(!m.autoral && m.prova==='UFU' && m.ano===2025 && m.fase===1 && m.dia===1 && m.numero>=41 && m.numero<=48 && m.idioma==='Francês' && m.caderno==='2025-2 — Francês (Tipo único)')
-    return r.validade==='UFU_DEFINITIVO_PUBLICADO' && r.fonteGabarito===fonteFrancêsUfu2025 ? fonteFrancêsUfu2025 : null;
+  const fr=suplementosFrancesUfu.get(m.ano);
+  if(fr && !m.autoral && m.prova==='UFU' && m.fase===1 && m.dia===1 && m.numero>=41 && m.numero<=48 && m.idioma==='Francês' && m.caderno===fr.caderno)
+    return r.validade==='UFU_DEFINITIVO_PUBLICADO' && r.fonteGabarito===fr.url ? fr.url : null;
   const folha=chavesUfutipo1.get(m.ano);
   if(!folha||m.autoral||m.prova!=='UFU'||m.fase!==1||m.dia!==1||r.validade!=='UFU_DEFINITIVO_PUBLICADO'||r.fonteGabarito!==folha.url) return null;
   const linguas=m.numero>=folha.inicio && m.numero<=folha.fim,base=m.ano+'-2 — Tipo 1';
@@ -455,7 +459,7 @@ function montarParte(card,d,m,signal,falhou,bloqueios,i) {
           const nota=el('small','fine'),fonte=el('a',null,'Ver gabarito definitivo da UFPR · ordem do caderno geral');
           fonte.href=ufprFinal;fonte.target='_blank';fonte.rel='noopener noreferrer';nota.append(fonte);saida.append(nota);
         }else if(ufuFinal){
-          const nota=el('small','fine'),fonte=el('a',null,'Ver gabarito definitivo da UFU · '+(ufuFinal===fonteFrancêsUfu2025?'2025-2 · Francês (tipo único)':m.ano+'-2 · Tipo 1'));
+          const nota=el('small','fine'),fonte=el('a',null,'Ver gabarito definitivo da UFU · '+(m.idioma==='Francês'?m.caderno:m.ano+'-2 · Tipo 1'));
           fonte.href=ufuFinal;fonte.target='_blank';fonte.rel='noopener noreferrer';nota.append(fonte);saida.append(nota);
         }else if(uelDef){saida.append(el('small','fine','Gabarito definitivo da UEL · Vestibular '+m.ano+' · Tipo 1 (Inglês)'));
         }else if(!m.autoral)saida.append(el('small','fine',preliminar?'A banca pode alterar esta resposta.':referencia?'Correção para estudo. Gabarito definitivo ainda não confirmado.':'A versão definitiva do gabarito não foi confirmada.'));
