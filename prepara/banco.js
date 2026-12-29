@@ -14,10 +14,14 @@ export function fonteDefinitivaUfu(m,r) {
   return !m.autoral && m.prova==='UFU' && m.ano===2026 && m.fase===1 && m.dia===1 && caderno
     && r.validade==='UFU_DEFINITIVO_PUBLICADO' && r.fonteGabarito===fonteFinalUfu20262 ? fonteFinalUfu20262 : null;
 }
-const fonteFinalUfpr2026 = 'https://servicos.nc.ufpr.br/documentos/ps2026/provas/definitivo/Geral.pdf';
+const fontesFinaisUfpr=new Map([
+  [2025,'https://servicos.nc.ufpr.br/documentos/ps2025/provas/definitivo/Geral.pdf'],
+  [2026,'https://servicos.nc.ufpr.br/documentos/ps2026/provas/definitivo/Geral.pdf'],
+]);
 export function fonteDefinitivaUfpr(m,r) {
-  return !m.autoral && m.prova==='UFPR' && m.ano===2026 && m.fase===1 && m.dia===1 && m.caderno==='Geral (ordem publicada)'
-    && r.validade==='GABARITO_DEFINITIVO' && r.fonteGabarito===fonteFinalUfpr2026 ? fonteFinalUfpr2026 : null;
+  const fonte=fontesFinaisUfpr.get(m.ano);
+  return !m.autoral && m.prova==='UFPR' && fonte && m.fase===1 && m.dia===1 && m.caderno==='Geral (ordem publicada)'
+    && r.validade==='GABARITO_DEFINITIVO' && r.fonteGabarito===fonte ? fonte : null;
 }
 const rota = '/v1/questoes';
 const n = x => x.toLocaleString('pt-BR');
