@@ -8,7 +8,7 @@ export function fonteAposRecursosUnesp(m, r) {
     ? fonteFinalUnesp2020 : null;
 }
 const chavesUfutipo1=new Map([
-  [2025,{url:'https://www.portalselecao.ufu.br/servicos/arquivo_administrativo/download/4c72c61607ee5069a12fc62b912c3bdc',inicio:41,fim:48,idiomas:[]}],
+  [2025,{url:'https://www.portalselecao.ufu.br/servicos/arquivo_administrativo/download/4c72c61607ee5069a12fc62b912c3bdc',inicio:41,fim:48,idiomas:['Inglês']}],
   [2026,{url:'https://www.portalselecao.ufu.br/servicos/arquivo_administrativo/download/b54b25d3e55ecd6033db40a728a21ca1',inicio:16,fim:20,idiomas:['Inglês','Espanhol','Francês']}],
 ]);
 export function fonteDefinitivaUfu(m,r) {
