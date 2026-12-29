@@ -1,22 +1,19 @@
 // O caminho único da página: entrar na lista de espera com o e-mail. O mesmo formulário aparece na abertura,
 // no fim e na janela que os outros botões abrem. Quem entra numa ponta entra em todas.
 import { corpo, poses } from './mico.js';
-import { balanca, beira, folhas, solta } from './cenario.js';
-import { calmo } from './movimento.js';
+import { icone } from './icones.js';
 import { vivo } from './vivo.js';
 import { estado, guarda, origem, aberto, provas, esc } from './dados.js';
 import { lista, LUGARES, lerEmail, lerZap, gravar, marcaPasso } from './lista.js';
 
-export const ENTRAR = 'Entrar na lista de espera';
-const CUSTO = 'É grátis, sem cartão, e a confirmação chega na hora no seu e-mail';
+export const ENTRAR = 'Entrar na lista de espera',
+  ENTRAR_CURTO = 'Entrar na lista';
 export const botao = (texto, classe = '', attrs = 'type="button"') =>
-  `<button class="bt ${classe}" ${attrs}><span>${texto}</span></button>`;
-
-export const CERTO =
-  '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4.5 4.5L19 7"/></svg>';
+  `<button class="bt${classe && ` ${classe}`}" ${attrs}>${texto}</button>`;
 
 let quantos = 0;
-export const htmlLista = (custo = CUSTO) => {
+// custo é a linha embaixo do campo: o que a pessoa paga, o que ganha e até quando.
+export const htmlLista = (custo = 'É grátis, sem cartão, e a confirmação chega na hora no seu e-mail') => {
   const id = `lista-${++quantos}`;
   return `<form class="lista" data-custo="${esc(custo)}" novalidate>
   <div class="campo"><input id="${id}" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder=" " aria-describedby="${id}-aviso"><label for="${id}">Seu melhor e-mail</label></div>
@@ -26,27 +23,19 @@ export const htmlLista = (custo = CUSTO) => {
 
 const opcoes = (nome, tipo, lista) =>
   `<div class="opcoes">${lista.map((o) => `<label class="opcao"><input type="${tipo}" name="${nome}" value="${o}"><span>${o}</span></label>`).join('')}</div>`;
-const x =
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg>';
-// Atrás da janela, as mesmas folhas da abertura. O Mico acena, comemora e dá joia conforme a conversa anda.
-const MATA = [
-  ['larga', 70, -90, -36, 0.66, 'ceu'],
-  ['costela', -230, -60, -34, 0.82, 'sol'],
-  ['costela', 240, -60, 32, 0.76, 'brasa'],
-];
-const CAIXA = '-450 -545 900 436';
-const POSES = { entrar: 'acena', conversa: 'festa', fim: 'valeu' };
+// O Mico está na mesa enquanto a pessoa escreve, comemora quando ela entra e dá joia no fim.
+const POSES = { entrar: 'espera', conversa: 'comemora', fim: 'joia' };
 export const htmlJanela = () => `<dialog class="janela" aria-labelledby="ja-titulo">
-  <div class="ja-alto" aria-hidden="true"><svg class="ja-mata" viewBox="${CAIXA}">${folhas(MATA)}</svg><svg class="mico ja-mico" viewBox="${CAIXA}">${corpo(poses.acena)}</svg></div>
-  <div class="ja-dentro">${beira('branco', 11)}<button type="button" class="ja-fecha" data-fecha aria-label="Fechar">${x}</button>
+  <div class="ja-alto" aria-hidden="true"><svg class="mico ja-mico" viewBox="-300 -520 600 580">${corpo(poses.espera)}</svg></div>
+  <button type="button" class="ja-fecha" data-fecha aria-label="Fechar">${icone('errado')}</button>
   <div class="ja-parte" data-parte="entrar"><h2></h2><p class="ja-texto"></p>${htmlLista()}</div>
   <form class="ja-parte" data-parte="conversa" novalidate><h2>Pré-inscrição confirmada</h2><p class="ja-texto"></p>
     <fieldset><legend>Que prova você vai fazer?</legend>${opcoes('prova', 'radio', [...provas, 'Outra'])}</fieldset>
-    <fieldset><legend>O que mais te derruba?</legend>${opcoes('trava', 'checkbox', ['Matemática', 'Redação', 'Natureza', 'Humanas', 'Linguagens'])}</fieldset>
+    <fieldset><legend>O que mais derruba a sua nota?</legend>${opcoes('trava', 'checkbox', ['Matemática', 'Redação', 'Natureza', 'Humanas', 'Linguagens'])}</fieldset>
     <div class="ja-dupla"><div class="campo"><input id="ja-nome" name="nome" autocomplete="given-name" maxlength="40" placeholder=" "><label for="ja-nome">Seu nome</label></div>
     <div class="campo"><input id="ja-zap" name="zap" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder=" " aria-describedby="ja-aviso"><label for="ja-zap">WhatsApp, se preferir</label></div></div>
-    ${botao('Mandar para a equipe', '', 'type="submit"')}<button type="button" class="liga" data-fecha>Agora não</button><p class="aviso" id="ja-aviso" role="status"></p></form>
-  <div class="ja-parte" data-parte="fim"><h2>Combinado</h2><p class="ja-texto"></p>${botao('Chamar um amigo', '', 'type="button" data-chama')}<button type="button" class="liga" data-fecha>Voltar para a página</button><p class="aviso" role="status"></p></div></div></dialog>`;
+    <p class="aviso" id="ja-aviso" role="status"></p>${botao('Mandar para a equipe', '', 'type="submit"')}<button type="button" class="liga" data-fecha>Agora não</button></form>
+  <div class="ja-parte" data-parte="fim"><h2>Combinado</h2><p class="ja-texto"></p>${botao('Chamar um amigo', '', 'type="button" data-chama')}<button type="button" class="liga" data-fecha>Voltar para a página</button><p class="aviso" role="status"></p></div></dialog>`;
 
 // Na prévia nada é guardado, e a página diz isso assim que a pessoa manda o e-mail.
 const avisoPrevia = () => (lista.previa ? '<span class="exemplo">Prévia: nada foi guardado nem enviado</span>' : '');
@@ -80,9 +69,8 @@ export function ligaListas(main, janela, sinal, aoEntrar = () => {}) {
   const parte = (nome) => janela.querySelector(`[data-parte="${nome}"]`),
     conversa = parte('conversa'),
     aviso = (de) => de.querySelector('.aviso'),
-    mico = vivo(janela.querySelector('.ja-mico'), 'acena', { sinal });
+    mico = vivo(janela.querySelector('.ja-mico'), 'espera', { sinal });
   let voltaPara = null;
-  balanca(janela.querySelector('.ja-mata'), MATA, sinal);
   janela.addEventListener('lista', ({ detail }) => mico.gesto(detail), { signal: sinal });
 
   const mostra = (nome) => {
@@ -98,7 +86,6 @@ export function ligaListas(main, janela, sinal, aoEntrar = () => {}) {
     if (!janela.open) {
       voltaPara = document.activeElement;
       janela.showModal();
-      mico.entra(330);
     }
     janela.scrollTop = 0;
     (nome === 'entrar' ? parte(nome).querySelector('input') : titulo).focus({ preventScroll: true });
@@ -106,7 +93,7 @@ export function ligaListas(main, janela, sinal, aoEntrar = () => {}) {
   const pede = (titulo, texto, acao = ENTRAR) => {
     parte('entrar').querySelector('h2').textContent = titulo;
     parte('entrar').querySelector('.ja-texto').textContent = texto;
-    parte('entrar').querySelector('.bt span').textContent = acao;
+    parte('entrar').querySelector('.bt').textContent = acao;
     mostra('entrar');
   };
   const fecha = () => janela.close();
@@ -117,13 +104,13 @@ export function ligaListas(main, janela, sinal, aoEntrar = () => {}) {
   // Quem já entrou vê o lugar guardado no lugar do campo.
   const vesteTodas = () => {
     if (!estado.email) return;
-    for (const b of main.querySelectorAll('[data-entrar] span')) b.textContent = 'Ver o meu lugar';
+    for (const b of main.querySelectorAll('[data-entrar]')) b.textContent = 'Ver o meu lugar';
     for (const f of main.querySelectorAll('.lista')) {
       if (janela.contains(f)) continue;
       f.replaceWith(
         Object.assign(document.createElement('div'), {
           className: 'lista guardada',
-          innerHTML: `<p>${avisoPrevia()}<b>Pré-inscrição confirmada</b><span>${correio()}</span></p>${botao('Chamar um amigo', '', 'type="button" data-chama')}<p class="aviso" role="status"></p>`,
+          innerHTML: `<p>${avisoPrevia()}<b>${icone('certo')}Pré-inscrição confirmada</b><span>${correio()}</span></p>${botao('Chamar um amigo', '', 'type="button" data-chama')}<p class="aviso" role="status"></p>`,
         }),
       );
     }
@@ -162,7 +149,7 @@ export function ligaListas(main, janela, sinal, aoEntrar = () => {}) {
     avisa(aviso(form), 'Guardando o seu lugar');
     const r = lista.previa
       ? {}
-      : await gravar({ email, origem, marcou: estado.marcou.join(''), quando: new Date().toISOString() });
+      : await gravar({ email, origem, quando: new Date().toISOString() });
     botaoEnvia.disabled = false;
     if (!r) {
       avisa(
@@ -179,10 +166,7 @@ export function ligaListas(main, janela, sinal, aoEntrar = () => {}) {
     marcaPasso('entrou');
     vesteTodas();
     mostra('conversa');
-    // a pré-inscrição é o que a pessoa veio fazer, e merece festa
-    if (calmo()) return;
-    mico.gesto('pula');
-    solta(janela);
+    mico.gesto('anima');
   }
 
   main.addEventListener(
@@ -206,7 +190,7 @@ export function ligaListas(main, janela, sinal, aoEntrar = () => {}) {
         // o botão acorda quando o e-mail fica inteiro
         const { erro, sugestao } = lerEmail(e.target.value),
           pronto = !erro && !sugestao;
-        if (pronto && !f.classList.contains('pronto')) reage(f, 'estica');
+        if (pronto && !f.classList.contains('pronto')) reage(f, 'concorda');
         f.classList.toggle('pronto', pronto);
       } else if (f === conversa) avisa(aviso(f), '');
     },
@@ -247,8 +231,8 @@ export function ligaListas(main, janela, sinal, aoEntrar = () => {}) {
     const d = {
         title: 'Prepara',
         text: aberto()
-          ? `Entra comigo na lista do Prepara. Ele explica cada erro seu e tem sala pra gente estudar junto. Os ${LUGARES} primeiros ganham desconto, só até 15/01`
-          : 'Entra comigo na lista do Prepara. Ele explica cada erro seu e tem sala pra gente estudar junto',
+          ? `Entra comigo na lista do Prepara. A IA acha o que está derrubando a nota e monta o que estudar hoje. Os ${LUGARES} primeiros ganham desconto, só até 15/01`
+          : 'Entra comigo na lista do Prepara. A IA acha o que está derrubando a nota e monta o que estudar hoje',
         url: `${location.origin}${location.pathname}?de=convite`,
       },
       a = aviso(b.closest('.lista,.ja-parte'));

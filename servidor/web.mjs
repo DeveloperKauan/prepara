@@ -10,21 +10,20 @@ const raizPublica = fileURLToPath(new URL('../prepara/', import.meta.url));
 const tipos = {
   '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8',
   '.css':'text/css; charset=utf-8', '.json':'application/json; charset=utf-8',
-  '.svg':'image/svg+xml', '.woff2':'font/woff2', '.txt':'text/plain; charset=utf-8',
-  '.mp4':'video/mp4'
+  '.svg':'image/svg+xml', '.woff2':'font/woff2', '.txt':'text/plain; charset=utf-8'
 };
 const arquivos = [
   'index.html','app.js','demo.js','state.js','ui.js','workspace.js','practice.js','report.js',
   'plano-semanal.js','plano-ui.js','acervo.js','acervo-indice.js','acervo-provao-indice.js',
   'banco.js',
   'style.css','motion.css','acervo.css','acervo-enem.json','acervo-provao.json',
-  ...['landing','telas','gente','founder','filme'].map(n=>'landing/'+n+'.css'),
-  ...['landing','abertura','barra','cenario','conversas','dados','filme','fim','formulario','founder','lista','mico','movimento','sala','telas','vivo'].map(n=>'landing/'+n+'.js'),
+  ...['landing','produto','gente'].map(n=>'landing/'+n+'.css'),
+  ...['landing','abertura','agentes','conversas','dados','fim','formulario','founder','icones','lista','mesa','mico','modelos','movimento','nota','recursos','sala','tri','vivo'].map(n=>'landing/'+n+'.js'),
   'assets/icons.svg','assets/miolo.svg','assets/studio.svg','assets/inter.woff2',
   'assets/plus-jakarta-sans.woff2','assets/OFL-inter.txt','assets/OFL-plus-jakarta-sans.txt',
   'assets/lucide-LICENSE.txt',
-  'assets/icone.svg','assets/mico-barra.svg','assets/rubik.woff2','assets/OFL-rubik.txt',
-  'assets/filme.mp4','assets/filme-leve.mp4'
+  'assets/icone.svg','assets/instrument-sans.woff2','assets/OFL-instrument-sans.txt',
+  'assets/stix-formula.woff2','assets/OFL-stix-two-text.txt'
 ];
 const rotasApi = new Set(['/v1/catalog','/v1/tentativas','/v1/tentativas/responder','/v1/tentativas/consultar']);
 const cabecalhos = {
@@ -39,16 +38,6 @@ function json(req,res,status,valor,extras={}) {
   res.writeHead(status,{...cabecalhos,'Content-Type':'application/json; charset=utf-8',
     'Cache-Control':'no-store','Content-Length':Buffer.byteLength(corpo),...extras});
   res.end(req.method==='HEAD' ? undefined : corpo);
-}
-
-// O iPhone só toca vídeo de servidor que entrega o arquivo em pedaços.
-// Devolve [início, fim], null se o pedido é do arquivo inteiro e false se o pedaço não existe.
-function pedaco(pedido,tamanho) {
-  const [,de,ate] = /^bytes=(\d*)-(\d*)$/.exec(pedido ?? '') ?? [];
-  if (!de && !ate) return null;
-  const inicio = de ? Number(de) : Math.max(0,tamanho-Number(ate));
-  const fim = de && ate ? Math.min(Number(ate),tamanho-1) : tamanho-1;
-  return inicio<=fim && [inicio,fim];
 }
 
 export async function criarWeb({apiOptions=null,publicRoot=raizPublica}={}) {
@@ -90,17 +79,9 @@ export async function criarWeb({apiOptions=null,publicRoot=raizPublica}={}) {
     if (!arquivo) return json(req,res,404,{erro:'rota_indisponivel'});
     if (!leitura) return json(req,res,405,{erro:'metodo_invalido'},{Allow:'GET, HEAD'});
     req.resume();
-    const {tipo,corpo} = arquivo;
-    const parte = req.method==='GET' ? pedaco(req.headers.range,corpo.length) : null;
-    if (parte===false) {
-      res.writeHead(416,{...cabecalhos,'Content-Range':'bytes */'+corpo.length});
-      return res.end();
-    }
-    const [inicio,fim] = parte ?? [0,corpo.length-1];
-    res.writeHead(parte ? 206 : 200,{...cabecalhos,'Content-Type':tipo,'Accept-Ranges':'bytes',
-      'Content-Length':fim-inicio+1,...(parte && {'Content-Range':`bytes ${inicio}-${fim}/${corpo.length}`}),
-      'Cache-Control':tipo==='video/mp4' ? 'max-age=86400' : 'no-cache'});
-    res.end(req.method==='HEAD' ? undefined : corpo.subarray(inicio,fim+1));
+    res.writeHead(200,{...cabecalhos,'Content-Type':arquivo.tipo,
+      'Content-Length':arquivo.corpo.length,'Cache-Control':'no-cache'});
+    res.end(req.method==='HEAD' ? undefined : arquivo.corpo);
   });
 }
 

@@ -50,17 +50,23 @@ A capa fica em `prepara/landing/` e tem um caminho só: deixar o e-mail e entrar
 - Um Gmail comum manda até [100 e-mails por dia pelo Apps Script](https://developers.google.com/apps-script/guides/services/quotas), e uma conta do Google Workspace, 1.500. O que passar disso aparece como "pendente" na coluna "Confirmação" e sai junto com as próximas inscrições, ou pelo menu Prepara, Mandar confirmações pendentes. A página avisa a pessoa que a confirmação chega mais tarde.
 - Mudou o script? Cole de novo e, em Implantar, Gerenciar implantações, edite a que existe e escolha Nova versão. Assim o endereço continua o mesmo.
 - A planilha dá o lugar por ordem de chegada, e a página mostra esse número para a pessoa. Os 500 primeiros são Founder. A oferta some sozinha em 15/01/2027.
-- A coluna "Conversar" abre o WhatsApp ou o e-mail da pessoa. "Dores que marcou" diz o que ela reconheceu na página.
+- A coluna "Conversar" abre o WhatsApp ou o e-mail da pessoa. "Prova" e "O que derruba" são o que ela contou depois de entrar.
 - Quem manda o mesmo e-mail de novo continua no mesmo lugar, e só completa o que faltava.
 - `origem` vem de `?de=` ou `utm_source` no link divulgado. Quem chama amigos compartilha um link com `?de=convite`.
 - `medicao`, em `lista.js`, é opcional: um endereço que recebe os passos do funil, sem dado que identifique a pessoa.
-- Depoimentos entram na lista `depoimentos` e professores na lista `equipe`, sempre com autorização. Enquanto uma lista estiver vazia, o bloco dela não aparece.
-- As frases que trocam na abertura ficam em `ganchos`, em `prepara/landing/abertura.js`: a primeira linha, a segunda e a pose do Mico. Cada linha tem até 20 letras, contando os espaços e o “você”.
-- Na sala de estudo da capa, só o cronômetro de quem visita é real, e a página diz isso. Quem aparece nela fica em `COLEGAS`, em `prepara/landing/sala.js`.
-- Cada benefício de Founder é uma cena de `CENAS`, em `prepara/landing/founder.js`: o texto da lista, o que aparece no palco e o que o Mico faz, com o tempo de cada coisa.
-- O vídeo de 1 minuto da abertura está em `prepara/assets/`: `filme.mp4` para computador e tablet, e `filme-leve.mp4` para celular. É o mesmo vídeo deitado, um pouco mais largo que 16 por 9 para ir até a borda da tela, e nenhum dos dois é baixado antes de a pessoa tocar. No celular em pé o formulário de verdade fica embaixo do vídeo, e nas outras telas ele aparece no fim. Trocou o vídeo? Ajuste também, no começo de `prepara/landing/filme.js`, a duração, a cor da beirada de cada cena e os trechos em que os botões saem da frente. Ele sai da página junto com a oferta de Founder.
-- O movimento da capa sai de `movimento.js` (molas e o que espera entrar na tela) e de `vivo.js` (o Mico). Quem pede menos movimento no aparelho recebe a mesma página, pronta e parada.
-- A capa usa duas fontes e cinco tamanhos, definidos no começo de `prepara/landing/landing.css`. Um teste barra qualquer letra fora deles.
+- Depoimentos entram na lista `depoimentos` e professores na lista `equipe`, sempre com autorização. O começo de `lista.js` mostra o que cada um leva. Enquanto uma lista estiver vazia, o bloco dela não aparece.
+
+## A capa
+
+Cada seção é um arquivo de `prepara/landing/`, e `landing.js` diz a ordem delas.
+
+- `abertura.js`: as frases que trocam no título ficam em `ganchos`, com a pose do Mico e as duas leituras de cada uma. Cada linha tem até 20 letras, contando os espaços e o “você”.
+- `nota.js` e `tri.js`: o simulador faz a conta da TRI de verdade, com as 45 questões de Matemática do Enem 2024. Os parâmetros a, b e c são os que o Inep publica nos microdados (caderno 1407). É o modelo de três parâmetros com EAP em 40 pontos, de -4 a 4, e nota = 500,03 + 129,65 × habilidade. Com tudo certo a conta chega na nota máxima oficial do ano. No outro extremo ela não bate com a mínima oficial, então a página fala só da máxima.
+- `modelos.js`, `agentes.js` e `recursos.js`: as telas do app. O que é exemplo diz que é exemplo. Edital, cartilha e prova são os documentos oficiais, com o trecho copiado como está neles e o link para a página certa. **Saiu edital ou cartilha nova? Atualize o trecho, o link e a resposta.**
+- `sala.js`: só o cronômetro de quem visita é real, e a página diz isso.
+- `founder.js`: a contagem, a carteira com os 7 temas e os benefícios. A seção e tudo o que fala de Founder somem sozinhos em 15/01/2027, a data de `dados.js`.
+- `mico.js` desenha o Mico e tem as poses. `mesa.js` tem os objetos da mesa, `vivo.js` faz ele olhar, piscar e trocar de pose, e `movimento.js` tem as molas e o que espera entrar na tela. Quem pede menos movimento no aparelho recebe a mesma página, pronta e parada.
+- `landing.css` começa pelas medidas da página: margem, espaço entre blocos, entre quadros e dentro deles. São duas fontes, Instrument Sans e um recorte da STIX Two só para a fórmula, e um teste barra qualquer letra fora dos tamanhos dali.
 - A capa e o app têm folhas de estilo separadas em `index.html` (`data-de="capa"` e `data-de="app"`), e `ui.js` liga só as da tela aberta. Arquivo novo da capa também entra na lista de `servidor/web.mjs`.
 
 ## Testes

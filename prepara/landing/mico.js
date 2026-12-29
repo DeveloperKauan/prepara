@@ -1,14 +1,26 @@
 // O desenho do Mico. Cada pose são números, e corpo() transforma os números em texto SVG, sem depender da tela.
 // Por isso quem anima (vivo.js) só precisa ir de um número ao outro.
 // A cabeça é a do design system (450 de largura). No corpo, a bacia fica em (0,0) e y cresce para baixo.
-// Classes: t contorno, e contorno cheio, p pelo, c cara e mãos, f faixa, l língua, n sem cor dentro. As cores vêm do CSS.
+// Classes: t contorno, e contorno cheio, p pelo, c cara e mãos, f faixa, l língua, a azul claro, n sem cor dentro.
+// As cores vêm do CSS.
 const RAD = Math.PI / 180;
 const n = (v) => Math.round(v * 10) / 10;
 const par = (v) => v.map(n).join(' ');
 const gira = ([x, y], a) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)];
 const soma = ([a, b], [c, d]) => [a + c, b + d];
 const mistura = (a, b, t) => a + (b - a) * t;
-const risca = (d, largura, cor = 'n') => `<path class="t ${cor}" d="${d}" stroke-width="${largura}"/>`;
+// A grossura do contorno. A do design system é 1. Aqui ele é mais fino, e quem aparece bem pequeno usa grosso().
+let TRACO = 0.72;
+export function grosso(desenha, quanto = 1) {
+  const antes = TRACO;
+  TRACO = quanto;
+  try {
+    return desenha();
+  } finally {
+    TRACO = antes;
+  }
+}
+const risca = (d, largura, cor = 'n') => `<path class="t ${cor}" d="${d}" stroke-width="${n(largura * TRACO)}"/>`;
 const pinta = (d, cor) => `<path class="${cor}" d="${d}"/>`;
 
 const FAIXA = 'M92 134L200 88 234 104 276 60Q340 52 376 124 344 100 288 98L248 144 206 130Q160 146 128 174L96 176Z';
@@ -93,6 +105,7 @@ const MEDIDAS = { ombro: 50, grossura: 50, osso: 57, mao: 0.82, dedos: 77, perna
 export const larguraOmbros = 2 * MEDIDAS.ombro + MEDIDAS.grossura;
 export const bracoInteiro = 2 * MEDIDAS.osso + MEDIDAS.mao * MEDIDAS.dedos;
 const BORDA = 17;
+const borda = () => BORDA * TRACO;
 
 // Curva suave por uma lista de pontos, aberta ou fechada.
 function curva(p, fecha) {
@@ -122,21 +135,39 @@ function membro(o, alvo, osso, lado) {
     ang: Math.atan2(t[1] - j[1], t[0] - j[0]) / RAD,
   };
 }
-const tubo = (d, largura, cor) => `<path class="${cor}" d="${d}" stroke-width="${largura}"/>`;
+const tubo = (d, largura, cor) => `<path class="${cor}" d="${d}" stroke-width="${n(largura)}"/>`;
 // Mãos e pés: o punho fica em (0,0) e os dedos apontam para +x. Cada parte é um risco grosso: [x, y, ângulo, comprimento, grossura].
 // Toda mão tem três dedos e o polegar, e todo pé tem quatro dedos. O teste da capa confere.
 const riscos = (partes, classe, mais = 0) =>
   partes
     .map(
       ([x, y, a, c, w]) =>
-        `<path class="${classe}" d="M${x} ${y}l${n(Math.cos(a * RAD) * c)} ${n(Math.sin(a * RAD) * c)}" stroke-width="${w + mais}"/>`,
+        `<path class="${classe}" d="M${x} ${y}l${n(Math.cos(a * RAD) * c)} ${n(Math.sin(a * RAD) * c)}" stroke-width="${n(w + mais)}"/>`,
     )
     .join('');
 // A borda vai embaixo do pelo, e a cor, por cima. frente é o dedo que passa na frente da mão fechada.
-const monta = ({ palma, dedos, frente = [], linhas = '' }) => ({
-  borda: riscos([palma, ...dedos], 'lt', BORDA),
-  cor: riscos([palma, ...dedos], 'lm') + (linhas && risca(linhas, 7)) + riscos(frente, 'lt', 14) + riscos(frente, 'lm'),
+const monta = ({ palma, dedos, frente = [], linhas = '', leva = '' }) => ({
+  borda: riscos([palma, ...dedos], 'lt', borda()),
+  cor: riscos([palma, ...dedos], 'lm') + (linhas && risca(linhas, 7)) + (leva ? leva() : '') + riscos(frente, 'lt', 14 * TRACO) + riscos(frente, 'lm'),
 });
+// O lápis: a ponta fica em (0,0) e a borracha, no fim. x, y e giro são na medida da mão.
+export const lapis = (x, y, giro, c = 128) =>
+  `<g transform="translate(${x} ${y}) rotate(${giro})"><path class="t e" stroke-width="${n(15 * TRACO)}" d="M0 0L30-10H${c}V10H30Z"/><path class="c" d="M2 0L30-9V9Z"/><path class="f" d="M30-9H${c - 18}V9H30Z"/><path class="e" d="M0 0L11-3.6V3.6Z"/><path class="c" d="M${c - 18}-9h7V9h-7Z"/><path class="a" d="M${c - 11}-9h11V9h-11Z"/></g>`;
+// A folha vai de deitada na mesa, em perspectiva, até em pé na mão. No meio do caminho os cantos e as linhas andam juntos.
+const DEITADA = [-66, -30, 66, -30, 92, 38, -92, 38],
+  EM_PE = [-60, -74, 60, -74, 60, 74, -60, 74],
+  LINHAS = [
+    [-46, -14, 34, -14, -36, -34, 30, -34],
+    [-52, 3, 46, 3, -36, -12, 38, -12],
+    [-58, 20, 18, 20, -36, 10, 10, 10],
+    [-58, 20, 18, 20, -36, 40, 34, 40],
+  ];
+export const folha = ([x, y, giro, emPe]) => {
+  const meio = (a, b) => a.map((v, i) => n(mistura(v, b[i], emPe))),
+    c = meio(DEITADA, EM_PE),
+    linhas = LINHAS.map((l) => meio(l.slice(0, 4), l.slice(4))).map((l) => `M${l[0]} ${l[1]}L${l[2]} ${l[3]}`);
+  return `<g transform="translate(${n(x)} ${n(y)}) rotate(${n(giro)})"><path class="t c" stroke-width="${n(9 * TRACO)}" d="M${c[0]} ${c[1]}L${c[2]} ${c[3]} ${c[4]} ${c[5]} ${c[6]} ${c[7]}Z"/><path class="escrito" d="${linhas.join('')}"/></g>`;
+};
 const FECHADA = [
   [14, -13, 0, 18, 25],
   [16, 4, 0, 21, 24],
@@ -164,59 +195,84 @@ export const MAOS = {
     linhas: 'M42-2l16 1M38 14l18 4',
   },
   punho: { palma: [0, 2, 0, 18, 50], dedos: FECHADA, frente: [[2, -20, -14, 22, 17]], linhas: NOS },
+  escreve: {
+    palma: [0, 0, 0, 18, 48],
+    dedos: [
+      [14, -13, 14, 22, 23],
+      [16, 3, 8, 21, 23],
+      [12, 18, 0, 17, 21],
+    ],
+    frente: [[4, -19, 22, 26, 17]],
+    linhas: 'M27-2l14 3M25 13l13 1',
+    leva: () => lapis(80, 6, -170, 150),
+  },
+  // a borracha do lápis vai na boca
+  morde: {
+    palma: [0, 0, 0, 18, 48],
+    dedos: [
+      [14, -13, 14, 22, 23],
+      [16, 3, 8, 21, 23],
+      [12, 18, 0, 17, 21],
+    ],
+    frente: [[4, -19, 22, 26, 17]],
+    linhas: 'M27-2l14 3M25 13l13 1',
+    leva: () => lapis(-60, 34, -20, 150),
+  },
+  segura: {
+    palma: [0, 2, 0, 16, 48],
+    dedos: [
+      [5, 15, 54, 24, 20],
+      [16, -14, -4, 22, 22],
+      [18, 2, 0, 24, 22],
+      [15, 17, 4, 20, 20],
+    ],
+    linhas: 'M30-6l14 0M30 10l13 1',
+  },
   joia: { palma: [0, 2, 0, 18, 50], dedos: [[8, -14, -78, 34, 23], ...FECHADA], linhas: NOS },
 };
-export const PE = {
-  palma: [0, 2, 0, 30, 52],
+// A sola do pé, vista de frente: calcanhar em (0,0) e dedos para cima.
+const SOLA = {
+  palma: [0, -16, -90, 40, 52],
   dedos: [
-    [34, -9, -6, 30, 22],
-    [36, 4, 0, 34, 22],
-    [33, 16, 6, 31, 20],
-    [20, 23, 8, 30, 16],
+    [-18, -58, -100, 19, 19],
+    [-5, -63, -93, 22, 19],
+    [8, -62, -87, 20, 18],
+    [20, -56, -78, 16, 16],
   ],
-  linhas: 'M54-3l13-1M54 11l13 1M46 22l12 3',
+  linhas: 'M-14-28q14 9 27 0',
 };
-const RABO = [
-  [-20, 26],
-  [-86, 58],
-  [-150, 56],
-  [-192, 14],
-  [-188, -44],
-  [-146, -72],
-  [-108, -46],
-  [-122, -14],
-];
-export const emPe = {
+export const sola = (x, y, giro, c = 1) => {
+  const { borda, cor } = monta(SOLA);
+  return `<g transform="translate(${x} ${y}) rotate(${giro}) scale(${c} ${Math.abs(c)})">${borda}${cor}</g>`;
+};
+// O que toda pose tem. A folha é [x, y, giro, em pé], de 0, deitada na mesa, a 1, em pé na mão.
+export const base = {
   bacia: [0, 0],
   sobe: 0,
   tronco: 0,
   cab: 0,
-  maoE: [-80, 4],
-  maoD: [80, 4],
+  cabX: 0,
+  cabY: 0,
+  maoE: [-92, 0],
+  maoD: [92, 0],
   cotE: 1,
   cotD: -1,
   tipoE: 'solta',
   tipoD: 'solta',
-  angE: 104,
-  angD: 76,
+  angE: 24,
+  angD: 156,
   bracoE: 'meio',
   bracoD: 'meio',
-  peE: [-58, 134],
-  peD: [54, 132],
-  joeE: 1,
-  joeD: -1,
-  angPeE: 176,
-  angPeD: 4,
-  rabo: 0,
-  onda: 0,
+  folha: [0, 14, 0, 0],
   rosto: {},
-  atras: '',
-  frente: '',
+  tampo: '',
+  cima: '',
 };
-// bacia leva o corpo inteiro e deixa os pés no chão, sobe enche o peito e onda enrola o rabo.
-// maoE e maoD são onde os punhos chegam. bracoE e bracoD dizem a camada: atras do corpo, meio, ou frente do rosto.
+// O Mico sentado à mesa, do peito para cima. A borda de trás da mesa fica em y = -40, e o tampo cobre o que está abaixo.
+// bacia leva o corpo e deixa a mesa parada, sobe enche o peito. maoE e maoD são onde os punhos chegam.
+// bracoE e bracoD dizem a camada: meio, atrás da cabeça, ou frente do rosto. tampo entra na frente do corpo e atrás da folha.
 export function corpo(pose = {}) {
-  const p = { ...emPe, ...pose },
+  const p = { ...base, ...pose },
     M = MEDIDAS,
     giro = p.tronco * RAD,
     peito = gira([0, -112 - p.sobe], giro),
@@ -226,265 +282,164 @@ export function corpo(pose = {}) {
     true,
   );
   const b = [
-    C(-20, 8),
-    C(4, 26),
-    C(28, -2),
-    C(36, 44),
-    C(42, 74),
-    [34, 0],
-    [32, 20],
-    [-22, 28],
-    [-24, 0],
-    [-30, -26],
-    C(-28, 46),
+    ...[C(-20, 8), C(4, 26), C(28, -2), C(36, 44), C(42, 74), [34, 0]],
+    ...[[32, 20], [-22, 28], [-24, 0], [-30, -26], C(-28, 46)],
   ].map(par);
   const barriga = `M${b[0]}L${b[1]}L${b[2]}C${b[3]} ${b[4]} ${b[5]}C${b[6]} ${b[7]} ${b[8]}C${b[9]} ${b[10]} ${b[0]}Z`;
-  const poe = (m, peca, ang, vira, escala) => {
-    const g = `<g transform="translate(${par(m.t)}) rotate(${n(ang ?? m.ang)}) scale(${escala} ${vira * escala})">`;
-    return { borda: `${g}${peca.borda}</g>`, cor: `${g}${peca.cor}</g>` };
-  };
   const braco = (lado, sinal) => {
-    const o = C(sinal * (M.ombro - 6), 14),
-      m = membro(o, p['mao' + lado], M.osso, p['cot' + lado]),
-      mao = poe(m, monta(MAOS[p['tipo' + lado]]), p['ang' + lado], sinal, M.mao);
+    const m = membro(C(sinal * (M.ombro - 6), 14), p['mao' + lado], M.osso, p['cot' + lado]),
+      { borda: bordaDaMao, cor } = monta(MAOS[p['tipo' + lado]]),
+      poe = `<g transform="translate(${par(m.t)}) rotate(${n(p['ang' + lado])}) scale(${M.mao} ${sinal * M.mao})">`;
     return {
       camada: p['braco' + lado],
-      tudo: tubo(m.d, M.grossura, 'lt') + mao.borda + tubo(m.d, M.grossura - BORDA, 'lp-osso') + mao.cor,
-      ombro: tubo(`M${par(o)}L${par(C(sinal * 32, 22))}`, M.grossura - BORDA, 'lp-osso'),
+      tudo: `${tubo(m.d, M.grossura, 'lt')}${tubo(m.d, M.grossura - borda(), 'lp-osso')}${poe}${bordaDaMao}${cor}</g>`,
     };
   };
-  const perna = (lado, sinal) => {
-    const m = membro([sinal * 30, 14], soma(p['pe' + lado], [-p.bacia[0], -p.bacia[1]]), M.perna, p['joe' + lado]),
-      ang = p['angPe' + lado],
-      pe = poe(m, monta(PE), ang, Math.cos(ang * RAD) < 0 ? -1 : 1, 1);
-    return { borda: tubo(m.d, 58, 'lt') + pe.borda, cor: tubo(m.d, 58 - BORDA, 'lp-osso') + pe.cor };
-  };
   const bracos = [braco('D', 1), braco('E', -1)],
-    na = (camada) => bracos.filter((x) => x.camada === camada),
-    [pE, pD] = [perna('E', -1), perna('D', 1)];
-  const cauda = p.rabo === null ? '' : curva(RABO.map((v, i) => gira(v, (p.rabo + p.onda * i) * RAD)));
+    na = (camada) => bracos.map((x) => (x.camada === camada ? x.tudo : '')).join(''),
+    anda = (dentro) => `<g transform="translate(${par(p.bacia)})">${dentro}</g>`,
+    naMao = [p.tipoE, p.tipoD].some((t) => MAOS[t].leva);
   return (
-    p.atras +
-    `<g transform="translate(${par(p.bacia)})">` +
-    (cauda && tubo(cauda, 46, 'lt cauda') + tubo(cauda, 46 - BORDA, 'lp-osso')) +
-    na('atras')
-      .map((x) => x.tudo)
-      .join('') +
-    pE.borda +
-    pD.borda +
-    risca(tronco, BORDA, 'p') +
-    pE.cor +
-    pD.cor +
-    pinta(tronco, 'p') +
-    na('atras')
-      .map((x) => x.ombro)
-      .join('') +
-    pinta(barriga, 'c') +
-    na('meio')
-      .map((x) => x.tudo + x.ombro)
-      .join('') +
-    p.frente +
-    `<g transform="translate(${par(C(-4, -8))}) rotate(${n(p.cab + p.tronco)}) translate(-250 -360)">${cabeca(p.rosto)}</g>` +
-    na('frente')
-      .map((x) => x.tudo + x.ombro)
-      .join('') +
-    '</g>'
+    anda(risca(tronco, BORDA, 'p') + pinta(tronco, 'p') + pinta(barriga, 'c')) +
+    p.tampo +
+    (p.folha ? folha(p.folha) + (naMao ? '' : lapis(120, 34, -14, 118)) : '') +
+    anda(
+      na('meio') +
+        `<g transform="translate(${par(C(p.cabX - 4, p.cabY - 8))}) rotate(${n(p.cab + p.tronco)}) translate(-250 -360)">${cabeca(p.rosto)}</g>` +
+        na('frente'),
+    ) +
+    p.cima
   );
 }
-// O selo 1ST. Sozinho ele carimba a carteira de Founder, e no peito do Mico vira medalha.
-const SELO =
-  '<path class="t f" stroke-width="13" d="M0-52L30-40 48-14 44 18 20 40-14 42-42 22-48-10-32-38Z"/><text class="e placa" y="9" text-anchor="middle">1ST</text>';
-export const selo = (classe = '') =>
-  `<svg class="mico selo ${classe}" viewBox="-58 -60 114 112" aria-hidden="true">${SELO}</svg>`;
-const medalha =
-  '<path class="t n" stroke-width="26" d="M-34-106Q-10-60 0-40 12-60 34-106"/><path class="n fita" stroke-width="13" d="M-34-106Q-10-60 0-40 12-60 34-106"/>' +
-  `<g>${SELO}</g>`;
+// O que ele faz na mesa de estudo. jeito é o movimento que a pose tem sozinha, em vivo.js.
 export const poses = {
-  // Peito estufado e mãos para trás: quem aparece é a medalha.
-  founder: {
-    maoE: [-26, -26],
-    bracoE: 'atras',
-    maoD: [26, -26],
-    bracoD: 'atras',
-    cab: 3,
-    frente: medalha,
-    rosto: { olhos: 'feliz', boca: 'riso' },
+  escreve: {
+    folha: [4, 14, -3, 0],
+    maoE: [-88, 0],
+    angE: 30,
+    maoD: [70, -34],
+    tipoD: 'escreve',
+    angD: 128,
+    cab: 8,
+    cabX: -2,
+    cabY: 10,
+    rosto: { boca: 'reta', olhar: [0.2, 0.95] },
+    jeito: 'escrevendo',
   },
-  espera: { rosto: { boca: 'sorriso', olhar: [0.6, -0.6] } },
-  atento: {
-    maoD: [50, -112],
-    tipoD: 'punho',
-    angD: 244,
-    bracoD: 'frente',
-    cab: 6,
-    rosto: { olhos: 'curioso', boca: 'sorriso', olhar: [0.8, -0.6] },
+  confere: {
+    folha: [-2, -14, -2, 1],
+    maoE: [-76, -26],
+    tipoE: 'segura',
+    angE: 4,
+    maoD: [74, -30],
+    tipoD: 'segura',
+    angD: 176,
+    cab: -4,
+    cabY: -16,
+    rosto: { olhos: 'nervoso', boca: 'onda', olhar: [0, 0.9] },
+    jeito: 'tremendo',
   },
-  // Founder comemorando, de medalha no peito.
-  campeao: {
-    maoE: [-132, -168],
-    tipoE: 'aberta',
-    angE: -122,
-    bracoE: 'frente',
-    maoD: [132, -168],
-    tipoD: 'aberta',
-    angD: -58,
-    bracoD: 'frente',
-    frente: medalha,
-    rosto: { olhos: 'feliz', boca: 'riso' },
-  },
-  // De boca aberta, inclinado para o que vai morder, e depois mastigando.
-  morde: {
-    tronco: 9,
-    maoE: [-86, -2],
-    maoD: [70, -8],
-    cab: 6,
-    rosto: { olhos: 'curioso', boca: 'riso', olhar: [1, 0.1] },
-  },
-  mastiga: { maoD: [58, -30], tipoD: 'punho', angD: 150, rosto: { olhos: 'feliz', boca: 'sorriso', olhar: [0.4, 0] } },
-  // No pé de uma tela, do peito para cima e de olho no que está acima dele.
-  espia: { rabo: null, cab: 4, rosto: { boca: 'sorriso', olhar: [0.6, -0.9] } },
-  acena: {
-    maoD: [132, -170],
-    tipoD: 'aberta',
-    angD: -58,
-    bracoD: 'frente',
-    cab: 3,
-    rabo: null,
-    rosto: { boca: 'riso', olhar: [-0.3, 0.7] },
-  },
-  valeu: {
-    maoD: [140, -150],
-    tipoD: 'joia',
-    angD: -22,
-    bracoD: 'frente',
-    cab: -3,
-    rabo: null,
-    rosto: { olhos: 'feliz', boca: 'riso' },
-  },
-  festa: {
-    maoE: [-132, -168],
-    tipoE: 'aberta',
-    angE: -122,
-    bracoE: 'frente',
-    maoD: [132, -168],
-    tipoD: 'aberta',
-    angD: -58,
-    bracoD: 'frente',
-    cab: -3,
-    rabo: null,
-    rosto: { olhos: 'feliz', boca: 'riso' },
-  },
-  // Na abertura, uma para cada situação.
-  desespero: {
-    maoE: [-104, -176],
-    angE: -72,
-    bracoE: 'frente',
-    maoD: [100, -176],
-    angD: -108,
-    bracoD: 'frente',
-    rabo: null,
-    rosto: { olhos: 'nervoso', boca: 'onda', olhar: [0, -0.4] },
-  },
-  testa: {
-    maoE: [-78, -2],
-    maoD: [60, -196],
-    tipoD: 'aberta',
-    angD: -128,
+  duvida: {
+    folha: [-10, 14, -3, 0],
+    maoD: [82, -84],
+    tipoD: 'morde',
+    angD: 214,
     bracoD: 'frente',
     cab: 5,
-    rabo: null,
-    rosto: { olhos: 'forca', boca: 'onda' },
+    rosto: { olhos: 'curioso', boca: 'reta', olhar: [-0.7, 0.6] },
+    jeito: 'batucando',
   },
-  unha: {
-    maoE: [-34, -112],
-    tipoE: 'punho',
-    angE: -40,
-    bracoE: 'frente',
-    maoD: [44, -112],
-    tipoD: 'punho',
-    angD: 220,
-    bracoD: 'frente',
-    rabo: null,
-    rosto: { olhos: 'nervoso', boca: 'reta', olhar: [-1, 0.5] },
-  },
-  susto: {
-    maoE: [-112, -168],
-    tipoE: 'aberta',
-    angE: -76,
-    bracoE: 'frente',
-    maoD: [112, -168],
-    tipoD: 'aberta',
-    angD: -104,
-    bracoD: 'frente',
-    rabo: null,
-    rosto: { olhos: 'curioso', boca: 'oh', olhar: [0, -0.8] },
-  },
-  disfarca: {
-    maoE: [-60, 0],
-    tipoE: 'punho',
-    angE: 30,
-    maoD: [60, 0],
-    tipoD: 'punho',
-    angD: 150,
-    cab: 6,
-    rabo: null,
-    rosto: { olhos: 'curioso', boca: 'oh', olhar: [1, -1] },
-  },
-  seila: {
-    maoE: [-140, -132],
-    tipoE: 'aberta',
-    angE: 226,
-    cotE: -1,
-    bracoE: 'frente',
-    maoD: [142, -138],
-    tipoD: 'aberta',
-    angD: -46,
-    cotD: 1,
-    bracoD: 'frente',
-    cab: -6,
-    rabo: null,
-    rosto: { olhos: 'curioso', boca: 'reta', olhar: [0.8, 0.2] },
-  },
-  // Enquanto a pessoa escreve o e-mail, de punhos no queixo.
-  torce: {
-    maoE: [-44, -104],
-    tipoE: 'punho',
-    angE: -64,
-    bracoE: 'frente',
-    maoD: [48, -104],
-    tipoD: 'punho',
-    angD: 244,
-    bracoD: 'frente',
-    cab: -4,
-    rabo: null,
-    rosto: { olhos: 'curioso', boca: 'riso', olhar: [-0.2, 0.9] },
+  revisa: {
+    folha: [-60, -16, -8, 1],
+    maoE: [-120, -2],
+    tipoE: 'segura',
+    angE: -4,
+    maoD: [40, -24],
+    tipoD: 'escreve',
+    angD: 168,
+    cab: -7,
+    cabX: 6,
+    cabY: -12,
+    rosto: { boca: 'sorriso', olhar: [-0.6, 0.8] },
+    jeito: 'marcando',
   },
   dorme: {
-    maoE: [-78, -2],
+    folha: [-20, 14, -3, 0],
+    maoE: [-84, -2],
+    tipoE: 'escreve',
+    angE: 60,
     maoD: [112, -162],
     tipoD: 'punho',
     angD: -96,
+    cotD: 1,
     bracoD: 'frente',
-    cab: 11,
-    rabo: null,
+    cab: 13,
+    cabX: 4,
+    cabY: 18,
     rosto: { olhos: 'dorme', boca: 'oh' },
+    jeito: 'cochilando',
+  },
+  nervoso: {
+    folha: [0, 14, 2, 0],
+    maoE: [-112, -160],
+    angE: -76,
+    cotE: -1,
+    bracoE: 'frente',
+    maoD: [106, -160],
+    angD: -104,
+    cotD: 1,
+    bracoD: 'frente',
+    cabY: 6,
+    rosto: { olhos: 'nervoso', boca: 'onda', olhar: [0, 0.9] },
+    jeito: 'tremendo',
+  },
+  // Enquanto a pessoa escreve o e-mail, ele levanta o lápis e olha para ela.
+  espera: {
+    folha: [-10, 14, -3, 0],
+    maoD: [96, -58],
+    tipoD: 'escreve',
+    angD: 40,
+    cab: 4,
+    rosto: { olhos: 'curioso', boca: 'sorriso', olhar: [0, -0.6] },
+  },
+  // Deu certo: punhos para cima, sem largar a mesa.
+  comemora: {
+    maoE: [-124, -150],
+    tipoE: 'punho',
+    angE: -100,
+    bracoE: 'frente',
+    maoD: [124, -150],
+    tipoD: 'punho',
+    angD: -80,
+    bracoD: 'frente',
+    cab: -4,
+    rosto: { olhos: 'feliz', boca: 'riso' },
   },
   joia: {
-    maoD: [126, -78],
+    maoD: [122, -88],
     tipoD: 'joia',
     angD: -14,
-    cotD: -1,
     bracoD: 'frente',
-    rosto: { olhos: 'curioso', boca: 'sorriso', olhar: [0.7, 0.3] },
+    cab: 4,
+    rosto: { olhos: 'feliz', boca: 'sorriso' },
+  },
+  // O plano do dia acabou: mãos atrás da cabeça e pés na mesa.
+  descansa: {
+    folha: null,
+    maoE: [-70, -150],
+    tipoE: 'punho',
+    angE: -60,
+    cotE: -1,
+    maoD: [70, -150],
+    tipoD: 'punho',
+    angD: -120,
+    cotD: 1,
+    cab: 7,
+    cabY: 4,
+    cima: sola(-110, -22, -14, -1) + sola(110, -22, 14),
+    rosto: { olhos: 'feliz', boca: 'sorriso' },
   },
 };
 
-const svg = (caixa, dentro, classe = '') =>
-  `<svg class="mico ${classe}" viewBox="${caixa}" aria-hidden="true">${dentro}</svg>`;
-export const micoRosto = (o, classe) => svg('-24 -60 490 450', cabeca(o), classe);
-export const micoCorpo = (pose, classe, caixa = '-270 -530 540 700') => svg(caixa, corpo(poses[pose]), classe);
-// Contorno branco em volta do desenho, como numa figurinha. Sem ele, o pelo some no fundo azul-marinho.
-export const figurinha = (desenho) =>
-  `<g class="figurinha">${desenho.replace(/stroke-width="([\d.]+)"/g, (_, v) => `stroke-width="${Number(v) + 40}"`)}</g>${desenho}`;
-export const micoFigurinha = (pose, classe, atras = '') =>
-  svg('-270 -530 540 700', atras + figurinha(corpo(poses[pose])), classe);
+export const micoRosto = (o) =>
+  `<svg class="mico" viewBox="-24 -60 490 450" aria-hidden="true">${cabeca(o)}</svg>`;

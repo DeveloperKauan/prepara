@@ -63,7 +63,7 @@ function render() {
   if (dialog.open) dialog.close();
   context = {};
   const titles = {
-    inicio: 'Descubra por que a nota não sobe',
+    inicio: 'Descubra o que derruba a sua nota',
     painel: 'Meu painel',
     planejar: 'Meu plano semanal',
     aulas: 'Aulas',

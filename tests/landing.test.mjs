@@ -7,39 +7,33 @@ import { criarWeb } from '../servidor/web.mjs';
 const pasta = new URL('../prepara/landing/', import.meta.url);
 const capa = (f) => import(`../prepara/landing/${f}.js`);
 const [
+  { htmlCapa },
   { htmlTopo, htmlAbertura, ganchos },
-  { htmlTelas, ajusta },
+  { htmlNota },
+  { htmlModelos, lembra },
+  { CONVERSAS },
+  { htmlRecursos, ajusta },
   { htmlSala, relogio },
   { htmlConversas },
-  { htmlDuvidas, htmlFim },
-  { htmlJanela },
-  { bracoInteiro, larguraOmbros, corpo, poses, MAOS, PE },
-  { CENAS },
-  { GESTOS },
+  { htmlFounder },
+  { bracoInteiro, larguraOmbros, corpo, poses, MAOS, sola },
   { molas },
-  { htmlFilme },
+  { ACERTOS, QUESTOES, TROCAS, curva, nota, respostas },
 ] = await Promise.all(
-  ['abertura', 'telas', 'sala', 'conversas', 'fim', 'formulario', 'mico', 'founder', 'vivo', 'movimento', 'filme'].map(
-    capa,
-  ),
+  [
+    ...['landing', 'abertura', 'nota', 'modelos', 'agentes', 'recursos', 'sala', 'conversas', 'founder'],
+    ...['mico', 'movimento', 'tri'],
+  ].map(capa),
 );
 const { restam, aberto, leEstado } = await capa('dados');
 const { depoimentos, equipe, lista, lerEmail, lerZap, gravar } = await capa('lista');
 
-const pagina = () =>
-  [
-    htmlTopo(null),
-    htmlAbertura(),
-    htmlTelas(),
-    htmlSala(),
-    htmlConversas(),
-    htmlDuvidas(),
-    htmlFim(),
-    htmlJanela(),
-    htmlFilme(),
-  ].join('');
 // o que a pessoa lê, sem os desenhos nem as marcas em volta de cada palavra
-const texto = (html) => html.replace(/<svg[\s\S]*?<\/svg>|<[^>]+>/g, '');
+const texto = (html) =>
+  html
+    .replace(/<svg[\s\S]*?<\/svg>|<[^>]+>/g, '')
+    .replaceAll('&nbsp;', ' ')
+    .replace(/\s+/g, ' ');
 const em = (data, fn) => {
   mock.timers.enable({ apis: ['Date'], now: new Date(data) });
   try {
@@ -48,6 +42,8 @@ const em = (data, fn) => {
     mock.timers.reset();
   }
 };
+const ANTES = '2027-01-14T12:00:00-03:00',
+  DEPOIS = '2027-01-15T00:00:00-03:00';
 const fontes = async (tipo) =>
   Promise.all(
     (await readdir(pasta))
@@ -56,24 +52,28 @@ const fontes = async (tipo) =>
   );
 
 test('a página não anuncia preço, vaga restante nem promessa de aprovação', () => {
-  const html = pagina();
+  const html = em(ANTES, htmlCapa);
   assert.ok(!/R\$\s?\d+\s*(por mês|\/mês)|últimas vagas|vagas restantes|já entraram|garantid|garantimos/i.test(html));
-  assert.match(texto(html), /200 aprovados já são da nossa comunidade/);
+  assert.match(texto(html), /200\s?aprovados já são da nossa comunidade/);
+  assert.match(texto(html), /não tem ligação com o Inep\. As notas mostradas aqui são estimativas/);
 });
 
 test('todo caminho da página leva à lista de espera', () => {
-  const html = em('2026-12-28T12:00:00-03:00', pagina);
+  const html = em(ANTES, htmlCapa);
   assert.equal(html.match(/<form class="lista"/g).length, 4);
   assert.match(htmlAbertura(), /type="email".*Entrar na lista de espera/s);
   assert.ok(!/href="#(?:painel|questoes|diagnostico)"/.test(html));
+  // cada nome do menu tem uma seção
+  for (const [, id] of htmlTopo(null).matchAll(/href="#([\w-]+)"/g)) assert.ok(html.includes(` id="${id}"`), id);
 });
 
 test('a abertura troca de gancho, e quem usa leitor de tela ouve uma frase só', () => {
   const html = htmlAbertura();
   assert.ok(ganchos.length >= 5);
-  for (const [linha1, linha2, pose] of ganchos) {
-    assert.ok(`você ${linha1}`.length <= 20 && linha2.length <= 20, linha1);
+  for (const { inicio, fim, pose, leituras } of ganchos) {
+    assert.ok(`você ${inicio}`.length <= 20 && fim.length <= 20, inicio);
     assert.ok(poses[pose], pose);
+    assert.equal(leituras.length, 2, inicio);
   }
   assert.match(
     html,
@@ -83,42 +83,81 @@ test('a abertura troca de gancho, e quem usa leitor de tela ouve uma frase só',
   assert.equal(html.match(/class="gancho(?: on)?"/g).length, ganchos.length);
 });
 
-test('o filme só é baixado quando a pessoa pede, termina no e-mail e sai da página com a oferta de Founder', () => {
-  em('2026-12-28T12:00:00-03:00', () => {
+test('a conta da TRI dá a maior nota oficial de Matemática de 2024 para quem acerta tudo', () => {
+  assert.equal(QUESTOES.length, 45);
+  assert.equal(Math.round(nota(QUESTOES.map(() => true))), 962);
+});
+
+test('no simulador os acertos são sempre 25, e a nota cai a cada fácil trocada por uma difícil', () => {
+  const caminho = Array.from({ length: TROCAS + 1 }, (_, m) => respostas(m)),
+    notas = caminho.map(nota),
+    dificuldades = QUESTOES.map(([, , b]) => b).sort((a, b) => a - b);
+  for (const certas of caminho) assert.equal(certas.filter(Boolean).length, ACERTOS);
+  notas.reduce((antes, agora, m) => (assert.ok(agora < antes, `passo ${m}`), agora));
+  // começa nas 25 mais fáceis da prova e termina nas 25 mais difíceis
+  const certasDe = (certas) => QUESTOES.filter((_, i) => certas[i]).map(([, , b]) => b);
+  assert.equal(Math.max(...certasDe(caminho[0])), dificuldades[ACERTOS - 1]);
+  assert.equal(Math.min(...certasDe(caminho[TROCAS])), dificuldades[QUESTOES.length - ACERTOS]);
+  assert.match(texto(htmlNota()), /^ ?25 acertos podem valer 743 ou 421/);
+  assert.deepEqual([notas[0], notas[TROCAS]].map(Math.round), [743, 421]);
+  // a curva é uma distribuição: o pico fica perto da nota
+  const [pico] = curva(caminho[0], 240, 1000).reduce((a, b) => (b[1] > a[1] ? b : a));
+  assert.ok(Math.abs(pico - notas[0]) < 15, pico);
+});
+
+test('as contagens de questões da página cabem no acervo', async () => {
+  const le = async (f) => JSON.parse(await readFile(new URL(`../${f}.json`, pasta), 'utf8')),
+    enem = (await le('acervo-enem')).flatMap((p) => p.itens),
+    provao = (await le('acervo-provao')).edicoes.flatMap((e) => e.cadernos).flatMap((c) => c.itens),
+    quantas = (assunto) => enem.filter((q) => q[3] === assunto).length;
+  assert.ok(enem.length >= 1839 && provao.length >= 2107);
+  assert.match(texto(htmlRecursos()), /1\.839 do Enem desde 2017 e 2\.107 do Provão Paulista/);
+  const assuntos = [...htmlRecursos().matchAll(/<li><span>([^<]+)<\/span><u [^>]+><\/u><b>(\d\d)<\/b>/g)];
+  assert.equal(assuntos.length, 5);
+  for (const [, nome, n] of assuntos) assert.ok(quantas(nome) >= n, nome);
+  // no plano do dia, a contagem vem logo depois do nome do assunto
+  const plano = [...htmlModelos().matchAll(/<strong>([^,<]+),[^<]+<\/strong>[^<]*?(\d+) questões/g)];
+  assert.equal(plano.length, 3);
+  for (const [, nome, n] of plano) assert.ok(quantas(nome) >= n, nome);
+});
+
+test('a chance de lembrar é a mesma na abertura, no plano, no gráfico e no histórico', () => {
+  const dias19 = `${Math.round(lembra(19) * 100)}%`;
+  assert.equal(dias19, '38%');
+  const revisa = ganchos.find((g) => g.pose === 'revisa').leituras[0];
+  assert.match(revisa.slice(2).join(' '), /^19 dias .*38%$/);
+  assert.match(texto(htmlModelos()), /A chance de lembrar caiu para 38%/);
+  assert.match(texto(CONVERSAS.find((c) => c.id === 'rotina').corpo), /Genética19 dias38%/);
+  assert.ok(lembra(30, [3, 9, 20]) > 0.95 && lembra(30) < 0.25);
+});
+
+test('toda resposta do tutor tem fonte: a oficial abre no original, e a inventada diz que é exemplo', () => {
+  assert.equal(CONVERSAS.length, 5);
+  for (const { id, fonte, origem, corpo: trecho } of CONVERSAS) {
+    assert.ok(fonte, id);
+    assert.match(trecho, /<mark>/, id);
     assert.match(
-      htmlAbertura(),
-      /<button type="button" class="fi-ver" data-filme>.*<span class="so-leitor">Ver em 1 minuto<\/span>/,
+      origem,
+      /^<a href="https:\/\/(www\.in\.gov\.br|download\.inep\.gov\.br)\/[^"]+" target="_blank" rel="noopener">|>Exemplo</,
+      id,
     );
-    const html = htmlFilme();
-    assert.match(html, /<video playsinline preload="none"><\/video>/);
-    assert.match(html, /class="fi-fim" tabindex="-1">.*<form class="lista"/s);
-    // o vídeo não tem fala, então a descrição conta o que aparece nele
-    assert.match(html, /aria-describedby="fi-conta">\s*<p class="so-leitor" id="fi-conta">Vídeo com música e sem fala/);
-  });
-  em('2027-01-15T00:00:00-03:00', () => assert.ok(!/data-filme|<video/.test(pagina())));
+  }
 });
 
 test('a oferta de Founder conta até 15/01 e some depois', () => {
-  const antes = '2027-01-14T12:00:00-03:00',
-    depois = '2027-01-15T00:00:00-03:00';
-  assert.deepEqual(restam(new Date(antes)), { d: 0, h: 12, m: 0, s: 0 });
-  assert.equal(aberto(new Date(depois)), false);
-  assert.match(texto(em(antes, htmlFim)), /Os 500 primeiros viram Founder/);
-  assert.ok(!/viram Founder|15\/01/.test(texto(em(depois, pagina))));
-  assert.match(em(depois, htmlFim), /<form class="lista"/);
+  assert.deepEqual(restam(new Date(ANTES)), { d: 0, h: 12, m: 0, s: 0 });
+  assert.equal(aberto(new Date(DEPOIS)), false);
+  assert.match(texto(em(ANTES, htmlCapa)), /Os 500 primeiros entram como Founder/);
+  const depois = em(DEPOIS, htmlCapa);
+  assert.ok(!/Founder|1ST|15\/01|15 de janeiro/.test(texto(depois)));
+  assert.equal(depois.match(/<form class="lista"/g).length, 3);
 });
 
-test('cada benefício de Founder tem uma cena, e o Mico sabe fazer tudo o que ela pede', () => {
-  const html = em('2027-01-14T12:00:00-03:00', htmlFim);
-  assert.equal(CENAS.length, 6);
-  assert.equal(html.match(/data-cena="/g).length, CENAS.length);
-  assert.equal(html.match(/aria-current="true"/g).length, 1);
-  for (const { diz, atos } of CENAS) {
-    assert.ok(html.includes(`<span>${diz}</span>`), diz);
-    assert.ok(poses[atos[0][1]], diz);
-    for (const [, ato] of atos)
-      assert.ok(poses[ato] || GESTOS[ato.slice(1)] || /^~[\d.]+$/.test(ato), `${diz}: ${ato}`);
-  }
+test('a carteira de Founder tem os 7 temas para provar, e os benefícios são os 8 combinados', () => {
+  const html = htmlFounder();
+  assert.equal(html.match(/name="fo-tema"/g).length, 7);
+  assert.equal(html.match(/name="fo-tema"[^>]* checked/g).length, 1);
+  assert.equal(html.split('class="fo-ganhos"')[1].match(/<li>/g).length, 8);
 });
 
 test('a mola chega no mesmo lugar em celular lento e em celular rápido', () => {
@@ -134,9 +173,9 @@ test('a mola chega no mesmo lugar em celular lento e em celular rápido', () => 
 
 test('na sala, só o cronômetro de quem visita começa do zero, e a página diz que os outros não são de verdade', () => {
   const html = htmlSala();
-  assert.equal(html.match(/<li class="lugar/g).length, 12);
   assert.equal(html.match(/<time>0:00:00<\/time>/g).length, 1);
-  assert.match(html, /Só o seu cronômetro é de verdade/);
+  assert.match(html, /Sala de exemplo\. Só o seu cronômetro está contando de verdade/);
+  assert.match(html, /aria-label="Exemplo de Ranking"/);
   assert.equal(relogio(3725.9), '1:02:05');
 });
 
@@ -151,36 +190,44 @@ test('o braço do Mico não passa de 1,2 vez o ombro em nenhuma pose', () => {
 });
 
 test('o Mico tem quatro dedos em toda mão e em todo pé', () => {
-  for (const [nome, { dedos, frente = [] }] of Object.entries({ ...MAOS, pé: PE }))
-    assert.equal(dedos.length + frente.length, 4, nome);
+  for (const [nome, { dedos, frente = [] }] of Object.entries(MAOS)) assert.equal(dedos.length + frente.length, 4, nome);
+  // cada risco sai duas vezes, a borda e a cor. São a planta do pé e os quatro dedos
+  assert.equal(sola(0, 0, 0).match(/class="lm"/g).length, 5);
   for (const [nome, { tipoE = 'solta', tipoD = 'solta' }] of Object.entries(poses))
     assert.ok(MAOS[tipoE] && MAOS[tipoD], nome);
 });
 
-test('a rolagem é sempre a da página: só o cabeçalho e a barra ficam presos', async () => {
+test('a rolagem é sempre a da página: só o cabeçalho fica preso', async () => {
   const presos = (await fontes('.css')).flatMap(([, css]) =>
     [...css.matchAll(/([^{}]+)\{[^{}]*position:\s*(?:sticky|fixed)/g)].map((m) => m[1].trim().split('\n').at(-1)),
   );
-  assert.deepEqual(presos.sort(), ['.barra', '.topo']);
+  assert.deepEqual(presos, ['.topo']);
 });
 
-test('a capa usa duas fontes, nos cinco tamanhos do começo da folha', async () => {
-  for (const [f, css] of await fontes('.css')) {
-    const regras = css.replace(/\/\*[\s\S]*?\*\/|@font-face\s*\{[^}]*\}|\.placa\s*\{[^}]*\}/g, '');
+test('as letras da capa saem da lista do começo da folha, com duas fontes', async () => {
+  const folhas = await fontes('.css'),
+    base = folhas.find(([f]) => f === 'landing.css')[1],
+    estilos = new Set();
+  for (const [, nome, valor] of base.matchAll(/--([\w-]+):\s*((?:italic|\d{3}) [^;]+);/g)) {
+    estilos.add(nome);
+    assert.match(valor, / Instrument, system-ui, sans-serif$| Formula, serif$/, `${nome}: ${valor}`);
+  }
+  assert.equal(base.match(/@font-face/g).length, 2);
+  for (const [f, css] of folhas) {
+    const regras = css.replace(/\/\*[\s\S]*?\*\/|@font-face\s*\{[^}]*\}/g, '');
+    // o expoente da fórmula é a única letra com medida própria
     for (const [, nome, valor] of regras.matchAll(/[\s;{](font(?:-family|-size|-weight)?):\s*([^;}]+)/g))
-      assert.match(
-        `${nome}: ${valor}`,
-        /^(font: (var\(--(t1|t2|t3|corpo|mini)\)|inherit)|font-weight: (700|inherit))$/,
+      assert.ok(
+        estilos.has(valor.match(/^var\(--([\w-]+)\)$/)?.[1]) ||
+          /^(font: inherit|font-weight: (400|600|inherit)( !important)?|font-size: 0\.68em)$/.test(`${nome}: ${valor}`),
         `${f}: ${nome}: ${valor}`,
       );
-    for (const [, valor] of regras.matchAll(/--(?:t[123]|corpo|mini):\s*([^;]+);/g))
-      assert.match(valor, /Rubik, sans-serif$|Jakarta, system-ui, sans-serif$/, valor);
   }
 });
 
 test('a capa não usa emoji: o que é da interface é desenho', async () => {
-  for (const [f, texto] of [...(await fontes('.js')), ...(await fontes('.css'))])
-    assert.ok(!/\p{Extended_Pictographic}/u.test(texto), f);
+  for (const [f, conteudo] of [...(await fontes('.js')), ...(await fontes('.css'))])
+    assert.ok(!/\p{Extended_Pictographic}/u.test(conteudo), f);
 });
 
 test('quando o dia encolhe, a semana se ajeita sem mexer no total nem no domingo', () => {
@@ -193,22 +240,14 @@ test('quando o dia encolhe, a semana se ajeita sem mexer no total nem no domingo
   }
 });
 
-test('uma dor está sempre aberta, e a resposta do tutor leva à fonte oficial', () => {
-  const html = htmlTelas();
-  assert.equal(html.match(/aria-expanded="true"/g).length, 1);
-  assert.equal(html.match(/aria-expanded="false"/g).length, 4);
-  assert.match(html, /<a href="https:\/\/www\.in\.gov\.br\/[^"]+" target="_blank" rel="noopener">/);
-});
-
 test('depoimento só aparece quando existe, e exemplo não entra na página publicada', () => {
+  assert.deepEqual([depoimentos, equipe, lista.previa], [[], [], false]);
   assert.equal(htmlConversas(), '');
-  assert.ok(!htmlDuvidas().includes('Quem faz o Prepara?'));
-  assert.equal(lista.previa, false);
   const nome = 'Ana <b>';
-  depoimentos.push({ nome, detalhe: 'passou', medo: 'Não dá tempo', mensagens: [['oi', '21:47']], exemplo: true });
+  depoimentos.push({ de: '480', para: '690', onde: 'em Matemática', fala: 'oi', nome, detalhe: 'passou', exemplo: true });
   equipe.push({ nome, detalhe: 'corrige redação', exemplo: true });
   try {
-    const html = htmlConversas() + htmlDuvidas();
+    const html = htmlConversas();
     assert.ok(!html.includes(nome));
     assert.equal(html.split('>Exemplo<').length, 3);
   } finally {
@@ -217,7 +256,7 @@ test('depoimento só aparece quando existe, e exemplo não entra na página publ
 });
 
 test('quem já usou o app volta por onde parou', () => {
-  assert.match(htmlTopo(['painel', 'Continuar estudando']), /href="#painel"><span>Continuar estudando</);
+  assert.match(htmlTopo(['painel', 'Continuar estudando']), /href="#painel">Continuar estudando</);
 });
 
 test('o e-mail aceita jeito de digitar, e desconfia de engano comum', () => {
@@ -325,7 +364,7 @@ async function planilha() {
 
 test('a planilha guarda uma linha por pessoa, devolve o lugar e não aceita fórmula', async () => {
   const { linhas, manda } = await planilha();
-  assert.deepEqual(manda({ email: 'ana@exemplo.com', marcou: 'AC' }), { lugar: 1, confirmou: true });
+  assert.deepEqual(manda({ email: 'ana@exemplo.com', trava: 'Redação' }), { lugar: 1, confirmou: true });
   assert.deepEqual(manda({ email: 'leo@exemplo.com', nome: '=IMPORTXML("x")' }), { lugar: 2, confirmou: true });
   assert.deepEqual(manda({ email: 'ANA@exemplo.com', nome: 'Ana', zap: '11900000000', prova: 'Enem' }), {
     lugar: 1,
@@ -334,13 +373,10 @@ test('a planilha guarda uma linha por pessoa, devolve o lugar e não aceita fór
   assert.deepEqual(manda({ email: 'sem arroba' }), { erro: 'email' });
   assert.equal(linhas.length, 3);
   const [, ana, leo] = linhas;
-  assert.deepEqual(
-    [ana[2], ana[3], ana[4], ana[5], ana[7]],
-    ['ana@exemplo.com', 'Ana', "'11900000000", 'Enem', 'Erra a mesma coisa, Larga o cronograma'],
-  );
-  assert.equal(ana[9], 'https://wa.me/5511900000000');
+  assert.deepEqual(ana.slice(2, 7), ['ana@exemplo.com', 'Ana', "'11900000000", 'Enem', 'Redação']);
+  assert.equal(ana[8], 'https://wa.me/5511900000000');
   assert.equal(leo[3], '\'=IMPORTXML("x")');
-  assert.equal(leo[9], 'mailto:leo@exemplo.com');
+  assert.equal(leo[8], 'mailto:leo@exemplo.com');
   // quem pediu para sair teve a linha apagada, e o número dos outros não se repete
   linhas.splice(1, 1);
   assert.equal(manda({ email: 'bia@exemplo.com' }).lugar, 3);
@@ -353,7 +389,7 @@ test('cada pessoa recebe um e-mail só, confirmando a pré-inscrição', async (
     manda({ email: 'ana@exemplo.com', nome: 'Ana' });
   });
   assert.equal(cartas.length, 1);
-  assert.equal(linhas[1][10], 'enviada');
+  assert.equal(linhas[1][9], 'enviada');
   const [{ to, subject, body, htmlBody, inlineImages }] = cartas;
   assert.deepEqual([to, subject], ['ana@exemplo.com', 'Sua pré-inscrição no Prepara está confirmada']);
   for (const t of [body, htmlBody])
@@ -368,7 +404,7 @@ test('sem cota, a pessoa entra na lista do mesmo jeito e o e-mail sai depois', a
   assert.deepEqual(manda({ email: 'ana@exemplo.com' }), { lugar: 1, confirmou: false });
   assert.deepEqual(manda({ email: 'leo@exemplo.com' }), { lugar: 2, confirmou: false });
   assert.deepEqual(
-    linhas.map((l) => l[10]),
+    linhas.map((l) => l[9]),
     ['Confirmação', 'pendente', 'pendente'],
   );
   Object.assign(google, { cota: 100, recusa: 'leo@exemplo.com' });
@@ -378,17 +414,16 @@ test('sem cota, a pessoa entra na lista do mesmo jeito e o e-mail sai depois', a
     ['bia@exemplo.com', 'ana@exemplo.com'],
   );
   assert.deepEqual(
-    linhas.map((l) => l[10]),
+    linhas.map((l) => l[9]),
     ['Confirmação', 'enviada', 'não saiu', 'enviada'],
   );
   script.mandaPendentes();
   assert.equal(cartas.length, 2);
 });
 
-test('dor guardada que não existe mais entre as opções não vale', () => {
-  assert.deepEqual(leEstado('{"marcou":["A","Z"],"nome":"Ana"}'), { marcou: ['A'], nome: 'Ana' });
-  for (const ruim of [null, '', '{"marcou":', 'null', '{"marcou":"A"}'])
-    assert.deepEqual(leEstado(ruim), { marcou: [] });
+test('o que ficou guardado no aparelho volta, e o que veio quebrado não atrapalha', () => {
+  assert.deepEqual(leEstado('{"email":"ana@exemplo.com","lugar":3}'), { email: 'ana@exemplo.com', lugar: 3 });
+  for (const ruim of [null, '', '{"email":', 'null']) assert.deepEqual(leEstado(ruim), {});
 });
 
 test('o servidor entrega cada arquivo da capa, e o HTML liga todas as folhas dela', async () => {
@@ -410,50 +445,21 @@ test('o servidor entrega cada arquivo da capa, e o HTML liga todas as folhas del
   }
 });
 
-test('o servidor entrega o filme em pedaços, que é como o iPhone pede', async () => {
-  const web = await criarWeb();
-  await new Promise((pronto) => web.listen(0, '127.0.0.1', pronto));
-  const base = `http://127.0.0.1:${web.address().port}/assets/filme`;
-  const pede = async (arquivo, range) => {
-    const r = await fetch(`${base}${arquivo}.mp4`, { headers: range ? { range } : {} });
-    return { r, corpo: Buffer.from(await r.arrayBuffer()), faixa: r.headers.get('content-range') };
-  };
-  try {
-    for (const [arquivo, limite] of [
-      ['', 10e6],
-      ['-leve', 6e6],
-    ]) {
-      const inteiro = await pede(arquivo);
-      assert.deepEqual(
-        [inteiro.r.status, inteiro.r.headers.get('content-type'), inteiro.r.headers.get('accept-ranges')],
-        [200, 'video/mp4', 'bytes'],
-      );
-      // o começo do arquivo traz o índice, então o filme toca antes de chegar inteiro
-      assert.ok(inteiro.corpo.indexOf('moov') < inteiro.corpo.indexOf('mdat'), arquivo);
-      assert.ok(inteiro.corpo.length < limite, `filme${arquivo}.mp4 pesa ${inteiro.corpo.length}`);
-      // a barra de andar usa a duração escrita em filme.js, e ela precisa ser a do arquivo
-      const cabeca = inteiro.corpo.indexOf('mvhd'),
-        dura = inteiro.corpo.readUInt32BE(cabeca + 20) / inteiro.corpo.readUInt32BE(cabeca + 16),
-        barra = em('2026-12-28T12:00:00-03:00', htmlFilme).match(/class="fi-anda"[^>]* max="(\d+)"/)[1];
-      assert.ok(Math.abs(dura - barra) < 0.1, `filme${arquivo}.mp4 dura ${dura} e a barra vai até ${barra}`);
-      const n = inteiro.corpo.length;
-      for (const [range, de, ate] of [
-        ['bytes=0-1', 0, 1],
-        ['bytes=1000-1999', 1000, 1999],
-        [`bytes=${n - 10}-`, n - 10, n - 1],
-        ['bytes=-5', n - 5, n - 1],
-        [`bytes=${n - 3}-${n + 50}`, n - 3, n - 1],
-      ]) {
-        const { r, corpo, faixa } = await pede(arquivo, range);
-        assert.deepEqual([r.status, faixa], [206, `bytes ${de}-${ate}/${n}`], range);
-        assert.ok(corpo.equals(inteiro.corpo.subarray(de, ate + 1)), range);
-      }
-      const { r, faixa } = await pede(arquivo, `bytes=${n}-`);
-      assert.deepEqual([r.status, faixa], [416, `bytes */${n}`]);
-      assert.equal((await pede(arquivo, 'linhas=1-2')).r.status, 200);
-    }
-  } finally {
-    web.closeAllConnections();
-    web.close();
+test('o HTML adianta todos os módulos que a capa usa, e nenhum a mais', async () => {
+  const raiz = new URL('../', pasta),
+    html = await readFile(new URL('index.html', raiz), 'utf8');
+  const listas = [...html.matchAll(/'([a-z ]+)'\.split\(' '\)/g)].map(([, nomes]) => nomes.split(' '));
+  const adiantados = [...listas[0], ...listas[1].map((nome) => `landing/${nome}`)].map((nome) => `${nome}.js`);
+  const usados = new Set(),
+    fila = ['app.js', 'landing/landing.js'];
+  while (fila.length) {
+    const arquivo = fila.pop();
+    if (usados.has(arquivo)) continue;
+    usados.add(arquivo);
+    const daqui = new URL(arquivo, raiz);
+    for (const [, outro] of (await readFile(daqui, 'utf8')).matchAll(/^(?:import|export|\})[^'\n]*from '([^']+)'/gm))
+      fila.push(new URL(outro, daqui).href.slice(raiz.href.length));
   }
+  usados.delete('app.js');
+  assert.deepEqual(adiantados.toSorted(), [...usados].toSorted());
 });

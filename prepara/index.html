@@ -6,34 +6,45 @@
     <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
-      content="O app que explica cada erro seu e te junta com quem também quer passar no Enem, na Fuvest, na Unicamp ou no Provão Paulista. Entre na lista de espera, é grátis."
+      content="Estudo com inteligência artificial para Enem, Fuvest, Unicamp e Provão Paulista. O Prepara estima a sua nota pela TRI, mostra por que você errou e monta o que estudar hoje. Entre na lista de espera, é grátis."
     />
     <link rel="icon" href="assets/icone.svg" />
-    <link rel="preload" href="assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="assets/rubik.woff2" as="font" type="font/woff2" crossorigin />
-    <title>Descubra por que a nota não sobe · Prepara</title>
+    <title>Descubra o que derruba a sua nota · Prepara</title>
+    <script>
+      // Sem rota, a tela é a capa. A letra e os módulos dela são pedidos de uma vez, sem um esperar o outro.
+      const capa = /^#?(inicio)?$/.test(location.hash);
+      const pede = (rel, href, mais) =>
+        document.head.append(Object.assign(document.createElement('link'), { rel, href, ...mais }));
+      pede('preload', `assets/${capa ? 'instrument' : 'plus-jakarta'}-sans.woff2`, {
+        as: 'font',
+        type: 'font/woff2',
+        crossOrigin: '',
+      });
+      const modulos = 'demo practice report state ui workspace'.split(' ');
+      if (capa) {
+        document.documentElement.classList.add('capa');
+        for (const nome of 'abertura agentes conversas dados fim formulario founder icones landing lista mesa mico modelos movimento nota recursos sala tri vivo'.split(' '))
+          modulos.push(`landing/${nome}`);
+      }
+      for (const nome of modulos) pede('modulepreload', `${nome}.js`);
+    </script>
     <!-- O app e a capa têm folhas separadas. ui.js liga só as da tela aberta. -->
     <link rel="stylesheet" href="style.css" data-de="app" />
     <link rel="stylesheet" href="motion.css" data-de="app" />
     <link rel="stylesheet" href="acervo.css" data-de="app" />
     <link rel="stylesheet" href="landing/landing.css" data-de="capa" media="not all" />
-    <link rel="stylesheet" href="landing/telas.css" data-de="capa" media="not all" />
+    <link rel="stylesheet" href="landing/produto.css" data-de="capa" media="not all" />
     <link rel="stylesheet" href="landing/gente.css" data-de="capa" media="not all" />
-    <link rel="stylesheet" href="landing/founder.css" data-de="capa" media="not all" />
-    <link rel="stylesheet" href="landing/filme.css" data-de="capa" media="not all" />
     <style>
       .capa,
       .capa body {
         background: #fff;
       }
-    </style>
-    <script>
-      // Sem rota, a tela é a capa, e os módulos dela já vêm junto com os do app.
-      if (/^#?(inicio)?$/.test(location.hash)) {
-        document.documentElement.classList.add('capa');
-        import('./landing/landing.js');
+      /* até a capa aparecer, nada na tela usa a letra do app */
+      .capa:not(:has(.lp)) .skip {
+        display: none;
       }
-    </script>
+    </style>
     <script type="module" src="app.js"></script>
   </head>
   <body>

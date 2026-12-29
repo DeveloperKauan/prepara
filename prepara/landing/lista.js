@@ -4,10 +4,11 @@
 // medicao é opcional: um endereço que recebe os passos do funil, sem nada que identifique a pessoa.
 export const lista = { endereco: null, medicao: null, previa: false };
 export const LUGARES = 500;
-// Depoimentos reais, com autorização de cada pessoa. Enquanto a lista estiver vazia, o bloco não aparece.
-// Com exemplo: true, a conversa ganha a etiqueta “Exemplo”. Use só para mostrar o layout, nunca na página publicada.
+// Depoimentos reais, com autorização de cada pessoa: { de: '480', para: '690', onde: 'em Matemática', fala, nome, detalhe }.
+// de e para são a mesma nota, antes e depois. Enquanto a lista estiver vazia, o bloco não aparece.
+// Com exemplo: true, ganha a etiqueta “Exemplo”. Use só para mostrar o layout, nunca na página publicada.
 export const depoimentos = [];
-// Quem ensina e corrige: { nome, detalhe }. Mesma regra: vazia, o bloco não aparece.
+// Quem ensina e corrige: { nome, detalhe }. Aparece embaixo dos depoimentos, com a mesma regra.
 export const equipe = [];
 
 // Erros de digitação comuns no fim do e-mail. Sem o e-mail certo, ninguém consegue responder a pessoa.

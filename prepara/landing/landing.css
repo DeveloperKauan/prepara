@@ -1,206 +1,233 @@
-/* A capa. Estas folhas só valem com ela aberta: ui.js liga e desliga pelo atributo media, e o app tem as dele.
-   Branco na frente, ciano e azul-marinho mandam. Amarelo, laranja e azul claro entram para separar um assunto do outro. */
+/* A capa: base, cabeçalho, abertura, formulário e janela. As outras seções estão em produto.css e gente.css.
+   Espaços medidos na Apple e na Nike: 120 entre blocos, 20 entre quadros, 56 dentro deles e 1260 de largura máxima.
+   No celular, 76, 12, 28 e 24 de margem. */
 @font-face {
-  font-family: Rubik;
-  src: url(../assets/rubik.woff2) format("woff2");
-  font-weight: 300 900;
+  font-family: Instrument;
+  src: url(../assets/instrument-sans.woff2) format('woff2');
+  font-weight: 400 700;
   font-display: swap;
 }
 @font-face {
-  font-family: Jakarta;
-  src: url(../assets/plus-jakarta-sans.woff2) format("woff2");
-  font-weight: 200 800;
+  font-family: Formula;
+  src: url(../assets/stix-formula.woff2) format('woff2');
+  font-style: italic;
   font-display: swap;
 }
-/* A letra da capa: Rubik 900 em título e número, Jakarta 500 no texto e 700 no que precisa de força.
-   São cinco tamanhos, e nada na página usa letra fora deles. */
-:root {
-  --t1:
-    900 clamp(27px, calc((100vw - 40px) / 10.1), 46px) / 1.04 Rubik, sans-serif;
-  --t2: 900 clamp(34px, 9.6vw, 46px) / 1 Rubik, sans-serif;
-  --t3: 900 clamp(18px, 5.64vw, 22px) / 1.1 Rubik, sans-serif;
-  --corpo: 500 17px/1.42 Jakarta, system-ui, sans-serif;
-  --mini: 500 14px/1.4 Jakarta, system-ui, sans-serif;
-
-  --branco: #fff;
+.capa {
+  --marinho: #0a2463;
+  --tinta: #071338;
   --ciano: #00d9f0;
-  --mar: #0a2463;
-  --fundo: #071338;
-  --gelo: #e4fafd;
-  --agua: #c9f3fa;
-  --texto: #2c3f78;
-  --nevoa: #c4d3f5;
-  --sol: #ffd02f;
-  --brasa: #ff8a3d;
-  --ceu: #6ea8ff;
-  --rosa: #ff9db0;
-
-  --corte: skewX(-12deg);
-  --mola: cubic-bezier(0.3, 1.4, 0.5, 1);
-  --borda: env(safe-area-inset-top, 0px);
-  --topo: calc(62px + var(--borda));
-  --lado: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
-  color-scheme: only light;
+  --azul: #6ea8ff;
+  --claro: #dbe6f8;
+  --gelo: #f3f6fb;
+  --linha: #d5deee;
+  --texto: #46557f;
+  --suave: #5f6d93;
+  --erro: #b3261e;
+  --t1: 600 clamp(1.875rem, 9.4vw, 2.5rem) / 1.1 Instrument, system-ui, sans-serif;
+  --numero: 600 clamp(3.25rem, 17vw, 4.25rem) / 1 Instrument, system-ui, sans-serif;
+  --selo: 600 6rem / 1 Instrument, system-ui, sans-serif;
+  --t2: 600 clamp(1.75rem, 8.2vw, 2rem) / 1.125 Instrument, system-ui, sans-serif;
+  --tempo: 600 2rem / 1.1 Instrument, system-ui, sans-serif;
+  --t3: 600 1.5rem / 1.1667 Instrument, system-ui, sans-serif;
+  --lead: 400 1.1875rem / 1.3158 Instrument, system-ui, sans-serif;
+  --corpo: 400 1.0625rem / 1.4706 Instrument, system-ui, sans-serif;
+  --mini: 400 0.875rem / 1.4286 Instrument, system-ui, sans-serif;
+  --formula: italic 1.5rem / 1.3 Formula, serif;
+  --margem: 24px;
+  --bloco: 76px;
+  --vao: 12px;
+  --dentro: 28px;
+  --sai: cubic-bezier(0.22, 0.9, 0.24, 1);
+  scroll-padding-top: 52px;
+  scrollbar-color: #a9b8d8 transparent;
+  background: #fff;
 }
-@media (min-width: 900px) {
-  :root {
-    --t1: 900 clamp(40px, min(4.7vw, 9.4svh), 80px) / 0.98 Rubik, sans-serif;
-    --t2: 900 clamp(46px, 4.5vw, 68px) / 1 Rubik, sans-serif;
-    --t3: 900 28px/1.1 Rubik, sans-serif;
-    --corpo: 500 clamp(18px, 1.4vw, 21px) / 1.45 Jakarta, system-ui, sans-serif;
-    --mini: 500 16px/1.4 Jakarta, system-ui, sans-serif;
-    --topo: calc(84px + var(--borda));
-    /* o conteúdo para de crescer em 1320px, e o topo e a abertura seguem a mesma margem */
-    --lado: max(56px, (100vw - 1320px) / 2);
+@media (min-width: 734px) {
+  .capa {
+    --t1: 600 clamp(2.5rem, 5.45vw, 4.75rem) / 1.0526 Instrument, system-ui, sans-serif;
+    --numero: 600 6.5rem / 1 Instrument, system-ui, sans-serif;
+    --selo: 600 7.5rem / 1 Instrument, system-ui, sans-serif;
+    --t2: 600 clamp(2.25rem, 4.2vw, 3.5rem) / 1.0714 Instrument, system-ui, sans-serif;
+    --t3: 600 1.75rem / 1.2143 Instrument, system-ui, sans-serif;
+    --lead: 400 1.3125rem / 1.381 Instrument, system-ui, sans-serif;
+    --margem: 48px;
+    --bloco: 120px;
+    --vao: 20px;
+    --dentro: 40px;
   }
 }
-/* a mola de movimento.js, para o que o CSS anima */
-@supports (transition-timing-function: linear(0, 1)) {
-  :root {
-    --mola: linear(
-      0,
-      0.036,
-      0.128,
-      0.253,
-      0.392,
-      0.531,
-      0.659,
-      0.77,
-      0.862,
-      0.934,
-      0.986,
-      1.022,
-      1.044,
-      1.055,
-      1.058,
-      1.056,
-      1.05,
-      1.043,
-      1.035,
-      1.027,
-      1.02,
-      1.014,
-      1.009,
-      1.005,
-      1.002,
-      1,
-      0.999,
-      0.998,
-      0.998,
-      0.998,
-      1
-    );
+@media (min-width: 1068px) {
+  .capa {
+    --dentro: 56px;
   }
 }
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+/* A barra de rolagem acompanha a página em vez de usar a do navegador. */
+.capa::-webkit-scrollbar {
+  width: 12px;
 }
-html {
-  scroll-padding-top: var(--topo);
-  -webkit-text-size-adjust: 100%;
+.capa::-webkit-scrollbar-track {
+  background: #fff;
 }
-body {
+.capa::-webkit-scrollbar-thumb {
+  background: #a9b8d8;
+  border: 3px solid #fff;
+  border-radius: 99px;
+}
+.capa::-webkit-scrollbar-thumb:hover {
+  background: var(--marinho);
+}
+.capa body {
   margin: 0;
   background: #fff;
-  color: var(--fundo);
+}
+/* O pulo para o conteúdo vem de index.html e só aparece com o teclado. */
+.skip {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 30;
+  padding: 8px 18px;
+  font: var(--mini);
+  color: #fff;
+  background: var(--marinho);
+  border-radius: 99px;
+  transform: translateY(-60px);
+}
+.skip:focus {
+  transform: none;
+}
+
+.lp,
+.lp *,
+.lp *::before,
+.lp *::after {
+  box-sizing: border-box;
+}
+.lp {
+  display: block;
   font: var(--corpo);
-  -webkit-font-smoothing: antialiased;
-}
-main {
+  color: var(--texto);
   overflow-x: clip;
-}
-main:focus {
   outline: 0;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
-h1,
-h2,
-h3,
-h4,
-p,
-ul,
-ol,
-fieldset {
+:where(.lp) :where(h1, h2, h3, h4, p, ul, ol, li, figure, fieldset, legend, dl, dd, blockquote) {
   margin: 0;
   padding: 0;
   border: 0;
-}
-ul,
-ol {
   list-style: none;
 }
-h1,
-h2,
-h3,
-h4 {
-  letter-spacing: -0.03em;
+:where(.lp) h1 {
+  font: var(--t1);
+  letter-spacing: -0.028em;
+  color: var(--marinho);
+}
+:where(.lp) h2 {
+  font: var(--t2);
+  letter-spacing: -0.026em;
+  color: var(--marinho);
   text-wrap: balance;
 }
-h1 {
-  font: var(--t1);
-}
-h2 {
-  font: var(--t2);
-}
-h3,
-h4 {
+:where(.lp) h3 {
   font: var(--t3);
+  letter-spacing: -0.018em;
+  color: var(--marinho);
+  text-wrap: balance;
 }
-p {
-  text-wrap: pretty;
+:where(.lp) :where(b, strong) {
+  font-weight: 600;
 }
-b {
-  font-weight: 700;
-}
-i,
-em {
-  font-style: normal;
-}
-small {
-  font: var(--mini);
-}
-button,
-input {
+:where(.lp) :where(button, input) {
   font: inherit;
+  letter-spacing: inherit;
   color: inherit;
 }
-button {
-  cursor: pointer;
+:where(.lp) button {
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  cursor: pointer;
 }
-svg {
-  display: block;
+:where(.lp) a {
+  color: inherit;
 }
-section {
-  position: relative;
-}
-.skip {
-  position: absolute;
-  z-index: 30;
-  top: 9px;
-  left: 14px;
-  padding: 11px 18px;
-  border-radius: 9px;
-  background: var(--mar);
-  color: #fff;
-  font-weight: 700;
-}
-.skip:not(:focus) {
-  transform: translateY(-200%);
+.lp [hidden] {
+  display: none !important;
 }
 .lp :focus-visible {
-  outline: 3px solid var(--foco, var(--mar));
-  outline-offset: 4px;
-  border-radius: 6px;
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
 }
-/* Seção e título recebem o foco por código, e o campo já mostra o foco na moldura dele. */
-.lp :is(section, h2, .campo input):focus-visible {
+.lp [tabindex='-1']:focus {
   outline: 0;
 }
+.lead {
+  font: var(--lead);
+  letter-spacing: -0.008em;
+  text-wrap: pretty;
+}
 .miolo {
+  width: min(1260px, 100% - 2 * var(--margem));
+  margin-inline: auto;
+}
+.secao {
+  padding-block: var(--bloco);
+}
+/* seções brancas seguidas dividem o mesmo espaço */
+.junta {
+  padding-top: 0;
+  scroll-margin-top: calc(var(--bloco) / 2);
+}
+.cabeca {
+  max-width: 980px;
+  margin: 0 auto clamp(32px, 4.4vw, 56px);
+  text-align: center;
+}
+.cabeca .lead {
+  max-width: 680px;
+  margin: 16px auto 0;
+  text-wrap: balance;
+}
+.quadro {
   position: relative;
-  margin-inline: var(--lado);
+  padding: var(--dentro);
+  background: var(--gelo);
+  border-radius: 28px;
+}
+@media (max-width: 733px) {
+  /* no celular os quadros de uma fila passam para o lado, com o próximo aparecendo na borda */
+  .fila {
+    display: flex;
+    gap: var(--vao);
+    padding: 0 var(--margem);
+    margin-inline: calc(-1 * var(--margem));
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--margem);
+    scrollbar-width: none;
+  }
+  .fila::-webkit-scrollbar {
+    display: none;
+  }
+  .fila > * {
+    flex: 0 0 min(330px, 100% - 14px);
+    scroll-snap-align: start;
+  }
+}
+.so-celular {
+  font-weight: inherit;
+}
+@media (min-width: 734px) {
+  .so-celular {
+    display: none !important;
+  }
+}
+@media (max-width: 733px) {
+  .so-larga {
+    display: none !important;
+  }
 }
 .so-leitor {
   position: absolute;
@@ -210,481 +237,204 @@ section {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.beira {
-  position: absolute;
-  z-index: 2;
-  left: 0;
-  bottom: calc(100% - 1px);
-  width: 100%;
-  height: 24px;
-  pointer-events: none;
-}
-
-/* A barra de rolagem é um cipó com o Mico descendo. No computador ela é a do navegador, com outra roupa,
-   então arrastar continua funcionando. No celular quem desenha é barra.js. */
-@media not all and (pointer: coarse) {
-  .capa::-webkit-scrollbar,
-  .janela::-webkit-scrollbar {
-    width: 24px;
-    background: #fff;
-  }
-  .capa::-webkit-scrollbar-track,
-  .janela::-webkit-scrollbar-track {
-    background: linear-gradient(var(--ciano, #00d9f0) 0 0) 50% / 4px 100%
-      no-repeat #fff;
-  }
-  .capa::-webkit-scrollbar-thumb,
-  .janela::-webkit-scrollbar-thumb {
-    min-height: 60px;
-    background: url(../assets/mico-barra.svg) 50% / 24px no-repeat;
-  }
-  /* em volta da janela o fundo é o ciano da página, e o cipó muda de cor */
-  .janela::-webkit-scrollbar,
-  .janela::-webkit-scrollbar-track {
-    background-color: transparent;
-  }
-  .janela::-webkit-scrollbar-track {
-    background-image: linear-gradient(var(--mar) 0 0);
-  }
-  .barra {
-    display: none;
-  }
-}
-@supports not selector(::-webkit-scrollbar) {
-  .capa,
-  .janela {
-    scrollbar-color: var(--ciano) #fff;
-  }
-}
-@media (pointer: coarse) {
-  .capa,
-  .janela {
-    scrollbar-width: none;
-  }
-  .capa::-webkit-scrollbar,
-  .janela::-webkit-scrollbar {
-    display: none;
-  }
-}
-.barra {
-  position: fixed;
-  z-index: 19;
-  top: calc(var(--topo) + 10px);
-  right: 0;
-  bottom: calc(14px + env(safe-area-inset-bottom));
-  width: 24px;
-  clip-path: inset(0 -4px);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.35s;
-}
-.barra.anda {
-  opacity: 1;
-  transition-duration: 0.12s;
-}
-.barra i::before {
-  content: "";
-  position: absolute;
-  inset: -40px 11px 60%;
-  border-radius: 3px;
-  background: var(--ciano);
-  box-shadow: 0 0 0 2px #fff;
-}
-.barra i {
-  position: relative;
-  isolation: isolate;
+.ic {
   display: block;
+  flex: none;
   width: 24px;
-  height: 22px;
-  transform-origin: 50% -40px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
-.barra .mico {
-  position: relative;
-  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);
+.exemplo {
+  display: inline-block;
+  padding: 3px 9px;
+  font: var(--mini);
+  color: var(--suave);
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-radius: 99px;
 }
 
-/* Mico */
-.mico {
-  --tinta: var(--fundo);
-  --pelo: var(--mar);
-  --cara: #fff;
-  --faixa: var(--ciano);
-  --lingua: #ff8a92;
+/* O desenho do Mico: contorno, pelo, cara, faixa, língua e azul claro. */
+.mico,
+.objeto {
+  display: block;
   overflow: visible;
 }
-.t {
+.lp .t {
   stroke: var(--tinta);
   stroke-linejoin: round;
   stroke-linecap: round;
 }
-.n {
+.lp .n {
   fill: none;
 }
-.e {
+.lp .e {
   fill: var(--tinta);
 }
-.p {
-  fill: var(--pelo);
+.lp .p {
+  fill: var(--marinho);
 }
-.c {
-  fill: var(--cara);
-}
-.f {
-  fill: var(--faixa);
-}
-.l {
-  fill: var(--lingua);
-}
-.lt,
-.lp-osso,
-.lm,
-.fita {
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.lt {
-  stroke: var(--tinta);
-}
-.lp-osso {
-  stroke: var(--pelo);
-}
-.lm {
-  stroke: var(--cara);
-}
-.fita {
-  stroke: #fff;
-}
-/* o 1ST da medalha é desenho: a medida é a do Mico, não a da página */
-.placa {
-  font: 900 34px Rubik;
-}
-.figurinha :is(path, circle) {
+.lp .c {
   fill: #fff;
-  stroke: #fff;
 }
-.figurinha :is(.n, .lt:not(.cauda), .lp-osso, .lm, .fita) {
-  fill: none;
-}
-.icone {
-  width: 44px;
-  overflow: visible;
-  stroke: var(--fundo);
-  stroke-width: 4;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
-
-/* A mata. Sem cor no nome, a folha é um tom do próprio fundo do bloco. */
-.fo-perto {
-  fill: var(--folha, var(--agua));
-}
-.fo-longe {
-  fill: var(--folha-longe, var(--gelo));
-}
-.fo-ciano {
+.lp .f {
   fill: var(--ciano);
 }
-.fo-sol {
-  fill: var(--sol);
+.lp .l {
+  fill: #ff8a92;
 }
-.fo-brasa {
-  fill: var(--brasa);
+.lp .a {
+  fill: var(--azul);
 }
-.fo-ceu {
-  fill: var(--ceu);
-}
-.fo-risco {
+.lp :is(.lt, .lp-osso, .lm, .escrito) {
   fill: none;
-  stroke: var(--risco, #fff);
-  stroke-width: 9;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.lp .lt {
+  stroke: var(--tinta);
+}
+.lp .lp-osso {
+  stroke: var(--marinho);
+}
+.lp .lm {
+  stroke: #fff;
+}
+.lp .escrito {
+  stroke: #b9c8e6;
+  stroke-width: 6;
+}
 
-/* Botão e campo: o corte inclinado das telas do app, com a faixa do Mico aparecendo do lado. */
+/* Botões */
 .bt {
-  --c: var(--mar);
-  --l: var(--ciano);
-  --x: #fff;
-  --salto: 9px;
-  position: relative;
-  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 58px;
-  padding: 0 30px 0 38px;
-  border: 0;
-  background: none;
-  color: var(--x);
-  font-weight: 700;
-  text-decoration: none;
+  min-height: 44px;
+  padding: 0 22px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
   white-space: nowrap;
+  text-decoration: none;
+  color: #fff;
+  background: var(--marinho);
+  border: 0;
+  border-radius: 99px;
+  transition:
+    background-color 0.2s,
+    transform 0.2s var(--sai);
 }
-.bt::before,
-.bt::after,
-.campo::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border-radius: 12px;
-  transform: var(--corte);
+.bt:active {
+  transform: scale(0.975);
 }
-.bt::before {
-  background: var(--l);
+.bt:disabled {
+  opacity: 0.55;
 }
-.bt::after {
-  left: var(--salto);
-  background: linear-gradient(90deg, #fff0, #ffffff8c, #fff0) -100% 0 / 45% 100%
-    no-repeat var(--c);
-  transition: left 0.4s var(--mola);
-}
-.bt:active::after {
-  left: 0;
-  transition-duration: 0.08s;
-}
-/* O brilho passa quando o mouse chega e quando o e-mail fica pronto. */
-@keyframes brilha {
-  from {
-    background-position: -100% 0;
-  }
-  to {
-    background-position: 200% 0;
-  }
-}
-.anima .pronto .bt::after {
-  animation: brilha 0.7s 0.12s ease-in-out;
-}
-.anima .pronto .bt {
-  animation: acorda 0.55s var(--mola);
-}
-@keyframes acorda {
-  from {
-    transform: scale(0.94, 0.88);
-  }
-}
-.bt[disabled] {
-  cursor: progress;
-  opacity: 0.7;
+.bt.grande {
+  min-height: 54px;
+  padding: 0 30px;
 }
 .bt.pequeno {
-  --salto: 6px;
-  height: 42px;
-  padding: 0 18px 0 24px;
+  min-height: 32px;
+  padding: 0 15px;
   font: var(--mini);
-  font-weight: 700;
-}
-.bt.pequeno::before,
-.bt.pequeno::after {
-  border-radius: 9px;
-}
-.bt.claro,
-.lista .bt {
-  --c: var(--ciano);
-  --l: #fff;
-  --x: var(--fundo);
+  font-weight: 600;
 }
 @media (hover: hover) {
-  .bt:hover::after {
-    left: calc(var(--salto) * 2);
-  }
-  .anima .bt:hover::after {
-    animation: brilha 0.7s ease-in-out;
-  }
-  .bt:active::after {
-    left: 0;
+  .bt:hover {
+    background: #173b8f;
   }
 }
 .liga {
-  padding: 4px 2px;
-  border: 0;
-  background: none;
-  font-weight: 700;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--marinho);
   text-decoration: underline;
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 1px;
   text-underline-offset: 4px;
-}
-.campo {
-  position: relative;
-  isolation: isolate;
-  height: 58px;
-  color: var(--fundo);
-}
-.campo::before {
-  background: #fff;
-}
-.campo input {
-  width: 100%;
-  height: 100%;
-  padding: 20px 26px 4px;
-  border: 0;
-  outline: 0;
-  border-radius: 12px;
   background: none;
-  font-weight: 700;
-}
-.campo label {
-  position: absolute;
-  left: 26px;
-  top: 50%;
-  color: #4a5b8c;
-  transform: translateY(-50%);
-  transform-origin: 0 0;
-  transition: transform 0.14s;
-  pointer-events: none;
-}
-.campo input:focus + label,
-.campo input:not(:placeholder-shown) + label {
-  transform: translateY(-23px) scale(0.82);
-}
-.campo:focus-within::before {
-  box-shadow: 0 0 0 4px var(--ciano);
-}
-.campo input:-webkit-autofill {
-  -webkit-text-fill-color: var(--fundo);
-  transition: background-color 9999s;
-}
-.campo:has([aria-invalid="true"])::before {
-  box-shadow: 0 0 0 4px #ff8a92;
-}
-.anima .campo:has([aria-invalid="true"]) {
-  animation: recusa 0.42s;
-}
-@keyframes recusa {
-  20%,
-  60% {
-    transform: translateX(-7px);
-  }
-  40%,
-  80% {
-    transform: translateX(7px);
-  }
+  border: 0;
 }
 
-.lista {
-  display: grid;
-  gap: 10px;
-  color: #fff;
-}
-.aviso {
-  color: var(--nevoa);
-  font: var(--mini);
-}
-.lista > .aviso {
-  min-height: 2lh;
-}
-.aviso.erro {
-  color: #fff;
-  font-weight: 700;
-}
-.aviso:empty {
-  display: none;
-}
-.guardada p:first-child {
-  display: grid;
-  gap: 4px;
-}
-.guardada b {
-  font: var(--t3);
-}
-.guardada span {
-  overflow-wrap: anywhere;
-}
-
-/* Etiqueta do que é de mentira: depoimento de exemplo e aviso de prévia. */
-.exemplo {
-  display: inline-block;
-  padding: 2px 9px;
-  border-radius: 6px;
-  background: var(--fundo);
-  color: #fff;
-  font: var(--mini);
-  font-weight: 700;
-}
-:is(.ja-texto, .guardada) .exemplo {
-  display: block;
-  width: fit-content;
-  margin-bottom: 8px;
-}
-.guardada .exemplo {
-  background: var(--sol);
-  color: var(--fundo);
-}
-
-/* Topo */
+/* Cabeçalho */
 .topo {
   position: sticky;
-  z-index: 20;
   top: 0;
+  z-index: 20;
+  background: #fff;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+.topo.rolou {
+  border-color: var(--linha);
+}
+.topo-linha {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  height: var(--topo);
-  padding: var(--borda) var(--lado) 0;
-  transition: background 0.16s;
+  width: min(1260px, 100% - 2 * var(--margem));
+  height: 52px;
+  margin-inline: auto;
 }
-.topo.rolou {
-  background: #fff;
-  box-shadow: 0 2px 0 var(--agua);
+.topo-marca {
+  display: block;
+  padding: 10px 0;
+}
+.marca {
+  display: block;
+  height: 24px;
+  fill: var(--marinho);
 }
 .topo nav {
   display: none;
 }
-.topo-marca {
+.topo nav a {
+  font: var(--mini);
+  color: var(--marinho);
+  white-space: nowrap;
   text-decoration: none;
+  padding: 8px 0;
 }
-.marca {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  color: var(--mar);
-  font: var(--t3);
-  letter-spacing: -0.03em;
+.topo nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
 }
-.marca .olho {
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
+.topo .bt {
+  position: relative;
 }
-.marca svg {
-  width: 38px;
+/* o botão é baixo, mas a área de toque tem 44 */
+.topo .bt::after {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
 }
-.marca b {
-  font-weight: inherit;
-}
-@media (max-width: 520px) {
-  .com-volta .marca b {
-    display: none;
+@media (min-width: 900px) {
+  .topo nav {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 32px;
   }
 }
 
-/* Abertura. O Mico cresce ou encolhe com a altura da tela, para o e-mail caber sempre sem rolar. */
+/* Abertura */
 .abertura {
-  --m: clamp(
-    230px,
-    calc((100svh - var(--borda) - 459px) * 1.3),
-    min(92vw, 400px)
-  );
-  isolation: isolate;
-  overflow: hidden;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  margin-top: calc(-1 * var(--topo));
-  padding-top: var(--topo);
+  position: relative;
+  scroll-margin-top: 60px;
+  text-align: center;
 }
 .ab-texto {
   position: relative;
-  z-index: 4;
-  padding: 2px var(--lado) 0;
+  z-index: 2;
+  padding-top: 32px;
 }
-/* a linha mais longa dos ganchos mede 10 vezes o tamanho da letra */
-h1 {
-  color: var(--mar);
-}
-/* A segunda parte do título cai palavra por palavra. O espaço é sempre o da frase mais longa. */
-.ab-antes {
+.ab-fixo {
   display: block;
 }
 .ganchos {
@@ -694,442 +444,544 @@ h1 {
   grid-area: 1 / 1;
   visibility: hidden;
 }
-.gancho b {
-  font-weight: inherit;
-}
-:is(h1, h2) i {
-  display: inline-block;
-}
-.gancho.on,
-.gancho.ja {
+.gancho.on {
   visibility: visible;
 }
-.gancho.ja b {
-  visibility: hidden;
+.anima .gancho:is(.ja, .on) {
+  animation: 0.6s var(--sai) both;
 }
-.anima :is(.ab-antes, .on) i {
-  animation: chega 0.55s calc(0.3s + var(--i) * 0.05s) var(--mola) both;
+.anima .gancho.ja {
+  animation-name: sobe-e-some;
+  animation-duration: 0.3s;
+  animation-timing-function: ease-in;
 }
-.cena h2 i {
-  animation: chega 0.5s calc(var(--i) * 0.045s) var(--mola) both;
+.anima .gancho.on {
+  animation-name: chega-de-baixo;
+  animation-delay: 0.16s;
 }
-.cena h2 + p {
-  animation: surge 0.4s 0.12s both;
+@keyframes sobe-e-some {
+  from {
+    visibility: visible;
+  }
+  to {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-0.22em);
+  }
 }
-.ja i {
-  animation: despenca 0.42s calc(var(--i) * 0.02s)
-    cubic-bezier(0.5, 0, 0.9, 0.5) both;
-}
-.ja i:nth-of-type(even) {
-  --giro: -19deg;
-  --deriva: -0.5em;
-}
-@keyframes chega {
+@keyframes chega-de-baixo {
   from {
     opacity: 0;
-    transform: translateY(-0.7em) rotate(-8deg) scaleY(1.2);
-  }
-  45% {
-    opacity: 1;
+    transform: translateY(0.3em);
   }
 }
-@keyframes despenca {
-  70%,
-  to {
-    opacity: 0;
-  }
-  to {
-    transform: translate(var(--deriva, 0.3em), 1.9em) rotate(var(--giro, 14deg));
-  }
+.gancho .linha {
+  display: block;
+  white-space: nowrap;
 }
-/* Uma cena que ainda não entrou na tela espera no primeiro instante das animações dela. */
-.espera,
-.espera::before,
-.espera::after,
-.espera *,
-.espera *::before,
-.espera *::after {
-  animation-play-state: paused !important;
+.ab-texto .lead {
+  max-width: 780px;
+  margin: 14px auto 0;
+  text-wrap: balance;
 }
-/* Ao abrir a página, a faixa do e-mail sobe e o Mico surge de trás dela. */
-.anima .ab-texto > p {
-  animation: corre 0.5s 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-.anima .ab-lista {
-  animation: sobe 0.7s var(--mola) both;
-}
-@keyframes corre {
-  from {
-    clip-path: polygon(0 0, 0 0, -30px 100%, -30px 100%);
-  }
-  to {
-    clip-path: polygon(0 0, calc(100% + 30px) 0, 100% 100%, -30px 100%);
-  }
-}
-@keyframes sobe {
-  from {
-    transform: translateY(70%);
-  }
-}
-.ab-texto p {
-  max-width: 38ch;
-  margin-top: 10px;
-  color: var(--texto);
+.ab-texto .lista {
+  margin: 24px auto 0;
 }
 .ab-cena {
+  --k: 0.56;
   position: relative;
-  height: calc(var(--m) * 0.76);
-  margin-top: 10px;
-  pointer-events: none;
+  height: calc(var(--k) * 590px);
+  margin-top: 14px;
 }
-.ab-cena svg {
+.ab-mesa {
   position: absolute;
-  z-index: 1;
-  left: calc(50% - var(--m) * 0.47);
-  bottom: calc(var(--m) * -0.05);
-  width: var(--m);
-  overflow: visible;
+  inset: auto 0 0;
+  height: calc(var(--k) * 100px);
+  background: linear-gradient(#e6eefb, #d3e0f5);
 }
-.so-larga {
+.ab-mico {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: calc(var(--k) * 600px);
+  height: calc(var(--k) * 580px);
+  margin-left: calc(var(--k) * -300px);
+}
+.objeto {
   display: none;
 }
-.ab-lista {
-  --foco: #fff;
-  position: relative;
-  z-index: 2;
-  padding: 18px var(--lado) 48px;
-  background: var(--mar);
+/* As leituras da IA: um anel no ponto que ela viu e uma linha até o que ela concluiu.
+   No celular a linha desce até a frente da mesa. No computador ela vai para o lado. */
+.leitura {
+  --ax: calc(var(--x) * var(--k) * 1px);
+  --ay: calc((60 - var(--y)) * var(--k) * 1px);
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 1;
+  transition: opacity 0.35s;
 }
-
-@media (min-width: 900px) {
-  .beira {
-    height: 38px;
+.anel {
+  position: absolute;
+  left: var(--ax);
+  bottom: var(--ay);
+  width: 18px;
+  height: 18px;
+  margin: 0 0 -9px -9px;
+  background: var(--ciano);
+  border: 5px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px var(--marinho);
+}
+.leitura::before {
+  content: '';
+  position: absolute;
+  left: var(--ax);
+  bottom: -26px;
+  width: 1.5px;
+  height: calc(var(--ay) + 17px);
+  background: linear-gradient(var(--marinho) calc(100% - 26px), var(--ciano) 0);
+}
+.leitura span {
+  position: absolute;
+  top: 30px;
+  width: calc(50vw - var(--margem) - 8px);
+  font: var(--mini);
+  color: #b9c9ec;
+  text-align: left;
+}
+.leitura.esq span {
+  right: 8px;
+}
+.leitura.dir span {
+  left: 8px;
+}
+.leitura b {
+  display: block;
+  margin-bottom: 1px;
+  font: var(--corpo);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  color: #fff;
+}
+.leituras.sai .leitura {
+  opacity: 0;
+}
+.ab-frente {
+  color: #b9c9ec;
+  background: var(--marinho);
+}
+.ab-frente .miolo {
+  padding: 116px 0 36px;
+}
+.ab-legenda {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-bottom: 24px;
+  margin-bottom: 26px;
+  font: var(--mini);
+  border-bottom: 1px solid #2a4588;
+}
+.ab-legenda .ic {
+  width: 20px;
+  height: 20px;
+  color: var(--ciano);
+}
+.fatos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 16px;
+  text-align: left;
+}
+.fatos li {
+  font: var(--mini);
+  text-wrap: balance;
+}
+.fatos b {
+  display: block;
+  margin-bottom: 2px;
+  font: var(--corpo);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  color: #fff;
+}
+@media (max-width: 374px) {
+  .ab-frente .miolo {
+    padding-top: 144px;
   }
-  .topo nav {
-    display: flex;
-    gap: clamp(20px, 2.6vw, 40px);
-    margin-left: auto;
-    margin-right: clamp(4px, 1vw, 18px);
-  }
-  .topo nav a {
-    padding: 10px 2px;
-    color: var(--mar);
-    font: var(--mini);
-    font-weight: 700;
-    text-decoration: none;
-    background: linear-gradient(var(--ciano), var(--ciano)) 0 88% / 0 4px
-      no-repeat;
-  }
-  .topo nav a:hover {
-    background-size: 100% 4px;
-  }
-  .marca svg {
-    width: 46px;
-  }
-  .bt.pequeno {
-    height: 48px;
-    padding: 0 22px 0 30px;
-  }
-  .abertura {
-    --m: clamp(360px, calc((100svh - 300px) * 1.22), min(48vw, 690px));
-    grid-template-rows: 1fr auto;
-    min-height: min(100svh, 940px);
-  }
+}
+@media (min-width: 734px) {
   .ab-texto {
-    grid-area: 1 / 1;
-    align-self: center;
-    width: 66%;
-    padding: 12px 0 72px var(--lado);
+    padding-top: clamp(40px, 4.4vw, 64px);
   }
-  .ab-texto p {
+  .gancho .linha {
+    display: inline;
+  }
+  .ab-texto .lead {
     margin-top: 18px;
   }
+  .ab-texto .lista {
+    margin-top: 28px;
+  }
   .ab-cena {
-    grid-area: 1 / 1;
-    height: auto;
-    margin: 0;
+    --k: 0.68;
+    margin-top: 14px;
   }
-  .ab-cena svg {
-    left: auto;
-    right: max(0px, var(--lado) - 150px);
+  .fatos {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
   }
-  .so-larga {
+  .fatos b {
+    font: var(--t3);
+    letter-spacing: -0.018em;
+  }
+}
+@media (min-width: 1068px) {
+  .objeto {
+    position: absolute;
+    left: 50%;
     display: block;
   }
-  .so-celular {
+  .objeto.livros {
+    bottom: 32px;
+    width: 188px;
+    margin-left: -550px;
+  }
+  .objeto.caneca {
+    bottom: 26px;
+    width: 76px;
+    margin-left: -330px;
+  }
+  .objeto.luminaria {
+    bottom: 34px;
+    width: 162px;
     display: none;
+    margin-left: 494px;
   }
-  .ab-lista {
-    padding-block: 34px 66px;
+  .leitura::before {
+    bottom: var(--ay);
+    height: 1.5px;
+    background: var(--marinho);
   }
-  .lista {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 14px;
+  .leitura span {
+    top: auto;
+    bottom: calc(var(--ay) + 9px);
+    width: 300px;
+    color: var(--texto);
+    text-wrap: balance;
   }
-  .lista .campo,
-  .lista .bt {
-    height: 66px;
+  .leitura b {
+    font: var(--t3);
+    letter-spacing: -0.018em;
+    color: var(--marinho);
   }
-  .lista .bt {
-    padding: 0 40px 0 48px;
+  .leitura.esq span,
+  .leitura.esq::before {
+    left: -520px;
+    right: auto;
   }
-  .campo input {
-    padding-inline: 32px;
+  .leitura.esq::before {
+    width: calc(var(--ax) + 511px);
   }
-  .campo label {
-    left: 32px;
+  .leitura.dir span {
+    left: 222px;
   }
-  .lista > .aviso {
-    grid-column: 1 / -1;
-    min-height: 1lh;
+  .leitura.dir::before {
+    left: calc(var(--ax) + 9px);
+    width: calc(497px - var(--ax));
+  }
+  .ab-frente .miolo {
+    padding: 20px 0 48px;
+  }
+  .ab-legenda {
+    padding-bottom: 20px;
+    margin-bottom: 36px;
   }
 }
 
-/* Janela da lista: o Mico aparece atrás dela, no meio das folhas da abertura. */
-.janela {
-  --foco: var(--mar);
-  width: 100%;
-  max-width: 560px;
-  max-height: 100dvh;
-  margin: auto auto 0;
-  padding: 0;
-  border: 0;
-  overflow: hidden auto;
-  background: none;
-  color: var(--fundo);
-  overscroll-behavior: contain;
-}
-.janela::backdrop {
-  background: var(--ciano, #00d9f0);
-}
-.ja-alto {
-  --risco: var(--ciano);
-  position: relative;
-  overflow: clip;
-  height: min(49vw, 25svh);
-  pointer-events: none;
-}
-.ja-alto svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-.ja-mico {
-  --faixa: #fff;
-}
-.ja-dentro {
-  position: relative;
-  padding: 26px 22px calc(30px + env(safe-area-inset-bottom));
-  background: #fff;
-}
-.anima .janela[open] .ja-dentro {
-  animation: levanta 0.5s var(--mola);
-}
-@keyframes levanta {
-  from {
-    transform: translateY(90px);
+@media (min-width: 1360px) {
+  .objeto.luminaria {
+    display: block;
   }
 }
-.anima .janela[open]::backdrop {
-  animation: surge 0.18s;
+
+/* Formulário da lista */
+.lista {
+  position: relative;
+  max-width: 540px;
 }
-.anima .ja-parte:not([hidden]) > * {
-  animation: encaixa 0.45s 0.06s var(--mola) backwards;
+.campo {
+  position: relative;
 }
-.chuva {
+.campo input {
+  display: block;
+  width: 100%;
+  height: 56px;
+  padding: 18px 22px 0;
+  font: var(--corpo);
+  color: var(--marinho);
+  background: #fff;
+  border: 1.5px solid #b4c2de;
+  border-radius: 99px;
+  appearance: none;
+  transition: border-color 0.2s;
+}
+.campo label {
   position: absolute;
-  z-index: 3;
-  inset: 0;
-  overflow: clip;
+  top: 0;
+  left: 24px;
+  line-height: 56px;
+  color: var(--suave);
   pointer-events: none;
+  transform-origin: 0 50%;
+  transition: transform 0.2s var(--sai);
 }
-.chuva i {
-  position: absolute;
-  top: 24%;
-  left: 50%;
-  width: 20px;
-  height: 13px;
-  background: var(--c);
+.campo input:is(:focus, :not(:placeholder-shown)) + label {
+  transform: translateY(-11px) scale(0.76);
 }
-.chuva .folha {
-  width: 26px;
-  height: 15px;
-  border-radius: 90% 8%;
+.campo input:hover {
+  border-color: var(--azul);
 }
-.chuva .raio {
-  height: 16px;
-  clip-path: polygon(
-    0 60%,
-    25% 0,
-    50% 45%,
-    75% 0,
-    100% 60%,
-    100% 100%,
-    75% 42%,
-    50% 88%,
-    25% 42%,
-    0 100%
-  );
+.campo input:focus {
+  outline: 0;
+  border-color: var(--marinho);
+  box-shadow: 0 0 0 4px #6ea8ff59;
 }
-.chuva .corte {
-  border-radius: 3px;
+.campo input[aria-invalid] {
+  border-color: var(--erro);
 }
-.p0 {
-  --c: var(--sol);
+.lista .bt {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 10px;
 }
-.p1 {
-  --c: var(--brasa);
+.aviso {
+  margin-top: 14px;
+  font: var(--mini);
+  text-wrap: balance;
 }
-.p2 {
-  --c: var(--ceu);
+.aviso.erro {
+  color: var(--erro);
 }
-.p3 {
-  --c: var(--mar);
+@media (min-width: 734px) {
+  :not(.ja-parte) > .lista .campo input {
+    height: 60px;
+    padding: 20px 250px 0 26px;
+  }
+  :not(.ja-parte) > .lista .campo label {
+    left: 28px;
+    line-height: 60px;
+  }
+  :not(.ja-parte) > .lista:not(.guardada) > .bt {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: auto;
+    min-height: 46px;
+    margin: 0;
+  }
 }
-.p4 {
-  --c: var(--rosa);
+/* Quem já entrou vê o lugar guardado onde antes estava o campo. */
+.lista.guardada {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  max-width: 540px;
+  padding: 18px 18px 18px 22px;
+  color: var(--texto);
+  text-align: left;
+  background: #fff;
+  border: 1.5px solid #b4c2de;
+  border-radius: 28px;
+}
+.guardada > p:first-child {
+  flex: 1 1 240px;
+  font: var(--mini);
+  overflow-wrap: anywhere;
+}
+.guardada b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: var(--corpo);
+  font-weight: 600;
+  color: var(--marinho);
+}
+.guardada .exemplo {
+  margin-bottom: 8px;
+}
+.guardada .bt {
+  flex: 1 1 170px;
+  width: auto;
+  min-height: 46px;
+  margin: 0;
+}
+.guardada .aviso {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--texto);
+}
+.guardada .aviso:empty {
+  display: none;
+}
+
+/* A janela que os outros botões abrem. No celular ela sobe do pé da tela. */
+.janela {
+  width: 100%;
+  max-width: 540px;
+  max-height: 94dvh;
+  padding: 0;
+  margin: auto auto 0;
+  color: var(--texto);
+  background: #fff;
+  border: 0;
+  border-radius: 28px 28px 0 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.janela::backdrop {
+  background: #0a2463a6;
+}
+.ja-alto {
+  --k: 0.245;
+  height: 148px;
+  overflow: hidden;
+  background: linear-gradient(to top, #d3e0f5 calc(var(--k) * 100px), var(--gelo) 0);
+}
+.ja-mico {
+  width: calc(var(--k) * 600px);
+  height: calc(var(--k) * 580px);
+  margin: calc(148px - var(--k) * 580px) auto 0;
 }
 .ja-fecha {
   position: absolute;
-  z-index: 2;
   top: 14px;
   right: 14px;
+  display: grid;
+  place-items: center;
   width: 44px;
   height: 44px;
-  padding: 11px;
+  padding: 0;
+  color: var(--marinho);
+  background: #fff;
   border: 0;
-  background: none;
-  color: var(--mar);
+  border-radius: 50%;
+}
+.ja-parte {
+  padding: 26px var(--margem) 32px;
 }
 .ja-parte h2 {
-  max-width: 9em;
-  color: var(--mar);
+  font: var(--t3);
+  letter-spacing: -0.02em;
 }
 .ja-texto {
-  margin: 8px 0 18px;
-  color: var(--texto);
-}
-.ja-texto .liga {
-  margin: -6px -2px;
-  padding: 8px 4px;
-  color: var(--mar);
-}
-.ja-texto b {
-  color: var(--fundo);
+  margin-top: 8px;
   overflow-wrap: anywhere;
 }
-.janela .campo::before {
-  box-shadow: inset 0 0 0 3px var(--mar);
+.ja-texto .exemplo {
+  display: table;
+  margin-bottom: 10px;
 }
-.janela .campo:focus-within::before {
-  box-shadow:
-    inset 0 0 0 3px var(--mar),
-    0 0 0 4px var(--ciano);
-}
-.janela .campo:has([aria-invalid="true"])::before {
-  box-shadow:
-    inset 0 0 0 3px var(--mar),
-    0 0 0 4px #ff8a92;
-}
-.janela .bt {
-  --c: var(--mar);
-  --l: var(--ciano);
-  --x: #fff;
-  width: 100%;
-}
-.janela .aviso {
-  color: var(--texto);
-}
-.janela .aviso.erro {
-  color: var(--fundo);
+.ja-parte .lista {
+  margin-top: 20px;
 }
 .ja-parte fieldset {
   min-width: 0;
-  margin-bottom: 18px;
+  margin-top: 26px;
 }
 .ja-parte legend {
-  margin-bottom: 9px;
-  padding: 0;
-  font-weight: 700;
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: var(--marinho);
 }
 .opcoes {
   display: flex;
   flex-wrap: wrap;
-  gap: 9px 12px;
-}
-.opcao {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 17px;
-  color: var(--mar);
-  font-weight: 700;
-  cursor: pointer;
-}
-.opcao::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border-radius: 10px;
-  background: var(--gelo);
-  transform: var(--corte);
+  gap: 8px;
 }
 .opcao input {
   position: absolute;
   opacity: 0;
 }
-.opcao:has(:checked) {
+.opcao span {
+  display: block;
+  padding: 9px 14px;
+  font: var(--mini);
+  line-height: 24px;
+  color: var(--marinho);
+  border: 1.5px solid #b4c2de;
+  border-radius: 99px;
+  cursor: pointer;
+}
+.opcao span:hover {
+  border-color: var(--marinho);
+}
+.opcao input:checked + span {
   color: #fff;
+  background: var(--marinho);
+  border-color: var(--marinho);
 }
-.opcao:has(:checked)::before {
-  background: var(--mar);
-}
-.opcao:has(:focus-visible)::before {
-  box-shadow: 0 0 0 4px var(--ciano);
+.opcao input:focus-visible + span {
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
 }
 .ja-dupla {
   display: grid;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 10px;
+  margin-top: 28px;
+}
+.ja-parte > .bt {
+  width: 100%;
+  min-height: 54px;
+  margin-top: 20px;
 }
 .ja-parte > .liga {
   display: block;
-  margin: 14px auto 0;
-  padding: 8px 10px;
-  color: var(--mar);
+  min-height: 44px;
+  margin: 8px auto 0;
 }
-.ja-parte > .aviso {
-  margin-top: 10px;
+[data-parte='fim'] .aviso {
+  margin-top: 6px;
   text-align: center;
 }
-@media (min-width: 600px) {
+.aviso:empty {
+  display: none;
+}
+.anima .janela[open] {
+  animation: 0.5s var(--sai) sobe;
+}
+.anima .janela[open]::backdrop {
+  animation: 0.3s clareia;
+}
+@keyframes sobe {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes clareia {
+  from {
+    opacity: 0;
+  }
+}
+@media (min-width: 734px) {
   .janela {
-    max-width: 640px;
     margin: auto;
-  }
-  .ja-alto {
-    height: clamp(150px, 25svh, 240px);
-  }
-  .ja-dentro {
-    padding: 34px 44px 38px;
-    border-radius: 0 0 20px 20px;
-  }
-  .ja-fecha {
-    top: 24px;
-    right: 28px;
-  }
-  .ja-parte h2 {
-    max-width: 11em;
+    border-radius: 28px;
   }
   .ja-dupla {
     grid-template-columns: 1fr 1fr;
   }
-  .janela .lista {
-    grid-template-columns: 1fr;
+  .anima .janela[open] {
+    animation-name: aparece;
+  }
+}
+@keyframes aparece {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
   }
 }
