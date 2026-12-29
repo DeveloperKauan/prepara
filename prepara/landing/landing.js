@@ -1,8 +1,10 @@
 // A capa: uma página de leitura, com rolagem normal e um caminho só, que é entrar na lista de espera.
 // Este módulo monta as seções na ordem, liga o que responde ao toque e desliga tudo quando a pessoa vai para o app.
-import { htmlTopo, htmlAbertura, ligaAbertura } from './abertura.js';
+import { htmlTopo, htmlAbertura, ligaAbertura, ligaTopo } from './abertura.js';
 import { htmlNota, ligaNota } from './nota.js';
+import { htmlDiagnostico, ligaDiagnostico } from './diagnostico.js';
 import { htmlModelos, ligaModelos } from './modelos.js';
+import { htmlPlano, ligaPlano } from './plano.js';
 import { htmlAgentes, ligaAgentes } from './agentes.js';
 import { htmlRecursos, htmlComparativo, ligaRecursos } from './recursos.js';
 import { htmlSala, ligaSala } from './sala.js';
@@ -29,7 +31,7 @@ const folhas = () =>
 // As letras da marca entram junto com a página. Se a rede demorar, a página abre sem elas.
 const letras = () =>
   Promise.race([
-    Promise.allSettled([document.fonts.load('600 20px Instrument'), document.fonts.load('italic 20px Formula', 'θ')]),
+    Promise.allSettled(['600 20px Instrument', 'italic 20px Formula', '20px Formula'].map((f) => document.fonts.load(f, 'r1'))),
     new Promise((segue) => setTimeout(segue, 2000)),
   ]);
 
@@ -39,14 +41,16 @@ export const htmlCapa = (volta = null, entradas = '') =>
     htmlTopo(volta),
     htmlAbertura(),
     htmlNota(),
+    htmlDiagnostico(),
     htmlModelos(),
+    htmlPlano(),
     htmlAgentes(),
     htmlRecursos(),
     htmlSala(),
     htmlConversas(),
     htmlComparativo(),
-    aberto() ? htmlFounder() : '',
     htmlDuvidas(),
+    aberto() ? htmlFounder() : '',
     htmlFim(entradas),
     htmlJanela(),
   ].join('');
@@ -59,11 +63,9 @@ export async function monta(main, { sinal = new AbortController().signal, volta,
 
   main.className = calmo() ? 'lp' : 'lp anima';
   main.innerHTML = htmlCapa(volta, entradas);
-  const janela = main.querySelector('.janela'),
-    topo = main.querySelector('.topo');
+  const janela = main.querySelector('.janela');
 
-  ligaOlhar(sinal);
-  for (const liga of [ligaAbertura, ligaNota, ligaModelos, ligaAgentes, ligaRecursos, ligaFounder, ligaFim])
+  for (const liga of [ligaTopo, ligaAbertura, ligaNota, ligaDiagnostico, ligaModelos, ligaPlano, ligaAgentes, ligaRecursos, ligaFounder, ligaFim, ligaOlhar])
     liga(main, sinal);
   // Quem entra na lista ganha o lugar dela na sala de estudo.
   ligaListas(main, janela, sinal, ligaSala(main, sinal));
@@ -72,7 +74,7 @@ export async function monta(main, { sinal = new AbortController().signal, volta,
   main.addEventListener(
     'click',
     (e) => {
-      const alvo = e.target.closest('.topo a[href^="#"]')?.hash,
+      const alvo = e.target.closest(':is(.topo, .abertura) a[href^="#"]')?.hash,
         secao = alvo && main.querySelector(alvo);
       if (!secao) return;
       e.preventDefault();
@@ -82,11 +84,8 @@ export async function monta(main, { sinal = new AbortController().signal, volta,
     },
     { signal: sinal },
   );
-  const rola = () => topo.classList.toggle('rolou', scrollY > 6);
-  addEventListener('scroll', rola, { passive: true, signal: sinal });
-  rola();
-  // Em tela estreita os quadros passam para o lado, e aí o teclado também para na fila e anda por ela.
-  const filas = [...main.querySelectorAll('.fila,.re-fila')];
+  // Quando uma fila não cabe na tela, o teclado também para nela e anda por ela.
+  const filas = [...main.querySelectorAll('.fila')];
   const mede = () => {
     for (const f of filas)
       if (f.scrollWidth > f.clientWidth + 1) f.tabIndex = 0;

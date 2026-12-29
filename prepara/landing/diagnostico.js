@@ -1,0 +1,46 @@
+// O mesmo número, duas pessoas. As duas acertam 25 das 45 questões de Matemática do Enem 2024 e tiram a mesma nota na conta
+// da TRI, mas perdem ponto em lugares diferentes. As respostas são inventadas; as questões e a conta são de verdade.
+import { botao } from './formulario.js';
+import { QUESTOES, nota } from './tri.js';
+import { chega } from './movimento.js';
+
+// Cada grupo: nome, questões da mais fácil para a mais difícil, quantas a Ana acertou e quantas o Bruno acertou.
+const facil = (qs) => [...qs].sort((a, b) => dificuldade(a) - dificuldade(b));
+const dificuldade = (n) => QUESTOES.find(([q]) => q === n)[2];
+export const GRUPOS = [
+  ['Geometria', [145, 150, 155, 163, 164, 171, 144, 149, 174, 175], 2, 8],
+  ['Proporção e porcentagem', [136, 140, 143, 151, 153, 157, 158, 159, 160, 166, 179], 9, 3],
+  ['Gráficos e estatística', [137, 139, 141, 152, 154, 178], 4, 5],
+  ['Funções', [146, 148, 161, 168, 170, 176, 177], 3, 3],
+  ['Números e sequências', [142, 147, 156, 162, 167, 172], 5, 4],
+  ['Contagem e chance', [138, 165, 169, 173, 180], 2, 2],
+].map(([nome, qs, ...certas]) => [nome, facil(qs), ...certas]);
+const PESSOAS = [
+  ['Ana', 0, 'Área de figuras planas', 12],
+  ['Bruno', 1, 'Razão e proporção', 9],
+];
+// quem é 0 para a Ana e 1 para o Bruno.
+export const certasDe = (quem) => {
+  const certas = new Set(GRUPOS.flatMap(([, qs, ...quantas]) => qs.slice(0, quantas[quem])));
+  return QUESTOES.map(([q]) => certas.has(q));
+};
+const NOTA = Math.round(nota(certasDe(0)));
+
+const quadrados = (qs, certas) => qs.map((_, i) => `<i${i < certas ? ' class="certa"' : ''}></i>`).join('');
+const lado = (g, quem) => {
+  const [, qs, ...quantas] = GRUPOS[g];
+  return `<td class="di-lado${PESSOAS[quem][1] === g ? ' di-aqui' : ''}"><span class="so-leitor">acertou ${quantas[quem]} de ${qs.length}</span><span class="di-quadrados" style="--n:${qs.length}" aria-hidden="true">${quadrados(qs, quantas[quem])}</span></td>`;
+};
+const aula = ([, , nome, min]) => `<td class="di-aula"><span>Próxima aula</span><b>${nome}</b><span>${min} min</span></td>`;
+
+export const htmlDiagnostico = () => `<section class="secao junta diagnostico"><div class="miolo">
+  <header class="cabeca"><h2><span>Duas pessoas podem tirar a mesma nota</span> <span>e precisar de aulas completamente diferentes.</span></h2></header>
+  <table class="di-mapa"><caption class="so-leitor">Exemplo com a prova de Matemática do Enem 2024: as duas pessoas acertam 25 questões e tiram ${NOTA}</caption>
+    <thead><tr><th scope="col">${PESSOAS[0][0]}</th><td class="di-nota"><b>${NOTA}</b><span>25 acertos cada</span></td><th scope="col">${PESSOAS[1][0]}</th></tr></thead>
+    <tbody>${GRUPOS.map(([nome], g) => `<tr>${lado(g, 0)}<th scope="row">${nome}</th>${lado(g, 1)}</tr>`).join('')}</tbody>
+    <tfoot><tr>${aula(PESSOAS[0])}<td></td>${aula(PESSOAS[1])}</tr></tfoot></table>
+  <div class="di-fim"><p class="lead">O Prepara faz essa conta com as suas respostas enquanto você estuda, e abre a aula que é sua.</p>${botao('Quero ver a minha nota', 'grande', 'type="button" data-entrar')}<p class="di-nota-pe">Ana e Bruno são exemplos. As questões são as de Matemática do Enem 2024.</p></div></div></section>`;
+
+export function ligaDiagnostico(main, sinal) {
+  chega(main.querySelector('.di-mapa'), sinal, undefined, '0px 0px -30%');
+}

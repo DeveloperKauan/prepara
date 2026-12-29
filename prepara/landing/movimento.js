@@ -52,20 +52,6 @@ export function aoVer(el, avisa, sinal, margem = '0px') {
   olho.observe(el);
   sinal.addEventListener('abort', () => olho.disconnect());
 }
-// Chama passo a cada quadro, só enquanto o elemento está na tela.
-export function animaNaTela(el, passo, sinal) {
-  let para;
-  aoVer(
-    el,
-    (ve) => {
-      para?.();
-      para = ve ? anima(passo) : null;
-    },
-    sinal,
-    '80px',
-  );
-  sinal.addEventListener('abort', () => para?.());
-}
 // Uma vez só, quando a pessoa chega no elemento. Até lá ele tem a classe espera, e o CSS diz como ele espera.
 export function chega(el, sinal, comeca = () => {}, margem = '0px 0px -18%') {
   if (calmo()) return;
@@ -81,29 +67,6 @@ export function chega(el, sinal, comeca = () => {}, margem = '0px 0px -18%') {
     sinal,
     margem,
   );
-}
-
-// Redesenha um SVG mexendo só no que mudou. Dois textos feitos pela mesma função têm os mesmos elementos na mesma ordem,
-// então basta comparar o que está entre aspas. Quando os elementos mudam, o desenho é refeito.
-const feitos = new WeakMap();
-export function desenha(el, texto) {
-  const novo = texto.split('"'),
-    feito = feitos.get(el);
-  if (!feito || feito.partes.length !== novo.length || novo.some((p, i) => !(i % 2) && p !== feito.partes[i])) {
-    el.innerHTML = texto;
-    const todos = el.querySelectorAll('*');
-    let k = -1;
-    const donos = novo.map((p, i) => {
-      if (i % 2) return null;
-      k += p.match(/<\w/g)?.length || 0;
-      return [todos[k], p.match(/([\w-]+)=$/)?.[1]];
-    });
-    feitos.set(el, { partes: novo, donos });
-    return;
-  }
-  for (let i = 1; i < novo.length; i += 2)
-    if (novo[i] !== feito.partes[i]) feito.donos[i - 1][0].setAttribute(feito.donos[i - 1][1], novo[i]);
-  feito.partes = novo;
 }
 
 // Muda a altura de um elemento andando, sem salto. Abrir e fechar usam a mesma curva.

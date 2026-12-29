@@ -6,10 +6,10 @@
     <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
-      content="Estudo com inteligência artificial para Enem, Fuvest, Unicamp e Provão Paulista. O Prepara estima a sua nota pela TRI, mostra por que você errou e monta o que estudar hoje. Entre na lista de espera, é grátis."
+      content="O cursinho com IA que descobre onde você perde pontos, monta seu plano de estudos e evolui com você a cada resposta. Para Enem, Fuvest, Unicamp e Provão Paulista. A lista de espera é gratuita."
     />
     <link rel="icon" href="assets/icone.svg" />
-    <title>Descubra o que derruba a sua nota · Prepara</title>
+    <title>O cursinho com IA para o Enem e os vestibulares · Prepara</title>
     <script>
       // Sem rota, a tela é a capa. A letra e os módulos dela são pedidos de uma vez, sem um esperar o outro.
       const capa = /^#?(inicio)?$/.test(location.hash);
@@ -23,7 +23,7 @@
       const modulos = 'demo practice report state ui workspace'.split(' ');
       if (capa) {
         document.documentElement.classList.add('capa');
-        for (const nome of 'abertura agentes conversas dados fim formulario founder icones landing lista mesa mico modelos movimento nota recursos sala tri vivo'.split(' '))
+        for (const nome of 'abertura agentes carteira conversas dados demonstracao diagnostico fim formulario founder icones landing lista mico modelos movimento nota plano recursos sala tri turma vivo'.split(' '))
           modulos.push(`landing/${nome}`);
       }
       for (const nome of modulos) pede('modulepreload', `${nome}.js`);
@@ -33,6 +33,7 @@
     <link rel="stylesheet" href="motion.css" data-de="app" />
     <link rel="stylesheet" href="acervo.css" data-de="app" />
     <link rel="stylesheet" href="landing/landing.css" data-de="capa" media="not all" />
+    <link rel="stylesheet" href="landing/demonstracao.css" data-de="capa" media="not all" />
     <link rel="stylesheet" href="landing/produto.css" data-de="capa" media="not all" />
     <link rel="stylesheet" href="landing/gente.css" data-de="capa" media="not all" />
     <style>

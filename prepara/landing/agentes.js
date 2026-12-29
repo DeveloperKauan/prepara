@@ -1,6 +1,6 @@
-// O tutor de IA: a pergunta de um lado e, do outro, a fonte aberta no ponto de onde a resposta saiu.
-// Edital, cartilha e prova são os documentos oficiais, com o trecho copiado como está neles. A aula e o histórico são exemplos.
-import { grosso, micoRosto } from './mico.js';
+// O tutor: a pessoa pergunta, o Mico chama quem entende do assunto, e a fonte abre do lado no ponto de onde a resposta saiu.
+// Edital, cartilha, prova e grade do curso são os documentos oficiais. A aula e o histórico são exemplos.
+import { NOMES, foto } from './turma.js';
 import { icone } from './icones.js';
 import { PROVA } from './tri.js';
 import { calmo, chega } from './movimento.js';
@@ -9,6 +9,7 @@ import { lembra } from './modelos.js';
 const EDITAL = 'https://www.in.gov.br/web/dou/-/edital-n-64-de-21-de-maio-de-2026-707325396';
 const CARTILHA =
   'https://download.inep.gov.br/publicacoes/institucionais/avaliacoes_e_exames_da_educacao_basica/a_redacao_no_enem_2025_cartilha_do_participante.pdf#page=36';
+const GRADE = 'https://uspdigital.usp.br/jupiterweb/listarGradeCurricular?codcg=17&codcur=17060&codhab=0&tipo=N';
 const EXEMPLO = '<span class="exemplo">Exemplo</span>';
 const abre = (url) => `<a href="${url}" target="_blank" rel="noopener">Abrir original${icone('sai')}</a>`;
 
@@ -48,43 +49,60 @@ const historico = `<table class="ag-historico"><thead><tr><th>Assunto</th><th>Se
   return `<tr><td>${i ? nome : `<mark>${nome}</mark>`}</td><td>${dias} dias</td><td><i style="--v:${v}"></i>${v}%</td></tr>`;
 }).join('')}</tbody></table>`;
 
+// As matérias do primeiro semestre, como estão na grade do JúpiterWeb.
+const grade = `<p><b>Informática Biomédica</b><br>Faculdade de Medicina de Ribeirão Preto, 8 semestres</p>
+  <ol class="ag-grade" aria-label="Primeiro semestre"><li><mark>Introdução à Computação I</mark></li><li><mark>Biologia Celular e Molecular</mark></li>${['Introdução à Informática Biomédica', 'Fundamentos de Matemática', 'Bioquímica Geral', 'Histologia', 'Anatomia Humana Sistêmica'].map((m) => `<li>${m}</li>`).join('')}</ol>`;
+
+// quem responde, e depois quem completa: [quem, o que diz]
 export const CONVERSAS = [
   {
-    ...{ id: 'questao', nome: 'Questões', icone: 'caneta', pergunta: 'Marquei A na 153 do Enem 2024 e não vi o erro' },
-    ...{ resposta: 'Porcentagem vira decimal quando você divide por 100, e você multiplicou. 135,25 dividido por 100 dá 1,3525, a alternativa D' },
+    ...{ id: 'questao', nome: 'Questões', quem: 'cogui', pergunta: 'Marquei A na 153 do Enem 2024 e não vi o erro.' },
+    ...{ resposta: 'Porcentagem vira decimal quando você divide por 100, e você multiplicou. 135,25 dividido por 100 dá 1,3525, a alternativa D.' },
     ...{ fonte: 'Enem 2024, caderno azul, página 20', origem: abre(`${PROVA}#page=20`), corpo: questao },
+    depois: ['mico', 'Já deixei duas parecidas no seu plano de amanhã.'],
   },
   {
-    ...{ id: 'materia', nome: 'Matérias', icone: 'livro', pergunta: 'Por que o gelo boia se ele também é água?' },
-    ...{ resposta: 'Porque ele ocupa mais espaço. Quando a água congela, as moléculas se afastam, e a mesma massa passa a ter mais volume. O gelo fica menos denso que a água líquida e boia' },
-    ...{ fonte: 'Aula de densidade, minuto 04:12', origem: EXEMPLO, corpo: aula },
-  },
-  {
-    ...{ id: 'redacao', nome: 'Redação', icone: 'conversa', pergunta: '“É importante mudar essa situação” serve de proposta de intervenção?' },
-    ...{ resposta: 'Ainda não, porque falta dizer quem faz e como. Um caminho: as prefeituras podem abrir as bibliotecas das escolas no fim de semana, com monitores da própria comunidade' },
-    ...{ fonte: 'Cartilha da redação do Enem 2025, página 34', origem: abre(CARTILHA), corpo: cartilha },
-  },
-  {
-    ...{ id: 'vestibular', nome: 'Vestibulares', icone: 'selo', pergunta: 'Fiz 7 linhas na redação do Enem. Zera?' },
-    ...{ resposta: 'Pode zerar. O edital trata até 7 linhas escritas à mão como texto insuficiente, seja qual for o conteúdo. Escreva pelo menos 8' },
+    ...{ id: 'vestibular', nome: 'Vestibulares', quem: 'quivo', pergunta: 'Fiz 7 linhas na redação do Enem. Zera?' },
+    ...{ resposta: 'Pode zerar. O edital trata até 7 linhas escritas à mão como texto insuficiente, seja qual for o conteúdo. Escreva pelo menos 8.' },
     ...{ fonte: 'Edital do Enem 2026, item 14.7.3', origem: abre(EDITAL), corpo: edital },
+    depois: ['cogui', 'Me manda as 7 que a gente acha a oitava.'],
   },
   {
-    ...{ id: 'rotina', nome: 'Rotina', icone: 'calendario', pergunta: 'Perdi dois dias. Por onde eu volto?' },
-    ...{ resposta: 'Por genética, que é o assunto que você está mais perto de esquecer. São 12 minutos. O resto dos dois dias já foi dividido entre sexta e sábado' },
+    ...{ id: 'curso', nome: 'Curso', quem: 'nuno', pergunta: 'Gosto de biologia e de programação. Vou ter que escolher uma?' },
+    ...{ resposta: 'Não precisa. Em Informática Biomédica, na USP de Ribeirão Preto, computação e biologia celular já estão no primeiro semestre.' },
+    ...{ fonte: 'Grade do curso na USP, 1º semestre', origem: abre(GRADE), corpo: grade },
+    depois: ['quivo', 'Quando a inscrição abrir, eu te aviso.'],
+  },
+  {
+    ...{ id: 'redacao', nome: 'Redação', quem: 'cogui', pergunta: '“É importante mudar essa situação” serve de proposta de intervenção?' },
+    ...{ resposta: 'Ainda não, porque falta dizer quem faz e como. Um caminho: as prefeituras podem abrir as bibliotecas das escolas no fim de semana, com monitores da própria comunidade.' },
+    ...{ fonte: 'Cartilha da redação do Enem 2025, página 34', origem: abre(CARTILHA), corpo: cartilha },
+    depois: ['mico', 'A reescrita ficou para quinta. São 15 minutos.'],
+  },
+  {
+    ...{ id: 'rotina', nome: 'Rotina', quem: 'mico', pergunta: 'Perdi dois dias. Por onde eu volto?' },
+    ...{ resposta: 'Por genética, que é o assunto que você está mais perto de esquecer. São 12 minutos. O resto dos dois dias já foi dividido entre sexta e sábado.' },
     ...{ fonte: 'Seu histórico de estudo', origem: EXEMPLO, corpo: historico },
+    depois: ['nuno', 'Todo mundo perde uns dias. A sala está aberta, se quiser companhia.'],
+  },
+  {
+    ...{ id: 'materia', nome: 'Matérias', quem: 'cogui', pergunta: 'Por que o gelo boia se ele também é água?' },
+    ...{ resposta: 'Porque ele ocupa mais espaço. Quando a água congela, as moléculas se afastam, e a mesma massa passa a ter mais volume. O gelo fica menos denso que a água líquida e boia.' },
+    ...{ fonte: 'Aula de densidade, minuto&nbsp;04:12', origem: EXEMPLO, corpo: aula },
+    depois: ['mico', 'Guardei para revisar na sexta, antes de você esquecer.'],
   },
 ];
-// Cada palavra entra uma depois da outra, como quem está escrevendo.
-const palavras = (t) => t.split(' ').map((p, i) => `<span style="--i:${i}">${p}</span>`).join(' ');
-const conversa = ({ nome, pergunta, resposta, fonte, origem, corpo }) =>
-  `<div class="ag-papo"><p class="ag-pergunta">${pergunta}</p>
-    <div class="ag-resposta"><p class="ag-quem">${grosso(() => micoRosto({ boca: 'sorriso' }), 1.15)}<span><b>Mico</b>Agente de ${nome.toLowerCase()}</span></p><p class="ag-texto">${palavras(resposta)}</p><p class="ag-cita">${icone('livro')}${fonte}</p></div></div>
+const fala = (quem, texto, classe = '') =>
+  `<div class="ag-fala ${classe}">${foto(quem)}<div><b>${NOMES[quem]}</b><p>${texto}</p></div></div>`;
+// O Mico é quem recebe a pergunta. Quando ela é de outro, ele chama.
+const chamou = (quem) => (quem === 'mico' ? '' : `<p class="ag-chamou">Mico chamou o ${NOMES[quem]}</p>`);
+const conversa = ({ quem, pergunta, resposta, fonte, origem, corpo, depois }) =>
+  `<div class="ag-papo"><p class="ag-pergunta">${pergunta}</p>${chamou(quem)}${fala(quem, `${resposta}<span class="ag-cita">${icone('livro')}${fonte}</span>`, 'ag-resposta')}${fala(...depois, 'ag-depois')}</div>
   <div class="ag-fonte"><p class="ag-nome"><b>${fonte}</b>${origem}</p><div class="ag-corpo">${corpo}</div></div>`;
 
 export const htmlAgentes = () => `<section class="secao agentes" id="ia"><div class="miolo">
-  <header class="cabeca"><h2>Um tutor que mostra de onde tirou a resposta</h2><p class="lead">Cada assunto tem um agente de IA só dele. A resposta vem com a aula, a prova ou o edital aberto do lado, no ponto exato, para você conferir</p></header>
-  <div class="ag-abas" role="tablist" aria-label="Agentes">${CONVERSAS.map(({ id, nome, icone: i }, k) => `<button type="button" role="tab" id="aba-${id}" aria-controls="ag-painel" aria-selected="${!k}" tabindex="${k ? -1 : 0}">${icone(i)}${nome}</button>`).join('')}</div>
+  <header class="cabeca par"><h2>Tem uma dúvida? A&nbsp;gente sabe quem chamar.</h2><p class="lead">E a resposta mostra de onde saiu. A aula, a prova ou o edital abre do lado, no ponto exato, para você conferir.</p></header>
+  <div class="ag-abas" role="tablist" aria-label="Assuntos">${CONVERSAS.map(({ id, nome, quem }, k) => `<button type="button" role="tab" id="aba-${id}" aria-controls="ag-painel" aria-selected="${!k}" tabindex="${k ? -1 : 0}">${foto(quem)}${nome}</button>`).join('')}</div>
   <div class="ag-painel" id="ag-painel" role="tabpanel" aria-labelledby="aba-${CONVERSAS[0].id}">${conversa(CONVERSAS[0])}</div></div></section>`;
 
 export function ligaAgentes(main, sinal) {

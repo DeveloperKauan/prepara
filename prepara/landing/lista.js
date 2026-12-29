@@ -3,7 +3,8 @@
 // e responde { "lugar": 37, "confirmou": true }. Enquanto o endereço for null, o formulário avisa que nada foi guardado.
 // medicao é opcional: um endereço que recebe os passos do funil, sem nada que identifique a pessoa.
 export const lista = { endereco: null, medicao: null, previa: false };
-export const LUGARES = 500;
+// Quantas carteiras de Founder existem. O script da planilha tem o mesmo número, em FOUNDERS.
+export const LUGARES = 100;
 // Depoimentos reais, com autorização de cada pessoa: { de: '480', para: '690', onde: 'em Matemática', fala, nome, detalhe }.
 // de e para são a mesma nota, antes e depois. Enquanto a lista estiver vazia, o bloco não aparece.
 // Com exemplo: true, ganha a etiqueta “Exemplo”. Use só para mostrar o layout, nunca na página publicada.

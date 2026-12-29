@@ -1,0 +1,695 @@
+/* A demonstração da primeira dobra. data-tem, em .demo, diz o que está na tela, e aqui cada coisa sabe quando aparece.
+   As telas trocam dentro da mesma folha, e embaixo dela fica quem está falando. */
+.demo {
+  display: flex;
+  flex-direction: column;
+  margin: 24px 12px 0;
+  overflow: clip;
+  color: var(--marinho);
+  background: var(--palco);
+  border-radius: var(--raio);
+}
+.de-palco {
+  position: relative;
+  display: grid;
+  flex: 1;
+  grid-template-rows: 1fr auto;
+  gap: 8px;
+  padding: 10px 10px 0;
+}
+.de-folha {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px 12px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 24px 48px -34px #0a246366;
+}
+.de-fonte {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font: var(--mini);
+  color: var(--suave);
+}
+.de-fonte b {
+  color: var(--marinho);
+}
+.de-telas {
+  display: grid;
+  flex: 1;
+}
+.de-tela {
+  grid-area: 1 / 1;
+  min-width: 0;
+  visibility: hidden;
+  opacity: 0;
+}
+[data-tem~='questao'] .de-questao,
+[data-tem~='conta'] .de-conta,
+[data-tem~='caderno'] .de-caderno,
+[data-tem~='dia'] .de-dia {
+  visibility: visible;
+  opacity: 1;
+}
+.demo:is([data-tem~='caderno'], [data-tem~='dia']) .de-fonte {
+  visibility: hidden;
+  opacity: 0;
+}
+.demo[data-tem='caminhos'] :is(.de-folha, .de-turma) {
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* A questão */
+.de-questao {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.de-enunciado {
+  margin-top: 8px;
+  font: var(--enunciado);
+  text-wrap: pretty;
+}
+.de-enunciado mark {
+  padding: 3px 3px 1px;
+  margin: 0 -3px;
+  color: inherit;
+  background: linear-gradient(#8ef0fa, #8ef0fa) 0 0 / 0 100% no-repeat;
+  border-radius: 4px;
+}
+[data-tem~='grifo1'] .de-grifo1,
+[data-tem~='grifo2'] .de-grifo2 {
+  background-size: 100% 100%;
+}
+.de-letras {
+  position: relative;
+  display: grid;
+  margin: 10px -8px 0;
+}
+.de-letras li:not(.de-dedo) {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  height: 34px;
+  padding: 0 10px;
+  line-height: 34px;
+  border-radius: 10px;
+}
+.de-letras b {
+  width: 14px;
+  font-weight: 400;
+  color: var(--suave);
+}
+[data-tem~='marcou'] .de-letras [data-l='C'] {
+  color: #fff;
+  background: var(--marinho);
+}
+[data-tem~='marcou'] .de-letras [data-l='C'] b {
+  color: var(--noite);
+}
+/* o toque da pessoa na alternativa C */
+.de-dedo {
+  position: absolute;
+  top: 50%;
+  left: 132px;
+  width: 38px;
+  height: 38px;
+  margin-top: -19px;
+  background: #0a246340;
+  border: 1.5px solid #ffffffb3;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+/* A conta */
+.de-conta {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.de-escada {
+  position: relative;
+  container-type: inline-size;
+  margin: auto 0;
+}
+.de-escada svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.de-escada p {
+  position: absolute;
+  transform: translateY(-50%);
+}
+.de-escada circle {
+  fill: var(--marinho);
+}
+.de-chao {
+  fill: none;
+  stroke: #a9b9d9;
+  stroke-width: 2;
+  stroke-dasharray: 1 6;
+  stroke-linecap: round;
+}
+.de-salto {
+  fill: none;
+  stroke: var(--ciano);
+  stroke-width: 7;
+}
+.demo:not([data-tem~='iguais']) .de-escada g {
+  transform: translateY(var(--desce));
+}
+.demo:not([data-tem~='iguais']) .de-salto {
+  transform: translateY(var(--desce)) scaleY(var(--estica));
+}
+.demo:not([data-tem~='iguais']) .de-escada p {
+  transform: translateY(calc(-50% + var(--desce) * 100cqw / 440));
+}
+.demo:not([data-tem~='iguais']) .de-depois,
+[data-tem~='iguais'] .de-antes {
+  opacity: 0;
+}
+.de-conta .de-letras {
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.de-conta .de-letras li {
+  height: 44px;
+  line-height: 44px;
+}
+[data-tem~='certa'] .de-letras [data-l='A'] {
+  color: var(--tinta);
+  background: var(--ciano);
+}
+[data-tem~='certa'] .de-letras [data-l='A'] b {
+  color: var(--tinta);
+}
+[data-tem~='certa'] .de-letras [data-l='C'] {
+  color: var(--suave);
+  text-decoration: line-through;
+  background: var(--gelo);
+}
+[data-tem~='certa'] .de-letras [data-l='C'] b {
+  color: var(--suave);
+}
+
+/* O caderno de erros */
+.de-nome {
+  font: var(--t3);
+  letter-spacing: -0.02em;
+}
+.de-caderno,
+.de-dia {
+  margin-top: -20px;
+}
+.de-caderno ul {
+  display: grid;
+  margin-top: 4px;
+}
+.de-caderno li {
+  padding: 12px 0 11px;
+  border-top: 1px solid var(--linha);
+}
+.de-caderno li:first-child {
+  padding: 14px 16px 12px;
+  margin: 8px -8px 4px;
+  background: #d9f8fc;
+  border: 0;
+  border-radius: 14px;
+}
+.de-caderno li:nth-child(2) {
+  border: 0;
+}
+.de-caderno :is(b, span, i) {
+  display: block;
+  font-style: normal;
+}
+.de-caderno li:first-child > b {
+  width: fit-content;
+  margin-bottom: 6px;
+  font: var(--tempo);
+  letter-spacing: -0.03em;
+}
+.de-caderno .m,
+.de-caderno .m i {
+  display: inline;
+}
+.de-caderno .m i {
+  font-style: italic;
+}
+.de-caderno li > span {
+  color: var(--texto);
+}
+.de-caderno li > i {
+  font: var(--mini);
+  color: var(--texto);
+}
+.de-caderno li:not(:first-child) > i,
+.de-caderno li:last-child {
+  display: none;
+}
+
+/* Hoje e amanhã */
+.de-dia {
+  container-type: size;
+}
+.de-dia ul {
+  --passo: calc(100cqh / 7);
+  position: relative;
+  height: 100%;
+}
+.de-dia li {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: var(--passo);
+  border-top: 1px solid var(--linha);
+  transform: translateY(calc(var(--de) * var(--passo)));
+}
+[data-tem~='mudou'] .de-dia li {
+  transform: translateY(calc(var(--ate) * var(--passo)));
+}
+.de-dia li b {
+  font-weight: 400;
+}
+.de-dia i {
+  font: var(--mini);
+  color: var(--texto);
+}
+.de-dia .de-nome {
+  padding-top: 6px;
+  border-color: transparent;
+}
+.de-dia .nova {
+  margin: 0 -10px;
+  padding: 0 10px;
+  background: var(--ciano);
+  border-color: transparent;
+  border-radius: 10px;
+  opacity: 0;
+}
+.de-dia .nova :is(b, i) {
+  font-weight: 600;
+  color: var(--tinta);
+}
+[data-tem~='mudou'] .nova {
+  opacity: 1;
+}
+
+/* Quem está falando */
+.de-turma {
+  position: relative;
+  height: 112px;
+}
+.de-quem {
+  position: absolute;
+  bottom: 4px;
+  left: 2px;
+  display: flex;
+  align-items: flex-end;
+  width: 106px;
+  height: 100%;
+  visibility: hidden;
+  opacity: 0;
+}
+.de-quem svg {
+  flex: none;
+  width: 100%;
+  height: 100%;
+}
+.de-quem .mico {
+  height: 112%;
+}
+[data-tem~='aluno'] [data-quem='aluno'],
+[data-tem~='cogui'] [data-quem='cogui'],
+[data-tem~='mico'] [data-quem='mico'] {
+  visibility: visible;
+  opacity: 1;
+}
+.de-fala {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 116px;
+  width: fit-content;
+  padding: 9px 14px 11px;
+  line-height: 1.375;
+  color: #fff;
+  text-wrap: pretty;
+  visibility: hidden;
+  background: var(--marinho);
+  border-radius: 18px 18px 18px 5px;
+  opacity: 0;
+  transform: translateY(-50%);
+}
+.de-fala b {
+  display: block;
+  font: var(--mini);
+  font-weight: 600;
+  color: var(--ciano);
+}
+[data-tem~='fala1'] [data-fala='1'],
+[data-tem~='fala2'] [data-fala='2'],
+[data-tem~='fala3'] [data-fala='3'],
+[data-tem~='fala4'] [data-fala='4'],
+[data-tem~='fala5'] [data-fala='5'] {
+  visibility: visible;
+  opacity: 1;
+}
+/* a mão solta com o marca-texto. A ponta dele é o (0,0) */
+.de-mao {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3.4px;
+  height: 3.4px;
+  overflow: visible;
+  visibility: hidden;
+  opacity: 0;
+}
+[data-tem~='questao'][data-tem~='cogui'] .de-mao {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Os mil caminhos */
+.de-caminhos {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  visibility: hidden;
+  opacity: 0;
+}
+[data-tem='caminhos'] .de-caminhos {
+  visibility: visible;
+  opacity: 1;
+}
+.de-caminhos p {
+  max-width: 13em;
+  padding: 26px 24px 0;
+  font: var(--t2);
+  letter-spacing: -0.032em;
+}
+.de-caminhos svg {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+.de-caminhos path {
+  fill: none;
+  stroke-linecap: round;
+}
+.de-galhos {
+  stroke: #a5b9e0;
+  stroke-width: 1.6;
+}
+.de-meu {
+  stroke: var(--marinho);
+  stroke-width: 5;
+  stroke-dasharray: 1;
+}
+.de-caminhos circle {
+  fill: var(--ciano);
+  stroke: var(--marinho);
+  stroke-width: 4.5;
+}
+.de-caminhos text {
+  font-size: 19px;
+  font-weight: 600;
+  text-anchor: middle;
+  fill: var(--marinho);
+  stroke: var(--palco);
+  stroke-width: 6;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+/* Os controles */
+.de-controle {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 0 8px 4px 16px;
+}
+.de-partes {
+  display: flex;
+  flex: 1;
+  gap: 6px;
+}
+.de-partes button {
+  flex: 1;
+  height: 48px;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.de-partes i {
+  display: block;
+  height: 4px;
+  background: linear-gradient(var(--marinho), var(--marinho)) 0 0 / calc(var(--p, 0) * 100%) 100% no-repeat #b9c9e8;
+  border-radius: 4px;
+}
+.de-partes span {
+  display: none;
+}
+.de-pausa {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--marinho);
+  background: none;
+  border: 0;
+  border-radius: 50%;
+}
+.de-pausa .ic {
+  grid-area: 1 / 1;
+  stroke-width: 2.2;
+}
+.de-pausa .ic:last-child {
+  fill: currentColor;
+}
+.demo.parada .de-pausa .ic:first-child,
+.demo:not(.parada) .de-pausa .ic:last-child {
+  visibility: hidden;
+}
+
+/* Com animação: tudo entra e sai depressa, e só o que explica alguma coisa anda pela tela. */
+.anima :is(.de-tela, .de-fonte, .de-folha, .de-turma, .de-caminhos) {
+  transition:
+    opacity 0.35s,
+    visibility 0.35s,
+    transform 0.5s var(--sai);
+}
+.anima .de-enunciado mark {
+  transition: background-size 0.34s 0.46s linear;
+}
+.anima .de-letras li:not(.de-dedo) {
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+.anima [data-tem='questao aluno marcou'] .de-dedo {
+  animation: toca 0.75s both;
+}
+.anima [data-tem='questao aluno marcou'] .de-letras li:not(.de-dedo) {
+  transition-delay: 0.32s;
+}
+@keyframes toca {
+  0% {
+    opacity: 0;
+    transform: translate(26px, 22px) scale(1.25);
+  }
+  38%,
+  55% {
+    opacity: 1;
+    transform: scale(0.82);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+.anima .de-quem {
+  transform: translateY(46%);
+  transition:
+    transform 0.55s var(--sai),
+    opacity 0.22s,
+    visibility 0.3s;
+}
+.anima :is(
+    [data-tem~='aluno'] [data-quem='aluno'],
+    [data-tem~='cogui'] [data-quem='cogui'],
+    [data-tem~='mico'] [data-quem='mico']
+  ) {
+  transform: none;
+}
+.anima .de-fala {
+  transition:
+    opacity 0.25s,
+    visibility 0.25s;
+}
+.anima :is(
+    [data-tem~='fala1'] [data-fala='1'],
+    [data-tem~='fala2'] [data-fala='2'],
+    [data-tem~='fala3'] [data-fala='3'],
+    [data-tem~='fala4'] [data-fala='4'],
+    [data-tem~='fala5'] [data-fala='5']
+  ) {
+  transition-delay: 0.2s;
+}
+.anima .de-escada :is(g, .de-salto, p) {
+  transition:
+    transform 0.9s 0.5s cubic-bezier(0.5, 0, 0.1, 1),
+    opacity 0.35s 0.9s;
+}
+.anima [data-tem~='certa'] .de-letras li {
+  transition-delay: 1.5s !important;
+}
+.anima .de-dia li {
+  transition:
+    transform 0.8s 0.35s cubic-bezier(0.5, 0, 0.1, 1),
+    opacity 0.4s 0.7s;
+}
+.anima .de-mao {
+  transition:
+    opacity 0.2s,
+    visibility 0.2s;
+}
+.anima .de-galhos {
+  clip-path: inset(0 100% 0 0);
+}
+.anima .de-meu {
+  stroke-dashoffset: 1;
+}
+.anima .de-caminhos circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  scale: 0;
+}
+.anima .de-caminhos text {
+  opacity: 0;
+}
+.anima [data-tem='caminhos'] .de-galhos {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1.7s 0.1s cubic-bezier(0.3, 0, 0.3, 1);
+}
+.anima [data-tem='caminhos'] .de-meu {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.9s 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.anima [data-tem='caminhos'] .de-caminhos circle {
+  scale: 1;
+  transition: scale 0.45s calc(0.4s + var(--i) * 0.48s) var(--sai);
+}
+.anima [data-tem='caminhos'] text {
+  opacity: 1;
+  transition: opacity 0.3s calc(0.55s + var(--i) * 0.48s);
+}
+
+@media (min-width: 734px) {
+  .demo {
+    margin: 36px var(--margem) 0;
+  }
+  .de-palco {
+    gap: 14px;
+    padding: 28px 28px 0;
+  }
+  .de-folha {
+    padding: 28px 34px 22px;
+    border-radius: 22px;
+  }
+  .de-enunciado {
+    margin-top: 14px;
+  }
+  .de-letras {
+    margin-inline: -12px;
+  }
+  .de-letras li:not(.de-dedo) {
+    height: 48px;
+    padding: 0 14px;
+    font: var(--lead);
+    line-height: 48px;
+    border-radius: 12px;
+  }
+  .de-letras b {
+    width: 18px;
+  }
+  .de-dedo {
+    left: 190px;
+    width: 46px;
+    height: 46px;
+    margin-top: -23px;
+  }
+  .de-escada {
+    width: min(100%, 520px);
+    margin-inline: auto;
+    font: var(--lead);
+  }
+  .de-caderno li {
+    padding: 16px 0 15px;
+  }
+  .de-caderno li:last-child {
+    display: block;
+  }
+  .de-caderno li:first-child {
+    padding: 22px 24px 20px;
+    margin: 14px -14px 8px;
+  }
+  .de-turma {
+    height: 156px;
+  }
+  .de-quem {
+    left: 6px;
+    width: 184px;
+  }
+  .de-fala {
+    left: 208px;
+    max-width: 400px;
+    padding: 14px 20px 17px;
+    font: var(--lead);
+    border-radius: 22px 22px 22px 6px;
+  }
+  .de-mao {
+    width: 4.6px;
+    height: 4.6px;
+  }
+  .de-caminhos p {
+    padding: 44px 44px 0;
+  }
+  .de-controle {
+    gap: 14px;
+    padding: 4px 16px 8px 30px;
+  }
+  .de-partes button {
+    height: 56px;
+  }
+  .de-partes i {
+    margin-bottom: 7px;
+  }
+  .de-partes span {
+    display: block;
+    font: var(--mini);
+    color: var(--suave);
+    text-align: left;
+    white-space: nowrap;
+  }
+  .de-partes .esta span {
+    font-weight: 600;
+    color: var(--marinho);
+  }
+}
+@media (min-width: 1068px) {
+  .demo {
+    min-height: min(100svh - 148px, 730px);
+    margin: 0;
+  }
+}

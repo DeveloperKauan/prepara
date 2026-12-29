@@ -1,66 +1,63 @@
-// O fim da página: as perguntas, o último convite com o Mico de folga e o rodapé.
-import { corpo, poses } from './mico.js';
-import { icone } from './icones.js';
+// O fim da página: as perguntas, a lista com o nome da pessoa e o rodapé com a assinatura da marca.
+import { em, mao, marcador, mico } from './mico.js';
+import { icone, marca } from './icones.js';
 import { htmlLista } from './formulario.js';
-import { ABRE, calmo } from './movimento.js';
-import { vivo } from './vivo.js';
+import { ABRE, calmo, chega } from './movimento.js';
+import { LUGARES } from './lista.js';
 import { aberto } from './dados.js';
-
-// O tampo esconde o que fica embaixo da mesa, porque nesta pose não tem folha na frente dele.
-const comTampo = (p) => ({ ...p, tampo: '<path class="tampo" d="M-300 -40H300V54H-300Z"/>' });
 
 const perguntas = () => [
   [
     'Quanto custa?',
     aberto()
-      ? 'Entrar na lista é de graça. O preço sai no lançamento, dia 15 de janeiro, e Founder paga menos'
-      : 'Entrar na lista é de graça. O preço aparece antes de você assinar qualquer coisa',
+      ? `Entrar na lista é de graça. O preço sai no lançamento, dia 15 de janeiro, e os ${LUGARES} primeiros pagam menos.`
+      : 'Entrar na lista é de graça. O preço aparece antes de você assinar qualquer coisa.',
   ],
   [
     'O que acontece depois que eu deixo o e-mail?',
-    'A confirmação da pré-inscrição chega na hora. Depois alguém da equipe te escreve para saber como você estuda e o que está te travando. Para sair da lista, é só responder',
+    'A confirmação da pré-inscrição chega na hora. Depois alguém da equipe te escreve para saber como você estuda e o que está te travando. Para sair da lista, é só responder.',
   ],
   [
     'A nota do Prepara é igual à do Enem?',
-    'É uma estimativa, feita com o mesmo modelo da TRI que o Enem usa. Por isso ela vem com a faixa em que a sua nota pode cair, e a faixa aperta conforme você responde mais questões',
+    'É uma estimativa, feita com o mesmo modelo da TRI que o Enem usa. Por isso ela vem com a faixa em que a sua nota pode cair, e a faixa aperta conforme você responde mais questões.',
   ],
   [
     'Já pago cursinho, preciso disso?',
-    'O cursinho dá a matéria inteira para a turma inteira. O Prepara acha o pedaço que está derrubando a sua nota, e um ajuda o outro',
+    'O cursinho dá a matéria inteira para a turma inteira. O Prepara acha o pedaço que está derrubando a sua nota, e um ajuda o outro.',
   ],
   [
     'E se eu só tiver 20 minutos por dia?',
-    'O plano cabe em 20 minutos e começa pelo que mais rende ponto. No dia em que nem isso der, o que faltou vai para os outros',
+    'O plano cabe em 20 minutos e começa pelo que mais rende ponto. No dia em que nem isso der, o que faltou vai para os outros.',
   ],
   [
     'A IA inventa resposta?',
-    'Toda resposta vem com a fonte aberta do lado, que pode ser o edital, a aula ou a questão, e você confere na hora',
+    'Toda resposta vem com a fonte aberta do lado, que pode ser o edital, a aula ou a questão, e você confere na hora.',
   ],
   [
     'Serve para Fuvest, Unicamp e Provão Paulista?',
-    'Serve. Você diz qual prova vai fazer, e as questões, a redação e o plano seguem ela. Dá para estudar para mais de uma',
+    'Serve. Você diz qual prova vai fazer, e as questões, a redação e o plano seguem ela. Dá para estudar para mais de uma.',
   ],
 ];
 export const htmlDuvidas = () => `<section class="secao duvidas" id="duvidas"><div class="miolo du-grade">
-  <h2>Antes que você pergunte</h2>
+  <h2>Antes que você pergunte.</h2>
   <div class="du-lista">${perguntas()
     .map(([p, r]) => `<details><summary><span>${p}</span>${icone('mais')}</summary><p>${r}</p></details>`)
     .join('')}</div></div></section>`;
 
+// A lista de quem passou, que é onde a pessoa quer se achar. Os outros nomes são só o lugar deles.
+const LINHAS = [62, 48, 71, 55, 0, 66, 44, 58];
+const lista = `<div class="fi-lista" aria-hidden="true"><ol>${LINHAS.map((w, i) => (w ? `<li><i style="--w:${w}"></i><i style="--w:${26 + ((i * 7) % 13)}"></i></li>` : '<li class="eu"><b>Seu nome</b><span>aprovado</span></li>')).join('')}</ol><svg class="fi-mao" viewBox="0 0 10 10">${em(0, 0, 52, marcador(150))}${mao(62, 78, 34)}</svg>${mico('so', { olhos: 'feliz', boca: 'riso' })}</div>`;
 // entradas: os links do app, que ui.js monta conforme o que a pessoa já fez.
-export const htmlFim = (entradas = '') => `<section class="fim">
-  <div class="fi-cena" aria-hidden="true"><div class="ab-mesa"></div><svg class="mico fi-mico" viewBox="-300 -520 600 580">${corpo(comTampo(poses.descansa))}</svg></div>
-  <div class="fi-frente"><div class="miolo"><h2>Descubra o que está derrubando a sua nota</h2><p class="lead">Deixe o seu e-mail, e a gente te chama antes de abrir para todo mundo</p>
-    ${htmlLista()}
-  <footer class="rodape">${entradas}<p>O Prepara é independente e não tem ligação com o Inep. As notas mostradas aqui são estimativas</p></footer></div></div></section>`;
+export const htmlFim = (entradas = '') => `<section class="secao fim"><div class="miolo">
+  <div class="fi-grade"><div><h2>A gente quer estar com você quando sair o seu nome.</h2><p class="lead">${aberto() ? 'Deixe o seu e-mail, e a gente te chama antes de abrir para todo mundo.' : 'Deixe o seu e-mail, e a gente te chama assim que abrir uma vaga.'}</p>
+    <div class="fi-inscreve">${htmlLista()}</div></div>${lista}</div>
+  <footer class="rodape"><p class="fi-marca">${marca()}<b>Da primeira dúvida ao primeiro semestre.</b></p>${entradas}<p class="fi-aviso">O Prepara é independente e não tem ligação com o Inep nem com as universidades. As notas mostradas aqui são estimativas.</p></footer></div></section>`;
 
 // Cada pergunta abre e fecha andando, uma de cada vez.
 export function ligaFim(main, sinal) {
   const lista = main.querySelector('.du-lista'),
-    itens = [...lista.children],
-    fim = main.querySelector('.fim'),
-    mico = vivo(fim.querySelector('.mico'), 'descansa', { sinal, veste: comTampo });
-  fim.addEventListener('lista', ({ detail }) => mico.gesto(detail), { signal: sinal });
+    itens = [...lista.children];
+  chega(main.querySelector('.fi-lista'), sinal, undefined, '0px 0px -25%');
 
   const anda = (d, abre) => {
     const de = d.offsetHeight;

@@ -17,13 +17,14 @@ const arquivos = [
   'plano-semanal.js','plano-ui.js','acervo.js','acervo-indice.js','acervo-provao-indice.js',
   'banco.js',
   'style.css','motion.css','acervo.css','acervo-enem.json','acervo-provao.json',
-  ...['landing','produto','gente'].map(n=>'landing/'+n+'.css'),
-  ...['landing','abertura','agentes','conversas','dados','fim','formulario','founder','icones','lista','mesa','mico','modelos','movimento','nota','recursos','sala','tri','vivo'].map(n=>'landing/'+n+'.js'),
+  ...['landing','demonstracao','produto','gente'].map(n=>'landing/'+n+'.css'),
+  ...['landing','abertura','agentes','carteira','conversas','dados','demonstracao','diagnostico','fim','formulario','founder','icones',
+    'lista','mico','modelos','movimento','nota','plano','recursos','sala','tri','turma','vivo'].map(n=>'landing/'+n+'.js'),
   'assets/icons.svg','assets/miolo.svg','assets/studio.svg','assets/inter.woff2',
   'assets/plus-jakarta-sans.woff2','assets/OFL-inter.txt','assets/OFL-plus-jakarta-sans.txt',
   'assets/lucide-LICENSE.txt',
   'assets/icone.svg','assets/instrument-sans.woff2','assets/OFL-instrument-sans.txt',
-  'assets/stix-formula.woff2','assets/OFL-stix-two-text.txt'
+  'assets/stix-italico.woff2','assets/stix-reto.woff2','assets/OFL-stix-two-text.txt'
 ];
 const rotasApi = new Set(['/v1/catalog','/v1/tentativas','/v1/tentativas/responder','/v1/tentativas/consultar']);
 const cabecalhos = {
