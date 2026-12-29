@@ -14,6 +14,11 @@ export function fonteDefinitivaUfu(m,r) {
   return !m.autoral && m.prova==='UFU' && m.ano===2026 && m.fase===1 && m.dia===1 && caderno
     && r.validade==='UFU_DEFINITIVO_PUBLICADO' && r.fonteGabarito===fonteFinalUfu20262 ? fonteFinalUfu20262 : null;
 }
+const fonteFinalUfpr2026 = 'https://servicos.nc.ufpr.br/documentos/ps2026/provas/definitivo/Geral.pdf';
+export function fonteDefinitivaUfpr(m,r) {
+  return !m.autoral && m.prova==='UFPR' && m.ano===2026 && m.fase===1 && m.dia===1 && m.caderno==='Geral (ordem publicada)'
+    && r.validade==='GABARITO_DEFINITIVO' && r.fonteGabarito===fonteFinalUfpr2026 ? fonteFinalUfpr2026 : null;
+}
 const rota = '/v1/questoes';
 const n = x => x.toLocaleString('pt-BR');
 const letras = 'ABCDE';
@@ -422,8 +427,8 @@ function montarParte(card,d,m,signal,falhou,bloqueios,i) {
         }
         const referencia=r.validade==='REFERENCIA'||r.validade==='PROVISORIA';
         const uelDef=r.validade==='UEL_DEFINITIVO_PUBLICADO'&&m.prova==='UEL'&&[2026,2027].includes(m.ano)&&m.dia===1&&m.caderno==='T1-INGLES';
-        const unespFinal=fonteAposRecursosUnesp(m,r), ufuFinal=fonteDefinitivaUfu(m,r);
-        const tipo=preliminar?'Gabarito preliminar':m.autoral?'Resposta do modelo':referencia?'Resposta de referência':unespFinal?'Gabarito após recursos':(uelDef||ufuFinal)?'Gabarito definitivo':'Gabarito publicado';
+        const unespFinal=fonteAposRecursosUnesp(m,r), ufuFinal=fonteDefinitivaUfu(m,r), ufprFinal=fonteDefinitivaUfpr(m,r);
+        const tipo=preliminar?'Gabarito preliminar':m.autoral?'Resposta do modelo':referencia?'Resposta de referência':unespFinal?'Gabarito após recursos':(uelDef||ufuFinal||ufprFinal)?'Gabarito definitivo':'Gabarito publicado';
         const resumo=el('div','bq-resultado');
         if(marcar&&!bate)resumo.append(el('span','bq-escolha','Você marcou '+rascunho.marcada));
         resumo.append(el('b',null,tipo+' · '+certa));
@@ -434,6 +439,9 @@ function montarParte(card,d,m,signal,falhou,bloqueios,i) {
           const nota=el('small','fine'),fonte=el('a',null,'Ver gabarito oficial da Unesp após os recursos');
           fonte.href=unespFinal;fonte.target='_blank';fonte.rel='noopener noreferrer';
           nota.append(fonte);saida.append(nota);
+        }else if(ufprFinal){
+          const nota=el('small','fine'),fonte=el('a',null,'Ver gabarito definitivo da UFPR · ordem do caderno geral');
+          fonte.href=ufprFinal;fonte.target='_blank';fonte.rel='noopener noreferrer';nota.append(fonte);saida.append(nota);
         }else if(ufuFinal){
           const nota=el('small','fine'),fonte=el('a',null,'Ver gabarito definitivo da UFU · 2026-2 · Tipo 1');
           fonte.href=ufuFinal;fonte.target='_blank';fonte.rel='noopener noreferrer';nota.append(fonte);saida.append(nota);
