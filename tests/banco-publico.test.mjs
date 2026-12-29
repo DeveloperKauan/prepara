@@ -28,7 +28,7 @@ test('Banco público abre diretamente, filtra e separa enunciado de resolução'
   for(const [prova,total] of [['Enem',151],['Provão Paulista',193],['Fuvest',149],['Unicamp',578]]){
     assert.equal((await ler({tipo:'Catálogo',prova})).total,total);
   }
-  assert.deepEqual(tipos.filter(x=>x.tipo!=='Somatórias').map(x=>x.total),[6693,723,108,87,1071]);
+  assert.deepEqual(tipos.filter(x=>x.tipo!=='Somatórias').map(x=>x.total),[6693,728,108,87,1071]);
   assert.ok(tipos.find(x=>x.tipo==='Somatórias')?.total>=28);
   assert.equal(total,6693);
   assert.ok(q.texto&&q.inicio&&q.dica1&&q.dica2&&q.temResolucao);
