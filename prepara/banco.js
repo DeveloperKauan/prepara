@@ -10,7 +10,7 @@ export function fonteAposRecursosUnesp(m, r) {
 const fonteFinalUfu20262 = 'https://www.portalselecao.ufu.br/servicos/arquivo_administrativo/download/b54b25d3e55ecd6033db40a728a21ca1';
 export function fonteDefinitivaUfu(m,r) {
   const linguas=m.numero>=16 && m.numero<=20;
-  const caderno=linguas ? m.idioma==='Inglês' && m.caderno==='2026-2 — Tipo 1 — Inglês' : !m.idioma && m.caderno==='2026-2 — Tipo 1';
+  const caderno=linguas ? ['Inglês','Espanhol'].includes(m.idioma) && m.caderno==='2026-2 — Tipo 1 — '+m.idioma : !m.idioma && m.caderno==='2026-2 — Tipo 1';
   return !m.autoral && m.prova==='UFU' && m.ano===2026 && m.fase===1 && m.dia===1 && caderno
     && r.validade==='UFU_DEFINITIVO_PUBLICADO' && r.fonteGabarito===fonteFinalUfu20262 ? fonteFinalUfu20262 : null;
 }
