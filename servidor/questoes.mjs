@@ -4,7 +4,7 @@ const normal = v => String(v??'').normalize('NFD').replace(/\p{M}/gu,'').toLower
 const campos = ['prova','ano','materia','fase','dia','grupo','caderno','idioma','origem'];
 const tipos = ['Objetivas','Discursivas','Outros enunciados','Apoio de estudo','Catálogo','Somatórias'];
 const codigosSomatoria = ['01','02','04','08','16'];
-const ordem = ['Provão Paulista','Enem','Fuvest','Unicamp','Unesp','UEL','UEM','UERJ','Prepara'];
+const ordem = ['Provão Paulista','Enem','Fuvest','Unicamp','Unesp','UEL','UEM','UERJ','UFU','Prepara'];
 const base = new URL('./questoes/',import.meta.url);
 
 function descrever({meta, texto, opcoes, opcoesNaImagem, figuras, inicio, dica1, dica2, partes, rotulo, resolucao, proposicoes}) {
