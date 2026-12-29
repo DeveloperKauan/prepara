@@ -12,6 +12,12 @@ test('UFU: mostra a fonte definitiva só para as questões e a folha corresponde
   assert.equal(fonteDefinitivaUfu(en25,{...r,fonteGabarito:u25}),u25);
   assert.equal(fonteDefinitivaUfu({...en25,numero:16},{...r,fonteGabarito:u25}),null);
   assert.equal(fonteDefinitivaUfu(m25,r),null);
+  const fr25={...m25,caderno:'2025-2 — Francês (Tipo único)',idioma:'Francês',numero:41};
+  const frurl='https://www.portalselecao.ufu.br/servicos/arquivo_administrativo/download/a2ac50785658b26c06e6764f412d2229';
+  assert.equal(fonteDefinitivaUfu(fr25,{...r,fonteGabarito:frurl}),frurl);
+  assert.equal(fonteDefinitivaUfu(fr25,{...r,fonteGabarito:u25}),null);
+  assert.equal(fonteDefinitivaUfu({...fr25,caderno:'2025-2 — Tipo 1 — Francês'},{...r,fonteGabarito:frurl}),null);
+  assert.equal(fonteDefinitivaUfu({...fr25,ano:2026},{...r,fonteGabarito:frurl}),null);
   assert.equal(fonteDefinitivaUfu({...m25,numero:42},{...r,fonteGabarito:u25}),null);
   const en={...m,numero:16,caderno:'2026-2 — Tipo 1 — Inglês',idioma:'Inglês'};
   assert.equal(fonteDefinitivaUfu(en,r),url);
