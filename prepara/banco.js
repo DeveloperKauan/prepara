@@ -18,6 +18,7 @@ export function fonteDefinitivaUfu(m,r) {
   return (linguas ? folha.idiomas.includes(m.idioma) && m.caderno===base+' — '+m.idioma : !m.idioma && m.caderno===base) ? folha.url : null;
 }
 const fontesFinaisUfpr=new Map([
+  [2024,'https://servicos.nc.ufpr.br/documentos/ps2024/provas/Geral.pdf'],
   [2025,'https://servicos.nc.ufpr.br/documentos/ps2025/provas/definitivo/Geral.pdf'],
   [2026,'https://servicos.nc.ufpr.br/documentos/ps2026/provas/definitivo/Geral.pdf'],
 ]);
