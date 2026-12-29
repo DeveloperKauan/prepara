@@ -10,6 +10,9 @@ test('UFU: mostra a fonte definitiva só para as questões e a folha corresponde
   assert.equal(fonteDefinitivaUfu(m25,{...r,fonteGabarito:u25}),u25);
   const en25={...m25,numero:41,caderno:'2025-2 — Tipo 1 — Inglês',idioma:'Inglês'};
   assert.equal(fonteDefinitivaUfu(en25,{...r,fonteGabarito:u25}),u25);
+  const es25={...en25,caderno:'2025-2 — Tipo 1 — Espanhol',idioma:'Espanhol'};
+  assert.equal(fonteDefinitivaUfu(es25,{...r,fonteGabarito:u25}),u25);
+  assert.equal(fonteDefinitivaUfu({...es25,caderno:en25.caderno},{...r,fonteGabarito:u25}),null);
   assert.equal(fonteDefinitivaUfu({...en25,numero:16},{...r,fonteGabarito:u25}),null);
   assert.equal(fonteDefinitivaUfu(m25,r),null);
   const fr25={...m25,caderno:'2025-2 — Francês (Tipo único)',idioma:'Francês',numero:41};
