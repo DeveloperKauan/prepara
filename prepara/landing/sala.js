@@ -1,33 +1,30 @@
-// A comunidade: a sala de estudo com a luz de cada mesa, o Ranking da semana e quem já passou.
-// O cronômetro da pessoa conta de verdade, desde que ela abriu a página. As outras mesas mostram como a sala vai ser.
-import { corpo, poses } from './mico.js';
+// A comunidade: a pessoa diz com o que sonha e vê a sala de quem sonha igual, com o Ranking da semana do lado.
+// O cronômetro dela conta de verdade, desde que ela abriu a página. As outras pessoas são exemplo de como a sala vai ser.
+import { mico } from './mico.js';
 import { icone } from './icones.js';
-import { aoVer, calmo, chega } from './movimento.js';
-import { vivo } from './vivo.js';
-import { LUGARES } from './lista.js';
-import { aberto, estado, esc } from './dados.js';
+import { SONHOS, ehFounder } from './formulario.js';
+import { aoVer, calmo } from './movimento.js';
+import { estado, esc, guarda } from './dados.js';
 
 export const relogio = (s) =>
   [s / 3600, (s / 60) % 60, s % 60].map((v, i) => String(Math.floor(v)).padStart(i ? 2 : 1, '0')).join(':');
 
-// Os segundos de cada mesa. As de EM_PAUSA estão com a luz apagada, e uma troca com outra de tempos em tempos.
-const MESAS = [4981, 742, 1867, 6310, 3125, 9127, 2284, 5406],
-  EM_PAUSA = [2, 5];
-const PAUSA = 'pausa';
-// A luminária pendurada, a luz que cai dela e o livro aberto na mesa.
-const LUZ =
-  '<svg viewBox="0 0 120 112" aria-hidden="true"><path class="sa-luz" d="M38 34H82L116 102H4Z"/><path class="sa-fio" d="M60 0V14M6 102H114"/><path class="sa-cupula" d="M50 14H70L86 34H34Z"/><path class="sa-livro" d="M60 96C52 90 41 89 31 92V80C41 77 52 78 60 84C68 78 79 77 89 80V92C79 89 68 90 60 96Z"/><path class="sa-dobra" d="M60 84V96"/></svg>';
-const mesa = (s, i) => {
-  const pausa = EM_PAUSA.includes(i);
-  return `<li class="mesa${pausa ? ' pausa' : ''}" style="--i:${i}">${LUZ}<span>${pausa ? PAUSA : relogio(s)}</span></li>`;
+// Quem está na sala de cada sonho: [nome, onde quer estudar].
+export const SALAS = {
+  Medicina: [['Lara', 'USP'], ['Téo', 'Unicamp'], ['Isa', 'UFSCar'], ['Caio', 'Unesp'], ['Nanda', 'UFMG'], ['Davi', 'Unifesp'], ['Bel', 'UERJ']],
+  Direito: [['Júlia', 'USP'], ['Otávio', 'UERJ'], ['Malu', 'Unesp'], ['Breno', 'UFPR'], ['Clara', 'UFBA'], ['Igor', 'UFMG'], ['Rosa', 'UFC']],
+  Engenharia: [['Manu', 'Unicamp'], ['Vitor', 'UFSCar'], ['Duda', 'UFSC'], ['Léo', 'USP'], ['Carol', 'UFRJ'], ['Enzo', 'Unesp'], ['Gui', 'UTFPR']],
+  Psicologia: [['Nina', 'USP'], ['Lucas', 'UFMG'], ['Tati', 'UFSCar'], ['Bia', 'Unesp'], ['Ju', 'UnB'], ['Miguel', 'UFPE'], ['Ana', 'UFRN']],
+  Computação: [['Sofia', 'Unicamp'], ['Hugo', 'USP'], ['Lívia', 'UFPE'], ['André', 'UFABC'], ['Mel', 'UFCG'], ['Pedro', 'UFSCar'], ['Ravi', 'UFRGS']],
+  'Ainda não sei': [['Gabi', 'biologia ou moda'], ['Samuel', 'gosta de história'], ['Cecília', 'quer mudar de cidade'], ['Theo', 'está no 2º ano'], ['Iara', 'direito ou letras'], ['Nico', 'só sabe que é exatas'], ['Alice', 'trocou três vezes']],
 };
-// A mesa da pessoa. A luz desce da luminária até a frente da mesa, e o tampo é a parte dela que está iluminada.
-const CAIXA = '-300 -650 600 710',
-  comTampo = (p) => ({ ...p, tampo: '<path class="tampo" d="M-258 -40H258L292 60H-292Z"/>' });
-const eu = `<li class="sa-eu"><div class="sa-foco" aria-hidden="true"><svg viewBox="${CAIXA}"><defs><linearGradient id="sa-cai" x2="0" y2="1"><stop stop-color="#a5f1fa"/><stop offset="1" stop-color="#6ea8ff"/></linearGradient></defs><path fill="url(#sa-cai)" d="M-84 -562H84L292 60H-292Z"/><path class="sa-fio" d="M0 -650V-616"/><path class="sa-cupula" d="M-36 -616H36L96 -562H-96Z"/></svg>
-  <svg class="mico" viewBox="${CAIXA}">${corpo(comTampo(poses.escreve))}</svg></div><b></b><time>0:00:00</time></li>`;
+// Os segundos de cada cadeira. Quem está em pausa não conta, e a pausa passa de um para o outro de tempos em tempos.
+const TEMPOS = [4981, 742, 1867, 6310, 3125, 9127, 2284],
+  PAUSA = 'em pausa';
+const cadeira = ([nome, onde], i, pausa) =>
+  `<li${i === pausa ? ' class="pausa"' : ''} style="--s:${TEMPOS[i] % 60}"><i aria-hidden="true">${nome[0]}</i><b>${nome}</b><span>${onde}</span><time>${i === pausa ? PAUSA : relogio(TEMPOS[i])}</time></li>`;
+const eu = `<li class="sa-eu"><i aria-hidden="true">${mico('le')}</i><b></b><span></span><time>0:00:00</time></li>`;
 
-// A pessoa sobe do quarto para o segundo lugar quando o Ranking aparece.
 const RANKING = [
   ['Bia', '14h20'],
   ['Você', '13h45', 'eu'],
@@ -36,55 +33,78 @@ const RANKING = [
   ['Duda', '9h30'],
   ['Nina', '8h50'],
   ['Caio', '8h15'],
-  ['Manu', '7h40'],
 ];
-export const htmlSala = () => `<section class="secao junta comunidade" id="comunidade"><div class="miolo">
-  <header class="cabeca"><h2>Aqui ninguém estuda sozinho</h2><p class="lead">Tem sala de estudo, grupo e Ranking da semana, dá até vergonha de pegar o celular</p></header>
-  <div class="co-grade"><div class="co-fila fila" role="group" aria-label="Sala de estudo e Ranking">
-    <div class="quadro sala"><h3>Sala de estudo</h3><p>Você liga o cronômetro, e a sua luz acende para a turma</p>
-      <ul class="sa-mesas" aria-label="Exemplo de uma sala de estudo">${eu}${MESAS.map(mesa).join('')}</ul>
-      <p class="sa-nota">Sala de exemplo. Só o seu cronômetro está contando de verdade</p></div>
-    <div class="quadro ranking"><h3>Ranking da semana</h3><p>Vale a hora de estudo, não a nota, então dá para subir desde a primeira semana</p>
+const INICIO = SONHOS[0];
+export const htmlSala = () => `<section class="secao comunidade" id="comunidade"><div class="miolo">
+  <header class="cabeca par"><h2>Tem mais gente sonhando com a mesma coisa que você.</h2><p class="lead">Aqui ninguém estuda sozinho. Tem sala de estudo, grupo e Ranking da semana. Dá até vergonha de pegar o celular.</p></header>
+  <div class="co-grade">
+    <div class="sala"><fieldset class="escolha sa-sonhos"><legend>Com o que você sonha?</legend>${SONHOS.map((s) => `<label><input type="radio" name="sa-sonho" value="${s}"${s === INICIO ? ' checked' : ''}><span>${s}</span></label>`).join('')}</fieldset>
+      <ul class="sa-cadeiras" aria-label="Exemplo de uma sala de estudo">${eu}${SALAS[INICIO].map((p, i) => cadeira(p, i, 2)).join('')}</ul>
+      <p class="sa-nota">Sala de exemplo. Só o seu cronômetro está contando de verdade.</p></div>
+    <div class="ranking"><h3>Ranking da semana</h3><p>Vale a hora de estudo, não a nota, então dá para subir desde a primeira semana.</p>
       <ol aria-label="Exemplo de Ranking">${RANKING.map(([nome, horas, classe = '']) => `<li class="${classe}"><b>${nome}</b><time>${horas}</time></li>`).join('')}</ol></div></div>
-    <p class="quadro aprovados"><b>200</b><span>aprovados já são da nossa comunidade</span></p>
-  </div></div></section>`;
+  <p class="aprovados"><b>200</b><span>aprovados já são da nossa comunidade.</span></p></div></section>`;
 
 // Faz os cronômetros andarem e devolve a função que arruma o lugar de quem entrou na lista.
 export function ligaSala(main, sinal) {
-  const sala = main.querySelector('.sala'),
-    lugar = sala.querySelector('.sa-eu'),
+  const secao = main.querySelector('.comunidade'),
+    lista = secao.querySelector('.sa-cadeiras'),
+    lugar = lista.querySelector('.sa-eu'),
     meu = lugar.querySelector('time'),
-    mesas = [...sala.querySelectorAll('.mesa')],
-    tempo = [...MESAS],
-    mico = vivo(lugar.querySelector('.mico'), 'escreve', { sinal, veste: comTampo });
-  let naTela = false,
+    tempo = [...TEMPOS];
+  let sonho = INICIO,
+    naTela = false,
     antes = performance.now(),
     batidas = 0,
-    vez = 0;
-  const troca = () => {
-    const acende = mesas.find((m) => m.classList.contains('pausa'));
-    do vez = (vez + 3) % mesas.length;
-    while (mesas[vez].classList.contains('pausa'));
-    acende.classList.remove('pausa');
-    mesas[vez].classList.add('pausa');
-    mesas[vez].querySelector('span').textContent = PAUSA;
+    pausa = 2;
+  const outros = () => [...lista.children].slice(1);
+
+  const senta = () => {
+    const nome = (estado.nome || 'Você').split(' ')[0].slice(0, 12);
+    lugar.querySelector('b').innerHTML = `${esc(nome)}${ehFounder() ? `<em>${icone('selo')}1ST</em>` : ''}`;
+    lugar.querySelector('span').textContent = 'aqui agora';
+  };
+  const abre = (qual) => {
+    sonho = qual;
+    lista.replaceChildren(lugar);
+    lista.insertAdjacentHTML('beforeend', SALAS[qual].map((p, i) => cadeira(p, i, pausa)).join(''));
+    if (!calmo())
+      outros().forEach((li, i) =>
+        li.animate([{ opacity: 0, transform: 'translateY(10px)' }, {}], { duration: 320, delay: 40 * i, easing: 'cubic-bezier(.22,.9,.24,1)', fill: 'backwards' }),
+      );
+    passa();
   };
   const passa = () => {
     const agora = performance.now(),
       d = (agora - antes) / 1000;
     antes = agora;
-    mesas.forEach((m, i) => {
-      if (!m.classList.contains('pausa')) tempo[i] += d;
-    });
+    tempo.forEach((_, i) => i !== pausa && (tempo[i] += d));
     if (!naTela) return;
     meu.textContent = relogio(agora / 1000);
-    if (!calmo() && ++batidas % 6 === 0) troca();
-    mesas.forEach((m, i) => {
-      if (!m.classList.contains('pausa')) m.querySelector('span').textContent = relogio(tempo[i]);
+    lugar.style.setProperty('--s', Math.floor(agora / 1000) % 60);
+    const gente = outros();
+    if (!calmo() && ++batidas % 7 === 0) {
+      gente[pausa].classList.remove('pausa');
+      pausa = (pausa + 3) % gente.length;
+      gente[pausa].classList.add('pausa');
+    }
+    gente.forEach((li, i) => {
+      li.querySelector('time').textContent = i === pausa ? PAUSA : relogio(tempo[i]);
+      li.style.setProperty('--s', Math.floor(tempo[i]) % 60);
     });
   };
+  secao.addEventListener(
+    'change',
+    (e) => {
+      if (e.target.name !== 'sa-sonho') return;
+      // o sonho escolhido aqui já vai preenchido na pergunta depois da inscrição
+      guarda({ sonho: e.target.value });
+      abre(e.target.value);
+    },
+    { signal: sinal },
+  );
   aoVer(
-    sala,
+    secao.querySelector('.sala'),
     (ve) => {
       naTela = ve;
       passa();
@@ -93,15 +113,10 @@ export function ligaSala(main, sinal) {
   );
   const bate = setInterval(passa, 1000);
   sinal.addEventListener('abort', () => clearInterval(bate));
-  chega(sala, sinal);
-  chega(main.querySelector('.ranking'), sinal, undefined, '0px 0px -30%');
-
-  const senta = () => {
-    const founder = estado.email && aberto() && !(estado.lugar > LUGARES);
-    lugar.querySelector('b').innerHTML =
-      `${esc((estado.nome || 'Você').split(' ')[0].slice(0, 12))}, nesta página${founder ? `<i>${icone('selo')}1ST</i>` : ''}`;
-    if (estado.email) mico.pose('comemora');
-  };
+  if (SALAS[estado.sonho] && estado.sonho !== sonho) {
+    secao.querySelector(`[value="${estado.sonho}"]`).checked = true;
+    abre(estado.sonho);
+  }
   senta();
   return senta;
 }

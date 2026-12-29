@@ -1,13 +1,14 @@
 // O simulador da nota: a conta da TRI feita na hora com as 45 questões de Matemática do Enem 2024.
 // O número de acertos não muda. O que muda é quais questões a pessoa acertou, e a nota anda na frente dela.
 import { ACERTOS, MICRODADOS, PROVA, QUESTOES, TROCAS, chance, curva, erradaNoPasso, naEscala, nota, respostas } from './tri.js';
+import { conta } from './demonstracao.js';
 import { icone } from './icones.js';
-import { botao } from './formulario.js';
+import { cara, mico } from './mico.js';
 import { anima, aoVer, calmo } from './movimento.js';
 
-// O gráfico vai da nota 240 à nota 1000.
+// O gráfico atravessa a página inteira, da nota 240 à nota 1040.
 const DE = 240,
-  ATE = 1000;
+  ATE = 1040;
 const lugar = (v) => ((v - DE) / (ATE - DE)) * 100;
 const virgula = (v, casas) => v.toFixed(casas).replace('.', ',');
 
@@ -24,7 +25,7 @@ function empilha(passo) {
       return feitas;
     }, []);
 }
-const LARGO = empilha(16.6),
+const LARGO = empilha(13.5),
   ESTREITO = empilha(30);
 
 // Os desenhos ficam numa caixa de 1000 por 100, esticada pelo CSS.
@@ -42,8 +43,10 @@ const TODAS = Math.round(nota(QUESTOES.map(() => true)));
 
 const diz = (m) =>
   m
-    ? `Errou <b>${m} ${m > 1 ? 'fáceis' : 'fácil'}</b>, acertou <b>${m} ${m > 1 ? 'difíceis' : 'difícil'}</b> no lugar e perdeu <b>${MAIOR - Math.round(NOTAS[m])} pontos</b>`
-    : `Acertou as <b>${ACERTOS} questões mais fáceis</b> da prova`;
+    ? `Errou <b>${m} ${m > 1 ? 'fáceis' : 'fácil'}</b>, acertou <b>${m} ${m > 1 ? 'difíceis' : 'difícil'}</b> no lugar e perdeu <b>${MAIOR - Math.round(NOTAS[m])} pontos</b>.`
+    : `Acertou as <b>${ACERTOS} questões mais fáceis</b> da prova.`;
+// O Mico assiste da ponta do gráfico, e a cara dele acompanha a nota.
+const reage = (m) => (m < 3 ? {} : m < 11 ? { olhos: 'curioso', boca: 'reta' } : { olhos: 'nervoso', boca: 'onda' });
 const LETRAS = [
   ['a', 'separa quem sabe'],
   ['b', 'dificuldade'],
@@ -52,34 +55,34 @@ const LETRAS = [
 const ficha = (i, valor) => {
   const [q, a, b, c, assunto, pagina] = QUESTOES[i],
     [quem, chute] = [chance((valor - naEscala(0)) / (naEscala(1) - naEscala(0)), QUESTOES[i]), c].map((v) => Math.round(v * 100));
-  return `<p class="no-questao"><b>Questão ${q}, ${assunto}</b>Quem tem nota ${Math.round(valor)} acerta ${quem} em cada 100 vezes. No chute, ${chute}
+  return `<p class="no-questao"><b>Questão ${q}, ${assunto.toLowerCase()}</b>Quem tem nota ${Math.round(valor)} acerta ${quem} em cada 100 vezes. No chute, ${chute}.
     <a href="${PROVA}#page=${pagina}" target="_blank" rel="noopener">Abrir a prova no site do Inep${icone('sai')}</a></p>
-  <dl>${LETRAS.map(([l, explica], k) => `<div><dt><i>${l}</i>${virgula([a, b, c][k], 2)}</dt><dd>${explica}</dd></div>`).join('')}</dl>`;
+  <dl>${LETRAS.map(([l, explica], k) => `<div><dt>${conta(l)}${virgula([a, b, c][k], 2)}</dt><dd>${explica}</dd></div>`).join('')}</dl>`;
 };
-const formula =
-  '<div><p class="no-formula" role="img" aria-label="P de teta é igual a c mais, abre fração, 1 menos c sobre 1 mais e elevado a menos a vezes teta menos b, fecha fração"><span aria-hidden="true">P(θ) = c + <span class="fracao"><span>1 − c</span><span>1 + e<sup>−a(θ − b)</sup></span></span></span></p><p class="no-chance">A chance de você acertar uma questão</p></div>';
+const variavel = (l) => `<i>${l}</i>`;
+const formula = `<div><p class="no-formula m" role="img" aria-label="P de teta é igual a c mais, abre fração, 1 menos c sobre 1 mais e elevado a menos a vezes teta menos b, fecha fração"><span aria-hidden="true">${variavel('P')}(${variavel('θ')}) = ${variavel('c')} + <span class="fracao"><span>1 − ${variavel('c')}</span><span>1 + e<sup>−${variavel('a')}(${variavel('θ')} − ${variavel('b')})</sup></span></span></span></p><p class="no-chance">A chance de você acertar uma questão.</p></div>`;
 
 export const htmlNota = () => {
   const inicio = respostas(0);
   return `<section class="secao nota" id="nota"><div class="miolo">
-  <header class="cabeca"><h2>${ACERTOS} acertos podem valer ${MAIOR}&nbsp;ou&nbsp;${MENOR}</h2><p class="lead">O Enem usa a TRI, que desconfia de quem erra as fáceis e acerta as difíceis. Arraste e veja acontecer com a prova de Matemática de 2024</p></header>
-  <div class="quadro no-quadro">
-    <div class="no-grafico" aria-hidden="true">
-      <svg viewBox="0 0 1000 100" preserveAspectRatio="none"><defs><linearGradient id="no-luz" x2="0" y2="1"><stop stop-color="#6ea8ff" stop-opacity=".5"/><stop offset="1" stop-color="#6ea8ff" stop-opacity=".06"/></linearGradient></defs>
-        <path class="no-extremo" d="${caminho(forma(inicio))}"/><path class="no-extremo" d="${caminho(forma(respostas(TROCAS)))}"/>
-        <path class="no-area" d="${caminho(forma(inicio))}V100H0Z"/><path class="no-curva" d="${caminho(forma(inicio))}"/></svg>
-      <p class="no-valor" style="--x:${lugar(NOTAS[0]).toFixed(2)}%;--y:96"><b>${MAIOR}</b></p>
-    </div>
-    <ul class="no-eixo" aria-hidden="true">${[300, 400, 500, 600, 700, 800, 900, 1000].map((v) => `<li${v % 200 ? '' : ' class="so-larga"'} style="left:${lugar(v)}%">${v}</li>`).join('')}</ul>
-    <div class="no-questoes" aria-hidden="true">${QUESTOES.map((q, i) => `<i data-q="${i}"${inicio[i] ? ' class="certa"' : ''} style="--xl:${LARGO[i][0].toFixed(2)}%;--yl:${LARGO[i][1]};--xe:${ESTREITO[i][0].toFixed(2)}%;--ye:${ESTREITO[i][1]}"></i>`).join('')}
-      <p class="no-legenda"><span><i class="certa"></i>acertou</span><span><i></i>errou</span></p></div>
+  <header class="cabeca par"><h2>${ACERTOS} acertos podem valer ${MAIOR}&nbsp;ou&nbsp;${MENOR}.</h2><p class="lead">O Enem usa a TRI, que desconfia de quem erra as fáceis e acerta as difíceis. Arraste e veja acontecer com a prova de Matemática de 2024.</p></header></div>
+  <div class="no-grafico" aria-hidden="true">
+    <svg viewBox="0 0 1000 100" preserveAspectRatio="none"><defs><linearGradient id="no-luz" x2="0" y2="1"><stop stop-color="#6ea8ff" stop-opacity=".46"/><stop offset="1" stop-color="#6ea8ff" stop-opacity=".04"/></linearGradient></defs>
+      <path class="no-extremo" d="${caminho(forma(inicio))}"/><path class="no-extremo" d="${caminho(forma(respostas(TROCAS)))}"/>
+      <path class="no-area" d="${caminho(forma(inicio))}V100H0Z"/><path class="no-curva" d="${caminho(forma(inicio))}"/></svg>
+    <p class="no-valor" style="--x:${lugar(NOTAS[0]).toFixed(2)}%;--y:96"><b>${MAIOR}</b></p>
+    <div class="no-mico">${mico('so', { olhar: [-0.9, 0.2] })}</div>
+  </div>
+  <ul class="no-eixo" aria-hidden="true">${[300, 400, 500, 600, 700, 800, 900, 1000].map((v) => `<li${v % 200 ? '' : ' class="so-larga"'} style="left:${lugar(v)}%">${v}</li>`).join('')}</ul>
+  <div class="no-questoes" aria-hidden="true">${QUESTOES.map((q, i) => `<i data-q="${i}"${inicio[i] ? ' class="certa"' : ''} style="--xl:${LARGO[i][0].toFixed(2)}%;--yl:${LARGO[i][1]};--xe:${ESTREITO[i][0].toFixed(2)}%;--ye:${ESTREITO[i][1]}"></i>`).join('')}
+    <p class="no-legenda"><span><i class="certa"></i>acertou</span><span><i></i>errou</span></p></div>
+  <div class="miolo no-baixo">
     <div class="no-controle"><label for="no-arrasta" class="so-leitor">Quais ${ACERTOS} questões você acertou</label>
       <input id="no-arrasta" type="range" min="0" max="${TROCAS}" step="1" value="${TROCAS}" aria-valuetext="As mais fáceis, nota ${MAIOR}"><p><span>As mais difíceis</span><b>${ACERTOS} acertos</b><span>As mais fáceis</span></p></div>
     <p class="no-diz" role="status">${diz(0)}</p>
-    <div class="no-conta">${formula}<div class="no-ficha">${ficha(erradaNoPasso(1), NOTAS[0])}</div></div>
-  </div>
-  <div class="no-fim"><p>O Prepara faz essa conta com as suas respostas enquanto você estuda, e a sua nota estimada aparece antes da prova</p>${botao('Quero ver a minha nota', 'grande', 'type="button" data-entrar')}
-    <p class="no-fonte">Com as 45 certas a conta dá ${TODAS}, a nota máxima oficial de Matemática em 2024. Os números de cada questão vêm dos <a href="${MICRODADOS}" target="_blank" rel="noopener">microdados do Inep</a></p></div></div></section>`;
+    <details class="no-conta"><summary>Ver a conta${icone('mais')}</summary><div class="no-dentro">${formula}<div class="no-ficha">${ficha(erradaNoPasso(1), NOTAS[0])}</div>
+      <p class="no-fonte">Toque em outro quadradinho para trocar de questão. Com as 45 certas a conta dá ${TODAS}, a nota máxima oficial de Matemática em 2024. Os números de cada questão vêm dos <a href="${MICRODADOS}" target="_blank" rel="noopener">microdados do Inep</a>.</p></div></details>
+  </div></section>`;
 };
 
 export function ligaNota(main, sinal) {
@@ -91,7 +94,8 @@ export function ligaNota(main, sinal) {
     quadrados = [...secao.querySelectorAll('.no-questoes [data-q]')],
     caixa = secao.querySelector('.no-questoes'),
     frase = secao.querySelector('.no-diz'),
-    lado = secao.querySelector('.no-ficha');
+    lado = secao.querySelector('.no-ficha'),
+    rosto = secao.querySelector('.no-mico .cara');
   let passo = 0,
     olhando = erradaNoPasso(1),
     agora = forma(respostas(0)),
@@ -122,7 +126,8 @@ export function ligaNota(main, sinal) {
     olhando = erradaNoPasso(Math.max(1, m));
     mostraFicha();
     frase.innerHTML = diz(m);
-    arrasta.setAttribute('aria-valuetext', `${diz(m).replace(/<[^>]+>/g, '')}, nota ${Math.round(NOTAS[m])}`);
+    rosto.innerHTML = cara(reage(m));
+    arrasta.setAttribute('aria-valuetext', `${diz(m).replace(/<[^>]+>/g, '')} Nota ${Math.round(NOTAS[m])}`);
     if (calmo()) {
       agora = alvo;
       nota_ = NOTAS[m];
@@ -143,7 +148,7 @@ export function ligaNota(main, sinal) {
   };
   const puxa = (v) => {
     arrasta.value = v;
-    arrasta.style.setProperty('--cheio', `${(v / TROCAS) * 100}%`);
+    arrasta.style.setProperty('--cheio', v / TROCAS);
     vai(TROCAS - Math.round(v));
   };
   const largaDemonstracao = () => {
@@ -171,6 +176,7 @@ export function ligaNota(main, sinal) {
         if (d < menor) [menor, olhando] = [d, i];
       });
       mostraFicha();
+      if (menor < 40) secao.querySelector('.no-conta').open = true;
     },
     { signal: sinal },
   );

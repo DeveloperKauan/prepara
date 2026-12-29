@@ -36,7 +36,7 @@ Importe este repositório em um novo projeto e selecione a branch `main`. O `net
 
 ## Lista de espera
 
-A capa fica em `prepara/landing/` e tem um caminho só: deixar o e-mail e entrar na lista. Depois de entrar, quem quiser conta a prova que vai fazer, o que mais derruba, o nome e o WhatsApp, para a conversa um a um já começar sabendo disso.
+A capa fica em `prepara/landing/` e tem um caminho só: deixar o e-mail e entrar na lista. Depois de entrar, o Mico entrega a carteira numerada e pergunta onde a pessoa quer chegar, a prova que vai fazer, o que mais derruba, o nome e o WhatsApp, uma pergunta por tela. Tudo pode ser pulado, e serve para a conversa um a um já começar sabendo disso.
 
 **Antes de divulgar**, ligue a planilha que guarda os contatos. Sem ela, o formulário avisa que o e-mail não foi guardado.
 
@@ -49,8 +49,8 @@ A capa fica em `prepara/landing/` e tem um caminho só: deixar o e-mail e entrar
 - Cada pessoa nova recebe na hora um e-mail que confirma a pré-inscrição e pede para ela responder contando que prova vai fazer. A resposta cai na conta que implantou o script. O texto fica em `carta`, no fim de `servidor/lista-de-espera.gs`.
 - Um Gmail comum manda até [100 e-mails por dia pelo Apps Script](https://developers.google.com/apps-script/guides/services/quotas), e uma conta do Google Workspace, 1.500. O que passar disso aparece como "pendente" na coluna "Confirmação" e sai junto com as próximas inscrições, ou pelo menu Prepara, Mandar confirmações pendentes. A página avisa a pessoa que a confirmação chega mais tarde.
 - Mudou o script? Cole de novo e, em Implantar, Gerenciar implantações, edite a que existe e escolha Nova versão. Assim o endereço continua o mesmo.
-- A planilha dá o lugar por ordem de chegada, e a página mostra esse número para a pessoa. Os 500 primeiros são Founder. A oferta some sozinha em 15/01/2027.
-- A coluna "Conversar" abre o WhatsApp ou o e-mail da pessoa. "Prova" e "O que derruba" são o que ela contou depois de entrar.
+- A planilha dá o lugar por ordem de chegada, e a página mostra esse número para a pessoa. Os 100 primeiros são Founder: o número está em `LUGARES`, em `lista.js`, e em `FOUNDERS`, no script da planilha. A oferta some sozinha em 15/01/2027.
+- A coluna "Conversar" abre o WhatsApp ou o e-mail da pessoa. "Prova", "O que derruba" e "Onde quer chegar" são o que ela contou depois de entrar.
 - Quem manda o mesmo e-mail de novo continua no mesmo lugar, e só completa o que faltava.
 - `origem` vem de `?de=` ou `utm_source` no link divulgado. Quem chama amigos compartilha um link com `?de=convite`.
 - `medicao`, em `lista.js`, é opcional: um endereço que recebe os passos do funil, sem dado que identifique a pessoa.
@@ -60,13 +60,17 @@ A capa fica em `prepara/landing/` e tem um caminho só: deixar o e-mail e entrar
 
 Cada seção é um arquivo de `prepara/landing/`, e `landing.js` diz a ordem delas.
 
-- `abertura.js`: as frases que trocam no título ficam em `ganchos`, com a pose do Mico e as duas leituras de cada uma. Cada linha tem até 20 letras, contando os espaços e o “você”.
+- `abertura.js`: a primeira dobra. As frases que trocam no título ficam em `frases`, cada uma em três linhas de até 20 letras.
+- `demonstracao.js`: a demonstração automática, com a questão 70 da primeira fase da Fuvest 2025 (prova V1, gabarito oficial A). `PASSOS` diz o que está na tela em cada momento. Ela para quando sai da tela, e as partes embaixo levam direto para cada passo.
 - `nota.js` e `tri.js`: o simulador faz a conta da TRI de verdade, com as 45 questões de Matemática do Enem 2024. Os parâmetros a, b e c são os que o Inep publica nos microdados (caderno 1407). É o modelo de três parâmetros com EAP em 40 pontos, de -4 a 4, e nota = 500,03 + 129,65 × habilidade. Com tudo certo a conta chega na nota máxima oficial do ano. No outro extremo ela não bate com a mínima oficial, então a página fala só da máxima.
-- `modelos.js`, `agentes.js` e `recursos.js`: as telas do app. O que é exemplo diz que é exemplo. Edital, cartilha e prova são os documentos oficiais, com o trecho copiado como está neles e o link para a página certa. **Saiu edital ou cartilha nova? Atualize o trecho, o link e a resposta.**
-- `sala.js`: só o cronômetro de quem visita é real, e a página diz isso.
-- `founder.js`: a contagem, a carteira com os 7 temas e os benefícios. A seção e tudo o que fala de Founder somem sozinhos em 15/01/2027, a data de `dados.js`.
-- `mico.js` desenha o Mico e tem as poses. `mesa.js` tem os objetos da mesa, `vivo.js` faz ele olhar, piscar e trocar de pose, e `movimento.js` tem as molas e o que espera entrar na tela. Quem pede menos movimento no aparelho recebe a mesma página, pronta e parada.
-- `landing.css` começa pelas medidas da página: margem, espaço entre blocos, entre quadros e dentro deles. São duas fontes, Instrument Sans e um recorte da STIX Two só para a fórmula, e um teste barra qualquer letra fora dos tamanhos dali.
+- `diagnostico.js`: duas pessoas com 25 acertos e a mesma nota, pela mesma conta, e as aulas diferentes de que cada uma precisa.
+- `plano.js`: a semana que muda conforme a terça acabou. Um teste confere que nenhum dia passa de uma hora e que nenhum assunto se perde na mudança.
+- `modelos.js`, `agentes.js` e `recursos.js`: as telas do app. O que é exemplo diz que é exemplo. Edital, cartilha, prova e grade de curso são os documentos oficiais, com o trecho copiado como está neles e o link para a página certa. **Saiu edital ou cartilha nova? Atualize o trecho, o link e a resposta.**
+- `sala.js`: a sala muda com o sonho que a pessoa escolhe. Só o cronômetro dela é real, e a página diz isso.
+- `founder.js` e `carteira.js`: a contagem, a carteira com os 7 temas e os benefícios. A seção e tudo o que fala de Founder somem sozinhos em 15/01/2027, a data de `dados.js`.
+- `mico.js` desenha o Mico: só a cabeça e, em algumas cenas, um objeto e uma ou duas mãos redondas e soltas. `turma.js` tem Cogui, Quivo e Nuno com o desenho oficial, sem mudar nenhum traço. A cor deles está nas variáveis `--ag-*`, no começo de `landing.css`: para voltar ao vermelho, é só trocar esses valores.
+- `vivo.js` faz a turma olhar para onde a pessoa toca, e `movimento.js` tem o relógio, as molas e o que espera entrar na tela. Quem pede menos movimento no aparelho recebe a mesma página, pronta e parada.
+- `landing.css` começa pelas medidas da página: margem, espaço entre blocos, entre quadros e dentro deles. São duas letras, Instrument Sans para tudo e um recorte da STIX Two só para as contas, e um teste barra qualquer outra.
 - A capa e o app têm folhas de estilo separadas em `index.html` (`data-de="capa"` e `data-de="app"`), e `ui.js` liga só as da tela aberta. Arquivo novo da capa também entra na lista de `servidor/web.mjs`.
 
 ## Testes

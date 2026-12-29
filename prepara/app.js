@@ -63,7 +63,7 @@ function render() {
   if (dialog.open) dialog.close();
   context = {};
   const titles = {
-    inicio: 'Descubra o que derruba a sua nota',
+    inicio: 'O cursinho com IA para o Enem e os vestibulares',
     painel: 'Meu painel',
     planejar: 'Meu plano semanal',
     aulas: 'Aulas',

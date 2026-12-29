@@ -8,15 +8,15 @@ const pasta = new URL('../prepara/landing/', import.meta.url);
 const capa = (f) => import(`../prepara/landing/${f}.js`);
 const [
   { htmlCapa },
-  { htmlTopo, htmlAbertura, ganchos },
+  { htmlTopo, htmlAbertura, frases },
   { htmlNota },
   { htmlModelos, lembra },
   { CONVERSAS },
-  { htmlRecursos, ajusta },
-  { htmlSala, relogio },
+  { htmlRecursos },
+  { htmlSala, SALAS, relogio },
   { htmlConversas },
   { htmlFounder },
-  { bracoInteiro, larguraOmbros, corpo, poses, MAOS, sola },
+  { mico, nomes },
   { molas },
   { ACERTOS, QUESTOES, TROCAS, curva, nota, respostas },
 ] = await Promise.all(
@@ -26,7 +26,11 @@ const [
   ].map(capa),
 );
 const { restam, aberto, leEstado } = await capa('dados');
-const { depoimentos, equipe, lista, lerEmail, lerZap, gravar } = await capa('lista');
+const { depoimentos, equipe, lista, LUGARES, lerEmail, lerZap, gravar } = await capa('lista');
+const { GRUPOS, certasDe, htmlDiagnostico } = await capa('diagnostico');
+const { semana, htmlPlano } = await capa('plano');
+const { NOMES } = await capa('turma');
+const { SONHOS } = await capa('formulario');
 
 // o que a pessoa lê, sem os desenhos nem as marcas em volta de cada palavra
 const texto = (html) =>
@@ -55,32 +59,28 @@ test('a página não anuncia preço, vaga restante nem promessa de aprovação',
   const html = em(ANTES, htmlCapa);
   assert.ok(!/R\$\s?\d+\s*(por mês|\/mês)|últimas vagas|vagas restantes|já entraram|garantid|garantimos/i.test(html));
   assert.match(texto(html), /200\s?aprovados já são da nossa comunidade/);
-  assert.match(texto(html), /não tem ligação com o Inep\. As notas mostradas aqui são estimativas/);
+  assert.match(texto(html), /não tem ligação com o Inep nem com as universidades\. As notas mostradas aqui são estimativas/);
 });
 
 test('todo caminho da página leva à lista de espera', () => {
   const html = em(ANTES, htmlCapa);
   assert.equal(html.match(/<form class="lista"/g).length, 4);
-  assert.match(htmlAbertura(), /type="email".*Entrar na lista de espera/s);
+  assert.match(em(ANTES, htmlAbertura), /type="email".*Garantir meu desconto/s);
+  assert.match(em(DEPOIS, htmlAbertura), /type="email".*Entrar na lista de espera/s);
   assert.ok(!/href="#(?:painel|questoes|diagnostico)"/.test(html));
   // cada nome do menu tem uma seção
   for (const [, id] of htmlTopo(null).matchAll(/href="#([\w-]+)"/g)) assert.ok(html.includes(` id="${id}"`), id);
 });
 
-test('a abertura troca de gancho, e quem usa leitor de tela ouve uma frase só', () => {
+test('a abertura troca de frase, e quem usa leitor de tela ouve uma só', () => {
   const html = htmlAbertura();
-  assert.ok(ganchos.length >= 5);
-  for (const { inicio, fim, pose, leituras } of ganchos) {
-    assert.ok(`você ${inicio}`.length <= 20 && fim.length <= 20, inicio);
-    assert.ok(poses[pose], pose);
-    assert.equal(leituras.length, 2, inicio);
-  }
-  assert.match(
-    html,
-    /<h1><span class="so-leitor">Descubra por que você estuda tanto e a nota não sobe<\/span><span aria-hidden="true">/,
-  );
-  assert.equal(html.match(/class="gancho on"/g).length, 1);
-  assert.equal(html.match(/class="gancho(?: on)?"/g).length, ganchos.length);
+  assert.ok(frases.length >= 5);
+  // três linhas curtas em toda frase, para a troca não mexer no resto da página
+  for (const linhas of frases) assert.ok(linhas.length === 3 && linhas.every((l) => l.length <= 20), linhas.join(' '));
+  assert.match(html, /<h1><span class="so-leitor">A mesma prova\. Mil caminhos até a matrícula\.<\/span>/);
+  assert.ok(frases.some((linhas) => linhas.join(' ') === 'Uma preparação tão particular quanto o seu sonho.'));
+  assert.equal(html.match(/class="frase primeira on"/g).length, 1);
+  assert.equal(html.match(/class="frase(?: primeira on)?"/g).length, frases.length);
 });
 
 test('a conta da TRI dá a maior nota oficial de Matemática de 2024 para quem acerta tudo', () => {
@@ -115,30 +115,58 @@ test('as contagens de questões da página cabem no acervo', async () => {
   const assuntos = [...htmlRecursos().matchAll(/<li><span>([^<]+)<\/span><u [^>]+><\/u><b>(\d\d)<\/b>/g)];
   assert.equal(assuntos.length, 5);
   for (const [, nome, n] of assuntos) assert.ok(quantas(nome) >= n, nome);
-  // no plano do dia, a contagem vem logo depois do nome do assunto
-  const plano = [...htmlModelos().matchAll(/<strong>([^,<]+),[^<]+<\/strong>[^<]*?(\d+) questões/g)];
-  assert.equal(plano.length, 3);
-  for (const [, nome, n] of plano) assert.ok(quantas(nome) >= n, nome);
 });
 
-test('a chance de lembrar é a mesma na abertura, no plano, no gráfico e no histórico', () => {
-  const dias19 = `${Math.round(lembra(19) * 100)}%`;
-  assert.equal(dias19, '38%');
-  const revisa = ganchos.find((g) => g.pose === 'revisa').leituras[0];
-  assert.match(revisa.slice(2).join(' '), /^19 dias .*38%$/);
-  assert.match(texto(htmlModelos()), /A chance de lembrar caiu para 38%/);
+test('duas pessoas com os mesmos 25 acertos tiram a mesma nota, e cada uma perde ponto num lugar', () => {
+  const [ana, bruno] = [0, 1].map(certasDe);
+  for (const certas of [ana, bruno]) assert.equal(certas.filter(Boolean).length, 25);
+  assert.equal(Math.round(nota(ana)), Math.round(nota(bruno)));
+  assert.match(texto(htmlDiagnostico()), new RegExp(`Ana${Math.round(nota(ana))}25 acertos cadaBruno`));
+  // as 45 questões da prova, uma vez cada
+  assert.deepEqual(GRUPOS.flatMap(([, qs]) => qs).toSorted(), QUESTOES.map(([q]) => q).toSorted());
+  // o que a página marca é onde a pessoa vai pior
+  const pior = (quem) => GRUPOS.map(([nome, qs, ...certas]) => [certas[quem] / qs.length, nome]).toSorted()[0][1];
+  assert.deepEqual([pior(0), pior(1)], ['Geometria', 'Proporção e porcentagem']);
+});
+
+test('a terça muda a semana, mas nenhum dia passa de uma hora, nenhum assunto some e o domingo é livre', () => {
+  const minutos = (dias) => dias.flat().reduce((s, [, m]) => s + m, 0);
+  for (const qual of [0, 1, 2, 3]) {
+    const dias = semana(qual);
+    assert.equal(dias.length, 7);
+    assert.deepEqual(dias[5], [], 'domingo');
+    for (const dia of dias) assert.ok(minutos([dia]) <= 60, `${qual}: ${JSON.stringify(dia)}`);
+    const ids = dias.flat().map(([id]) => id);
+    assert.equal(new Set(ids).size, ids.length, `repetiu em ${qual}`);
+  }
+  // quem estudou pouco ou nada na terça faz o mesmo tanto no resto da semana
+  assert.equal(minutos(semana(2)), 300);
+  assert.equal(minutos(semana(3)), 300);
+  assert.deepEqual(semana(3)[0], []);
+  assert.match(texto(htmlPlano()), /Perdeu a terça\? A quarta já está resolvida\./);
+});
+
+test('a chance de lembrar sai da mesma conta no gráfico e no histórico', () => {
+  const [com, sem] = [lembra(30, [3, 9, 20]), lembra(30)].map((v) => `${Math.round(v * 100)}%`);
+  assert.deepEqual([com, sem], ['97%', '22%']);
+  assert.ok(texto(htmlModelos()).includes(com) && texto(htmlModelos()).includes(sem));
   assert.match(texto(CONVERSAS.find((c) => c.id === 'rotina').corpo), /Genética19 dias38%/);
-  assert.ok(lembra(30, [3, 9, 20]) > 0.95 && lembra(30) < 0.25);
+  assert.equal(Math.round(lembra(19) * 100), 38);
+});
+
+test('cada agente cuida do seu assunto, e quem completa a resposta é outro', () => {
+  const quem = Object.fromEntries(CONVERSAS.map((c) => [c.id, c.quem]));
+  assert.deepEqual(quem, { questao: 'cogui', vestibular: 'quivo', curso: 'nuno', redacao: 'cogui', rotina: 'mico', materia: 'cogui' });
+  for (const { id, quem, depois } of CONVERSAS) assert.ok(NOMES[depois[0]] && depois[0] !== quem, id);
 });
 
 test('toda resposta do tutor tem fonte: a oficial abre no original, e a inventada diz que é exemplo', () => {
-  assert.equal(CONVERSAS.length, 5);
   for (const { id, fonte, origem, corpo: trecho } of CONVERSAS) {
     assert.ok(fonte, id);
     assert.match(trecho, /<mark>/, id);
     assert.match(
       origem,
-      /^<a href="https:\/\/(www\.in\.gov\.br|download\.inep\.gov\.br)\/[^"]+" target="_blank" rel="noopener">|>Exemplo</,
+      /^<a href="https:\/\/(www\.in\.gov\.br|download\.inep\.gov\.br|uspdigital\.usp\.br)\/[^"]+" target="_blank" rel="noopener">|>Exemplo</,
       id,
     );
   }
@@ -147,9 +175,9 @@ test('toda resposta do tutor tem fonte: a oficial abre no original, e a inventad
 test('a oferta de Founder conta até 15/01 e some depois', () => {
   assert.deepEqual(restam(new Date(ANTES)), { d: 0, h: 12, m: 0, s: 0 });
   assert.equal(aberto(new Date(DEPOIS)), false);
-  assert.match(texto(em(ANTES, htmlCapa)), /Os 500 primeiros entram como Founder/);
+  assert.match(texto(em(ANTES, htmlCapa)), /Os 100 primeiros inscritos vão receber/);
   const depois = em(DEPOIS, htmlCapa);
-  assert.ok(!/Founder|1ST|15\/01|15 de janeiro/.test(texto(depois)));
+  assert.ok(!/Founder|1ST|15\/01|15 de janeiro|100 primeiros|desconto exclusivo/.test(texto(depois)));
   assert.equal(depois.match(/<form class="lista"/g).length, 3);
 });
 
@@ -177,24 +205,19 @@ test('na sala, só o cronômetro de quem visita começa do zero, e a página diz
   assert.match(html, /Sala de exemplo\. Só o seu cronômetro está contando de verdade/);
   assert.match(html, /aria-label="Exemplo de Ranking"/);
   assert.equal(relogio(3725.9), '1:02:05');
+  // todo sonho que a pessoa pode escolher tem uma sala cheia
+  assert.deepEqual(Object.keys(SALAS), SONHOS);
+  for (const [sonho, gente] of Object.entries(SALAS)) assert.equal(gente.length, 7, sonho);
 });
 
-test('o braço do Mico não passa de 1,2 vez o ombro em nenhuma pose', () => {
-  assert.ok(bracoInteiro <= 1.2 * larguraOmbros);
-  const mao = bracoInteiro - 114;
-  for (const [nome, pose] of Object.entries(poses)) {
-    const bracos = [...corpo(pose).matchAll(/class="lt" d="M(\S+) (\S+)C[^"]* (\S+) (\S+)" stroke-width="50"/g)];
-    assert.equal(bracos.length, 2, nome);
-    for (const [, x, y, a, b] of bracos) assert.ok(Math.hypot(a - x, b - y) + mao <= 1.2 * larguraOmbros, nome);
+test('o Mico é só a cabeça, com no máximo duas mãos redondas, todas do mesmo tamanho', () => {
+  for (const nome of nomes) {
+    const desenho = mico(nome),
+      maos = [...desenho.matchAll(/<circle class="t c" [^>]*r="(\d+)"/g)].map(([, r]) => r);
+    assert.equal(desenho.match(/class="cara"/g).length, 1, nome);
+    assert.ok(maos.length <= 2 && maos.every((r) => r === '37'), nome);
   }
-});
-
-test('o Mico tem quatro dedos em toda mão e em todo pé', () => {
-  for (const [nome, { dedos, frente = [] }] of Object.entries(MAOS)) assert.equal(dedos.length + frente.length, 4, nome);
-  // cada risco sai duas vezes, a borda e a cor. São a planta do pé e os quatro dedos
-  assert.equal(sola(0, 0, 0).match(/class="lm"/g).length, 5);
-  for (const [nome, { tipoE = 'solta', tipoD = 'solta' }] of Object.entries(poses))
-    assert.ok(MAOS[tipoE] && MAOS[tipoD], nome);
+  assert.ok(!mico('so').includes('<circle'));
 });
 
 test('a rolagem é sempre a da página: só o cabeçalho fica preso', async () => {
@@ -204,22 +227,22 @@ test('a rolagem é sempre a da página: só o cabeçalho fica preso', async () =
   assert.deepEqual(presos, ['.topo']);
 });
 
-test('as letras da capa saem da lista do começo da folha, com duas fontes', async () => {
+test('a capa usa duas letras: uma para tudo e outra só para as contas', async () => {
   const folhas = await fontes('.css'),
     base = folhas.find(([f]) => f === 'landing.css')[1],
     estilos = new Set();
-  for (const [, nome, valor] of base.matchAll(/--([\w-]+):\s*((?:italic|\d{3}) [^;]+);/g)) {
+  for (const [, nome, valor] of base.matchAll(/--([\w-]+):\s*(\d{3} [^;]+);/g)) {
     estilos.add(nome);
-    assert.match(valor, / Instrument, system-ui, sans-serif$| Formula, serif$/, `${nome}: ${valor}`);
+    assert.match(valor, / Instrument, system-ui, sans-serif$/, `${nome}: ${valor}`);
   }
-  assert.equal(base.match(/@font-face/g).length, 2);
+  const familias = [...base.matchAll(/@font-face\s*\{\s*font-family: (\w+)/g)].map(([, nome]) => nome);
+  assert.deepEqual([...new Set(familias)], ['Instrument', 'Formula']);
   for (const [f, css] of folhas) {
     const regras = css.replace(/\/\*[\s\S]*?\*\/|@font-face\s*\{[^}]*\}/g, '');
-    // o expoente da fórmula é a única letra com medida própria
-    for (const [, nome, valor] of regras.matchAll(/[\s;{](font(?:-family|-size|-weight)?):\s*([^;}]+)/g))
+    for (const [, nome, valor] of regras.matchAll(/[\s;{](font(?:-family|-weight)?):\s*([^;}]+)/g))
       assert.ok(
         estilos.has(valor.match(/^var\(--([\w-]+)\)$/)?.[1]) ||
-          /^(font: inherit|font-weight: (400|600|inherit)( !important)?|font-size: 0\.68em)$/.test(`${nome}: ${valor}`),
+          /^(font: inherit|font-weight: (400|600|inherit)( !important)?|font-family: var\(--conta\))$/.test(`${nome}: ${valor}`),
         `${f}: ${nome}: ${valor}`,
       );
   }
@@ -228,16 +251,6 @@ test('as letras da capa saem da lista do começo da folha, com duas fontes', asy
 test('a capa não usa emoji: o que é da interface é desenho', async () => {
   for (const [f, conteudo] of [...(await fontes('.js')), ...(await fontes('.css'))])
     assert.ok(!/\p{Extended_Pictographic}/u.test(conteudo), f);
-});
-
-test('quando o dia encolhe, a semana se ajeita sem mexer no total nem no domingo', () => {
-  const soma = (s) => s.reduce((a, b) => a + b, 0);
-  for (const m of [20, 40, 60, 80, 100]) {
-    assert.equal(ajusta(m)[2], m);
-    assert.equal(ajusta(m)[6], 0);
-    assert.equal(soma(ajusta(m)), 270, m);
-    assert.ok(ajusta(m).every((v) => v >= 0));
-  }
 });
 
 test('depoimento só aparece quando existe, e exemplo não entra na página publicada', () => {
@@ -366,7 +379,7 @@ test('a planilha guarda uma linha por pessoa, devolve o lugar e não aceita fór
   const { linhas, manda } = await planilha();
   assert.deepEqual(manda({ email: 'ana@exemplo.com', trava: 'Redação' }), { lugar: 1, confirmou: true });
   assert.deepEqual(manda({ email: 'leo@exemplo.com', nome: '=IMPORTXML("x")' }), { lugar: 2, confirmou: true });
-  assert.deepEqual(manda({ email: 'ANA@exemplo.com', nome: 'Ana', zap: '11900000000', prova: 'Enem' }), {
+  assert.deepEqual(manda({ email: 'ANA@exemplo.com', nome: 'Ana', zap: '11900000000', prova: 'Enem', sonho: 'Direito na USP' }), {
     lugar: 1,
     confirmou: true,
   });
@@ -375,6 +388,7 @@ test('a planilha guarda uma linha por pessoa, devolve o lugar e não aceita fór
   const [, ana, leo] = linhas;
   assert.deepEqual(ana.slice(2, 7), ['ana@exemplo.com', 'Ana', "'11900000000", 'Enem', 'Redação']);
   assert.equal(ana[8], 'https://wa.me/5511900000000');
+  assert.deepEqual([linhas[0][10], ana[10]], ['Onde quer chegar', 'Direito na USP']);
   assert.equal(leo[3], '\'=IMPORTXML("x")');
   assert.equal(leo[8], 'mailto:leo@exemplo.com');
   // quem pediu para sair teve a linha apagada, e o número dos outros não se repete
@@ -383,7 +397,7 @@ test('a planilha guarda uma linha por pessoa, devolve o lugar e não aceita fór
 });
 
 test('cada pessoa recebe um e-mail só, confirmando a pré-inscrição', async () => {
-  const { linhas, cartas, manda } = await planilha();
+  const { linhas, cartas, manda, script } = await planilha();
   em('2026-12-28T12:00:00-03:00', () => {
     manda({ email: 'ana@exemplo.com' });
     manda({ email: 'ana@exemplo.com', nome: 'Ana' });
@@ -393,9 +407,13 @@ test('cada pessoa recebe um e-mail só, confirmando a pré-inscrição', async (
   const [{ to, subject, body, htmlBody, inlineImages }] = cartas;
   assert.deepEqual([to, subject], ['ana@exemplo.com', 'Sua pré-inscrição no Prepara está confirmada']);
   for (const t of [body, htmlBody])
-    assert.match(t, /Você é a pessoa 1 da lista, então entra como Founder.*15\/01.*Responde com a palavra sair/s);
+    assert.match(t, /Você é um dos primeiros.*Nº\u00a0001\/100.*15 de janeiro.*aviso é automático.*Responde com a palavra sair/s);
   assert.match(htmlBody, /src="cid:mico"/);
   assert.equal(inlineImages.mico.bytes.toString('latin1', 1, 4), 'PNG');
+  // a página e a planilha contam as mesmas carteiras
+  const carta = (lugar) => em('2026-12-28T12:00:00-03:00', () => vm.runInContext(`carta('ana@exemplo.com', ${lugar}).body`, script));
+  assert.match(carta(LUGARES), /A sua carteira Founder/);
+  assert.match(carta(LUGARES + 1), new RegExp(`As ${LUGARES} carteiras de Founder já saíram`));
 });
 
 test('sem cota, a pessoa entra na lista do mesmo jeito e o e-mail sai depois', async () => {
