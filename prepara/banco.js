@@ -7,12 +7,15 @@ export function fonteAposRecursosUnesp(m, r) {
     && r.validade === 'GABARITO_APOS_RECURSOS' && r.fonteGabarito === fonteFinalUnesp2020
     ? fonteFinalUnesp2020 : null;
 }
-const fonteFinalUfu20262 = 'https://www.portalselecao.ufu.br/servicos/arquivo_administrativo/download/b54b25d3e55ecd6033db40a728a21ca1';
+const chavesUfutipo1=new Map([
+  [2025,{url:'https://www.portalselecao.ufu.br/servicos/arquivo_administrativo/download/4c72c61607ee5069a12fc62b912c3bdc',inicio:41,fim:48,idiomas:[]}],
+  [2026,{url:'https://www.portalselecao.ufu.br/servicos/arquivo_administrativo/download/b54b25d3e55ecd6033db40a728a21ca1',inicio:16,fim:20,idiomas:['Inglês','Espanhol','Francês']}],
+]);
 export function fonteDefinitivaUfu(m,r) {
-  const linguas=m.numero>=16 && m.numero<=20;
-  const caderno=linguas ? ['Inglês','Espanhol','Francês'].includes(m.idioma) && m.caderno==='2026-2 — Tipo 1 — '+m.idioma : !m.idioma && m.caderno==='2026-2 — Tipo 1';
-  return !m.autoral && m.prova==='UFU' && m.ano===2026 && m.fase===1 && m.dia===1 && caderno
-    && r.validade==='UFU_DEFINITIVO_PUBLICADO' && r.fonteGabarito===fonteFinalUfu20262 ? fonteFinalUfu20262 : null;
+  const folha=chavesUfutipo1.get(m.ano);
+  if(!folha||m.autoral||m.prova!=='UFU'||m.fase!==1||m.dia!==1||r.validade!=='UFU_DEFINITIVO_PUBLICADO'||r.fonteGabarito!==folha.url) return null;
+  const linguas=m.numero>=folha.inicio && m.numero<=folha.fim,base=m.ano+'-2 — Tipo 1';
+  return (linguas ? folha.idiomas.includes(m.idioma) && m.caderno===base+' — '+m.idioma : !m.idioma && m.caderno===base) ? folha.url : null;
 }
 const fontesFinaisUfpr=new Map([
   [2025,'https://servicos.nc.ufpr.br/documentos/ps2025/provas/definitivo/Geral.pdf'],
@@ -447,7 +450,7 @@ function montarParte(card,d,m,signal,falhou,bloqueios,i) {
           const nota=el('small','fine'),fonte=el('a',null,'Ver gabarito definitivo da UFPR · ordem do caderno geral');
           fonte.href=ufprFinal;fonte.target='_blank';fonte.rel='noopener noreferrer';nota.append(fonte);saida.append(nota);
         }else if(ufuFinal){
-          const nota=el('small','fine'),fonte=el('a',null,'Ver gabarito definitivo da UFU · 2026-2 · Tipo 1');
+          const nota=el('small','fine'),fonte=el('a',null,'Ver gabarito definitivo da UFU · '+m.ano+'-2 · Tipo 1');
           fonte.href=ufuFinal;fonte.target='_blank';fonte.rel='noopener noreferrer';nota.append(fonte);saida.append(nota);
         }else if(uelDef){saida.append(el('small','fine','Gabarito definitivo da UEL · Vestibular '+m.ano+' · Tipo 1 (Inglês)'));
         }else if(!m.autoral)saida.append(el('small','fine',preliminar?'A banca pode alterar esta resposta.':referencia?'Correção para estudo. Gabarito definitivo ainda não confirmado.':'A versão definitiva do gabarito não foi confirmada.'));

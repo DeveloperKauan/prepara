@@ -5,6 +5,11 @@ test('UFU: mostra a fonte definitiva só para as questões e a folha corresponde
   const url='https://www.portalselecao.ufu.br/servicos/arquivo_administrativo/download/b54b25d3e55ecd6033db40a728a21ca1';
   const m={prova:'UFU',ano:2026,fase:1,dia:1,caderno:'2026-2 — Tipo 1',numero:21},r={validade:'UFU_DEFINITIVO_PUBLICADO',fonteGabarito:url};
   assert.equal(fonteDefinitivaUfu(m,r),url);
+  const m25={...m,ano:2025,caderno:'2025-2 — Tipo 1',numero:65};
+  const u25='https://www.portalselecao.ufu.br/servicos/arquivo_administrativo/download/4c72c61607ee5069a12fc62b912c3bdc';
+  assert.equal(fonteDefinitivaUfu(m25,{...r,fonteGabarito:u25}),u25);
+  assert.equal(fonteDefinitivaUfu(m25,r),null);
+  assert.equal(fonteDefinitivaUfu({...m25,numero:42},{...r,fonteGabarito:u25}),null);
   const en={...m,numero:16,caderno:'2026-2 — Tipo 1 — Inglês',idioma:'Inglês'};
   assert.equal(fonteDefinitivaUfu(en,r),url);
   const es={...en,numero:17,caderno:'2026-2 — Tipo 1 — Espanhol',idioma:'Espanhol'};
