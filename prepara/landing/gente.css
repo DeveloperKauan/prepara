@@ -705,6 +705,12 @@
   width: 232px;
   margin: 0 auto 22px;
 }
+/* em tela baixa a carteira encolhe, para o botão e o aviso do e-mail caberem junto */
+@media (max-height: 700px) {
+  .ja-palco {
+    zoom: 0.8;
+  }
+}
 .ja-palco > .mico {
   display: block;
   width: 140px;

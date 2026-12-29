@@ -858,6 +858,29 @@
     margin-top: 0;
   }
 }
+/* tela baixa: o texto aperta junto com a demonstração, e a carteira continua aparecendo pela metade */
+@media (min-width: 1068px) and (max-height: 700px) {
+  .ab-texto {
+    padding-top: 14px;
+  }
+  .abertura h1 {
+    margin-top: 18px;
+    font-size: 3.25rem;
+  }
+  .ab-texto .lead {
+    margin-top: 14px;
+  }
+  .ab-inscreve {
+    padding-top: 20px;
+  }
+  .ab-carteira {
+    min-height: 88px;
+    margin-top: 14px;
+  }
+  .ab-carteira .carteira {
+    top: calc(100% - 80px);
+  }
+}
 
 /* A carteira de Founder. Os três últimos temas se mexem. */
 .carteira {
