@@ -122,9 +122,10 @@ function montarDicas(card,d,id){
   card.append(caixa);
 }
 
-export function montarBanco(raiz,prova='') {
-  const filtro = preferencias.get(prova)||{prova,tipo:'Objetivas',pos:1};
-  preferencias.set(prova,filtro);
+export function montarBanco(raiz,prova='',conta=null) {
+  const filtro = conta ? {tipo:conta.tipo||"Objetivas",pos:conta.pos||1,prova} : preferencias.get(prova)||{prova,tipo:'Objetivas',pos:1};
+  if(!conta)preferencias.set(prova,filtro);
+  else rascunhos.clear();
   let controle, atual;
   raiz.classList.add('banco');
   raiz.innerHTML=`
@@ -247,6 +248,7 @@ export function montarBanco(raiz,prova='') {
       const tags=el('div','row bq-tags');
       for(const t of [m.materia,m.tema,m.origem!=='Prova'?m.origem:null].filter(Boolean))tags.append(el('span',null,t));
       card.append(cab,tags);
+      conta?.opcoes(card,m);
       if(m.fonte)card.append(el('small','fine',m.fonte));
       alvo.append(card);
       const sequencia=()=>carregar(r.pos+1,true);
@@ -261,7 +263,7 @@ export function montarBanco(raiz,prova='') {
         aviso.append(el('span',null,'Imagem indisponível.'),botao('Tentar de novo',()=>carregar(r.pos,true)));
         if(!card.querySelector('[role=alert]')){aviso.setAttribute('role','alert');card.prepend(aviso);}
       };
-      montarParte(card,atual,m,signal,falhou,bloqueios);
+      montarParte(card,atual,m,signal,falhou,bloqueios,undefined,conta);
       for(const [i,a] of (atual.partes||[]).entries()){
         const sec=el('section','bq-parte');sec.append(el('h3',null,'Item '+a.rotulo));
         montarParte(sec,a,m,signal,falhou,bloqueios,i);card.append(sec);
@@ -283,7 +285,7 @@ export function montarBanco(raiz,prova='') {
   return ()=>{clearTimeout(timer);controle?.abort();};
 }
 
-function montarParte(card,d,m,signal,falhou,bloqueios,i) {
+function montarParte(card,d,m,signal,falhou,bloqueios,i,conta) {
   const figuras=d.figuras||[];
   const integral=figuras.some(im=>im.inteira);
   const imagens=figuras.map(fig=>imagem(fig,falhou));
@@ -411,6 +413,23 @@ function montarParte(card,d,m,signal,falhou,bloqueios,i) {
       const r=await ler(rota+'/'+m.id+'/resolucao'+(i==null?'':'/'+i),signal);
       if(signal.aborted||travado||!card.isConnected)return;
       saida.replaceChildren();
+      if(conta?.responder && marcar && (somatoria||objetiva)){
+        const escolha=somatoria?String(soma()):rascunho.marcada;
+        const operacao=crypto.randomUUID();
+        const salvarTentativa=async()=>{
+          aviso.textContent='Salvando resposta…';
+          try {
+            await conta.responder(m.id,escolha,operacao);
+            aviso.textContent='Resposta salva no histórico.';
+          }catch{
+            aviso.replaceChildren('Resposta não salva. ',botao('Tentar novamente',salvarTentativa));
+          }
+        };
+        const aviso=el('p','fine');
+        aviso.setAttribute('role','status');
+        saida.append(aviso);
+        salvarTentativa();
+      }
       if(somatoria){
         const certas=new Set(r.corretas);
         const bate=soma()===r.soma&&selecionadas.size===certas.size&&[...selecionadas].every(c=>certas.has(c));

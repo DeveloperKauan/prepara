@@ -3,6 +3,7 @@ import {readFile, realpath, lstat} from 'node:fs/promises';
 import {resolve, join, isAbsolute} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {carregarQuestoes} from './questoes.mjs';
+import {criarPlataforma} from './plataforma.mjs';
 import {criarApiHandler} from './api.mjs';
 
 const raizPublica = fileURLToPath(new URL('../prepara/', import.meta.url));
@@ -17,7 +18,7 @@ const telas = ['inicio','planos','lista','confirmacao','onboarding','hoje','aula
 const arquivos = [
   ...telas.flatMap(nome=>['stitch/'+nome+'.html','stitch/'+nome+'-m.html']),
   ...Array.from({length:15},(_,i)=>'stitch/arte-'+String(i).padStart(2,'0')+'.svg'),
-  ...['tela.js','navegacao.js','banco.css','inscricao.js','conta.js','estilos.css','movimento.css','fontes.css','material-LICENSE.txt',
+  ...['estudo.html','estudo.js','estudo.css','tela.js','navegacao.js','banco.css','inscricao.js','conta.js','estilos.css','movimento.css','fontes.css','material-LICENSE.txt',
     'instrument-serif-LICENSE.txt','source-code-pro-LICENSE.txt'].map(nome=>'stitch/'+nome),
   'index.html','app.js','demo.js','state.js','ui.js','workspace.js','practice.js','report.js',
   'plano-semanal.js','plano-ui.js','acervo.js','acervo-indice.js','acervo-provao-indice.js',
@@ -47,7 +48,7 @@ function json(req,res,status,valor,extras={}) {
   res.end(req.method==='HEAD' ? undefined : corpo);
 }
 
-export async function criarWeb({apiOptions=null,publicRoot=raizPublica}={}) {
+export async function criarWeb({apiOptions=null,plataforma=null,publicRoot=raizPublica}={}) {
   const raiz = await realpath(publicRoot);
   const publicos = new Map();
   for (const nome of arquivos) {
@@ -58,12 +59,15 @@ export async function criarWeb({apiOptions=null,publicRoot=raizPublica}={}) {
     const tipo = tipos[nome.slice(nome.lastIndexOf('.'))];
     publicos.set('/'+nome,{tipo,corpo});
   }
-  const questoes = await carregarQuestoes();
+  const indice=plataforma?new Map():null;
+  const questoes = await carregarQuestoes(indice);
+  if(plataforma && apiOptions)throw Error('Selecione apenas um provedor de contas');
+  const app=plataforma?criarPlataforma(plataforma,raiz,indice,json):null;
   publicos.set('/',publicos.get('/index.html'));
   // Nunca habilitar endpoints de laboratório neste servidor.
   const api = apiOptions===null ? null : criarApiHandler({...apiOptions,laboratorio:null});
 
-  return createServer({maxHeaderSize:8192,requestTimeout:10000,headersTimeout:10000},(req,res)=>{
+  const servidor=createServer({maxHeaderSize:8192,requestTimeout:10000,headersTimeout:10000},(req,res)=>{
     const url = req.url ?? '';
     if (url.length>2048) return json(req,res,414,{erro:'consulta_grande'});
     // Não normalizar nem decodificar caminhos; somente caminhos públicos literais.
@@ -74,13 +78,20 @@ export async function criarWeb({apiOptions=null,publicRoot=raizPublica}={}) {
     const leitura = req.method==='GET'||req.method==='HEAD';
     if (caminho==='/health') {
       if (!leitura) return json(req,res,405,{erro:'metodo_invalido'},{Allow:'GET, HEAD'});
-      return json(req,res,200,{status:'ok',modo:api?'integrado':'previa'});
+      return json(req,res,200,{status:'ok',modo:app?'estudo':api?'integrado':'previa'});
     }
     if (caminho==='/v1/questoes'||caminho.startsWith('/v1/questoes/')) return questoes(req,res,url,json);
+    if(app && (caminho.startsWith('/v1/app/')||caminho==='/v1/perfil'||caminho==='/v1/hoje'))
+      return app.atender(req,res);
     if (rotasApi.has(caminho)) {
       if (!api) return json(req,res,503,{erro:'api_nao_configurada'});
       for (const [nome,valor] of Object.entries(cabecalhos)) res.setHeader(nome,valor);
       return api(req,res);
+    }
+    const tela=app && caminho.match(/^\/stitch\/(hoje|perfil|onboarding|aulas|redacao|comunidade|progresso|questoes)(?:-m)?\.html$/);
+    if(tela && leitura){
+      res.writeHead(302,{...cabecalhos,'Cache-Control':'no-store',Location:'/stitch/estudo.html#'+tela[1]});
+      return res.end();
     }
     const arquivo = publicos.get(caminho);
     if (!arquivo) return json(req,res,404,{erro:'rota_indisponivel'});
@@ -90,6 +101,8 @@ export async function criarWeb({apiOptions=null,publicRoot=raizPublica}={}) {
       'Content-Length':arquivo.corpo.length,'Cache-Control':'no-cache'});
     res.end(req.method==='HEAD' ? undefined : arquivo.corpo);
   });
+  if(app)servidor.once('close',app.fechar);
+  return servidor;
 }
 
 async function iniciar() {
@@ -110,7 +123,16 @@ async function iniciar() {
     apiOptions = await criarOpcoesApi();
     if (!apiOptions || typeof apiOptions!=='object') throw new Error('Adaptador inválido');
   }
-  const servidor = await criarWeb({apiOptions});
+  const {PREPARA_DB:arquivo,PREPARA_ORIGEM:origem,PREPARA_TUTOR_URL:endereco,PREPARA_TUTOR_CHAVE:chave}=process.env;
+  if(endereco && new URL(endereco).protocol!=='https:')throw Error('Tutor requer HTTPS');
+  const tutor=endereco?async contexto=>{
+    const r=await fetch(endereco,{method:'POST',redirect:'error',signal:AbortSignal.timeout(20000),
+      headers:{'Content-Type':'application/json',...(chave?{Authorization:'Bearer '+chave}:{})},
+      body:JSON.stringify(contexto)});
+    if(!r.ok)throw Error('Tutor indisponível');
+    return (await r.json()).resposta;
+  }:null;
+  const servidor = await criarWeb({apiOptions,plataforma:arquivo?{arquivo,origem,tutor}:null});
   servidor.once('error',()=>{console.error('Falha ao iniciar servidor');process.exitCode=1;});
   servidor.listen(porta,'0.0.0.0',()=>console.log('Prepara HTTP pronto na porta '+porta));
   let fechando=false;

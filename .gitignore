@@ -1,0 +1,10 @@
+# Dados locais de alunos e arquivos auxiliares do SQLite
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-*
+*.sqlite3-*
+*.db-*
+.env
+.env.local
+node_modules/
