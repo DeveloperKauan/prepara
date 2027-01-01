@@ -1,0 +1,48 @@
+@import url("fontes.css");
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../assets/instrument-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+.prepara-previa {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 2vw, 24px);
+  padding: 5px 4px;
+  background: #00383d;
+  color: white;
+  font: 600 clamp(11px, 3vw, 14px)/1.2 "Instrument Sans", sans-serif;
+}
+.prepara-previa select {
+  font: inherit;
+  background-color: #f6fdfc;
+  color: #00474c;
+  border: 0;
+  border-radius: 24px;
+  padding: 7px 23px 7px 10px;
+  max-width: 39vw;
+  background-position: right 4px center;
+}
+.prepara-previa a {color: #70fff2}
+:focus-visible {outline: 3px solid #2b4bff; outline-offset: 3px}
+@view-transition {navigation: auto}
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {animation: sair 140ms ease-out both}
+  ::view-transition-new(root) {animation: entrar 255ms cubic-bezier(.22,.8,.32,1) both}
+  @keyframes sair {to {opacity: 0}}
+  @keyframes entrar {from {opacity: 0; transform: translateY(7px)}}
+  :is(button, a.rounded-full):active {scale: .97; transition: scale 100ms ease-out}
+  #mico-chat-panel:not([hidden]) {animation: abrir-chat 240ms ease-out; transform-origin: bottom right}
+  @keyframes abrir-chat {from {opacity: 0; transform: translateY(6px) scale(.96)}}
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::view-transition-old(root), ::view-transition-new(root) {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

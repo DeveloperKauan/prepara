@@ -56,6 +56,7 @@ test('Web Service não publica diretórios, base privada, arquivos de configura�
   assert.equal(r.status,503);
   assert.equal(r.headers.get('cache-control'),'no-store');
   assert.deepEqual(await r.json(),{erro:'api_nao_configurada'});
+  for (const ruta of ['/v1/perfil','/v1/hoje']) assert.equal((await get(ruta)).status,503);
 });
 
 test('Web Service conecta a API existente no mesmo listener apenas com dependências injetadas',async t=>{
@@ -65,7 +66,7 @@ test('Web Service conecta a API existente no mesmo listener apenas com dependên
   const origem='https://prepara.example';
   t.after(()=>storage.fechar());
   const {get}=await iniciar(t,{apiOptions:{registros:dados,fonte,versaoLote:'local-teste',
-    tentativas:storage,autenticar:async token=>token===credencial?conta:null,
+    tentativas:storage,perfis:storage.perfis,autenticar:async token=>token===credencial?conta:null,
     chavePrivada:randomBytes(32),origem}});
   assert.deepEqual(await (await get('/health')).json(),{status:'ok',modo:'integrado'});
   assert.equal((await get('/')).status,200);
@@ -74,6 +75,12 @@ test('Web Service conecta a API existente no mesmo listener apenas com dependên
   const catalogo=await r.json();
   assert.equal(catalogo.lote,'local-teste');
   assert.doesNotMatch(JSON.stringify(catalogo),/"gabarito"|"solucao"/i);
+  const auth={Origin:origem,Authorization:'Bearer '+credencial};
+  assert.equal((await get('/v1/perfil')).status,401);
+  assert.deepEqual(await (await get('/v1/perfil',{headers:auth})).json(),{versao:0,perfil:null});
+  const hoje=await (await get('/v1/hoje',{headers:auth})).json();
+  assert.equal(hoje.proximaAcao,'onboarding');
+  assert.equal(hoje.atividade.respondidas,0);
   const [item]=dados;
   const payload={operacao:randomUUID(),id:item.id,versao:item.versao,ocorrencia:item.ocorrencia};
   const post=headers=>get('/v1/tentativas',{method:'POST',headers:{'Content-Type':'application/json',...headers},body:JSON.stringify(payload)});

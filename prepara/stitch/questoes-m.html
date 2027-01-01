@@ -1,0 +1,627 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="tela.js"></script>
+  <link rel="stylesheet" href="estilos.css">
+  <title>Questões — Prepara</title>
+
+
+
+
+
+
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.96); }
+      70% { transform: scale(1.02); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    @keyframes panelEnter {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .entra-suave { animation: fadeSlideUp 240ms cubic-bezier(.22,.9,.24,1) both; }
+    .anim-pop { animation: popIn 280ms cubic-bezier(.22,.9,.24,1) both; }
+    .mico-float { animation: gentleFloat 3.4s ease-in-out infinite; }
+    #mico-chat-panel:not([hidden]) { animation: panelEnter 220ms cubic-bezier(0.22, 0.9, 0.24, 1) both; }
+    .hover-lift { transition: transform 160ms cubic-bezier(.22,.9,.24,1), border-color 150ms ease-out; }
+    .hover-lift:active { transform: scale(0.985); }
+    @media (prefers-reduced-motion: reduce) {
+      .entra-suave, .anim-pop, .mico-float, #mico-chat-panel:not([hidden]) { animation: none !important; }
+      .hover-lift { transition: none !important; }
+      .hover-lift:active { transform: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="movimento.css">
+  <script defer src="navegacao.js"></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Compact Mobile App Header (verbatim parity with Hoje Mobile) -->
+    <header class="h-14 shrink-0 border-b border-light-outline-variant bg-light-surface px-page-margin-mobile flex items-center justify-between gap-gutter-sm sticky top-0 z-30">
+      <div class="flex items-center gap-gutter-sm">
+        <img src="arte-01.svg" alt="Prepara" class="w-7 h-7">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Questões</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs">
+        <div class="inline-flex items-center gap-1 rounded-full bg-light-surface-container text-light-on-surface px-2.5 py-1">
+          <span class="material-symbols-outlined text-body-sm text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+          <span id="m-xp-val" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">1.240 XP</span>
+        </div>
+        <div class="inline-flex items-center gap-1 rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-1">
+          <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">12d</span>
+        </div>
+        <a href="perfil-m.html" aria-label="Perfil" class="w-8 h-8 rounded-full bg-light-primary-container flex items-center justify-center shrink-0">
+          <img src="arte-00.svg" alt="Perfil" class="w-6 h-6">
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Mobile Content -->
+    <main class="flex-1 px-page-margin-mobile py-gutter-md pb-24 flex flex-col gap-gutter-md">
+
+      <!-- Trilha Personalizada -->
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+        <button type="button" data-trilha="saude" class="m-q-trilha-btn shrink-0 rounded-full border-2 border-light-primary bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-label text-label-sm">Saúde</button>
+        <button type="button" data-trilha="exatas" class="m-q-trilha-btn shrink-0 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm">Exatas</button>
+        <button type="button" data-trilha="tech" class="m-q-trilha-btn shrink-0 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm">Tech</button>
+        <button type="button" data-trilha="humanas" class="m-q-trilha-btn shrink-0 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm">Humanas</button>
+        <button type="button" data-trilha="biologicas" class="m-q-trilha-btn shrink-0 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm">Biológicas</button>
+      </div>
+
+      <!-- Search + Filter Drawer Trigger -->
+      <section aria-label="Buscar e filtrar questões" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs">
+          <div class="relative flex-1">
+            <span class="material-symbols-outlined text-body-md text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" id="m-search-input" placeholder="Assunto, prova ou nº..." aria-label="Buscar questões" class="w-full rounded-full border border-light-outline-variant bg-light-surface-container-low pl-9 pr-3 py-2 font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-0">
+          </div>
+          <button type="button" id="m-btn-filters" aria-expanded="false" class="inline-flex items-center gap-1 rounded-full border border-light-outline-variant bg-light-surface px-3.5 py-2 font-label text-label-sm text-light-on-surface shrink-0">
+            <span class="material-symbols-outlined text-body-sm text-light-primary" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-sm">Filtros</span>
+          </button>
+        </div>
+
+        <!-- Horizontal Smart Presets -->
+        <div class="flex items-center gap-gutter-xs overflow-x-auto no-scrollbar pb-0.5" role="group" aria-label="Modos rápidos">
+          <button type="button" data-preset="all" class="m-preset-btn shrink-0 rounded-full px-3 py-1 font-label text-label-sm bg-light-primary text-light-on-primary">Tudo (6.715)</button>
+          <button type="button" data-preset="recommended" class="m-preset-btn shrink-0 rounded-full px-3 py-1 font-label text-label-sm bg-light-surface-container text-light-on-surface-variant">Para você</button>
+          <button type="button" data-preset="errors" class="m-preset-btn shrink-0 rounded-full px-3 py-1 font-label text-label-sm bg-light-surface-container text-light-on-surface-variant">Erros (14)</button>
+          <button type="button" data-preset="unanswered" class="m-preset-btn shrink-0 rounded-full px-3 py-1 font-label text-label-sm bg-light-surface-container text-light-on-surface-variant">Não feitas</button>
+        </div>
+
+        <!-- Collapsible Inline Filter Drawer -->
+        <div id="m-filter-drawer" hidden class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md grid grid-cols-2 gap-gutter-sm">
+          <select id="m-filter-prova" aria-label="Prova" class="rounded-md border border-light-outline-variant bg-light-surface px-2.5 py-2 font-label text-label-sm text-light-on-surface focus:ring-0">
+            <option value="all">Prova: Todas</option>
+            <option value="Provão Paulista">Provão Paulista</option>
+            <option value="Enem">Enem</option>
+            <option value="Fuvest">Fuvest</option>
+          </select>
+          <select id="m-filter-disciplina" aria-label="Disciplina" class="rounded-md border border-light-outline-variant bg-light-surface px-2.5 py-2 font-label text-label-sm text-light-on-surface focus:ring-0">
+            <option value="all">Matéria: Todas</option>
+            <option value="Matemática">Matemática</option>
+            <option value="Linguagens">Linguagens</option>
+          </select>
+          <select id="m-filter-serie" aria-label="Série escolar" class="rounded-md border border-light-outline-variant bg-light-surface px-2.5 py-2 font-label text-label-sm text-light-on-surface focus:ring-0">
+            <option value="all">Série: Todas</option>
+            <option value="1ª série EM">1ª série EM</option>
+            <option value="2ª série EM">2ª série EM</option>
+            <option value="3ª série EM">3ª série EM</option>
+          </select>
+          <select id="m-filter-ano" aria-label="Ano" class="rounded-md border border-light-outline-variant bg-light-surface px-2.5 py-2 font-label text-label-sm text-light-on-surface focus:ring-0">
+            <option value="all">Ano: Todos</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+          </select>
+          <select id="m-filter-formato" aria-label="Formato" class="rounded-md border border-light-outline-variant bg-light-surface px-2.5 py-2 font-label text-label-sm text-light-on-surface focus:ring-0">
+            <option value="all">Formato: Todos</option>
+            <option value="objetiva">Objetiva</option>
+            <option value="dissertativa">Dissertativa</option>
+          </select>
+          <select id="m-filter-idioma" aria-label="Idioma" class="rounded-md border border-light-outline-variant bg-light-surface px-2.5 py-2 font-label text-label-sm text-light-on-surface focus:ring-0">
+            <option value="all">Idioma: Todos</option>
+            <option value="Português">Português</option>
+            <option value="Inglês">Inglês</option>
+            <option value="Espanhol">Espanhol</option>
+          </select>
+          <button type="button" id="m-btn-clear" class="col-span-2 rounded-md border border-light-outline-variant bg-light-surface px-2.5 py-2 font-label text-label-sm text-light-primary">
+            Limpar filtros
+          </button>
+        </div>
+      </section>
+
+      <!-- Game Theory: Combo + Cohort Benchmark + Confidence Wager -->
+      <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant px-3 py-2 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="m-combo-badge" data-design-text-token="label-sm" class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2 py-0.5 font-label text-label-sm tabular-nums shrink-0">Combo 3x</span>
+          <span id="m-q-cohort-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">74% Saúde acertou</span>
+        </div>
+        <button type="button" id="m-btn-wager" aria-pressed="false" class="shrink-0 inline-flex items-center gap-1 rounded-full border border-light-outline-variant bg-light-surface px-2.5 py-1 font-label text-label-sm text-light-on-surface">
+          <span class="material-symbols-outlined text-body-sm text-light-primary" aria-hidden="true">casino</span>
+          <span id="m-wager-label">Apostar 2x</span>
+        </button>
+      </div>
+
+      <!-- Lean Stepper Bar -->
+      <div class="flex items-center justify-between">
+        <span id="m-counter" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">Questão 1 de 4</span>
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" id="m-btn-prev" aria-label="Questão anterior" class="w-8 h-8 rounded-full border border-light-outline-variant bg-light-surface flex items-center justify-center disabled:opacity-40">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_left</span>
+          </button>
+          <button type="button" id="m-btn-next" aria-label="Próxima questão" class="w-8 h-8 rounded-full border border-light-outline-variant bg-light-surface flex items-center justify-center disabled:opacity-40">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Question Card -->
+      <article class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex flex-col gap-1">
+            <span id="m-q-source" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Provão Paulista · 2026 · Série 3</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span id="m-q-subject" data-design-text-token="label-sm" class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-label text-label-sm">Matemática</span>
+              <span id="m-q-topic" data-design-text-token="label-sm" class="rounded-full bg-light-surface-container text-light-on-surface-variant px-2.5 py-0.5 font-label text-label-sm">Razão</span>
+            </div>
+          </div>
+          <span id="m-q-tri" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary shrink-0">640 TRI</span>
+        </div>
+
+        <p id="m-q-stem" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty leading-relaxed"></p>
+
+        <!-- Options A-E -->
+        <div id="m-q-options" class="flex flex-col gap-gutter-xs" role="radiogroup" aria-label="Alternativas"></div>
+
+        <!-- Mico Hints Strip -->
+        <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <img src="arte-02.svg" alt="Mico" class="w-6 h-6 object-contain shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Dicas do Mico</span>
+            </div>
+            <span id="m-hint-cost" data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant shrink-0">Custo: -8 XP</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-m-hint="0" class="m-hint-btn whitespace-nowrap rounded-full border border-light-outline-variant bg-light-surface px-3 py-1 font-label text-label-sm">Começar</button>
+            <button type="button" data-m-hint="1" class="m-hint-btn whitespace-nowrap rounded-full border border-light-outline-variant bg-light-surface px-3 py-1 font-label text-label-sm">Dica 1</button>
+            <button type="button" id="m-btn-open-chat" class="whitespace-nowrap rounded-full bg-light-primary text-light-on-primary px-3 py-1 font-label text-label-sm ml-auto">Chat</button>
+          </div>
+          <p id="m-hint-text" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant"></p>
+        </div>
+
+        <!-- Feedback Banner -->
+        <div id="m-feedback" hidden class="rounded-lg border p-3 flex items-start gap-2.5">
+          <img id="m-fb-img" src="arte-00.svg" alt="Mico" class="w-7 h-7 object-contain shrink-0">
+          <div class="flex flex-col gap-0.5 text-body-sm">
+            <strong id="m-fb-title" class="font-label text-label-md"></strong>
+            <span id="m-fb-desc" class="text-light-on-surface-variant"></span>
+          </div>
+        </div>
+
+        <!-- Primary Action -->
+        <div class="flex items-center gap-gutter-sm pt-1">
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" id="m-btn-submit" disabled class="flex-1 inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg disabled:opacity-40">
+            <span data-design-text-token="label-lg">Responder</span>
+          </button>
+          <button type="button" id="m-btn-next-bottom" class="rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-label text-label-md text-light-on-surface">
+            <span data-design-text-token="label-md">Próxima</span>
+          </button>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- Fixed Mobile Bottom Tab Bar (verbatim parity with Hoje Mobile) -->
+    <nav aria-label="Abas do aplicativo" class="fixed bottom-0 inset-x-0 z-40 h-16 border-t border-light-outline-variant bg-light-surface px-2 grid grid-cols-4 items-center">
+      <a href="hoje-m.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">today</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Hoje</span>
+      </a>
+      <a href="questoes-m.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 text-light-primary">
+        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">quiz</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Questões</span>
+      </a>
+      <a href="redacao-m.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_note</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Redação</span>
+      </a>
+      <a href="progresso-m.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Progresso</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const questions = [
+        {
+          id: 1, prova: 'Provão Paulista', ano: '2026', serie: '3ª série EM', formato: 'objetiva', idioma: 'Português',
+          source: 'Provão Paulista · 2026 · Série 3',
+          disciplina: 'Matemática', topic: 'Razão', tri: '640 TRI', preset: ['all', 'recommended', 'unanswered'],
+          stem: 'Segundo dados do IBGE, o custo médio da construção civil no Brasil passou de R$ 998,00 por m² em maio de 2016 para R$ 1.953,00 por m² em maio de 2026. O custo de 2026 é, aproximadamente, quantas vezes o de 2016?',
+          options: ['0,96', '2,04', '1,96', '0,51', '9,51'], correct: 2,
+          distractors: ['Subtraído em vez de dividido.', 'Arredondou para cima acima de 2.', 'Exato! 1.953 ÷ 998 ≈ 1,96.', 'Inverteu a razão.', 'Erro de casa decimal.'],
+          hints: ['Divida o valor final (1.953) pelo inicial (998).', 'Como 998 é quase 1.000 e 1.953 < 1.996, a resposta é um pouco menor que 2.']
+        },
+        {
+          id: 2, prova: 'Fuvest', ano: '2025', serie: '2ª série EM', formato: 'objetiva', idioma: 'Português',
+          source: 'Fuvest · 2025 · 1ª fase · Q.60',
+          disciplina: 'Matemática', topic: 'Esfera', tri: '710 TRI', preset: ['all', 'recommended', 'errors'],
+          stem: 'Uma esfera metálica de raio r tem seu raio triplicado. A razão entre o volume da nova esfera e o da original é igual a:',
+          options: ['3', '6', '9', '18', '27'], correct: 4,
+          distractors: ['3 é razão linear.', 'Fator errado.', 'Usou r² em vez de r³.', 'Misturou área.', 'Correto! 3³ = 27.'],
+          hints: ['Volume da esfera é proporcional a r³.', 'Substitua r por 3r: (3r)³ = 27r³.']
+        },
+        {
+          id: 3, prova: 'Enem', ano: '2024', serie: '1ª série EM', formato: 'objetiva', idioma: 'Português',
+          source: 'Enem · 2024 · Azul · Q.153',
+          disciplina: 'Matemática', topic: 'Porcentagem', tri: '580 TRI', preset: ['all', 'errors', 'unanswered'],
+          stem: 'O crescimento populacional de uma cidade foi de 135,25%. Qual é a representação decimal dessa taxa percentual?',
+          options: ['13,525', '0,13525', '135,25', '1,3525', '0,013525'], correct: 3,
+          distractors: ['Dividiu por 10.', 'Dividiu por 1.000.', 'Faltou dividir por 100.', 'Isso! 135,25 ÷ 100 = 1,3525.', 'Dividiu por 10.000.'],
+          hints: ['Porcentagem significa dividir por 100.', 'Ande duas casas com a vírgula para a esquerda.']
+        },
+        {
+          id: 4, prova: 'Enem', ano: '2025', serie: '1ª série EM', formato: 'objetiva', idioma: 'Português',
+          source: 'Enem · 2025 · Linguagens · Q.28',
+          disciplina: 'Linguagens', topic: 'Variação', tri: '610 TRI', preset: ['all', 'recommended', 'unanswered'],
+          stem: 'Em diferentes regiões do Brasil, o mesmo alimento recebe nomes distintos — como “aipim”, “macaxeira” e “mandioca”. Esse fenômeno evidencia:',
+          options: ['desvio da norma-padrão.', 'variação diatópica regional.', 'empobrecimento lexical.', 'variação diacrônica antiga.', 'substituição por estrangeirismos.'], correct: 1,
+          distractors: ['Variação não é desvio.', 'Exato! Diatópica = geográfica/regional.', 'Sinônimos enriquecem a língua.', 'Diacrônica é histórica.', 'Não trata de estrangeirismos.'],
+          hints: ['Observe o foco em “diferentes regiões”.', 'Diatópica vem de topos (lugar).']
+        },
+        {
+          id: 5, prova: 'Fuvest', ano: '2025', serie: '3ª série EM', formato: 'dissertativa', idioma: 'Português',
+          source: 'Fuvest · 2025 · 2ª fase · Q.03',
+          disciplina: 'Humanas', topic: 'Dissertativa', tri: '740 TRI', preset: ['all', 'recommended', 'unanswered'],
+          stem: 'Explique dois fatores físicos da superfície urbana que intensificam as ilhas de calor e proponha uma medida de mitigação urbana.',
+          options: [], correct: null,
+          expectedAnswer: 'Critério: citar baixo albedo de asfalto/concreto e impermeabilização do solo com menor evapotranspiração; mitigação com áreas verdes ou telhados verdes.',
+          hints: ['Pense na absorção térmica do asfalto.', 'Considere a falta de evapotranspiração e feche com infraestrutura verde.']
+        },
+        {
+          id: 6, prova: 'Enem', ano: '2024', serie: '2ª série EM', formato: 'objetiva', idioma: 'Inglês',
+          source: 'Enem · 2024 · Inglês · Q.04',
+          disciplina: 'Linguagens', topic: 'Inglês', tri: '590 TRI', preset: ['all', 'unanswered'],
+          stem: '“The city’s new bike-sharing program cut short car trips by 18%, though winter weather still limits daily adoption.” Segundo o trecho, o programa:',
+          options: ['eliminou todas as viagens de carro.', 'reduziu viagens curtas em 18%, com limitação no inverno.', 'teve maior adesão no inverno.', 'foi cancelado em seis meses.', 'atende apenas turistas.'], correct: 1,
+          distractors: ['“Cut by 18%” é redução parcial.', 'Exato! Redução de 18% + ressalva do inverno.', 'O texto diz o oposto.', 'Não foi cancelado.', 'Sem menção a turistas.'],
+          hints: ['“Cut by 18%” significa reduziu em 18%.', '“Though” introduz uma ressalva sobre o inverno.']
+        }
+      ];
+
+      let state = { preset: 'all', search: '', prova: 'all', disciplina: 'all', serie: 'all', ano: 'all', formato: 'all', idioma: 'all', idx: 0, answers: {} };
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      const getFiltered = () => questions.filter((q) => {
+        if (state.preset !== 'all' && !q.preset.includes(state.preset)) return false;
+        if (state.prova !== 'all' && q.prova !== state.prova) return false;
+        if (state.disciplina !== 'all' && q.disciplina !== state.disciplina) return false;
+        if (state.serie !== 'all' && q.serie !== state.serie) return false;
+        if (state.ano !== 'all' && q.ano !== state.ano) return false;
+        if (state.formato !== 'all' && q.formato !== state.formato) return false;
+        if (state.idioma !== 'all' && q.idioma !== state.idioma) return false;
+        if (state.search.trim()) {
+          const t = state.search.toLowerCase();
+          if (!`${q.prova} ${q.disciplina} ${q.serie} ${q.formato} ${q.idioma} ${q.topic} ${q.stem}`.toLowerCase().includes(t)) return false;
+        }
+        return true;
+      });
+
+      function render() {
+        const list = getFiltered();
+        if (state.idx >= list.length) state.idx = Math.max(0, list.length - 1);
+        document.getElementById('m-counter').textContent = list.length ? `Questão ${state.idx + 1} de ${list.length}` : '0 encontradas';
+        document.getElementById('m-btn-prev').disabled = state.idx <= 0;
+        document.getElementById('m-btn-next').disabled = state.idx >= list.length - 1;
+        document.getElementById('m-hint-text').hidden = true;
+
+        if (!list.length) {
+          document.getElementById('m-q-stem').textContent = 'Nenhuma questão com esses filtros.';
+          document.getElementById('m-q-options').innerHTML = '';
+          document.getElementById('m-feedback').hidden = true;
+          return;
+        }
+
+        const q = list[state.idx];
+        const qs = state.answers[q.id] || (state.answers[q.id] = { selected: null, textAnswer: '', submitted: false });
+
+        document.getElementById('m-q-source').textContent = `${q.source} · ${q.serie} · ${q.idioma}`;
+        document.getElementById('m-q-subject').textContent = q.disciplina;
+        document.getElementById('m-q-topic').textContent = q.formato === 'dissertativa' ? 'Dissertativa' : q.topic;
+        document.getElementById('m-q-tri').textContent = q.tri;
+        document.getElementById('m-q-stem').textContent = q.stem;
+
+        const optsEl = document.getElementById('m-q-options');
+        const submitBtn = document.getElementById('m-btn-submit');
+
+        if (q.formato === 'dissertativa') {
+          optsEl.innerHTML = `<textarea id="m-dissertativa-input" rows="4" ${qs.submitted ? 'disabled' : ''} placeholder="Escreva sua resposta dissertativa..." class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low p-3 font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-0">${qs.textAnswer || ''}</textarea>`;
+          document.getElementById('m-dissertativa-input').addEventListener('input', (e) => {
+            qs.textAnswer = e.target.value;
+            submitBtn.disabled = !qs.textAnswer.trim() || qs.submitted;
+          });
+          submitBtn.disabled = !qs.textAnswer.trim() || qs.submitted;
+        } else {
+          optsEl.innerHTML = q.options.map((opt, idx) => {
+            const isSel = qs.selected === idx;
+            const isRight = qs.submitted && idx === q.correct;
+            const isWrong = qs.submitted && isSel && idx !== q.correct;
+            let cls = 'w-full rounded-lg border p-3 flex items-center gap-3 text-left ';
+            let bCls = 'w-7 h-7 rounded-full font-label text-label-sm flex items-center justify-center shrink-0 ';
+            if (isRight) { cls += 'border-light-primary bg-light-secondary-container/70'; bCls += 'bg-light-primary text-light-on-primary'; }
+            else if (isWrong) { cls += 'border-light-error bg-light-error-container/60'; bCls += 'bg-light-error text-light-on-error'; }
+            else if (isSel) { cls += 'border-light-primary bg-light-primary/5'; bCls += 'bg-light-primary text-light-on-primary'; }
+            else { cls += 'border-light-outline-variant bg-light-surface'; bCls += 'bg-light-surface-container text-light-on-surface'; }
+            return `<button type="button" data-m-opt="${idx}" ${qs.submitted ? 'disabled' : ''} class="${cls}"><span class="${bCls}">${letters[idx]}</span><span class="font-body text-body-sm">${opt}</span></button>`;
+          }).join('');
+
+          optsEl.querySelectorAll('[data-m-opt]').forEach((b) => {
+            b.addEventListener('click', () => {
+              if (qs.submitted) return;
+              qs.selected = Number(b.dataset.mOpt);
+              render();
+            });
+          });
+          submitBtn.disabled = qs.selected === null || qs.submitted;
+        }
+
+        const fb = document.getElementById('m-feedback');
+        if (qs.submitted && q.formato === 'dissertativa') {
+          fb.hidden = false;
+          fb.className = 'rounded-lg border p-3 flex items-start gap-2.5 border-light-primary/40 bg-light-secondary-container/60';
+          document.getElementById('m-fb-img').src = 'arte-00.svg';
+          document.getElementById('m-fb-title').textContent = 'Resposta enviada · Critério da banca';
+          document.getElementById('m-fb-desc').textContent = q.expectedAnswer;
+        } else if (qs.submitted && qs.selected !== null) {
+          const ok = qs.selected === q.correct;
+          fb.hidden = false;
+          fb.className = `rounded-lg border p-3 flex items-start gap-2.5 ${ok ? 'border-light-primary/40 bg-light-secondary-container/60' : 'border-light-error/40 bg-light-error-container/40'}`;
+          document.getElementById('m-fb-img').src = ok ? 'arte-00.svg' : 'arte-02.svg';
+          document.getElementById('m-fb-title').textContent = ok ? 'Acertou!' : `Você marcou ${letters[qs.selected]} · Salva nos erros`;
+          document.getElementById('m-fb-desc').textContent = q.distractors[qs.selected];
+        } else {
+          fb.hidden = true;
+        }
+      }
+
+      document.getElementById('m-btn-filters').addEventListener('click', (e) => {
+        const d = document.getElementById('m-filter-drawer');
+        const open = d.hidden;
+        d.hidden = !open;
+        e.currentTarget.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      document.querySelectorAll('.m-preset-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.preset = b.dataset.preset;
+          state.idx = 0;
+          document.querySelectorAll('.m-preset-btn').forEach((x) => {
+            x.className = x === b
+              ? 'm-preset-btn shrink-0 rounded-full px-3 py-1 font-label text-label-sm bg-light-primary text-light-on-primary'
+              : 'm-preset-btn shrink-0 rounded-full px-3 py-1 font-label text-label-sm bg-light-surface-container text-light-on-surface-variant';
+          });
+          render();
+        });
+      });
+      document.getElementById('m-search-input').addEventListener('input', (e) => { state.search = e.target.value; state.idx = 0; render(); });
+      document.getElementById('m-filter-prova').addEventListener('change', (e) => { state.prova = e.target.value; state.idx = 0; render(); });
+      document.getElementById('m-filter-disciplina').addEventListener('change', (e) => { state.disciplina = e.target.value; state.idx = 0; render(); });
+      document.getElementById('m-filter-serie').addEventListener('change', (e) => { state.serie = e.target.value; state.idx = 0; render(); });
+      document.getElementById('m-filter-ano').addEventListener('change', (e) => { state.ano = e.target.value; state.idx = 0; render(); });
+      document.getElementById('m-filter-formato').addEventListener('change', (e) => { state.formato = e.target.value; state.idx = 0; render(); });
+      document.getElementById('m-filter-idioma').addEventListener('change', (e) => { state.idioma = e.target.value; state.idx = 0; render(); });
+      document.getElementById('m-btn-clear').addEventListener('click', () => {
+        state.preset = 'all'; state.search = ''; state.prova = 'all'; state.disciplina = 'all'; state.serie = 'all'; state.ano = 'all'; state.formato = 'all'; state.idioma = 'all'; state.idx = 0;
+        document.getElementById('m-search-input').value = '';
+        document.getElementById('m-filter-prova').value = 'all';
+        document.getElementById('m-filter-disciplina').value = 'all';
+        document.getElementById('m-filter-serie').value = 'all';
+        document.getElementById('m-filter-ano').value = 'all';
+        document.getElementById('m-filter-formato').value = 'all';
+        document.getElementById('m-filter-idioma').value = 'all';
+        render();
+      });
+      document.getElementById('m-btn-prev').addEventListener('click', () => { if (state.idx > 0) { state.idx -= 1; render(); } });
+      const goNext = () => { if (state.idx < getFiltered().length - 1) { state.idx += 1; render(); } };
+      document.getElementById('m-btn-next').addEventListener('click', goNext);
+      document.getElementById('m-btn-next-bottom').addEventListener('click', goNext);
+      let mXp = 1240;
+      let mCombo = 3;
+      let mWager = false;
+      let mHintUsed = false;
+
+      const mXpEl = document.getElementById('m-xp-val');
+      const mComboEl = document.getElementById('m-combo-badge');
+      const mWagerBtn = document.getElementById('m-btn-wager');
+      const mWagerLabel = document.getElementById('m-wager-label');
+      const mHintCostEl = document.getElementById('m-hint-cost');
+
+      const syncMobileGT = () => {
+        if (mXpEl) mXpEl.textContent = mXp.toLocaleString('pt-BR') + ' XP';
+        if (mComboEl) mComboEl.textContent = mCombo > 1 ? `Combo ${mCombo}x` : 'Combo 1x';
+      };
+
+      if (mWagerBtn) {
+        mWagerBtn.addEventListener('click', () => {
+          mWager = !mWager;
+          mWagerBtn.setAttribute('aria-pressed', mWager ? 'true' : 'false');
+          if (mWager) {
+            mWagerBtn.className = 'shrink-0 inline-flex items-center gap-1 rounded-full border border-light-primary bg-light-tertiary-container text-light-on-tertiary-container px-2.5 py-1 font-label text-label-sm';
+            if (mWagerLabel) mWagerLabel.textContent = '2x ativo';
+          } else {
+            mWagerBtn.className = 'shrink-0 inline-flex items-center gap-1 rounded-full border border-light-outline-variant bg-light-surface px-2.5 py-1 font-label text-label-sm text-light-on-surface';
+            if (mWagerLabel) mWagerLabel.textContent = 'Apostar 2x';
+          }
+        });
+      }
+
+      document.getElementById('m-btn-submit').addEventListener('click', () => {
+        const q = getFiltered()[state.idx];
+        if (!q) return;
+        const qs = state.answers[q.id];
+        if (qs && (q.formato === 'dissertativa' ? qs.textAnswer.trim() : qs.selected !== null)) {
+          const wasSubmitted = qs.submitted;
+          qs.submitted = true;
+          render();
+          if (!wasSubmitted) {
+            const ok = q.formato === 'dissertativa' || qs.selected === q.correct;
+            const penalty = mHintUsed ? 8 : 0;
+            if (ok) {
+              mCombo += 1;
+              const gain = Math.max(5, (mWager ? 50 : 20) - penalty);
+              mXp += gain;
+              const fbTitle = document.getElementById('m-fb-title');
+              if (fbTitle) fbTitle.textContent = `Acertou! +${gain} XP · Combo ${mCombo}x`;
+            } else {
+              mCombo = 1;
+              if (mWager) mXp = Math.max(0, mXp - 15);
+              const fbTitle = document.getElementById('m-fb-title');
+              if (fbTitle && mWager) fbTitle.textContent = `Errou (-15 XP) · Combo zerado`;
+            }
+            mHintUsed = false;
+            syncMobileGT();
+          }
+        }
+      });
+      document.querySelectorAll('.m-hint-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          const q = getFiltered()[state.idx];
+          if (!q) return;
+          const el = document.getElementById('m-hint-text');
+          el.textContent = q.hints[Number(b.dataset.mHint)];
+          el.hidden = false;
+          mHintUsed = true;
+          if (mHintCostEl) mHintCostEl.textContent = 'Dica usada: -8 XP do bônus';
+        });
+      });
+
+      render();
+    })();
+  </script>
+
+  <!-- Mico Agent Floating Launcher & Chat -->
+  <div id="mico-agent-widget" class="fixed bottom-20 right-4 z-50 flex flex-col items-end gap-2.5">
+    <div id="mico-chat-panel" hidden class="w-[calc(100vw-2rem)] max-w-sm rounded-xl bg-light-surface border border-light-outline-variant shadow-lg overflow-hidden flex flex-col">
+      <div class="bg-light-secondary-container/70 border-b border-light-outline-variant px-3.5 py-2.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <img src="arte-00.svg" alt="Mico" class="w-7 h-7 object-contain">
+          <strong class="font-title text-title-sm text-light-on-surface">Mico · Tutor da Questão</strong>
+        </div>
+        <button type="button" id="mico-chat-close" aria-label="Fechar chat" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="mico-chat-messages" class="p-3.5 flex flex-col gap-2 max-h-52 overflow-y-auto bg-light-surface-container-low/50">
+        <div class="rounded-lg rounded-tl-sm bg-light-surface border border-light-outline-variant p-2.5 font-body text-body-sm text-light-on-surface">
+          Estou lendo essa questão com você. Quer ajuda para destravar?
+        </div>
+      </div>
+      <form id="mico-chat-form" class="p-2.5 border-t border-light-outline-variant bg-light-surface flex items-center gap-2">
+        <input type="text" id="mico-chat-input" placeholder="Pergunte sobre esta questão..." aria-label="Mensagem para o Mico" class="flex-1 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3 py-1.5 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+        <button type="submit" aria-label="Enviar" class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">send</span>
+        </button>
+      </form>
+    </div>
+
+    <button type="button" id="mico-chat-fab" aria-expanded="false" aria-label="Conversar com o Mico" class="mico-float w-12 h-12 rounded-full bg-light-primary text-light-on-primary shadow-lg ring-[6px] ring-light-secondary-container/75 flex items-center justify-center active:scale-95 transition-transform duration-state-change">
+      <img src="arte-00.svg" alt="Abrir chat com o Mico" class="w-8 h-8 object-contain">
+    </button>
+  </div>
+  <script>
+    (function () {
+      const fab = document.getElementById('mico-chat-fab');
+      const inlineBtn = document.getElementById('m-btn-open-chat');
+      const panel = document.getElementById('mico-chat-panel');
+      const closeBtn = document.getElementById('mico-chat-close');
+      const form = document.getElementById('mico-chat-form');
+      const input = document.getElementById('mico-chat-input');
+      const msgs = document.getElementById('mico-chat-messages');
+      if (!fab || !panel) return;
+      const toggle = (open) => { panel.hidden = !open; fab.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+      fab.addEventListener('click', () => toggle(panel.hidden));
+      if (inlineBtn) inlineBtn.addEventListener('click', () => toggle(true));
+      if (closeBtn) closeBtn.addEventListener('click', () => toggle(false));
+      if (form) form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const v = input.value.trim();
+        if (!v) return;
+        const u = document.createElement('div');
+        u.className = 'self-end rounded-lg rounded-tr-sm bg-light-primary text-light-on-primary px-3 py-1.5 font-body text-body-sm max-w-[85%]';
+        u.textContent = v;
+        msgs.appendChild(u);
+        input.value = '';
+        setTimeout(() => {
+          const r = document.createElement('div');
+          r.className = 'rounded-lg rounded-tl-sm bg-light-surface border border-light-outline-variant p-2.5 font-body text-body-sm text-light-on-surface max-w-[90%]';
+          r.textContent = 'Boa! Olhe para os dois números do enunciado e tente montar a razão passo a passo.';
+          msgs.appendChild(r);
+          msgs.scrollTop = msgs.scrollHeight;
+        }, 250);
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var TRILHAS = {
+        saude: '74% Saúde acertou',
+        exatas: '79% Exatas acertou',
+        tech: '81% Tech acertou',
+        humanas: '76% Humanas acertou',
+        biologicas: '73% Biológicas acertou'
+      };
+      function applyMQTrilha(id) {
+        try { localStorage.setItem('prepara_trilha', id); } catch (e) {}
+        document.querySelectorAll('.m-q-trilha-btn').forEach(function (b) {
+          var active = b.dataset.trilha === id;
+          b.className = active
+            ? 'm-q-trilha-btn shrink-0 rounded-full border-2 border-light-primary bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-label text-label-sm'
+            : 'm-q-trilha-btn shrink-0 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm';
+        });
+        var lbl = document.getElementById('m-q-cohort-label');
+        if (lbl) lbl.textContent = TRILHAS[id] || TRILHAS.saude;
+      }
+      document.querySelectorAll('.m-q-trilha-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { applyMQTrilha(btn.dataset.trilha); });
+      });
+      var saved = 'saude';
+      try { saved = localStorage.getItem('prepara_trilha') || 'saude'; } catch (e) {}
+      applyMQTrilha(TRILHAS[saved] ? saved : 'saude');
+    })();
+  </script>
+
+
+</body></html>

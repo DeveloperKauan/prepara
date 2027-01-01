@@ -1,0 +1,1010 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="tela.js"></script>
+  <link rel="stylesheet" href="estilos.css">
+  <title>Hoje — Prepara</title>
+
+
+
+
+
+
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .anim-enter { animation: fadeSlideUp 400ms cubic-bezier(0.22, 0.9, 0.24, 1) both; }
+    .anim-delay-1 { animation-delay: 60ms; }
+    .anim-delay-2 { animation-delay: 120ms; }
+    .anim-delay-3 { animation-delay: 180ms; }
+    .mico-float { animation: gentleFloat 3.6s ease-in-out infinite; }
+    .hover-lift { transition: transform 180ms cubic-bezier(0.22, 0.9, 0.24, 1), border-color 150ms ease-out; }
+    .hover-lift:hover { transform: translateY(-2px); }
+    .hover-lift:active { transform: scale(0.985); }
+    @keyframes panelEnter {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    #mico-chat-panel:not([hidden]) { animation: panelEnter 220ms cubic-bezier(0.22, 0.9, 0.24, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-enter, .mico-float, #mico-chat-panel:not([hidden]) { animation: none !important; }
+      .hover-lift { transition: none !important; }
+      .hover-lift:hover, .hover-lift:active { transform: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="movimento.css">
+  <script defer src="navegacao.js"></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Top App Shell Header -->
+    <header class="h-16 shrink-0 border-b border-light-outline-variant bg-light-surface sticky top-0 z-30">
+      <div class="max-w-[1200px] mx-auto px-page-margin h-full flex items-center justify-between gap-gutter-md">
+        <!-- Brand -->
+        <a href="inicio.html" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azul rounded-sm">
+          <img src="arte-01.svg" alt="Prepara" class="w-8 h-8">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Prepara</span>
+        </a>
+
+        <!-- Centered App Navigation Tabs -->
+        <nav aria-label="Navegação do aplicativo" class="inline-flex items-center gap-gutter-xs p-1 rounded-full bg-light-surface-container">
+          <a href="hoje.html" aria-current="page" class="inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-1.5 font-label text-label-md bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">today</span>
+            <span data-design-text-token="label-md">Hoje</span>
+          </a>
+          <a href="questoes.html" class="inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">quiz</span>
+            <span data-design-text-token="label-md">Questões</span>
+          </a>
+          <a href="redacao.html" class="inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit_note</span>
+            <span data-design-text-token="label-md">Redação</span>
+          </a>
+          <a href="progresso.html" class="inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">monitoring</span>
+            <span data-design-text-token="label-md">Progresso</span>
+          </a>
+        </nav>
+
+        <!-- Right Status & Founder Avatar -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <div id="header-xp-pill" class="inline-flex items-center gap-1 rounded-full bg-light-surface-container text-light-on-surface px-gutter-sm py-1.5">
+            <span class="material-symbols-outlined text-body-md text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+            <span id="header-xp-val" data-design-text-token="label-md" class="font-label text-label-md tabular-nums">1.240 XP</span>
+          </div>
+          <div class="inline-flex items-center gap-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-1.5">
+            <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+            <span id="header-streak-val" data-design-text-token="label-md" class="font-label text-label-md tabular-nums">12 dias</span>
+          </div>
+          <div class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container text-light-on-surface px-gutter-md py-1.5">
+            <span id="header-goal-label" data-design-text-token="label-md" class="font-label text-label-md">Medicina · USP</span>
+          </div>
+          <div id="notif-wrap" class="relative">
+            <button type="button" id="btn-notif" aria-label="Notificações" aria-expanded="false" aria-controls="notif-panel" class="relative w-9 h-9 rounded-full bg-light-surface-container hover:bg-light-secondary-container/70 text-light-on-surface flex items-center justify-center transition-colors">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">notifications</span>
+              <span id="notif-badge" data-design-text-token="label-sm" class="absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">3</span>
+            </button>
+            <div id="notif-panel" hidden role="region" aria-label="Notificações" class="absolute right-0 top-12 w-96 max-w-[calc(100vw-2rem)] rounded-xl bg-light-surface border border-light-outline-variant shadow-lg z-50 overflow-hidden">
+              <div class="bg-light-surface-container-low border-b border-light-outline-variant px-4 py-3 flex items-center justify-between">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Notificações</span>
+                <span id="notif-count-label" data-design-text-token="label-sm" class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-label text-label-sm">3 novas</span>
+              </div>
+              <div class="divide-y divide-light-outline-variant max-h-96 overflow-y-auto">
+                <!-- Notif 1: Pacto Cooperativo -->
+                <div class="p-3.5 flex flex-col gap-2 hover:bg-light-surface-container-low/60 transition-colors">
+                  <div class="flex items-start gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0 mt-0.5">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">handshake</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <p id="pact-title" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Pacto Cooperativo com Lucas T. (#3)</p>
+                      <p id="pact-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ambos fecham a meta: +120 XP cada · Lucas em 3/4 blocos.</p>
+                    </div>
+                  </div>
+                  <div class="pl-10">
+                    <button type="button" id="btn-coop-pact" class="hover-lift rounded-full border border-light-primary bg-light-surface text-light-primary px-3 py-1 font-label text-label-sm hover:bg-light-primary hover:text-light-on-primary transition-colors">
+                      Aceitar pacto (+50 XP)
+                    </button>
+                  </div>
+                </div>
+                <!-- Notif 2: Baú do Mico -->
+                <div class="p-3.5 flex flex-col gap-2 hover:bg-light-surface-container-low/60 transition-colors">
+                  <div class="flex items-start gap-2.5">
+                    <img src="arte-05.svg" alt="Baú do Mico" class="w-8 h-8 object-contain shrink-0 mt-0.5">
+                    <div class="flex-1 min-w-0">
+                      <p id="chest-title" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Baú do Mico · Bônus diário</p>
+                      <p id="chest-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pode dar +100 XP, +1 Gelinho ou Dica Fuvest.</p>
+                    </div>
+                  </div>
+                  <div class="pl-10">
+                    <button type="button" id="btn-open-chest" class="hover-lift rounded-full bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-label text-label-sm">
+                      Abrir bônus
+                    </button>
+                  </div>
+                </div>
+                <!-- Notif 3: Ofensiva & Rank FOMO -->
+                <div class="p-3.5 flex flex-col gap-2 hover:bg-light-surface-container-low/60 transition-colors">
+                  <div class="flex items-start gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-light-tertiary-container/45 text-light-on-tertiary-container flex items-center justify-center shrink-0 mt-0.5">
+                      <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">trending_up</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">68% de Medicina · USP já bateu a meta</p>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Faltam 18 min para passar Lucas T. (#3) e proteger sua sequência.</p>
+                    </div>
+                  </div>
+                  <div class="pl-10">
+                    <button type="button" id="btn-lock-streak" class="hover-lift rounded-full bg-light-primary text-light-on-primary px-3 py-1 font-label text-label-sm">
+                      Travar 2x XP
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <a href="perfil.html" class="flex items-center gap-gutter-xs pl-gutter-xs hover:opacity-80 transition-opacity">
+            <div class="w-9 h-9 rounded-full bg-light-primary-container flex items-center justify-center shrink-0">
+              <img src="arte-00.svg" alt="Kauan Yuri" class="w-6 h-6">
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Kauan</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-page-margin py-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Slim Top Status Bar: Provas + Ofensiva em Risco -->
+      <section aria-label="Resumo de provas e ofensiva" class="anim-enter rounded-lg bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-2.5 flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">Enem 321d</span>
+          <span class="text-light-outline-variant" aria-hidden="true">·</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">Fuvest 300d</span>
+          <span class="text-light-outline-variant" aria-hidden="true">·</span>
+          <span data-design-text-token="label-sm" class="rounded-full bg-light-tertiary-container/60 text-light-on-tertiary-container px-2.5 py-0.5 font-label text-label-sm tabular-nums">Isenção 18d</span>
+          <span class="hidden sm:inline text-light-outline-variant" aria-hidden="true">·</span>
+          <span data-design-text-token="body-sm" class="hidden sm:inline font-body text-body-sm text-light-on-surface-variant">Edital fechado em <strong class="font-label text-light-on-surface">14/set</strong></span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="inline-flex items-center gap-1.5 rounded-full bg-light-tertiary-container/45 px-3 py-1">
+            <span class="material-symbols-outlined text-body-sm text-light-on-tertiary-container animate-pulse" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+            <span id="streak-risk-title" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Expira em</span>
+            <span id="streak-countdown" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">05:42:18</span>
+          </div>
+          <span class="inline-flex items-center gap-1 rounded-full bg-light-surface border border-light-outline-variant px-2.5 py-1 font-label text-label-sm text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-body-sm text-light-primary" aria-hidden="true">ac_unit</span>
+            <span id="freeze-count" data-design-text-token="label-sm">1 gelinho</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- Trilha Personalizada Switcher -->
+      <section aria-label="Personalização por área" class="anim-enter flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant mr-1">Trilha:</span>
+          <button type="button" data-trilha="saude" class="hoje-trilha-btn rounded-full border-2 border-light-primary bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-label text-label-sm">Saúde</button>
+          <button type="button" data-trilha="exatas" class="hoje-trilha-btn rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm hover:border-light-primary">Exatas</button>
+          <button type="button" data-trilha="tech" class="hoje-trilha-btn rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm hover:border-light-primary">Tech</button>
+          <button type="button" data-trilha="humanas" class="hoje-trilha-btn rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm hover:border-light-primary">Humanas</button>
+          <button type="button" data-trilha="biologicas" class="hoje-trilha-btn rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm hover:border-light-primary">Biológicas</button>
+        </div>
+        <span id="hoje-trilha-weights" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Pesos fortes: Natureza + Redação</span>
+      </section>
+
+      <!-- Section 1 (Above the Fold): Hero Focus + Roteiro de Hoje -->
+      <section aria-labelledby="hero-hoje-title" class="anim-enter anim-delay-1 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+
+        <!-- Left 6 cols: Today's Focus & Direct Lesson Entry -->
+        <div class="lg:col-span-6 rounded-lg bg-light-surface border border-light-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="inline-flex items-center self-start gap-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-1">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span>
+              <span id="hero-focus-badge" data-design-text-token="label-sm" class="font-label text-label-sm">Quinta, 15 de janeiro · Trilha Saúde</span>
+            </div>
+
+            <h1 id="hero-hoje-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">
+              Bom dia, Kauan. Vamos começar?
+            </h1>
+
+            <p id="hero-focus-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Na terça você confundiu osmose com transporte ativo na <strong class="font-label text-light-on-surface">Q.42 (Fuvest)</strong>. A IA já abriu a aula em <strong class="font-mono text-mono-md text-light-primary tabular-nums">06:14</strong> e separou 4 questões de Fisiologia.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" id="btn-focus-block" class="hover-lift inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-md sm:px-gutter-lg py-3 font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change hover:bg-tinta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azul active:scale-95">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-lg">Resolver bloco de 12 min</span>
+            </button>
+
+            <button type="button" id="btn-open-lesson" class="hover-lift inline-flex items-center justify-center gap-gutter-xs rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface px-gutter-lg py-3 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azul">
+              <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">smart_display</span>
+              <span id="hero-lesson-btn-label" data-design-text-token="label-lg">Abrir aula em 06:14</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right 6 cols: Roteiro de Hoje -->
+        <article class="lg:col-span-6 rounded-lg bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Roteiro de hoje</h2>
+                <p id="roteiro-summary" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">1 de 4 blocos feitos · 45 min restantes</p>
+              </div>
+              <span id="roteiro-percent" data-design-text-token="mono-md" class="rounded-full bg-light-primary/10 text-light-primary px-gutter-sm py-0.5 font-mono text-mono-md tabular-nums">25%</span>
+            </div>
+            <div class="h-1.5 w-full rounded-full bg-light-surface-container overflow-hidden" role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" id="roteiro-progress-track">
+              <div id="roteiro-progress-bar" class="h-full rounded-full bg-light-primary transition-all duration-300" style="width: 25%;"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm" id="roteiro-list">
+            <div data-roteiro-item="true" data-done="true" data-minutes="15" data-default-icon="check_circle" data-pending-badge="Revisar" class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-2.5 flex items-center justify-between gap-gutter-md cursor-pointer hover:border-light-primary/50 transition-colors duration-state-change ease-state-change">
+              <button type="button" data-roteiro-toggle="true" aria-label="Alternar conclusão de Biologia · Citologia" class="flex items-center gap-gutter-sm text-left min-w-0 flex-1">
+                <span data-roteiro-icon="true" class="material-symbols-outlined text-title-md text-light-primary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Biologia · Citologia</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">15 questões · 93% de acerto</span>
+                </div>
+              </button>
+              <span data-roteiro-badge="true" data-design-text-token="label-sm" class="rounded-full bg-light-surface-container text-light-on-surface-variant px-gutter-sm py-gutter-xs font-label text-label-sm shrink-0">Feito</span>
+            </div>
+
+            <div data-roteiro-item="true" data-done="false" data-minutes="12" data-default-icon="bolt" data-pending-badge="Agora" class="rounded-md bg-light-surface border-2 border-light-primary px-gutter-md py-2.5 flex items-center justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change">
+              <button type="button" data-roteiro-toggle="true" aria-label="Alternar conclusão de Matemática · Volume da Esfera" class="flex items-center gap-gutter-sm text-left min-w-0 flex-1">
+                <span data-roteiro-icon="true" class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">bolt</span>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Matemática · Volume da Esfera</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">6 questões · 12 min · Caderno de erros</span>
+                </div>
+              </button>
+              <a href="questoes.html" data-roteiro-cta="true" class="rounded-full bg-light-primary text-light-on-primary px-gutter-md py-1.5 font-label text-label-md hover:bg-tinta transition-colors duration-state-change ease-state-change shrink-0">
+                <span data-design-text-token="label-md">Começar</span>
+              </a>
+            </div>
+
+            <div data-roteiro-item="true" data-done="false" data-minutes="18" data-default-icon="menu_book" data-pending-badge="Próximo" class="rounded-md bg-light-surface border border-light-outline-variant px-gutter-md py-2.5 flex items-center justify-between gap-gutter-md cursor-pointer hover:border-light-primary/50 transition-colors duration-state-change ease-state-change">
+              <button type="button" data-roteiro-toggle="true" aria-label="Alternar conclusão de Linguagens · Ironia e Sentido" class="flex items-center gap-gutter-sm text-left min-w-0 flex-1">
+                <span data-roteiro-icon="true" class="material-symbols-outlined text-title-md text-light-on-surface-variant shrink-0" aria-hidden="true">menu_book</span>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Linguagens · Ironia e Sentido</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">10 questões · 18 min · Enem</span>
+                </div>
+              </button>
+              <span data-roteiro-badge="true" data-design-text-token="label-sm" class="rounded-full bg-light-surface-container text-light-on-surface-variant px-gutter-sm py-gutter-xs font-label text-label-sm shrink-0">Próximo</span>
+            </div>
+
+            <div data-roteiro-item="true" data-done="false" data-minutes="15" data-default-icon="edit_note" data-pending-badge="Agendado" class="rounded-md bg-light-surface border border-light-outline-variant px-gutter-md py-2.5 flex items-center justify-between gap-gutter-md cursor-pointer hover:border-light-primary/50 transition-colors duration-state-change ease-state-change">
+              <button type="button" data-roteiro-toggle="true" aria-label="Alternar conclusão de Redação · Repertório D1" class="flex items-center gap-gutter-sm text-left min-w-0 flex-1">
+                <span data-roteiro-icon="true" class="material-symbols-outlined text-title-md text-light-on-surface-variant shrink-0" aria-hidden="true">edit_note</span>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Redação · Repertório D1</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">1 parágrafo · 15 min · IA + Tutor</span>
+                </div>
+              </button>
+              <span data-roteiro-badge="true" data-design-text-token="label-sm" class="rounded-full bg-light-surface-container text-light-on-surface-variant px-gutter-sm py-gutter-xs font-label text-label-sm shrink-0">Agendado</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Section 3: Central de Agentes e IAs + Evolução TRI -->
+      <section class="anim-enter anim-delay-3 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+
+        <!-- Left 6 cols: Central de Agentes e IAs do Prepara -->
+        <div class="lg:col-span-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <img src="arte-03.svg" alt="Agentes Prepara" class="w-8 h-8 mico-float">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Agentes do Prepara</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tudo conectado ao seu histórico e fonte oficial</p>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="rounded-full bg-light-primary/10 text-light-primary px-gutter-sm py-0.5 font-label text-label-sm">3 ativos</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <button type="button" data-agent-prompt="Erros &amp; Aula: Q.60 de Volume da Esfera" class="agent-card-btn w-full text-left rounded-md bg-light-surface border border-light-outline-variant p-gutter-sm flex items-start gap-gutter-sm hover:border-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="w-8 h-8 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">psychology</span>
+              </span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Agente de Erros &amp; Aula</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Salvou a Q.60 no caderno e agendou revisão antes da curva de esquecimento.</span>
+              </div>
+            </button>
+
+            <button type="button" data-agent-prompt="Rota &amp; Prazos: Fechar edital em 14/set e isenção Fuvest" class="agent-card-btn w-full text-left rounded-md bg-light-surface border border-light-outline-variant p-gutter-sm flex items-start gap-gutter-sm hover:border-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="w-8 h-8 rounded-full bg-light-primary/10 text-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_month</span>
+              </span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Agente de Rota &amp; Prazos</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ritmo de 4h20/sem fecha o edital em 14/set · alerta de isenção Fuvest ativo.</span>
+              </div>
+            </button>
+
+            <button type="button" data-agent-prompt="Redação: Nota 880 e revisão humana da C3" class="agent-card-btn w-full text-left rounded-md bg-light-surface border border-light-outline-variant p-gutter-sm flex items-start gap-gutter-sm hover:border-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="w-8 h-8 rounded-full bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit_document</span>
+              </span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Agente de Redação</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Última redação em 880 pts (C3: 160) · revisão humana liberada.</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm rounded-full bg-light-surface border border-light-outline-variant px-gutter-md py-2">
+              <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">auto_awesome</span>
+              <input type="text" id="agent-prompt-input" placeholder="Pergunte com a fonte do lado ou peça um ajuste..." aria-label="Pergunte aos agentes do Prepara" class="w-full border-none bg-transparent p-0 font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+              <button type="button" id="btn-send-agent" aria-label="Enviar pergunta" class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 hover:bg-tinta transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_upward</span>
+              </button>
+            </div>
+            <p id="agent-reply-toast" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary px-gutter-sm"></p>
+          </div>
+        </div>
+
+        <!-- Right 6 cols: TRI Estimada com Faixa de Incerteza -->
+        <article class="lg:col-span-6 rounded-lg bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">ESTIMATIVA TRI · SIMULADOS 01–13</span>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Onde você está agora</h2>
+            </div>
+            <div class="text-right">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">742</span>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Faixa 726–758</p>
+            </div>
+          </div>
+
+          <div class="rounded-md bg-light-surface-container-low p-gutter-md">
+            <svg viewBox="0 0 500 175" class="w-full h-auto" role="img" aria-label="Evolução da nota TRI estimada com faixa de incerteza até 742 pontos, com meta de 780">
+              <line x1="36" y1="22" x2="484" y2="22" stroke="#00474C" stroke-width="1" stroke-dasharray="4 4" opacity="0.45"></line>
+              <line x1="36" y1="62" x2="484" y2="62" stroke="#DBE4E5" stroke-width="1" stroke-dasharray="4 4"></line>
+              <line x1="36" y1="102" x2="484" y2="102" stroke="#DBE4E5" stroke-width="1" stroke-dasharray="4 4"></line>
+              <line x1="36" y1="145" x2="484" y2="145" stroke="#BFC8C9" stroke-width="1"></line>
+
+              <text x="28" y="26" text-anchor="end" fill="#00474C" font-family="Source Code Pro, monospace" font-size="10" font-weight="600">780</text>
+              <text x="28" y="66" text-anchor="end" fill="#707979" font-family="Source Code Pro, monospace" font-size="10">700</text>
+              <text x="28" y="106" text-anchor="end" fill="#707979" font-family="Source Code Pro, monospace" font-size="10">620</text>
+              <text x="28" y="148" text-anchor="end" fill="#707979" font-family="Source Code Pro, monospace" font-size="10">540</text>
+
+              <path d="M 48 112 L 120 98 L 192 86 L 264 68 L 336 58 L 408 42 L 474 30 L 474 52 L 408 64 L 336 80 L 264 94 L 192 114 L 120 126 L 48 140 Z" fill="#00E5E0" fill-opacity="0.22"></path>
+              <path d="M 48 126 L 120 112 L 192 100 L 264 81 L 336 69 L 408 53 L 474 41" fill="none" stroke="#00474C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+
+              <circle cx="48" cy="126" r="4" fill="#FFFFFF" stroke="#00474C" stroke-width="2"></circle>
+              <circle cx="120" cy="112" r="4" fill="#FFFFFF" stroke="#00474C" stroke-width="2"></circle>
+              <circle cx="192" cy="100" r="4" fill="#FFFFFF" stroke="#00474C" stroke-width="2"></circle>
+              <circle cx="264" cy="81" r="4" fill="#FFFFFF" stroke="#00474C" stroke-width="2"></circle>
+              <circle cx="336" cy="69" r="4" fill="#FFFFFF" stroke="#00474C" stroke-width="2"></circle>
+              <circle cx="408" cy="53" r="4" fill="#FFFFFF" stroke="#00474C" stroke-width="2"></circle>
+              <circle cx="474" cy="41" r="6" fill="#00E5E0" stroke="#00474C" stroke-width="2.5"></circle>
+
+              <text x="48" y="164" text-anchor="middle" fill="#707979" font-family="Source Code Pro, monospace" font-size="10">01</text>
+              <text x="120" y="164" text-anchor="middle" fill="#707979" font-family="Source Code Pro, monospace" font-size="10">03</text>
+              <text x="192" y="164" text-anchor="middle" fill="#707979" font-family="Source Code Pro, monospace" font-size="10">05</text>
+              <text x="264" y="164" text-anchor="middle" fill="#707979" font-family="Source Code Pro, monospace" font-size="10">07</text>
+              <text x="336" y="164" text-anchor="middle" fill="#707979" font-family="Source Code Pro, monospace" font-size="10">09</text>
+              <text x="408" y="164" text-anchor="middle" fill="#707979" font-family="Source Code Pro, monospace" font-size="10">11</text>
+              <text x="474" y="164" text-anchor="middle" fill="#0A1617" font-family="Source Code Pro, monospace" font-size="10" font-weight="600">13</text>
+            </svg>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant">
+                <span class="w-3 h-1 rounded-full bg-light-primary inline-block"></span>
+                <span data-design-text-token="label-sm">Nota TRI</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant">
+                <span class="w-3 h-3 rounded-sm bg-light-secondary-container inline-block"></span>
+                <span data-design-text-token="label-sm">Faixa de incerteza</span>
+              </span>
+            </div>
+            <a href="progresso.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline">
+              <span data-design-text-token="label-md">Ver por matéria</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <!-- Section 4: Adaptive Weekly Schedule + Sala de Estudo (Comunidade) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+
+        <!-- Left 8 cols: O dia muda. O plano também. -->
+        <article class="lg:col-span-8 rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <img src="arte-06.svg" alt="Mico" class="w-9 h-9 object-contain">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">O dia muda. O plano também.</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant" id="agenda-subtitle">
+                  Se você faltar hoje, a IA redistribui sem perder prazos de inscrição.
+                </p>
+              </div>
+            </div>
+
+            <button type="button" id="btn-simulate-shift" class="inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface px-gutter-md py-1.5 font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">shuffle</span>
+              <span data-design-text-token="label-md" id="btn-shift-label">Simular imprevisto</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-7 gap-gutter-xs">
+            <div class="rounded-md bg-light-surface border border-light-outline-variant p-gutter-xs flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">SEG</span>
+              <span data-design-text-token="label-sm" class="rounded-sm bg-light-primary/10 text-light-primary px-1.5 py-1 font-label text-label-sm">Aula</span>
+              <span data-design-text-token="label-sm" class="rounded-sm bg-light-primary/10 text-light-primary px-1.5 py-1 font-label text-label-sm">Questões</span>
+            </div>
+            <div class="rounded-md bg-light-surface border border-light-outline-variant p-gutter-xs flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">TER</span>
+              <span data-design-text-token="label-sm" class="rounded-sm bg-light-primary/10 text-light-primary px-1.5 py-1 font-label text-label-sm">Simulado</span>
+            </div>
+            <div class="rounded-md bg-light-surface border border-light-outline-variant p-gutter-xs flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">QUA</span>
+              <span data-design-text-token="label-sm" class="rounded-sm bg-light-primary/10 text-light-primary px-1.5 py-1 font-label text-label-sm">Redação</span>
+            </div>
+            <div class="rounded-md bg-light-surface border-2 border-light-primary p-gutter-xs flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">QUI</span>
+              <span data-design-text-token="label-sm" class="rounded-sm bg-light-secondary-container text-light-on-secondary-container px-1.5 py-1 font-label text-label-sm" id="qui-task-1">Revisão</span>
+              <span data-design-text-token="label-sm" class="rounded-sm bg-light-surface-container text-light-on-surface px-1.5 py-1 font-label text-label-sm" id="qui-task-2">Redação</span>
+            </div>
+            <div class="rounded-md bg-light-surface border border-light-outline-variant p-gutter-xs flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">SEX</span>
+              <span data-design-text-token="label-sm" class="rounded-sm bg-light-surface-container text-light-on-surface px-1.5 py-1 font-label text-label-sm">Questões</span>
+              <span data-design-text-token="label-sm" class="rounded-sm bg-light-secondary-container text-light-on-secondary-container px-1.5 py-1 font-label text-label-sm hidden" id="sex-task-extra">Revisão</span>
+            </div>
+            <div class="rounded-md bg-light-surface border border-light-outline-variant p-gutter-xs flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">SÁB</span>
+              <span data-design-text-token="label-sm" class="rounded-sm bg-light-surface-container text-light-on-surface px-1.5 py-1 font-label text-label-sm">Simulado</span>
+              <span data-design-text-token="label-sm" class="rounded-sm bg-light-secondary-container text-light-on-secondary-container px-1.5 py-1 font-label text-label-sm hidden" id="sab-task-extra">Redação</span>
+            </div>
+            <div class="rounded-md bg-light-surface border border-light-outline-variant p-gutter-xs flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">DOM</span>
+              <span data-design-text-token="label-sm" class="rounded-sm bg-light-tertiary-container text-light-on-tertiary-container px-1.5 py-1 font-label text-label-sm">Isenção</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right 4 cols: Sala de Estudo & Comunidade -->
+        <article class="lg:col-span-4 rounded-lg bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span id="sala-badge" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">COMUNIDADE · SAÚDE</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Sala de estudo ao vivo</h2>
+            </div>
+            <span id="sala-online" data-design-text-token="mono-md" class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-0.5 font-mono text-mono-md tabular-nums">14 online</span>
+          </div>
+
+          <div class="rounded-md bg-light-surface-container-low p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Cronômetro ativo</span>
+              <span data-design-text-token="title-lg" class="font-mono text-title-lg text-light-on-surface tabular-nums">25:00</span>
+            </div>
+            <div class="text-right">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Ranking semanal</span>
+              <p data-design-text-token="title-md" class="font-mono text-title-md text-light-primary tabular-nums">#12</p>
+            </div>
+          </div>
+
+          <a href="comunidade.html" id="btn-join-room" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface px-gutter-md py-2.5 font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-md" id="btn-room-label">Entrar na sala com cronômetro</span>
+          </a>
+        </article>
+
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const btnFocus = document.getElementById('btn-focus-block');
+      if (btnFocus) {
+        btnFocus.addEventListener('click', function () {
+          const label = btnFocus.querySelector('[data-design-text-token="label-lg"]');
+          if (label) label.textContent = 'Bloco iniciado · 11:58';
+        });
+      }
+
+      const btnLesson = document.getElementById('btn-open-lesson');
+      if (btnLesson) {
+        btnLesson.addEventListener('click', function () {
+          const label = btnLesson.querySelector('[data-design-text-token="label-lg"]');
+          if (label) label.textContent = 'Trecho 04:18 aberto';
+        });
+      }
+
+      const input = document.getElementById('agent-prompt-input');
+      const btnSend = document.getElementById('btn-send-agent');
+      const toast = document.getElementById('agent-reply-toast');
+      const sendAgentPrompt = (rawText) => {
+        if (!toast) return;
+        const q = (rawText || (input ? input.value.trim() : '') || 'Explicar erro da Q.60');
+        toast.textContent = 'Agente Prepara: Separei a explicação com a fonte oficial para "' + q + '".';
+        toast.hidden = false;
+        if (input && !rawText) input.value = '';
+      };
+      if (btnSend && input && toast) {
+        btnSend.addEventListener('click', function () {
+          sendAgentPrompt();
+        });
+        input.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            sendAgentPrompt();
+          }
+        });
+      }
+
+      const agentCards = document.querySelectorAll('.agent-card-btn');
+      agentCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          agentCards.forEach(function (c) {
+            c.classList.remove('border-light-primary', 'bg-light-surface-container-low');
+          });
+          card.classList.add('border-light-primary', 'bg-light-surface-container-low');
+          sendAgentPrompt(card.getAttribute('data-agent-prompt'));
+        });
+      });
+
+      const roteiroItems = document.querySelectorAll('[data-roteiro-item="true"]');
+      const roteiroSummary = document.getElementById('roteiro-summary');
+      const roteiroPercent = document.getElementById('roteiro-percent');
+      const roteiroBar = document.getElementById('roteiro-progress-bar');
+      const roteiroTrack = document.getElementById('roteiro-progress-track');
+
+      const syncRoteiro = function () {
+        let doneCount = 0;
+        let remainingMins = 0;
+        roteiroItems.forEach(function (item) {
+          const isDone = item.getAttribute('data-done') === 'true';
+          const mins = parseInt(item.getAttribute('data-minutes') || '0', 10);
+          if (isDone) {
+            doneCount += 1;
+          } else {
+            remainingMins += mins;
+          }
+          const icon = item.querySelector('[data-roteiro-icon="true"]');
+          const badge = item.querySelector('[data-roteiro-badge="true"]');
+          if (icon) {
+            if (isDone) {
+              icon.textContent = 'check_circle';
+              icon.style.fontVariationSettings = "'FILL' 1";
+              icon.classList.remove('text-light-on-surface-variant');
+              icon.classList.add('text-light-primary');
+            } else {
+              icon.textContent = item.getAttribute('data-default-icon') || 'radio_button_unchecked';
+              icon.style.fontVariationSettings = "'FILL' 0";
+              icon.classList.remove('text-light-primary');
+              icon.classList.add('text-light-on-surface-variant');
+            }
+          }
+          if (isDone) {
+            item.classList.remove('bg-light-surface', 'border-2', 'border-light-primary');
+            item.classList.add('bg-light-surface-container-low', 'border', 'border-light-outline-variant');
+          } else {
+            item.classList.remove('bg-light-surface-container-low');
+            item.classList.add('bg-light-surface');
+          }
+          if (badge) {
+            badge.textContent = isDone ? 'Feito' : (item.getAttribute('data-pending-badge') || 'Agendado');
+          }
+        });
+        const pct = Math.round((doneCount / roteiroItems.length) * 100);
+        if (roteiroSummary) {
+          roteiroSummary.textContent = doneCount + ' de ' + roteiroItems.length + ' blocos feitos · ' + remainingMins + ' min restantes';
+        }
+        if (roteiroPercent) {
+          roteiroPercent.textContent = pct + '%';
+        }
+        if (roteiroBar) {
+          roteiroBar.style.width = pct + '%';
+        }
+        if (roteiroTrack) {
+          roteiroTrack.setAttribute('aria-valuenow', String(pct));
+        }
+      };
+
+      roteiroItems.forEach(function (item) {
+        item.addEventListener('click', function (e) {
+          if (e.target.closest('[data-roteiro-cta="true"]')) return;
+          const next = item.getAttribute('data-done') !== 'true';
+          item.setAttribute('data-done', next ? 'true' : 'false');
+          syncRoteiro();
+        });
+      });
+
+      const btnShift = document.getElementById('btn-simulate-shift');
+      const shiftLabel = document.getElementById('btn-shift-label');
+      const subtitle = document.getElementById('agenda-subtitle');
+      const qui1 = document.getElementById('qui-task-1');
+      const qui2 = document.getElementById('qui-task-2');
+      const sexExtra = document.getElementById('sex-task-extra');
+      const sabExtra = document.getElementById('sab-task-extra');
+      let shifted = false;
+
+      if (btnShift) {
+        btnShift.addEventListener('click', function () {
+          shifted = !shifted;
+          if (shifted) {
+            qui1.classList.add('hidden');
+            qui2.textContent = 'Livre';
+            sexExtra.classList.remove('hidden');
+            sabExtra.classList.remove('hidden');
+            shiftLabel.textContent = 'Restaurar quinta';
+            subtitle.textContent = 'Revisão e Redação foram para sexta e sábado. Prazo de isenção mantido.';
+          } else {
+            qui1.classList.remove('hidden');
+            qui2.textContent = 'Redação';
+            sexExtra.classList.add('hidden');
+            sabExtra.classList.add('hidden');
+            shiftLabel.textContent = 'Simular imprevisto';
+            subtitle.textContent = 'Se você faltar hoje, a IA redistribui sem perder prazos de inscrição.';
+          }
+        });
+      }
+
+      // Live streak countdown + Loss Aversion 2x XP lock + Variable-Ratio Mico Chest
+      const countdownEl = document.getElementById('streak-countdown');
+      const headerXpEl = document.getElementById('header-xp-val');
+      const lockBtn = document.getElementById('btn-lock-streak');
+      const riskTitleEl = document.getElementById('streak-risk-title');
+      const chestBtn = document.getElementById('btn-open-chest');
+      const chestTitleEl = document.getElementById('chest-title');
+      const chestSubEl = document.getElementById('chest-sub');
+      const freezeCountEl = document.getElementById('freeze-count');
+
+      let xpTotal = 1240;
+      const updateXpDisplay = (added) => {
+        xpTotal += added;
+        if (headerXpEl) {
+          headerXpEl.textContent = xpTotal.toLocaleString('pt-BR') + ' XP';
+        }
+      };
+
+      if (countdownEl) {
+        let remainingSeconds = 5 * 3600 + 42 * 60 + 18;
+        const formatTime = (s) => {
+          const hrs = String(Math.floor(s / 3600)).padStart(2, '0');
+          const mins = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+          const secs = String(s % 60).padStart(2, '0');
+          return hrs + ':' + mins + ':' + secs;
+        };
+        setInterval(() => {
+          if (remainingSeconds > 0) remainingSeconds -= 1;
+          countdownEl.textContent = formatTime(remainingSeconds);
+        }, 1000);
+      }
+
+      const notifWrap = document.getElementById('notif-wrap');
+      const notifBtn = document.getElementById('btn-notif');
+      const notifPanel = document.getElementById('notif-panel');
+      const notifBadge = document.getElementById('notif-badge');
+      const notifCountLabel = document.getElementById('notif-count-label');
+      let unreadNotifs = 3;
+      const decrementNotifs = () => {
+        unreadNotifs = Math.max(0, unreadNotifs - 1);
+        if (notifBadge) {
+          notifBadge.textContent = String(unreadNotifs);
+          notifBadge.hidden = unreadNotifs === 0;
+        }
+        if (notifCountLabel) {
+          notifCountLabel.textContent = unreadNotifs === 0 ? 'Tudo lido' : unreadNotifs + (unreadNotifs === 1 ? ' nova' : ' novas');
+        }
+      };
+
+      if (notifBtn && notifPanel) {
+        notifBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const opening = notifPanel.hidden;
+          notifPanel.hidden = !opening;
+          notifBtn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+        });
+        document.addEventListener('click', (e) => {
+          if (!notifPanel.hidden && notifWrap && !notifWrap.contains(e.target)) {
+            notifPanel.hidden = true;
+            notifBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !notifPanel.hidden) {
+            notifPanel.hidden = true;
+            notifBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      if (lockBtn) {
+        let locked = false;
+        lockBtn.addEventListener('click', () => {
+          if (locked) return;
+          locked = true;
+          updateXpDisplay(50);
+          decrementNotifs();
+          if (riskTitleEl) riskTitleEl.textContent = 'Ofensiva de 12 dias protegida hoje ·';
+          if (countdownEl) countdownEl.textContent = '2x XP ativo';
+          lockBtn.textContent = '2x XP ativo ✓';
+          lockBtn.classList.remove('bg-light-primary', 'text-light-on-primary');
+          lockBtn.classList.add('bg-light-secondary-container', 'text-light-on-secondary-container');
+          lockBtn.setAttribute('disabled', 'true');
+        });
+      }
+
+      if (chestBtn) {
+        let opened = false;
+        const rewards = [
+          { title: 'Você ganhou +100 XP!', sub: 'Bônus raro · Você subiu para #3 em Medicina · USP', xp: 100, freeze: false },
+          { title: 'Você ganhou +1 Gelinho + 50 XP!', sub: 'Agora você tem 2 gelinhos protegendo sua ofensiva', xp: 50, freeze: true },
+          { title: 'Você ganhou +150 XP + Dica Fuvest!', sub: 'Recompensa épica liberada no seu bloco de hoje', xp: 150, freeze: false }
+        ];
+        chestBtn.addEventListener('click', () => {
+          if (opened) return;
+          opened = true;
+          const pick = rewards[Math.floor(Math.random() * rewards.length)];
+          updateXpDisplay(pick.xp);
+          decrementNotifs();
+          if (pick.freeze && freezeCountEl) freezeCountEl.textContent = '2 gelinhos';
+          if (chestTitleEl) chestTitleEl.textContent = pick.title;
+          if (chestSubEl) chestSubEl.textContent = pick.sub;
+          chestBtn.textContent = 'Resgatado ✓';
+          chestBtn.classList.remove('bg-light-secondary-container', 'text-light-on-secondary-container');
+          chestBtn.classList.add('bg-light-surface-container', 'text-light-on-surface-variant');
+          chestBtn.setAttribute('disabled', 'true');
+        });
+      }
+
+      const pactBtn = document.getElementById('btn-coop-pact');
+      const pactTitleEl = document.getElementById('pact-title');
+      const pactSubEl = document.getElementById('pact-sub');
+      if (pactBtn) {
+        let pactAccepted = false;
+        pactBtn.addEventListener('click', () => {
+          if (pactAccepted) return;
+          pactAccepted = true;
+          updateXpDisplay(20);
+          decrementNotifs();
+          if (pactTitleEl) pactTitleEl.textContent = 'Pacto ativo com Lucas T. (#3) · +20 XP de entrada';
+          if (pactSubEl) pactSubEl.textContent = 'Feche seus 3 blocos restantes hoje para liberar +120 XP em dobro.';
+          pactBtn.textContent = 'Pacto travado ✓';
+          pactBtn.classList.remove('bg-light-surface', 'text-light-primary', 'border', 'border-light-primary');
+          pactBtn.classList.add('bg-light-secondary-container', 'text-light-on-secondary-container');
+          pactBtn.setAttribute('disabled', 'true');
+        });
+      }
+    })();
+  </script>
+
+  <!-- Mico Agent Floating Launcher & Chat -->
+  <div id="mico-agent-widget" class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+    <div id="mico-chat-panel" hidden class="w-80 sm:w-96 rounded-xl bg-light-surface border border-light-outline-variant shadow-lg overflow-hidden flex flex-col">
+      <div class="bg-light-secondary-container/70 border-b border-light-outline-variant px-4 py-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <img src="arte-00.svg" alt="Mico" class="w-8 h-8 object-contain">
+          <div class="flex flex-col">
+            <strong class="font-title text-title-sm text-light-on-surface leading-tight">Mico · Agente Prepara</strong>
+            <span class="font-label text-label-sm text-light-primary">Online no seu plano de hoje</span>
+          </div>
+        </div>
+        <button type="button" id="mico-chat-close" aria-label="Fechar chat do Mico" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="mico-chat-messages" class="p-4 flex flex-col gap-2.5 max-h-64 overflow-y-auto bg-light-surface-container-low/50">
+        <div class="rounded-lg rounded-tl-sm bg-light-surface border border-light-outline-variant p-3 font-body text-body-sm text-light-on-surface">
+          Oi, Kauan! Vi que você tem Revisão de Geometria e Fuvest hoje. Quer reorganizar seus blocos ou tirar uma dúvida?
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-mico-prompt="Reorganizar meu dia" class="mico-quick-btn rounded-full border border-light-outline-variant bg-light-surface px-3 py-1 font-label text-label-sm text-light-primary hover:border-light-primary">Reorganizar meu dia</button>
+          <button type="button" data-mico-prompt="O que mais cai na Fuvest?" class="mico-quick-btn rounded-full border border-light-outline-variant bg-light-surface px-3 py-1 font-label text-label-sm text-light-primary hover:border-light-primary">O que mais cai na Fuvest?</button>
+        </div>
+      </div>
+      <form id="mico-chat-form" class="p-3 border-t border-light-outline-variant bg-light-surface flex items-center gap-2">
+        <input type="text" id="mico-chat-input" placeholder="Pergunte qualquer coisa ao Mico..." aria-label="Mensagem para o Mico" class="flex-1 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3.5 py-2 font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-0">
+        <button type="submit" aria-label="Enviar mensagem" class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 hover:bg-tinta transition-colors">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">send</span>
+        </button>
+      </form>
+    </div>
+
+    <button type="button" id="mico-chat-fab" aria-expanded="false" aria-label="Conversar com o Mico" class="mico-float group relative w-14 h-14 rounded-full bg-light-primary text-light-on-primary shadow-lg ring-8 ring-light-secondary-container/75 flex items-center justify-center hover:scale-105 active:scale-95 transition-transform duration-state-change">
+      <img src="arte-00.svg" alt="Abrir chat com o Mico" class="w-10 h-10 object-contain">
+    </button>
+  </div>
+  <script>
+    (function () {
+      const fab = document.getElementById('mico-chat-fab');
+      const panel = document.getElementById('mico-chat-panel');
+      const closeBtn = document.getElementById('mico-chat-close');
+      const form = document.getElementById('mico-chat-form');
+      const input = document.getElementById('mico-chat-input');
+      const msgs = document.getElementById('mico-chat-messages');
+      if (!fab || !panel) return;
+      const toggle = (open) => {
+        panel.hidden = !open;
+        fab.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open && input) input.focus();
+      };
+      fab.addEventListener('click', () => toggle(panel.hidden));
+      if (closeBtn) closeBtn.addEventListener('click', () => toggle(false));
+      const appendMsg = (text, isUser) => {
+        const d = document.createElement('div');
+        d.className = isUser
+          ? 'self-end rounded-lg rounded-tr-sm bg-light-primary text-light-on-primary px-3 py-2 font-body text-body-sm max-w-[85%]'
+          : 'rounded-lg rounded-tl-sm bg-light-surface border border-light-outline-variant p-3 font-body text-body-sm text-light-on-surface max-w-[90%]';
+        d.textContent = text;
+        msgs.appendChild(d);
+        msgs.scrollTop = msgs.scrollHeight;
+      };
+      document.querySelectorAll('.mico-quick-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          appendMsg(b.dataset.micoPrompt, true);
+          setTimeout(() => appendMsg('Boa! Já ajustei a prioridade do seu plano mantendo as metas de Medicina · USP intactas.', false), 250);
+        });
+      });
+      if (form) form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const v = input.value.trim();
+        if (!v) return;
+        appendMsg(v, true);
+        input.value = '';
+        setTimeout(() => appendMsg('Entendi! Estou cruzando isso com o seu histórico de erros e edital para te responder com a fonte certa.', false), 250);
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var TRILHAS = {
+        saude: {
+          goal: 'Medicina · USP',
+          weights: 'Pesos fortes: Natureza + Redação',
+          badge: 'Quinta, 15 de janeiro · Trilha Saúde',
+          lesson: 'Abrir aula em 06:14',
+          desc: 'Na terça você confundiu osmose com transporte ativo na <strong class="font-label text-light-on-surface">Q.42 (Fuvest)</strong>. A IA já abriu a aula em <strong class="font-mono text-mono-md text-light-primary tabular-nums">06:14</strong> e separou 4 questões de Fisiologia.',
+          salaBadge: 'COMUNIDADE · SAÚDE',
+          salaOnline: '14 online',
+          tasks: [
+            ['Biologia · Citologia', '15 questões · 93% de acerto'],
+            ['Fisiologia · Transporte Celular', '6 questões · 12 min · Caderno de erros'],
+            ['Química · Equilíbrio Ácido-Base', '10 questões · 18 min · Enem'],
+            ['Redação · Saúde Pública D1', '1 parágrafo · 15 min · IA + Tutor']
+          ]
+        },
+        exatas: {
+          goal: 'Eng. Aeronáutica · USP',
+          weights: 'Pesos fortes: Matemática + Física',
+          badge: 'Quinta, 15 de janeiro · Trilha Exatas',
+          lesson: 'Abrir aula em 04:18',
+          desc: 'Na terça você usou <span class="font-formula text-formula-lg text-light-on-surface">r²</span> no lugar de <span class="font-formula text-formula-lg text-light-on-surface">r³</span> na <strong class="font-label text-light-on-surface">Q.60 (Fuvest)</strong>. A IA já abriu a aula em <strong class="font-mono text-mono-md text-light-primary tabular-nums">04:18</strong> e separou 4 questões de Geometria.',
+          salaBadge: 'COMUNIDADE · EXATAS',
+          salaOnline: '19 online',
+          tasks: [
+            ['Física · Cinemática Vetorial', '15 questões · 91% de acerto'],
+            ['Matemática · Volume da Esfera', '6 questões · 12 min · Caderno de erros'],
+            ['Física · Eletrodinâmica', '10 questões · 18 min · Fuvest'],
+            ['Redação · Energia & Infraestrutura', '1 parágrafo · 15 min · IA + Tutor']
+          ]
+        },
+        tech: {
+          goal: 'Ciência da Computação · USP',
+          weights: 'Pesos fortes: Matemática + Lógica',
+          badge: 'Quinta, 15 de janeiro · Trilha Tech',
+          lesson: 'Abrir aula em 05:02',
+          desc: 'Na terça você trocou arranjo por combinação na <strong class="font-label text-light-on-surface">Q.38 (Unicamp)</strong>. A IA já abriu a aula em <strong class="font-mono text-mono-md text-light-primary tabular-nums">05:02</strong> e separou 4 questões de Combinatória.',
+          salaBadge: 'COMUNIDADE · TECH',
+          salaOnline: '11 online',
+          tasks: [
+            ['Matemática · Funções e Log', '15 questões · 94% de acerto'],
+            ['Matemática · Análise Combinatória', '6 questões · 12 min · Caderno de erros'],
+            ['Física · Circuitos Lógicos', '10 questões · 18 min · Unicamp'],
+            ['Redação · IA & Ética Digital', '1 parágrafo · 15 min · IA + Tutor']
+          ]
+        },
+        humanas: {
+          goal: 'Direito · USP',
+          weights: 'Pesos fortes: Humanas + Redação',
+          badge: 'Quinta, 15 de janeiro · Trilha Humanas',
+          lesson: 'Abrir aula em 07:20',
+          desc: 'Na terça você deixou a tese implícita no D2 e errou a <strong class="font-label text-light-on-surface">Q.19 (Era Vargas)</strong>. A IA separou repertório constitucional + 5 questões de História.',
+          salaBadge: 'COMUNIDADE · HUMANAS',
+          salaOnline: '16 online',
+          tasks: [
+            ['Linguagens · Ironia e Sentido', '15 questões · 95% de acerto'],
+            ['História · Era Vargas & Constituição', '6 questões · 12 min · Caderno de erros'],
+            ['Filosofia · Contratualismo', '10 questões · 18 min · Fuvest'],
+            ['Redação · Direitos & Cidadania D2', '1 parágrafo · 15 min · IA + Tutor']
+          ]
+        },
+        biologicas: {
+          goal: 'Biotecnologia · Unicamp',
+          weights: 'Pesos fortes: Biologia + Química',
+          badge: 'Quinta, 15 de janeiro · Trilha Biológicas',
+          lesson: 'Abrir aula em 03:45',
+          desc: 'Na terça você trocou mitose por meiose I na <strong class="font-label text-light-on-surface">Q.51 (Unicamp)</strong>. A IA já abriu a aula em <strong class="font-mono text-mono-md text-light-primary tabular-nums">03:45</strong> e separou 4 questões de Genética.',
+          salaBadge: 'COMUNIDADE · BIOLÓGICAS',
+          salaOnline: '9 online',
+          tasks: [
+            ['Biologia · Ecologia de Biomas', '15 questões · 92% de acerto'],
+            ['Biologia · Divisão Celular & Genética', '6 questões · 12 min · Caderno de erros'],
+            ['Química · Bioquímica & Proteínas', '10 questões · 18 min · Unicamp'],
+            ['Redação · Bioética & Clima D1', '1 parágrafo · 15 min · IA + Tutor']
+          ]
+        }
+      };
+
+      function applyHojeTrilha(id) {
+        var data = TRILHAS[id] || TRILHAS.saude;
+        try { localStorage.setItem('prepara_trilha', id); } catch (e) {}
+        document.querySelectorAll('.hoje-trilha-btn').forEach(function (b) {
+          var active = b.dataset.trilha === id;
+          b.className = active
+            ? 'hoje-trilha-btn rounded-full border-2 border-light-primary bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-label text-label-sm'
+            : 'hoje-trilha-btn rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm hover:border-light-primary';
+        });
+        var goal = document.getElementById('header-goal-label');
+        var weights = document.getElementById('hoje-trilha-weights');
+        var badge = document.getElementById('hero-focus-badge');
+        var desc = document.getElementById('hero-focus-desc');
+        var lesson = document.getElementById('hero-lesson-btn-label');
+        var salaB = document.getElementById('sala-badge');
+        var salaO = document.getElementById('sala-online');
+        if (goal) goal.textContent = data.goal;
+        if (weights) weights.textContent = data.weights;
+        if (badge) badge.textContent = data.badge;
+        if (desc) desc.innerHTML = data.desc;
+        if (lesson) lesson.textContent = data.lesson;
+        if (salaB) salaB.textContent = data.salaBadge;
+        if (salaO) salaO.textContent = data.salaOnline;
+
+        var items = document.querySelectorAll('#roteiro-list [data-roteiro-item="true"]');
+        items.forEach(function (item, idx) {
+          if (!data.tasks[idx]) return;
+          var t = item.querySelector('.font-label.text-label-lg');
+          var s = item.querySelector('.font-body.text-body-sm');
+          if (t) t.textContent = data.tasks[idx][0];
+          if (s) s.textContent = data.tasks[idx][1];
+        });
+      }
+
+      document.querySelectorAll('.hoje-trilha-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { applyHojeTrilha(btn.dataset.trilha); });
+      });
+      var saved = 'saude';
+      try { saved = localStorage.getItem('prepara_trilha') || 'saude'; } catch (e) {}
+      applyHojeTrilha(TRILHAS[saved] ? saved : 'saude');
+    })();
+  </script>
+
+
+</body></html>

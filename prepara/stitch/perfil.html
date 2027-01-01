@@ -1,0 +1,1082 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="tela.js"></script>
+  <link rel="stylesheet" href="estilos.css">
+  <title>Perfil — Prepara</title>
+
+
+
+
+
+
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-140%) skewX(-18deg); }
+      60%, 100% { transform: translateX(220%) skewX(-18deg); }
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes popBounce {
+      0% { transform: scale(0.88); }
+      55% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    .anim-enter {
+      animation: fadeSlideUp 420ms cubic-bezier(0.22, 0.9, 0.24, 1) both;
+    }
+    .anim-delay-1 { animation-delay: 60ms; }
+    .anim-delay-2 { animation-delay: 120ms; }
+    .anim-delay-3 { animation-delay: 180ms; }
+    .pop-bounce {
+      animation: popBounce 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-3d-scene {
+      perspective: 1100px;
+    }
+    .card-3d-inner {
+      transform-style: preserve-3d;
+      transition: transform 520ms cubic-bezier(0.22, 0.9, 0.24, 1);
+    }
+    .card-3d-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .card-face-back {
+      transform: rotateY(180deg);
+    }
+    .shimmer-bar {
+      animation: shimmerSweep 4.5s ease-in-out infinite;
+    }
+    .mico-float {
+      animation: gentleFloat 3.6s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-enter, .shimmer-bar, .mico-float, .pop-bounce { animation: none !important; }
+      .card-3d-inner { transition: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="movimento.css">
+  <script defer src="navegacao.js"></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Top App Shell Header -->
+    <header class="h-16 shrink-0 border-b border-light-outline-variant bg-light-surface sticky top-0 z-30">
+      <div class="max-w-[1200px] mx-auto px-page-margin h-full flex items-center justify-between gap-gutter-md">
+        <a href="inicio.html" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azul rounded-sm">
+          <img src="arte-01.svg" alt="Prepara" class="w-8 h-8">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Prepara</span>
+        </a>
+
+        <nav aria-label="Navegação do aplicativo" class="inline-flex items-center gap-gutter-xs p-1 rounded-full bg-light-surface-container">
+          <a href="hoje.html" class="inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">today</span>
+            <span data-design-text-token="label-md">Hoje</span>
+          </a>
+          <a href="questoes.html" class="inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">quiz</span>
+            <span data-design-text-token="label-md">Questões</span>
+          </a>
+          <a href="redacao.html" class="inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit_note</span>
+            <span data-design-text-token="label-md">Redação</span>
+          </a>
+          <a href="progresso.html" class="inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">monitoring</span>
+            <span data-design-text-token="label-md">Progresso</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <div class="inline-flex items-center gap-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-1.5">
+            <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">12 dias</span>
+          </div>
+          <div class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container text-light-on-surface px-gutter-md py-1.5">
+            <span id="header-target-pill" data-design-text-token="label-md" class="font-label text-label-md">Medicina · USP</span>
+          </div>
+          <a href="perfil.html" aria-current="page" class="flex items-center gap-gutter-xs pl-gutter-xs pr-gutter-sm py-1 rounded-full bg-light-primary-container text-light-on-primary-container ring-2 ring-light-primary/30 transition-all">
+            <div class="w-8 h-8 rounded-full bg-light-surface flex items-center justify-center shrink-0 overflow-hidden">
+              <img id="header-avatar-img" src="arte-00.svg" alt="Kauan Yuri" class="w-7 h-7 object-contain">
+            </div>
+            <span id="header-user-name" data-design-text-token="label-md" class="font-label text-label-md">Kauan</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-page-margin py-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Page Header + Community Quick Link -->
+      <section class="anim-enter flex flex-wrap items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <div class="inline-flex items-center gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-0.5 font-label text-label-sm">1ST FOUNDER · Nº 042</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Membro desde Jan 2026</span>
+          </div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Calibre o Prepara para a sua rotina</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Personalize sua carteirinha, calibre a agenda adaptativa e ajuste como o Mico conversa com você.</p>
+        </div>
+
+        <a href="comunidade.html" class="group inline-flex items-center gap-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-low hover:border-light-primary px-gutter-md py-2.5 transition-all duration-state-change">
+          <span class="w-2.5 h-2.5 rounded-full bg-ciano animate-pulse"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Comunidade · 3 salas de foco ao vivo</span>
+          <span class="material-symbols-outlined text-body-md text-light-primary group-hover:translate-x-0.5 transition-transform" aria-hidden="true">arrow_forward</span>
+        </a>
+      </section>
+
+      <!-- Top Grid: 3D Founder Wallet + Target Exam & Weights -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+        <!-- 3D Founder Card & Avatar Studio Column -->
+        <div class="lg:col-span-5 anim-enter anim-delay-1 rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Identidade e Carteirinha</span>
+            <button type="button" id="btn-flip-card" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-gutter-sm py-1 font-label text-label-sm text-light-on-surface hover:border-light-primary transition-colors">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">flip</span>
+              <span data-design-text-token="label-sm">Virar cartão</span>
+            </button>
+          </div>
+
+          <!-- Avatar: Photo Upload or Mico Mascot Picker -->
+          <div class="rounded-md bg-light-surface border border-light-outline-variant p-gutter-sm flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-12 h-12 rounded-full bg-light-primary-container border-2 border-light-primary flex items-center justify-center overflow-hidden shrink-0">
+                  <img id="profile-avatar-preview" src="arte-00.svg" alt="Seu avatar" class="w-10 h-10 object-contain transition-transform duration-300">
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">Foto ou versão do Mico</span>
+                  <span id="avatar-mode-label" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary truncate">Mico Feliz · Mascote</span>
+                </div>
+              </div>
+              <label for="avatar-upload-input" class="cursor-pointer inline-flex items-center gap-1.5 rounded-full border border-light-primary bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors shrink-0">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">photo_camera</span>
+                <span data-design-text-token="label-sm">Enviar foto</span>
+                <input type="file" id="avatar-upload-input" accept="image/*" class="sr-only">
+              </label>
+            </div>
+
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5" role="radiogroup" aria-label="Escolher versão do mascote Mico">
+              <button type="button" data-mico="../../images/mico-feliz.svg" data-label="Mico Feliz" aria-label="Mico Feliz" class="mico-avatar-btn w-10 h-10 rounded-full bg-light-secondary-container/60 ring-2 ring-light-primary flex items-center justify-center shrink-0 hover:scale-105 transition-transform">
+                <img src="arte-00.svg" alt="Mico Feliz" class="w-7 h-7 object-contain">
+              </button>
+              <button type="button" data-mico="../../images/mico-pisca.svg" data-label="Mico Piscando" aria-label="Mico Piscando" class="mico-avatar-btn w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0 hover:scale-105 transition-transform">
+                <img src="arte-03.svg" alt="Mico Piscando" class="w-7 h-7 object-contain">
+              </button>
+              <button type="button" data-mico="../../images/mico-riso.svg" data-label="Mico Rindo" aria-label="Mico Rindo" class="mico-avatar-btn w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0 hover:scale-105 transition-transform">
+                <img src="arte-04.svg" alt="Mico Rindo" class="w-7 h-7 object-contain">
+              </button>
+              <button type="button" data-mico="../../images/mico-pensa.svg" data-label="Mico Pensando" aria-label="Mico Pensando" class="mico-avatar-btn w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0 hover:scale-105 transition-transform">
+                <img src="arte-02.svg" alt="Mico Pensando" class="w-7 h-7 object-contain">
+              </button>
+              <button type="button" data-mico="../../images/mico-corpo-joia.svg" data-label="Mico Joia" aria-label="Mico Joia" class="mico-avatar-btn w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0 hover:scale-105 transition-transform">
+                <img src="arte-08.svg" alt="Mico Joia" class="w-7 h-7 object-contain">
+              </button>
+              <button type="button" data-mico="../../images/mico-corpo-oi.svg" data-label="Mico Dando Oi" aria-label="Mico Dando Oi" class="mico-avatar-btn w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0 hover:scale-105 transition-transform">
+                <img src="arte-10.svg" alt="Mico Dando Oi" class="w-7 h-7 object-contain">
+              </button>
+              <button type="button" data-mico="../../images/mico-corpo-prova.svg" data-label="Mico na Prova" aria-label="Mico na Prova" class="mico-avatar-btn w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0 hover:scale-105 transition-transform">
+                <img src="arte-07.svg" alt="Mico na Prova" class="w-7 h-7 object-contain">
+              </button>
+              <button type="button" data-mico="../../images/mico-corpo-pula.svg" data-label="Mico Pulando" aria-label="Mico Pulando" class="mico-avatar-btn w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0 hover:scale-105 transition-transform">
+                <img src="arte-05.svg" alt="Mico Pulando" class="w-7 h-7 object-contain">
+              </button>
+            </div>
+          </div>
+
+          <!-- 3D Interactive Card -->
+          <div class="card-3d-scene w-full">
+            <div id="founder-card-3d" class="card-3d-inner relative w-full h-52 cursor-pointer" role="button" tabindex="0" aria-label="Carteirinha 3D de Fundador Kauan Yuri. Clique para virar.">
+              <!-- Front -->
+              <div id="card-front" class="card-face absolute inset-0 rounded-lg bg-mata text-light-on-primary p-gutter-lg flex flex-col justify-between overflow-hidden shadow-md border border-light-outline-variant/30 transition-colors duration-surface-enter">
+                <div class="shimmer-bar pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+                <div class="flex items-start justify-between relative z-10">
+                  <div class="flex items-center gap-2">
+                    <img src="arte-14.svg" alt="Prepara" class="w-7 h-7" id="card-logo">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm opacity-80">PREPARA · 1ST FOUNDER</span>
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md tracking-wide tabular-nums">Nº 042 / 500</span>
+                    </div>
+                  </div>
+                  <span data-design-text-token="label-sm" class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-label text-label-sm">ATIVO</span>
+                </div>
+
+                <div class="flex items-end justify-between relative z-10">
+                  <div class="flex flex-col gap-0.5">
+                    <span id="card-holder-name" data-design-text-token="title-lg" class="font-title text-title-lg">Kauan Yuri</span>
+                    <span id="card-target-label" data-design-text-token="body-sm" class="font-body text-body-sm opacity-90">Medicina · USP (Fuvest + Enem)</span>
+                  </div>
+                  <div class="w-12 h-12 rounded-full bg-light-surface/20 flex items-center justify-center backdrop-blur-sm overflow-hidden border border-white/25">
+                    <img id="card-avatar-img" src="arte-00.svg" alt="Avatar" class="w-9 h-9 object-contain mico-float">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Back -->
+              <div id="card-back" hidden class="card-face card-face-back absolute inset-0 rounded-lg bg-light-surface border-2 border-light-primary p-gutter-lg flex flex-col justify-between shadow-md">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">METADADOS DE SESSÃO</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">TRI 742 ± 24</span>
+                </div>
+                <div class="grid grid-cols-3 gap-gutter-sm text-center py-2 border-y border-light-outline-variant">
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">1.284</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Questões</span>
+                  </div>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">18</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Redações</span>
+                  </div>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">12d</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Ofensiva</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Passe vitalício de fundador</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary">PRP-042-BR</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7 Live Themes -->
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Tema da carteirinha (7 edições)</span>
+              <span id="theme-name-label" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Mata Profunda</span>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap" role="radiogroup" aria-label="Temas da carteirinha">
+              <button type="button" data-theme="mata" data-name="Mata Profunda" aria-label="Tema Mata Profunda" class="theme-swatch w-8 h-8 rounded-full bg-mata ring-2 ring-offset-2 ring-light-primary transition-transform hover:scale-110"></button>
+              <button type="button" data-theme="ciano" data-name="Ciano Elétrico" aria-label="Tema Ciano Elétrico" class="theme-swatch w-8 h-8 rounded-full bg-light-secondary-container border border-light-outline-variant transition-transform hover:scale-110"></button>
+              <button type="button" data-theme="azul" data-name="Azul USP" aria-label="Tema Azul USP" class="theme-swatch w-8 h-8 rounded-full bg-azul transition-transform hover:scale-110"></button>
+              <button type="button" data-theme="amarelo" data-name="Amarelo Ouro" aria-label="Tema Amarelo Ouro" class="theme-swatch w-8 h-8 rounded-full bg-amarelo border border-light-outline-variant transition-transform hover:scale-110"></button>
+              <button type="button" data-theme="lingua" data-name="Língua Coral" aria-label="Tema Língua Coral" class="theme-swatch w-8 h-8 rounded-full bg-lingua border border-light-outline-variant transition-transform hover:scale-110"></button>
+              <button type="button" data-theme="gota" data-name="Gota Serena" aria-label="Tema Gota Serena" class="theme-swatch w-8 h-8 rounded-full bg-gota border border-light-outline-variant transition-transform hover:scale-110"></button>
+              <button type="button" data-theme="editorial" data-name="Papel Editorial" aria-label="Tema Papel Editorial" class="theme-swatch w-8 h-8 rounded-full bg-light-surface-container border border-light-outline transition-transform hover:scale-110"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Target Exam, Course & Weights -->
+        <div class="lg:col-span-7 anim-enter anim-delay-2 rounded-lg bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-1 flex-1 min-w-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">OBJETIVO ATUAL (MODIFICA SEU PLANO E PESOS)</span>
+              <div class="flex flex-wrap items-center gap-gutter-sm mt-1">
+                <label for="select-curso" class="sr-only">Curso desejado</label>
+                <select id="select-curso" class="rounded-full border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-1.5 font-title text-title-md text-light-on-surface focus:border-light-primary focus:ring-0">
+                  <option value="Medicina" selected>Medicina</option>
+                  <option value="Direito">Direito</option>
+                  <option value="Engenharia da Computação">Engenharia da Computação</option>
+                  <option value="Psicologia">Psicologia</option>
+                  <option value="Arquitetura">Arquitetura</option>
+                </select>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">na</span>
+                <label for="select-uni" class="sr-only">Universidade alvo</label>
+                <select id="select-uni" class="rounded-full border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-1.5 font-title text-title-md text-light-on-surface focus:border-light-primary focus:ring-0">
+                  <option value="USP" selected>USP</option>
+                  <option value="Unicamp">Unicamp</option>
+                  <option value="Unesp">Unesp</option>
+                  <option value="UFRJ">UFRJ</option>
+                  <option value="UFMG">UFMG</option>
+                </select>
+              </div>
+            </div>
+            <span id="meta-corte-badge" data-design-text-token="mono-md" class="rounded-full bg-light-tertiary-container text-light-on-tertiary-container px-gutter-md py-1 font-mono text-mono-md tabular-nums">Meta: 798+ TRI</span>
+          </div>
+
+          <!-- Vestibular Selector -->
+          <div class="flex flex-col gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Provas selecionadas (clique para calibrar prioridades)</span>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+              <button type="button" data-exam="fuvest" class="exam-btn rounded-md border-2 border-light-primary bg-light-primary-container/40 p-gutter-sm text-left transition-all">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Fuvest</span>
+                  <span class="material-symbols-outlined text-body-md text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">300 dias</span>
+              </button>
+              <button type="button" data-exam="enem" class="exam-btn rounded-md border-2 border-light-primary bg-light-primary-container/40 p-gutter-sm text-left transition-all">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Enem</span>
+                  <span class="material-symbols-outlined text-body-md text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">321 dias</span>
+              </button>
+              <button type="button" data-exam="unicamp" class="exam-btn rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-sm text-left hover:border-light-primary transition-all">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Unicamp</span>
+                  <span class="material-symbols-outlined text-body-md text-light-outline" aria-hidden="true">radio_button_unchecked</span>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">288 dias</span>
+              </button>
+              <button type="button" data-exam="unesp" class="exam-btn rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-sm text-left hover:border-light-primary transition-all">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Unesp</span>
+                  <span class="material-symbols-outlined text-body-md text-light-outline" aria-hidden="true">radio_button_unchecked</span>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">307 dias</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Área / Trilha Selector -->
+          <div class="flex flex-col gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Trilha de conhecimento (calibragem de pesos e foco)</span>
+            <div class="flex flex-wrap items-center gap-1.5" role="radiogroup" aria-label="Trilha de conhecimento">
+              <button type="button" data-trilha="saude" class="perfil-trilha-btn rounded-full border-2 border-light-primary bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-label text-label-sm">Saúde</button>
+              <button type="button" data-trilha="exatas" class="perfil-trilha-btn rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm hover:border-light-primary">Exatas</button>
+              <button type="button" data-trilha="tech" class="perfil-trilha-btn rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm hover:border-light-primary">Tech</button>
+              <button type="button" data-trilha="humanas" class="perfil-trilha-btn rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm hover:border-light-primary">Humanas</button>
+              <button type="button" data-trilha="biologicas" class="perfil-trilha-btn rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm hover:border-light-primary">Biológicas</button>
+            </div>
+          </div>
+
+          <!-- Weight Breakdown -->
+          <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Pesos aplicados pelo motor adaptativo</span>
+              <span id="perfil-phase2-label" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">2ª Fase · Bio + Quí + Red</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+              <div class="rounded-sm bg-light-surface border border-light-outline-variant px-2.5 py-2 flex items-center justify-between gap-1 min-w-0">
+                <span id="w-name-0" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Natureza</span>
+                <span id="w-val-0" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary shrink-0">P3</span>
+              </div>
+              <div class="rounded-sm bg-light-surface border border-light-outline-variant px-2.5 py-2 flex items-center justify-between gap-1 min-w-0">
+                <span id="w-name-1" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Redação</span>
+                <span id="w-val-1" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary shrink-0">P2</span>
+              </div>
+              <div class="rounded-sm bg-light-surface border border-light-outline-variant px-2.5 py-2 flex items-center justify-between gap-1 min-w-0">
+                <span id="w-name-2" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Matemática</span>
+                <span id="w-val-2" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface shrink-0">P2</span>
+              </div>
+              <div class="rounded-sm bg-light-surface border border-light-outline-variant px-2.5 py-2 flex items-center justify-between gap-1 min-w-0">
+                <span id="w-name-3" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Humanas</span>
+                <span id="w-val-3" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface shrink-0">P1</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sobre Você: Dados Escolares, Preferências & Interesses -->
+      <section class="anim-enter anim-delay-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-0.5">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Sobre você e seus interesses</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tudo que você ajustar aqui recalibra o plano de Hoje, os filtros de Questões e os temas de Redação.</p>
+          </div>
+          <button type="button" id="btn-save-profile" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-2.5 font-label text-label-md hover:bg-tinta active:scale-95 transition-all">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">sync</span>
+            <span id="btn-save-label" data-design-text-token="label-md">Salvar e recalibrar plataforma</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Nome de exibição</span>
+            <input type="text" id="input-nome" value="Kauan Yuri" class="rounded-md border border-light-outline-variant bg-light-surface px-3.5 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Série / Momento</span>
+            <select id="select-serie" class="rounded-md border border-light-outline-variant bg-light-surface px-3.5 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+              <option value="3º ano EM" selected>3º ano do Ensino Médio</option>
+              <option value="Cursinho">Pré-vestibular / Cursinho</option>
+              <option value="2º ano EM">2º ano (Treineiro)</option>
+              <option value="1º ano EM">1º ano (Base)</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Idioma da prova</span>
+            <select id="select-idioma" class="rounded-md border border-light-outline-variant bg-light-surface px-3.5 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+              <option value="Inglês" selected>Inglês</option>
+              <option value="Espanhol">Espanhol</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Turno de melhor foco</span>
+            <select id="select-turno" class="rounded-md border border-light-outline-variant bg-light-surface px-3.5 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+              <option value="Manhã" selected>Manhã (07h – 12h)</option>
+              <option value="Tarde">Tarde (13h – 18h)</option>
+              <option value="Noite">Noite (19h – 23h)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md">
+          <div class="rounded-md bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-2.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Matérias que você quer reforçar primeiro</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="interest-chip rounded-full bg-light-secondary-container text-light-on-secondary-container px-3 py-1.5 font-label text-label-sm transition-all">Física · Eletrodinâmica</button>
+              <button type="button" class="interest-chip rounded-full bg-light-secondary-container text-light-on-secondary-container px-3 py-1.5 font-label text-label-sm transition-all">Matemática · Geometria</button>
+              <button type="button" class="interest-chip rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant px-3 py-1.5 font-label text-label-sm transition-all">Química Orgânica</button>
+              <button type="button" class="interest-chip rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant px-3 py-1.5 font-label text-label-sm transition-all">Biologia · Genética</button>
+              <button type="button" class="interest-chip rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant px-3 py-1.5 font-label text-label-sm transition-all">História do Brasil</button>
+            </div>
+          </div>
+
+          <div class="rounded-md bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-2.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Temas de interesse para repertório e redação</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="interest-chip rounded-full bg-light-secondary-container text-light-on-secondary-container px-3 py-1.5 font-label text-label-sm transition-all">Saúde Pública</button>
+              <button type="button" class="interest-chip rounded-full bg-light-secondary-container text-light-on-secondary-container px-3 py-1.5 font-label text-label-sm transition-all">Tecnologia &amp; IA</button>
+              <button type="button" class="interest-chip rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant px-3 py-1.5 font-label text-label-sm transition-all">Meio Ambiente</button>
+              <button type="button" class="interest-chip rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant px-3 py-1.5 font-label text-label-sm transition-all">Cinema &amp; Literatura</button>
+              <button type="button" class="interest-chip rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant px-3 py-1.5 font-label text-label-sm transition-all">Filosofia Contemporânea</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Middle Section: Weekly Availability & Forecast -->
+      <section class="anim-enter anim-delay-2 rounded-lg bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Disponibilidade semanal</h2>
+            <p id="forecast-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Com <strong class="font-label text-light-on-surface tabular-nums">26h/semana</strong>, você fecha o edital prioritário em <strong class="font-label text-light-primary">14 de set</strong> (44 dias antes da Fuvest).
+            </p>
+          </div>
+          <div class="inline-flex items-center gap-gutter-sm rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-1.5">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+            <span id="total-hours-badge" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">26h / sem</span>
+          </div>
+        </div>
+
+        <!-- 7-day interactive hours grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-gutter-sm" id="weekly-hours-grid">
+          <div class="day-card rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex flex-col items-center gap-2 transition-colors hover:border-light-primary/60" data-day="Seg" data-hours="4">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Seg</span>
+            <div class="w-3 h-12 rounded-full bg-light-surface-container-high overflow-hidden flex items-end">
+              <div class="day-bar w-full rounded-full bg-light-primary transition-all duration-300" style="height: 50%;"></div>
+            </div>
+            <span class="day-hours font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">4h</span>
+            <div class="flex items-center gap-1">
+              <button type="button" class="day-minus w-7 h-7 rounded-full border border-light-outline-variant bg-light-surface flex items-center justify-center hover:border-light-primary active:scale-90 transition-all" aria-label="Diminuir horas de segunda">-</button>
+              <button type="button" class="day-plus w-7 h-7 rounded-full border border-light-outline-variant bg-light-surface flex items-center justify-center hover:border-light-primary active:scale-90 transition-all" aria-label="Aumentar horas de segunda">+</button>
+            </div>
+          </div>
+          <div class="day-card rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex flex-col items-center gap-2 transition-colors hover:border-light-primary/60" data-day="Ter" data-hours="4">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Ter</span>
+            <div class="w-3 h-12 rounded-full bg-light-surface-container-high overflow-hidden flex items-end">
+              <div class="day-bar w-full rounded-full bg-light-primary transition-all duration-300" style="height: 50%;"></div>
+            </div>
+            <span class="day-hours font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">4h</span>
+            <div class="flex items-center gap-1">
+              <button type="button" class="day-minus w-7 h-7 rounded-full border border-light-outline-variant bg-light-surface flex items-center justify-center hover:border-light-primary active:scale-90 transition-all" aria-label="Diminuir horas de terça">-</button>
+              <button type="button" class="day-plus w-7 h-7 rounded-full border border-light-outline-variant bg-light-surface flex items-center justify-center hover:border-light-primary active:scale-90 transition-all" aria-label="Aumentar horas de terça">+</button>
+            </div>
+          </div>
+          <div class="day-card rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex flex-col items-center gap-2 transition-colors hover:border-light-primary/60" data-day="Qua" data-hours="4">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Qua</span>
+            <div class="w-3 h-12 rounded-full bg-light-surface-container-high overflow-hidden flex items-end">
+              <div class="day-bar w-full rounded-full bg-light-primary transition-all duration-300" style="height: 50%;"></div>
+            </div>
+            <span class="day-hours font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">4h</span>
+            <div class="flex items-center gap-1">
+              <button type="button" class="day-minus w-7 h-7 rounded-full border border-light-outline-variant bg-light-surface flex items-center justify-center hover:border-light-primary active:scale-90 transition-all" aria-label="Diminuir horas de quarta">-</button>
+              <button type="button" class="day-plus w-7 h-7 rounded-full border border-light-outline-variant bg-light-surface flex items-center justify-center hover:border-light-primary active:scale-90 transition-all" aria-label="Aumentar horas de quarta">+</button>
+            </div>
+          </div>
+          <div class="day-card rounded-md bg-light-surface border-2 border-light-primary p-gutter-sm flex flex-col items-center gap-2 shadow-sm" data-day="Qui" data-hours="4">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Qui · Hoje</span>
+            <div class="w-3 h-12 rounded-full bg-light-surface-container-high overflow-hidden flex items-end">
+              <div class="day-bar w-full rounded-full bg-light-primary transition-all duration-300" style="height: 50%;"></div>
+            </div>
+            <span class="day-hours font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">4h</span>
+            <div class="flex items-center gap-1">
+              <button type="button" class="day-minus w-7 h-7 rounded-full border border-light-outline-variant bg-light-surface flex items-center justify-center hover:border-light-primary active:scale-90 transition-all" aria-label="Diminuir horas de quinta">-</button>
+              <button type="button" class="day-plus w-7 h-7 rounded-full border border-light-outline-variant bg-light-surface flex items-center justify-center hover:border-light-primary active:scale-90 transition-all" aria-label="Aumentar horas de quinta">+</button>
+            </div>
+          </div>
+          <div class="day-card rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex flex-col items-center gap-2 transition-colors hover:border-light-primary/60" data-day="Sex" data-hours="4">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Sex</span>
+            <div class="w-3 h-12 rounded-full bg-light-surface-container-high overflow-hidden flex items-end">
+              <div class="day-bar w-full rounded-full bg-light-primary transition-all duration-300" style="height: 50%;"></div>
+            </div>
+            <span class="day-hours font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">4h</span>
+            <div class="flex items-center gap-1">
+              <button type="button" class="day-minus w-7 h-7 rounded-full border border-light-outline-variant bg-light-surface flex items-center justify-center hover:border-light-primary active:scale-90 transition-all" aria-label="Diminuir horas de sexta">-</button>
+              <button type="button" class="day-plus w-7 h-7 rounded-full border border-light-outline-variant bg-light-surface flex items-center justify-center hover:border-light-primary active:scale-90 transition-all" aria-label="Aumentar horas de sexta">+</button>
+            </div>
+          </div>
+          <div class="day-card rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex flex-col items-center gap-2 transition-colors hover:border-light-primary/60" data-day="Sáb" data-hours="4">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Sáb</span>
+            <div class="w-3 h-12 rounded-full bg-light-surface-container-high overflow-hidden flex items-end">
+              <div class="day-bar w-full rounded-full bg-light-primary transition-all duration-300" style="height: 50%;"></div>
+            </div>
+            <span class="day-hours font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">4h</span>
+            <div class="flex items-center gap-1">
+              <button type="button" class="day-minus w-7 h-7 rounded-full border border-light-outline-variant bg-light-surface flex items-center justify-center hover:border-light-primary active:scale-90 transition-all" aria-label="Diminuir horas de sábado">-</button>
+              <button type="button" class="day-plus w-7 h-7 rounded-full border border-light-outline-variant bg-light-surface flex items-center justify-center hover:border-light-primary active:scale-90 transition-all" aria-label="Aumentar horas de sábado">+</button>
+            </div>
+          </div>
+          <div class="day-card rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex flex-col items-center gap-2 transition-colors hover:border-light-primary/60" data-day="Dom" data-hours="2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Dom</span>
+            <div class="w-3 h-12 rounded-full bg-light-surface-container-high overflow-hidden flex items-end">
+              <div class="day-bar w-full rounded-full bg-light-primary transition-all duration-300" style="height: 25%;"></div>
+            </div>
+            <span class="day-hours font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">2h</span>
+            <div class="flex items-center gap-1">
+              <button type="button" class="day-minus w-7 h-7 rounded-full border border-light-outline-variant bg-light-surface flex items-center justify-center hover:border-light-primary active:scale-90 transition-all" aria-label="Diminuir horas de domingo">-</button>
+              <button type="button" class="day-plus w-7 h-7 rounded-full border border-light-outline-variant bg-light-surface flex items-center justify-center hover:border-light-primary active:scale-90 transition-all" aria-label="Aumentar horas de domingo">+</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Grid: Mico Personality + Alerts & Notifications -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+
+        <!-- Mico Personality -->
+        <div class="lg:col-span-6 anim-enter anim-delay-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <div class="flex flex-col">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Tom do Mico</h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Como o agente responde nas questões e na redação</span>
+            </div>
+            <img id="mico-tone-img" src="arte-02.svg" alt="Expressão do Mico" class="w-12 h-12 object-contain mico-float">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm" role="radiogroup" aria-label="Personalidade do Mico">
+            <button type="button" data-tone="socratico" data-img="../../images/mico-pensa.svg" data-quote="Antes de te dar a fórmula, qual grandeza não varia quando o raio dobra?" class="tone-btn rounded-md border-2 border-light-primary bg-light-surface p-gutter-sm text-left transition-all">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface block">Socrático</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Perguntas guiadas</span>
+            </button>
+            <button type="button" data-tone="direto" data-img="../../images/mico-feliz.svg" data-quote="Você confundiu r² com r³ na etapa 2. Use V = (4/3)πr³ e recalcule." class="tone-btn rounded-md border border-light-outline-variant bg-light-surface p-gutter-sm text-left hover:border-light-primary transition-all">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface block">Direto</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Sem rodeios</span>
+            </button>
+            <button type="button" data-tone="acolhedor" data-img="../../images/mico-riso.svg" data-quote="Quase lá! Seu raciocínio até a metade está perfeito — vamos ajustar só o expoente." class="tone-btn rounded-md border border-light-outline-variant bg-light-surface p-gutter-sm text-left hover:border-light-primary transition-all">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface block">Acolhedor</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Passo a passo</span>
+            </button>
+          </div>
+
+          <div class="rounded-md bg-light-surface border border-light-outline-variant p-gutter-md flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-light-primary shrink-0 mt-0.5" aria-hidden="true">format_quote</span>
+            <p id="mico-tone-preview" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">
+              Antes de te dar a fórmula, qual grandeza não varia quando o raio dobra?
+            </p>
+          </div>
+        </div>
+
+        <!-- Alerts & Deadlines -->
+        <div class="lg:col-span-6 anim-enter anim-delay-3 rounded-lg bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Alertas de edital e rotina</h2>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Prazos oficiais sincronizados com seu calendário</span>
+          </div>
+
+          <div class="flex flex-col divide-y divide-light-outline-variant">
+            <label class="py-3 flex items-center justify-between gap-gutter-md cursor-pointer">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Isenção e inscrição Fuvest/Enem</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Aviso 15d e 48h antes do fechamento</span>
+              </div>
+              <div class="relative inline-flex items-center shrink-0">
+                <input type="checkbox" checked class="sr-only peer">
+                <div class="w-11 h-6 rounded-full bg-light-surface-container-high peer-checked:bg-light-primary transition-colors"></div>
+                <div class="absolute left-0.5 w-5 h-5 rounded-full bg-light-surface shadow-sm transition-transform peer-checked:translate-x-5"></div>
+              </div>
+            </label>
+            <label class="py-3 flex items-center justify-between gap-gutter-md cursor-pointer">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Simulado TRI dominical</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Lembrete às 09h com caderno adaptado</span>
+              </div>
+              <div class="relative inline-flex items-center shrink-0">
+                <input type="checkbox" checked class="sr-only peer">
+                <div class="w-11 h-6 rounded-full bg-light-surface-container-high peer-checked:bg-light-primary transition-colors"></div>
+                <div class="absolute left-0.5 w-5 h-5 rounded-full bg-light-surface shadow-sm transition-transform peer-checked:translate-x-5"></div>
+              </div>
+            </label>
+            <label class="py-3 flex items-center justify-between gap-gutter-md cursor-pointer">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Revisão espaçada do Caderno de Erros</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Notificar quando a curva de retenção cair abaixo de 75%</span>
+              </div>
+              <div class="relative inline-flex items-center shrink-0">
+                <input type="checkbox" checked class="sr-only peer">
+                <div class="w-11 h-6 rounded-full bg-light-surface-container-high peer-checked:bg-light-primary transition-colors"></div>
+                <div class="absolute left-0.5 w-5 h-5 rounded-full bg-light-surface shadow-sm transition-transform peer-checked:translate-x-5"></div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Mico Agent Floating Launcher & Chat -->
+  <div id="mico-agent-widget" class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+    <div id="mico-chat-panel" hidden class="w-80 sm:w-96 rounded-xl bg-light-surface border border-light-outline-variant shadow-lg overflow-hidden flex flex-col">
+      <div class="bg-light-secondary-container/70 border-b border-light-outline-variant px-4 py-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <img src="arte-00.svg" alt="Mico" class="w-8 h-8 object-contain">
+          <div class="flex flex-col">
+            <strong data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface leading-tight">Mico · Agente Prepara</strong>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Online no seu perfil</span>
+          </div>
+        </div>
+        <button type="button" id="mico-chat-close" aria-label="Fechar chat do Mico" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="mico-chat-messages" class="p-4 flex flex-col gap-2.5 max-h-64 overflow-y-auto bg-light-surface-container-low/50">
+        <div class="rounded-lg rounded-tl-sm bg-light-surface border border-light-outline-variant p-3 font-body text-body-sm text-light-on-surface">
+          Oi, Kauan! Quer simular como muda a sua data de fechamento do edital se você tirar domingo de folga?
+        </div>
+      </div>
+      <form id="mico-chat-form" class="p-3 border-t border-light-outline-variant bg-light-surface flex items-center gap-2">
+        <input type="text" id="mico-chat-input" placeholder="Pergunte qualquer coisa ao Mico..." aria-label="Mensagem para o Mico" class="flex-1 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3.5 py-2 font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-0">
+        <button type="submit" aria-label="Enviar mensagem" class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 hover:bg-tinta transition-colors">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">send</span>
+        </button>
+      </form>
+    </div>
+
+    <button type="button" id="mico-chat-fab" aria-expanded="false" aria-label="Conversar com o Mico" class="group relative w-14 h-14 rounded-full bg-light-primary text-light-on-primary shadow-lg ring-8 ring-light-secondary-container/75 flex items-center justify-center hover:scale-105 transition-transform duration-state-change">
+      <img src="arte-00.svg" alt="Abrir chat com o Mico" class="w-10 h-10 object-contain">
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      // 3D Founder Card Tilt + Flip
+      const card3d = document.getElementById('founder-card-3d');
+      const btnFlip = document.getElementById('btn-flip-card');
+      const cardFront = document.getElementById('card-front');
+      const cardBack = document.getElementById('card-back');
+      const cardLogo = document.getElementById('card-logo');
+      const themeNameLabel = document.getElementById('theme-name-label');
+
+      const toggleFlip = () => {
+        if (!card3d) return;
+        const flipped = card3d.classList.toggle('is-flipped');
+        if (cardBack) cardBack.hidden = !flipped;
+      };
+      if (btnFlip) btnFlip.addEventListener('click', toggleFlip);
+      if (card3d) {
+        card3d.addEventListener('click', toggleFlip);
+        card3d.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFlip(); }
+        });
+        card3d.addEventListener('mousemove', (e) => {
+          if (card3d.classList.contains('is-flipped')) return;
+          const rect = card3d.getBoundingClientRect();
+          const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -10;
+          const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 12;
+          card3d.style.transform = `rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg)`;
+        });
+        card3d.addEventListener('mouseleave', () => {
+          if (!card3d.classList.contains('is-flipped')) {
+            card3d.style.transform = '';
+          }
+        });
+      }
+
+      // 7 Live Themes
+      const themes = {
+        mata: { bg: 'bg-mata', text: 'text-light-on-primary', logo: 'arte-14.svg' },
+        ciano: { bg: 'bg-light-secondary-container', text: 'text-light-on-secondary-container', logo: 'arte-01.svg' },
+        azul: { bg: 'bg-azul', text: 'text-light-on-tertiary', logo: 'arte-14.svg' },
+        amarelo: { bg: 'bg-amarelo', text: 'text-light-on-surface', logo: 'arte-01.svg' },
+        lingua: { bg: 'bg-lingua', text: 'text-light-on-surface', logo: 'arte-01.svg' },
+        gota: { bg: 'bg-gota', text: 'text-light-on-surface', logo: 'arte-01.svg' },
+        editorial: { bg: 'bg-light-surface-container', text: 'text-light-on-surface', logo: 'arte-01.svg' }
+      };
+      const allBg = Object.values(themes).map(t => t.bg);
+      const allText = Object.values(themes).map(t => t.text);
+
+      document.querySelectorAll('.theme-swatch').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const t = themes[btn.dataset.theme];
+          if (!t || !cardFront) return;
+          cardFront.classList.remove(...allBg, ...allText);
+          cardFront.classList.add(t.bg, t.text);
+          if (cardLogo) cardLogo.src = t.logo;
+          if (themeNameLabel) themeNameLabel.textContent = btn.dataset.name;
+          document.querySelectorAll('.theme-swatch').forEach((s) => s.classList.remove('ring-2', 'ring-offset-2', 'ring-light-primary'));
+          btn.classList.add('ring-2', 'ring-offset-2', 'ring-light-primary');
+        });
+      });
+
+      // Exam Toggles
+      document.querySelectorAll('.exam-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const active = btn.classList.contains('border-light-primary');
+          const icon = btn.querySelector('.material-symbols-outlined');
+          if (active) {
+            btn.classList.remove('border-2', 'border-light-primary', 'bg-light-primary-container/40');
+            btn.classList.add('border', 'border-light-outline-variant', 'bg-light-surface-container-low');
+            if (icon) { icon.textContent = 'radio_button_unchecked'; icon.style.fontVariationSettings = "'FILL' 0"; icon.classList.replace('text-light-primary', 'text-light-outline'); }
+          } else {
+            btn.classList.add('border-2', 'border-light-primary', 'bg-light-primary-container/40');
+            btn.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface-container-low');
+            if (icon) { icon.textContent = 'check_circle'; icon.style.fontVariationSettings = "'FILL' 1"; icon.classList.replace('text-light-outline', 'text-light-primary'); }
+          }
+        });
+      });
+
+      // Weekly Hours Calculator
+      const updateForecast = () => {
+        let total = 0;
+        document.querySelectorAll('.day-card').forEach((c) => {
+          total += parseInt(c.dataset.hours || '0', 10);
+        });
+        const badge = document.getElementById('total-hours-badge');
+        const forecast = document.getElementById('forecast-text');
+        if (badge) badge.textContent = total + 'h / sem';
+        if (forecast) {
+          const daysEarlier = Math.max(12, Math.min(72, Math.round(total * 1.7)));
+          forecast.innerHTML = 'Com <strong class="font-label text-light-on-surface tabular-nums">' + total + 'h/semana</strong>, você fecha o edital prioritário <strong class="font-label text-light-primary">' + daysEarlier + ' dias antes</strong> da Fuvest.';
+        }
+      };
+
+      document.querySelectorAll('.day-card').forEach((card) => {
+        const minus = card.querySelector('.day-minus');
+        const plus = card.querySelector('.day-plus');
+        const label = card.querySelector('.day-hours');
+        const bar = card.querySelector('.day-bar');
+        const setH = (h) => {
+          const clamped = Math.max(0, Math.min(8, h));
+          card.dataset.hours = String(clamped);
+          if (label) label.textContent = clamped + 'h';
+          if (bar) bar.style.height = Math.round((clamped / 8) * 100) + '%';
+          updateForecast();
+        };
+        if (minus) minus.addEventListener('click', () => setH(parseInt(card.dataset.hours, 10) - 1));
+        if (plus) plus.addEventListener('click', () => setH(parseInt(card.dataset.hours, 10) + 1));
+      });
+
+      // Mico Tone Switcher
+      const toneImg = document.getElementById('mico-tone-img');
+      const tonePreview = document.getElementById('mico-tone-preview');
+      document.querySelectorAll('.tone-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tone-btn').forEach((b) => {
+            b.classList.remove('border-2', 'border-light-primary');
+            b.classList.add('border', 'border-light-outline-variant');
+          });
+          btn.classList.remove('border', 'border-light-outline-variant');
+          btn.classList.add('border-2', 'border-light-primary');
+          if (toneImg && btn.dataset.img) toneImg.src = btn.dataset.img;
+          if (tonePreview && btn.dataset.quote) tonePreview.textContent = btn.dataset.quote;
+        });
+      });
+
+      // Mico Floating Chat
+      const fab = document.getElementById('mico-chat-fab');
+      const panel = document.getElementById('mico-chat-panel');
+      const closeBtn = document.getElementById('mico-chat-close');
+      const form = document.getElementById('mico-chat-form');
+      const input = document.getElementById('mico-chat-input');
+      const msgs = document.getElementById('mico-chat-messages');
+      if (fab && panel) {
+        const toggle = (open) => {
+          panel.hidden = !open;
+          fab.setAttribute('aria-expanded', open ? 'true' : 'false');
+          if (open && input) input.focus();
+        };
+        fab.addEventListener('click', () => toggle(panel.hidden));
+        if (closeBtn) closeBtn.addEventListener('click', () => toggle(false));
+        if (form) form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const v = input.value.trim();
+          if (!v) return;
+          const u = document.createElement('div');
+          u.className = 'self-end rounded-lg rounded-tr-sm bg-light-primary text-light-on-primary px-3 py-2 font-body text-body-sm max-w-[85%]';
+          u.textContent = v;
+          msgs.appendChild(u);
+          input.value = '';
+          setTimeout(() => {
+            const r = document.createElement('div');
+            r.className = 'rounded-lg rounded-tl-sm bg-light-surface border border-light-outline-variant p-3 font-body text-body-sm text-light-on-surface max-w-[90%]';
+            r.textContent = 'Já recalibrei suas metas de Medicina · USP com base na sua disponibilidade semanal!';
+            msgs.appendChild(r);
+            msgs.scrollTop = msgs.scrollHeight;
+          }, 250);
+        });
+      }
+      // Profile Inputs, Interest Chips & Live Recalibration
+      const selectCurso = document.getElementById('select-curso');
+      const selectUni = document.getElementById('select-uni');
+      const selectSerie = document.getElementById('select-serie');
+      const selectIdioma = document.getElementById('select-idioma');
+      const selectTurno = document.getElementById('select-turno');
+      const inputNome = document.getElementById('input-nome');
+      const cardHolderName = document.getElementById('card-holder-name');
+      const cardTargetLabel = document.getElementById('card-target-label');
+      const headerTargetPill = document.getElementById('header-target-pill');
+      const headerUserName = document.getElementById('header-user-name');
+      const metaCorteBadge = document.getElementById('meta-corte-badge');
+      const btnSaveProfile = document.getElementById('btn-save-profile');
+      const btnSaveLabel = document.getElementById('btn-save-label');
+
+      const cutoffByCourse = {
+        'Medicina': '798+ TRI',
+        'Direito': '746+ TRI',
+        'Engenharia da Computação': '762+ TRI',
+        'Psicologia': '728+ TRI',
+        'Arquitetura': '734+ TRI'
+      };
+
+      const syncProfilePreview = () => {
+        const curso = selectCurso ? selectCurso.value : 'Medicina';
+        const uni = selectUni ? selectUni.value : 'USP';
+        const nome = (inputNome && inputNome.value.trim()) ? inputNome.value.trim() : 'Kauan Yuri';
+        const firstName = nome.split(/\s+/)[0] || nome;
+
+        const activeExams = [];
+        document.querySelectorAll('.exam-btn').forEach((btn) => {
+          if (btn.classList.contains('border-light-primary')) {
+            const label = btn.querySelector('span[data-design-text-token="label-lg"]');
+            if (label) activeExams.push(label.textContent.trim());
+          }
+        });
+        const examSuffix = activeExams.length ? ' (' + activeExams.join(' + ') + ')' : '';
+
+        if (cardHolderName) cardHolderName.textContent = nome;
+        if (headerUserName) headerUserName.textContent = firstName;
+        if (cardTargetLabel) cardTargetLabel.textContent = curso + ' · ' + uni + examSuffix;
+        if (headerTargetPill) headerTargetPill.textContent = curso + ' · ' + uni;
+        if (metaCorteBadge) metaCorteBadge.textContent = 'Meta: ' + (cutoffByCourse[curso] || '750+ TRI');
+      };
+
+      if (selectCurso) selectCurso.addEventListener('change', syncProfilePreview);
+      if (selectUni) selectUni.addEventListener('change', syncProfilePreview);
+      if (inputNome) inputNome.addEventListener('input', syncProfilePreview);
+      document.querySelectorAll('.exam-btn').forEach((btn) => {
+        btn.addEventListener('click', syncProfilePreview);
+      });
+
+      document.querySelectorAll('.interest-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const isActive = chip.classList.contains('bg-light-secondary-container');
+          if (isActive) {
+            chip.classList.remove('bg-light-secondary-container', 'text-light-on-secondary-container');
+            chip.classList.add('border', 'border-light-outline-variant', 'bg-light-surface-container-low', 'text-light-on-surface-variant');
+          } else {
+            chip.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface-container-low', 'text-light-on-surface-variant');
+            chip.classList.add('bg-light-secondary-container', 'text-light-on-secondary-container');
+          }
+        });
+      });
+
+      if (btnSaveProfile) {
+        btnSaveProfile.addEventListener('click', () => {
+          const interests = Array.from(document.querySelectorAll('.interest-chip.bg-light-secondary-container'))
+            .map((el) => el.textContent.trim());
+          try {
+            localStorage.setItem('prepara_profile_v1', JSON.stringify({
+              nome: inputNome ? inputNome.value.trim() : 'Kauan Yuri',
+              curso: selectCurso ? selectCurso.value : 'Medicina',
+              uni: selectUni ? selectUni.value : 'USP',
+              serie: selectSerie ? selectSerie.value : '3º ano EM',
+              idioma: selectIdioma ? selectIdioma.value : 'Inglês',
+              turno: selectTurno ? selectTurno.value : 'Manhã',
+              interests
+            }));
+          } catch (e) {}
+
+          if (btnSaveLabel) {
+            btnSaveLabel.textContent = 'Plataforma recalibrada!';
+            setTimeout(() => {
+              btnSaveLabel.textContent = 'Salvar e recalibrar plataforma';
+            }, 2200);
+          }
+        });
+      }
+
+      // Avatar: Photo Upload & Mico Mascot Picker
+      const avatarPreview = document.getElementById('profile-avatar-preview');
+      const cardAvatar = document.getElementById('card-avatar-img');
+      const headerAvatar = document.getElementById('header-avatar-img');
+      const avatarModeLabel = document.getElementById('avatar-mode-label');
+      const avatarUpload = document.getElementById('avatar-upload-input');
+
+      const applyAvatar = (src, isPhoto, labelText) => {
+        [avatarPreview, cardAvatar, headerAvatar].forEach((img) => {
+          if (!img) return;
+          img.src = src;
+          img.classList.remove('pop-bounce');
+          void img.offsetWidth;
+          img.classList.add('pop-bounce');
+          if (isPhoto) {
+            img.classList.remove('w-10', 'h-10', 'w-9', 'h-9', 'w-7', 'h-7', 'object-contain');
+            img.classList.add('w-full', 'h-full', 'object-cover');
+          } else {
+            img.classList.remove('w-full', 'h-full', 'object-cover');
+            img.classList.add('object-contain');
+            if (img === avatarPreview) img.classList.add('w-10', 'h-10');
+            if (img === cardAvatar) img.classList.add('w-9', 'h-9');
+            if (img === headerAvatar) img.classList.add('w-7', 'h-7');
+          }
+        });
+        if (avatarModeLabel) avatarModeLabel.textContent = labelText;
+      };
+
+      document.querySelectorAll('.mico-avatar-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.mico-avatar-btn').forEach((b) => {
+            b.classList.remove('bg-light-secondary-container/60', 'ring-2', 'ring-light-primary');
+            b.classList.add('bg-light-surface-container-low', 'border', 'border-light-outline-variant');
+          });
+          btn.classList.remove('bg-light-surface-container-low', 'border', 'border-light-outline-variant');
+          btn.classList.add('bg-light-secondary-container/60', 'ring-2', 'ring-light-primary');
+          applyAvatar(btn.dataset.mico, false, (btn.dataset.label || 'Mico') + ' · Mascote');
+        });
+      });
+
+      if (avatarUpload) {
+        avatarUpload.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            document.querySelectorAll('.mico-avatar-btn').forEach((b) => {
+              b.classList.remove('bg-light-secondary-container/60', 'ring-2', 'ring-light-primary');
+              b.classList.add('bg-light-surface-container-low', 'border', 'border-light-outline-variant');
+            });
+            applyAvatar(ev.target.result, true, 'Foto personalizada');
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      const TRILHAS_PERFIL = {
+        saude: {
+          curso: 'Medicina',
+          uni: 'USP',
+          corte: 'Meta: 798+ TRI',
+          phase2: '2ª Fase · Bio + Quí + Red',
+          weights: [
+            ['Natureza', 'P3', true],
+            ['Redação', 'P2', true],
+            ['Matemática', 'P2', false],
+            ['Humanas', 'P1', false]
+          ]
+        },
+        exatas: {
+          curso: 'Engenharia da Computação',
+          uni: 'USP',
+          corte: 'Meta: 774+ TRI',
+          phase2: '2ª Fase · Mat + Fís + Quí',
+          weights: [
+            ['Matemática', 'P3', true],
+            ['Física', 'P3', true],
+            ['Química', 'P2', false],
+            ['Redação', 'P1', false]
+          ]
+        },
+        tech: {
+          curso: 'Engenharia da Computação',
+          uni: 'Unicamp',
+          corte: 'Meta: 762+ TRI',
+          phase2: '2ª Fase · Mat + Fís + Lógica',
+          weights: [
+            ['Matemática', 'P3', true],
+            ['Física', 'P2', true],
+            ['Linguagens', 'P2', false],
+            ['Redação', 'P1', false]
+          ]
+        },
+        humanas: {
+          curso: 'Direito',
+          uni: 'USP',
+          corte: 'Meta: 746+ TRI',
+          phase2: '2ª Fase · Hist + Geo + Red',
+          weights: [
+            ['Humanas', 'P3', true],
+            ['Redação', 'P3', true],
+            ['Linguagens', 'P2', false],
+            ['Matemática', 'P1', false]
+          ]
+        },
+        biologicas: {
+          curso: 'Psicologia',
+          uni: 'Unesp',
+          corte: 'Meta: 728+ TRI',
+          phase2: '2ª Fase · Bio + Quí + Red',
+          weights: [
+            ['Biologia', 'P3', true],
+            ['Química', 'P2', true],
+            ['Redação', 'P2', false],
+            ['Humanas', 'P1', false]
+          ]
+        }
+      };
+
+      const applyPerfilTrilha = (key) => {
+        const d = TRILHAS_PERFIL[key] || TRILHAS_PERFIL.saude;
+        document.querySelectorAll('.perfil-trilha-btn').forEach((b) => {
+          const active = b.dataset.trilha === key;
+          b.className = active
+            ? 'perfil-trilha-btn rounded-full border-2 border-light-primary bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-label text-label-sm'
+            : 'perfil-trilha-btn rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm hover:border-light-primary';
+        });
+        if (selectCurso) selectCurso.value = d.curso;
+        if (selectUni) selectUni.value = d.uni;
+        syncProfilePreview();
+        if (metaCorteBadge) metaCorteBadge.textContent = d.corte;
+        const p2 = document.getElementById('perfil-phase2-label');
+        if (p2) p2.textContent = d.phase2;
+        d.weights.forEach(([name, val, primary], idx) => {
+          const wn = document.getElementById('w-name-' + idx);
+          const wv = document.getElementById('w-val-' + idx);
+          if (wn) wn.textContent = name;
+          if (wv) {
+            wv.textContent = val;
+            wv.className = primary
+              ? 'font-mono text-mono-md text-light-primary shrink-0'
+              : 'font-mono text-mono-md text-light-on-surface shrink-0';
+          }
+        });
+        try { localStorage.setItem('prepara_trilha', key); } catch (e) {}
+      };
+
+      document.querySelectorAll('.perfil-trilha-btn').forEach((btn) => {
+        btn.addEventListener('click', () => applyPerfilTrilha(btn.dataset.trilha));
+      });
+      try {
+        const savedTrilha = localStorage.getItem('prepara_trilha');
+        if (savedTrilha && TRILHAS_PERFIL[savedTrilha]) applyPerfilTrilha(savedTrilha);
+      } catch (e) {}
+    })();
+  </script>
+
+
+</body></html>

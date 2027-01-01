@@ -1,0 +1,2218 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="tela.js"></script>
+  <link rel="stylesheet" href="estilos.css">
+  <title>Prepara — A mesma prova. Mil caminhos até a matrícula.</title>
+
+
+
+
+
+
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    details summary::-webkit-details-marker { display: none; }
+    details[open] .faq-icon { transform: rotate(45deg); }
+
+    /* Rotating hero headlines */
+    .frases { position: relative; display: grid; }
+    .frases > .frase { grid-area: 1 / 1; opacity: 0; visibility: hidden; pointer-events: none; }
+    .frases > .frase.on { opacity: 1; visibility: visible; pointer-events: auto; }
+    .frases > .frase > span { display: block; overflow: hidden; }
+    .frases > .frase > span > span { display: block; transform: translateY(110%); opacity: 0; }
+    .frases > .frase.primeira.on > span > span { transform: translateY(0); opacity: 1; }
+    .frases > .frase.on:not(.primeira) > span > span {
+      animation: linha-entra 560ms cubic-bezier(.22,.9,.24,1) calc(var(--i, 0) * 70ms) both;
+    }
+    .frases > .frase.ja { opacity: 1; visibility: visible; }
+    .frases > .frase.ja > span > span {
+      animation: linha-sai 400ms cubic-bezier(.4,0,.6,1) calc(var(--i, 0) * 40ms) both;
+    }
+    .tri-curve-anim { transition: d 240ms ease-out, transform 240ms ease-out; }
+    @keyframes linha-entra {
+      from { transform: translateY(110%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes linha-sai {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-105%); opacity: 0; }
+    }
+
+    /* Mascot blinking & subtle float */
+    @keyframes pisca {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.08); }
+    }
+    .mascote-olho { transform-box: fill-box; transform-origin: center; animation: pisca 4.8s ease-in-out infinite; }
+    @keyframes flutua {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .mico-flutua { animation: flutua 4.2s ease-in-out infinite; }
+
+    /* Scroll reveal */
+    .reveal-item {
+      transition: opacity 520ms cubic-bezier(.22,.9,.24,1), transform 520ms cubic-bezier(.22,.9,.24,1);
+      transition-delay: calc(var(--stagger, 0) * 65ms);
+    }
+    .reveal-item.espera {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+
+    /* SVG path draw */
+    @keyframes traca {
+      from { stroke-dashoffset: 1; }
+      to { stroke-dashoffset: 0; }
+    }
+    .traca-svg { stroke-dasharray: 1; stroke-dashoffset: 0; }
+    .traca-ativo { animation: traca 1.1s cubic-bezier(.22,.9,.24,1) both; }
+
+    /* Founder card 3D & 7 light high-contrast themes */
+    .founder-stage { perspective: 900px; }
+    .carteira-3d {
+      position: relative;
+      overflow: hidden;
+      transition: transform 180ms ease-out, box-shadow 260ms ease, background 360ms ease;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .carteira-3d::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at var(--glint-x, 50%) var(--glint-y, 30%), rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 60%);
+      opacity: 0;
+      transition: opacity 220ms ease;
+    }
+    .carteira-3d:hover::after { opacity: 1; }
+    @keyframes bloco-entra {
+      from { opacity: 0; transform: translateY(6px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .bloco-entra { animation: bloco-entra 340ms cubic-bezier(.22,.9,.24,1) var(--d, 0ms) both; }
+    @keyframes barra-cresce {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .barra-cresce { transform-origin: left; animation: barra-cresce 780ms cubic-bezier(.22,.9,.24,1) var(--d, 0ms) both; }
+    .carteira-tema-ciano { background: linear-gradient(135deg, #FFFFFF 0%, #E2FAF9 55%, #B8F5F2 100%); color: #0A1617; }
+    .carteira-tema-azul { background: linear-gradient(135deg, #FFFFFF 0%, #E8EEFF 55%, #C9D8FF 100%); color: #0A1617; }
+    .carteira-tema-prata { background: linear-gradient(135deg, #FFFFFF 0%, #EAF2F3 55%, #D5E0E2 100%); color: #0A1617; }
+    .carteira-tema-ouro { background: linear-gradient(135deg, #FFFDF5 0%, #FFF3C4 55%, #FFE382 100%); color: #0A1617; }
+    .carteira-tema-mare {
+      background: linear-gradient(120deg, #F6FDFC, #C7FAFF, #D6E4FF, #F6FDFC);
+      background-size: 240% 240%;
+      animation: tema-onda 7s ease infinite;
+      color: #0A1617;
+    }
+    .carteira-tema-aurora {
+      background: linear-gradient(120deg, #F6FDFC, #B8F5F2, #D8E6FF, #F6FDFC);
+      background-size: 260% 260%;
+      animation: tema-onda 8s ease infinite;
+      color: #0A1617;
+    }
+    .carteira-tema-brilho {
+      background: linear-gradient(120deg, #FFF8E6, #FFE3E6, #D6FAF8, #FFF8E6);
+      background-size: 280% 280%;
+      animation: tema-onda 6s ease infinite;
+      color: #0A1617;
+    }
+    @keyframes tema-onda {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Live pulse dot */
+    @keyframes pulso-vivo {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.45; }
+    }
+    .pulso-vivo { animation: pulso-vivo 2s ease-in-out infinite; }
+
+    /* Section scroll reveal & tactile hover physics */
+    @keyframes sectionRise {
+      from { opacity: 0.72; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    [data-reveal].is-visible {
+      animation: sectionRise 520ms cubic-bezier(.22,.9,.24,1) both;
+    }
+    .hover-lift {
+      transition: transform 240ms cubic-bezier(.22,.9,.24,1), box-shadow 240ms ease, border-color 200ms ease;
+    }
+    .hover-lift:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -10px rgba(0, 71, 76, 0.14);
+    }
+    .hover-lift:active {
+      transform: translateY(0) scale(0.99);
+    }
+    @keyframes panel-enter {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    #mico-chat-panel:not([hidden]) {
+      animation: panel-enter 220ms cubic-bezier(.22,.9,.24,1) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .frases > .frase > span > span,
+      .mascote-olho,
+      .mico-flutua,
+      .reveal-item,
+      [data-reveal],
+      .traca-ativo,
+      .bloco-entra,
+      .barra-cresce,
+      .carteira-tema-mare,
+      .carteira-tema-aurora,
+      .carteira-tema-brilho,
+      .pulso-vivo,
+      #mico-chat-panel:not([hidden]) {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+      .hover-lift:hover, .hover-lift:active { transform: none !important; box-shadow: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="movimento.css">
+  <script defer src="navegacao.js"></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div id="scroll-progress-bar" aria-hidden="true" class="fixed top-0 left-0 right-0 z-50 h-1 bg-transparent pointer-events-none">
+    <div id="scroll-progress-fill" class="h-full w-0 bg-ciano transition-[width] duration-75 ease-out"></div>
+  </div>
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin-mobile md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#inicio" class="inline-flex items-center gap-gutter-sm text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azul rounded-sm" aria-label="Prepara, início">
+            <img src="arte-01.svg" alt="Símbolo Prepara" class="w-8 h-8 object-contain">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Prepara</span>
+          </a>
+          <a href="#founder" class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant px-2.5 py-0.5 font-mono text-label-sm text-light-on-surface-variant hover:border-light-primary transition-colors duration-state-change">
+            <span class="w-1.5 h-1.5 rounded-full bg-mata pulso-vivo" aria-hidden="true"></span>
+            <span>1ª geração · 15 jan</span>
+          </a>
+        </div>
+
+        <nav aria-label="Nesta página" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="#nota" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Sua nota</a>
+          <a href="#como-funciona" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Como funciona</a>
+          <a href="#ia" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Agentes</a>
+          <a href="#comunidade" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Comunidade</a>
+          <a href="planos.html" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Planos</a>
+          <a href="#duvidas" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Dúvidas</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="planos.html" class="hidden md:inline-flex items-center justify-center rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-2 font-label text-label-md text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Ver planos</span>
+          </a>
+          <!-- COMPONENT: button-primary -->
+          <a href="#founder" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-1.5 rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-tinta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azul">
+            <span data-design-text-token="label-md">Garantir vaga</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 1. Hero Section -->
+      <section id="inicio" class="py-12 md:py-16 border-b border-light-outline-variant overflow-hidden">
+        <div class="max-w-[1200px] mx-auto px-page-margin-mobile md:px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+            <!-- Left Column: Rotating Headline + Waitlist Form + Social Proof + Peeking Founder Card -->
+            <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+              <a href="#founder" class="inline-flex items-center gap-gutter-sm self-start rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-1.5 font-label text-label-md hover:bg-light-secondary transition-colors duration-state-change">
+                <span class="w-2 h-2 rounded-full bg-mata pulso-vivo" aria-hidden="true"></span>
+                <span data-design-text-token="label-md">Turma Founder · 100 vagas com acesso antecipado</span>
+              </a>
+
+              <!-- COMPONENT: typography-display -->
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface">
+                <span class="sr-only">A mesma prova. Mil caminhos até a matrícula.</span>
+                <span class="frases" aria-hidden="true">
+                  <span class="frase primeira on">
+                    <span><span style="--i:0">A mesma prova.</span></span>
+                    <span><span style="--i:1">Mil caminhos</span></span>
+                    <span><span style="--i:2">até a matrícula.</span></span>
+                  </span>
+                  <span class="frase">
+                    <span><span style="--i:0">Uma preparação</span></span>
+                    <span><span style="--i:1">tão particular</span></span>
+                    <span><span style="--i:2">quanto o seu sonho.</span></span>
+                  </span>
+                  <span class="frase">
+                    <span><span style="--i:0">Descubra por que</span></span>
+                    <span><span style="--i:1">você estuda tanto</span></span>
+                    <span><span style="--i:2">e a nota não sobe.</span></span>
+                  </span>
+                  <span class="frase">
+                    <span><span style="--i:0">Descubra por que</span></span>
+                    <span><span style="--i:1">você sabe a matéria</span></span>
+                    <span><span style="--i:2">e erra a questão.</span></span>
+                  </span>
+                  <span class="frase">
+                    <span><span style="--i:0">Descubra por que</span></span>
+                    <span><span style="--i:1">você fica entre duas</span></span>
+                    <span><span style="--i:2">e marca a errada.</span></span>
+                  </span>
+                </span>
+              </h1>
+
+              <!-- COMPONENT: typography-body -->
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">O cursinho com IA que descobre onde você perde pontos pela TRI, monta seu plano diário e evolui a cada questão.</p>
+
+              <!-- Waitlist Form -->
+              <form class="waitlist-form flex flex-col sm:flex-row gap-gutter-sm items-stretch sm:items-center max-w-lg" novalidate>
+                <label class="flex-1 flex flex-col">
+                  <span class="sr-only">Seu melhor e-mail</span>
+                  <input type="email" required placeholder="Seu melhor e-mail" class="w-full rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+                </label>
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg transition-all duration-state-change ease-state-change hover:bg-tinta hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azul whitespace-nowrap">
+                  <span data-design-text-token="label-lg">Garantir meu desconto</span>
+                </button>
+              </form>
+              <p class="waitlist-feedback hidden font-body text-body-sm text-light-primary" role="status"></p>
+
+              <!-- Social Proof + Exam Chips -->
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="flex -space-x-2" aria-hidden="true">
+                    <span class="w-7 h-7 rounded-full bg-mata text-light-on-primary border-2 border-light-surface inline-flex items-center justify-center font-label text-label-sm">L</span>
+                    <span class="w-7 h-7 rounded-full bg-azul text-light-on-tertiary border-2 border-light-surface inline-flex items-center justify-center font-label text-label-sm">B</span>
+                    <span class="w-7 h-7 rounded-full bg-ciano text-tinta border-2 border-light-surface inline-flex items-center justify-center font-label text-label-sm">R</span>
+                    <span class="w-7 h-7 rounded-full bg-amarelo text-tinta border-2 border-light-surface inline-flex items-center justify-center font-label text-label-sm">T</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                    <strong class="text-light-on-surface">200+ aprovados</strong> na USP, Unicamp e Unesp começaram aqui
+                  </span>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="rounded-full bg-light-surface-container px-3 py-1 font-label text-label-sm text-light-on-surface">Enem</span>
+                  <span data-design-text-token="label-sm" class="rounded-full bg-light-surface-container px-3 py-1 font-label text-label-sm text-light-on-surface">Fuvest</span>
+                  <span data-design-text-token="label-sm" class="rounded-full bg-light-surface-container px-3 py-1 font-label text-label-sm text-light-on-surface">Unicamp</span>
+                  <span data-design-text-token="label-sm" class="rounded-full bg-light-surface-container px-3 py-1 font-label text-label-sm text-light-on-surface">Provão Paulista</span>
+                </div>
+              </div>
+
+              <!-- Peeking Founder Card (signature detail from original landing) -->
+              <a href="#founder" class="group relative block max-w-md rounded-xl carteira-tema-ciano p-gutter-md overflow-hidden border border-light-outline-variant shadow-sm transition-transform duration-state-change hover:-translate-y-1">
+                <svg class="absolute inset-0 w-full h-full opacity-25 pointer-events-none" viewBox="0 0 420 140" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M0 130 Q 120 120, 210 60 T 420 125" fill="none" stroke="#00474C" stroke-width="2"></path>
+                  <path d="M0 135 Q 140 100, 240 40 T 420 130" fill="none" stroke="#00A8A8" stroke-width="1.5"></path>
+                  <path d="M0 138 Q 160 80, 270 25 T 420 135" fill="none" stroke="#00474C" stroke-width="1"></path>
+                </svg>
+                <div class="relative flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <img src="arte-01.svg" alt="Prepara" class="w-7 h-7 object-contain">
+                    <div>
+                      <span class="font-label text-label-sm text-light-primary block">Carteira Founder · 1ª geração</span>
+                      <strong class="font-title text-title-md text-light-on-surface block">Nº 001 a 100 com acesso antecipado</strong>
+                    </div>
+                  </div>
+                  <span class="rounded-full bg-light-primary text-light-on-primary px-3 py-1 font-mono text-label-sm font-semibold shrink-0 group-hover:scale-105 transition-transform">1ST →</span>
+                </div>
+              </a>
+            </div>
+
+            <!-- Right Column: 6-Step Animated Product Demo -->
+            <div class="lg:col-span-6">
+              <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="rounded-full bg-light-primary/10 text-light-primary px-3 py-1 font-label text-label-sm" data-design-text-token="label-sm">Fuvest 2025 · Q70</span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Progressão Aritmética</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="w-2 h-2 rounded-full bg-ciano pulso-vivo" aria-hidden="true"></span>
+                    <img id="demo-mico-avatar" src="arte-02.svg" alt="Mico analisando a questão" class="w-10 h-10 object-contain mico-flutua">
+                  </div>
+                </div>
+
+                <!-- Demo Step Tabs (6 steps) -->
+                <div role="tablist" aria-label="Etapas da demonstração" class="flex flex-wrap gap-gutter-xs p-1 rounded-full bg-light-surface-container">
+                  <button type="button" role="tab" data-demo-step="0" aria-selected="true" class="demo-tab rounded-full px-3 py-1.5 font-label text-label-sm bg-light-primary text-light-on-primary transition-colors duration-state-change">A questão</button>
+                  <button type="button" role="tab" data-demo-step="1" aria-selected="false" class="demo-tab rounded-full px-3 py-1.5 font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">O detalhe</button>
+                  <button type="button" role="tab" data-demo-step="2" aria-selected="false" class="demo-tab rounded-full px-3 py-1.5 font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">A conta</button>
+                  <button type="button" role="tab" data-demo-step="3" aria-selected="false" class="demo-tab rounded-full px-3 py-1.5 font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">O caderno</button>
+                  <button type="button" role="tab" data-demo-step="4" aria-selected="false" class="demo-tab rounded-full px-3 py-1.5 font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">O seu dia</button>
+                  <button type="button" role="tab" data-demo-step="5" aria-selected="false" class="demo-tab rounded-full px-3 py-1.5 font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">A próxima</button>
+                </div>
+
+                <!-- Demo Stage Viewport -->
+                <div id="demo-stage" class="rounded-lg bg-light-surface border border-light-outline-variant p-gutter-lg min-h-[340px] flex flex-col justify-between gap-gutter-md">
+                  <!-- Step 0: Question -->
+                  <div class="demo-panel flex flex-col gap-gutter-md" data-demo-panel="0">
+                    <p class="font-body text-body-md text-light-on-surface text-pretty">
+                      <span class="font-formula italic text-formula-lg">(aₙ)</span> é uma PA de razão <span class="font-formula italic text-formula-lg">r</span>. A sequência <span class="font-formula italic text-formula-lg">(bₙ)</span> começa em <span class="font-formula italic text-formula-lg">b₁</span> e segue <span class="font-formula italic text-formula-lg">bₙ₊₁ = bₙ + aₙ</span>. Se <mark class="bg-light-secondary-container text-light-on-secondary-container px-1 rounded-sm">(bₙ)</mark> também é uma PA, de razão <mark class="bg-light-secondary-container text-light-on-secondary-container px-1 rounded-sm">r′</mark>, então:
+                    </p>
+                    <ol class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                      <li class="rounded-md border border-light-outline-variant px-gutter-md py-2 flex items-center gap-gutter-sm font-body text-body-sm">
+                        <strong class="font-label text-label-md">A</strong> <span class="font-formula italic">r′ = a₁</span>
+                      </li>
+                      <li class="rounded-md border border-light-outline-variant px-gutter-md py-2 flex items-center gap-gutter-sm font-body text-body-sm">
+                        <strong class="font-label text-label-md">B</strong> <span class="font-formula italic">r′ = 2a₁</span>
+                      </li>
+                      <li class="rounded-md border border-light-error bg-light-error-container text-light-on-error-container px-gutter-md py-2 flex items-center justify-between gap-gutter-sm font-body text-body-sm">
+                        <span><strong class="font-label text-label-md">C</strong> <span class="font-formula italic">r′ = r</span></span>
+                        <span class="font-label text-label-sm">você marcou</span>
+                      </li>
+                      <li class="rounded-md border border-light-outline-variant px-gutter-md py-2 flex items-center gap-gutter-sm font-body text-body-sm">
+                        <strong class="font-label text-label-md">D</strong> <span class="font-formula italic">r′ = 2r</span>
+                      </li>
+                    </ol>
+                  </div>
+
+                  <!-- Step 1: O detalhe (with Cogui Mascot) -->
+                  <div class="demo-panel hidden flex flex-col gap-gutter-md" data-demo-panel="1">
+                    <div class="rounded-md bg-light-secondary-container text-light-on-secondary-container p-gutter-md flex items-start gap-gutter-md">
+                      <!-- Cogui Mascot SVG -->
+                      <svg viewBox="108 96 372 372" class="w-12 h-12 rounded-full bg-light-surface border border-light-outline-variant shrink-0 p-0.5" aria-hidden="true">
+                        <path fill="#C7FAFF" d="M118 312 97 277 104 230 136 200 172 193 183 156 220 134 254 141 281 117 331 119 375 145 400 183 440 200 463 240 455 285 431 305 435 340 403 373 361 377 336 363 311 391 262 401 221 388 202 366 168 381 136 364 120 332z"></path>
+                        <path fill="none" stroke="#0A1617" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" d="M118 312 97 277 104 230 136 200 172 193 183 156 220 134 254 141 281 117 331 119 375 145 400 183 440 200 463 240 455 285 431 305 435 340 403 373 361 377 336 363 311 391 262 401 221 388 202 366 168 381 136 364 120 332z"></path>
+                        <path fill="#00E5E0" d="m108 300 58-52 62-10 44-52 30-12 36-3 4 33-44 8-52 58-68 10-56 42z"></path>
+                        <path fill="#00E5E0" d="m356 171 46 9 41 23 13 22-12 5-36-18-47-7z"></path>
+                        <g transform="translate(352 288)"><path class="mascote-olho" stroke="#0A1617" stroke-linecap="round" d="M-29-20v40M29-20v40" stroke-width="24"></path></g>
+                      </svg>
+                      <div class="flex flex-col gap-gutter-xs">
+                        <strong class="font-label text-label-md">Cogui percebeu o detalhe</strong>
+                        <p class="font-body text-body-sm">“Viu esse tracinho aqui em <span class="font-formula italic">r′</span>? A questão não pede a razão de <span class="font-formula italic">(aₙ)</span>, ela pede a razão da segunda sequência, <span class="font-formula italic">(bₙ)</span>.”</p>
+                      </div>
+                    </div>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">
+                      Você marcou <strong class="text-light-on-surface">C (<span class="font-formula italic">r′ = r</span>)</strong> porque confundiu as duas razões na leitura rápida.
+                    </p>
+                  </div>
+
+                  <!-- Step 2: A conta (with animated staircase SVG) -->
+                  <div class="demo-panel hidden flex flex-col gap-gutter-md" data-demo-panel="2">
+                    <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-sm">
+                      <svg viewBox="0 0 420 135" class="w-full h-28" aria-hidden="true">
+                        <!-- Staircase steps b1, b2, b3, b4 -->
+                        <path d="M25 110 H115 M115 80 H205 M205 50 H295 M295 20 H385" stroke="#0A1617" stroke-width="2.5" stroke-linecap="round"></path>
+                        <path d="M115 110 V80 M205 80 V50 M295 50 V20" stroke="#00474C" stroke-width="2.5" stroke-dasharray="4 3"></path>
+                        <circle cx="25" cy="110" r="4.5" fill="#00E5E0" stroke="#0A1617" stroke-width="1.5"></circle>
+                        <circle cx="115" cy="80" r="4.5" fill="#00E5E0" stroke="#0A1617" stroke-width="1.5"></circle>
+                        <circle cx="205" cy="50" r="4.5" fill="#00E5E0" stroke="#0A1617" stroke-width="1.5"></circle>
+                        <circle cx="295" cy="20" r="4.5" fill="#00E5E0" stroke="#0A1617" stroke-width="1.5"></circle>
+                        <text x="20" y="128" font-size="11" fill="#404849" font-style="italic">b₁</text>
+                        <text x="110" y="72" font-size="11" fill="#404849" font-style="italic">b₂</text>
+                        <text x="200" y="42" font-size="11" fill="#404849" font-style="italic">b₃</text>
+                        <text x="290" y="14" font-size="11" fill="#404849" font-style="italic">b₄</text>
+                        <text x="122" y="99" font-size="11" fill="#00474C" font-weight="600">+ a₁ = r′</text>
+                        <text x="212" y="69" font-size="11" fill="#00474C" font-weight="600">+ a₂ = r′</text>
+                        <text x="302" y="39" font-size="11" fill="#00474C" font-weight="600">+ a₃ = r′</text>
+                      </svg>
+                    </div>
+                    <div class="rounded-md bg-light-primary-container text-light-on-primary-container px-gutter-md py-2.5 flex items-center justify-between">
+                      <span class="font-label text-label-md">Todos os saltos são iguais: <strong>A (<span class="font-formula italic">r′ = a₁</span>)</strong></span>
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                    </div>
+                  </div>
+
+                  <!-- Step 3: O caderno -->
+                  <div class="demo-panel hidden flex flex-col gap-gutter-md" data-demo-panel="3">
+                    <div class="flex items-center justify-between">
+                      <strong class="font-title text-title-md text-light-on-surface">Caderno de erros</strong>
+                      <span class="font-label text-label-sm text-light-primary">Anotado automaticamente</span>
+                    </div>
+                    <ul class="flex flex-col gap-gutter-sm">
+                      <li class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-3 flex items-center justify-between gap-gutter-sm">
+                        <div>
+                          <strong class="font-label text-label-md text-light-on-surface block">r′ não é r</strong>
+                          <span class="font-body text-body-sm text-light-on-surface-variant">Antes de marcar, conferir de qual sequência é a razão</span>
+                        </div>
+                        <span class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-label text-label-sm whitespace-nowrap">Volta na quinta</span>
+                      </li>
+                      <li class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-3 flex items-center justify-between gap-gutter-sm">
+                        <div>
+                          <strong class="font-label text-label-md text-light-on-surface block">25% não é R$ 25</strong>
+                          <span class="font-body text-body-sm text-light-on-surface-variant">Sempre é 25% de alguma coisa</span>
+                        </div>
+                        <span class="rounded-full bg-light-surface-container px-3 py-1 font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">Volta amanhã</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <!-- Step 4: O seu dia -->
+                  <div class="demo-panel hidden flex flex-col gap-gutter-md" data-demo-panel="4">
+                    <div class="flex items-center gap-gutter-sm">
+                      <img src="arte-07.svg" alt="Mico com a prova" class="w-12 h-12 object-contain shrink-0">
+                      <p class="font-body text-body-sm text-light-on-surface">
+                        <strong class="font-label">Mico:</strong> “Separei mais duas questões pra você treinar essa diferença hoje. O resto foi para amanhã.”
+                      </p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-gutter-sm">
+                      <div class="rounded-md bg-light-secondary-container text-light-on-secondary-container p-3">
+                        <span class="font-label text-label-sm block">Hoje · 45 min</span>
+                        <strong class="font-label text-label-md block mt-1">2 questões de sequência</strong>
+                        <span class="font-body text-body-sm block">Revisar genética · 12 min</span>
+                      </div>
+                      <div class="rounded-md bg-light-surface-container p-3">
+                        <span class="font-label text-label-sm text-light-on-surface-variant block">Amanhã</span>
+                        <strong class="font-label text-label-md text-light-on-surface block mt-1">Crase · 10 min</strong>
+                        <span class="font-body text-body-sm text-light-on-surface-variant block">Leitura de gráficos · 20 min</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Step 5: A próxima (Branching Mil Caminhos SVG) -->
+                  <div class="demo-panel hidden flex flex-col gap-gutter-sm" data-demo-panel="5">
+                    <strong class="font-title text-title-md text-light-on-surface">Sua próxima questão depende da sua última resposta.</strong>
+                    <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-2">
+                      <svg viewBox="0 0 440 160" class="w-full h-36" aria-hidden="true">
+                        <!-- Faint branching tree -->
+                        <path d="M30 85 C80 85, 80 35, 130 35 M30 85 C80 85, 80 85, 130 85 M30 85 C80 85, 80 135, 130 135
+                                 M130 35 C180 35, 180 15, 230 15 M130 35 C180 35, 180 55, 230 55
+                                 M130 135 C180 135, 180 105, 230 105 M130 135 C180 135, 180 148, 230 148
+                                 M230 105 C280 105, 280 85, 330 85 M230 105 C280 105, 280 125, 330 125
+                                 M330 85 C375 85, 375 65, 415 65 M330 85 C375 85, 375 95, 415 95" fill="none" stroke="#BFC8C9" stroke-width="2" stroke-linecap="round"></path>
+                        <!-- Active student path -->
+                        <path pathLength="1" class="traca-svg traca-ativo" d="M30 85 C80 85, 80 135, 130 135 C180 135, 180 105, 230 105 C280 105, 280 85, 330 85 C375 85, 375 65, 415 65" fill="none" stroke="#00474C" stroke-width="3.5" stroke-linecap="round"></path>
+                        <circle cx="30" cy="85" r="6" fill="#FF7D86" stroke="#0A1617" stroke-width="1.5"></circle>
+                        <text x="20" y="106" font-size="10" fill="#BA1A1A" font-weight="600">errou</text>
+                        <circle cx="130" cy="135" r="5" fill="#00E5E0" stroke="#0A1617" stroke-width="1.5"></circle>
+                        <text x="115" y="152" font-size="10" fill="#00474C" font-weight="600">acertou</text>
+                        <circle cx="230" cy="105" r="5" fill="#00E5E0" stroke="#0A1617" stroke-width="1.5"></circle>
+                        <text x="215" y="122" font-size="10" fill="#00474C" font-weight="600">acertou</text>
+                        <circle cx="330" cy="85" r="5" fill="#00E5E0" stroke="#0A1617" stroke-width="1.5"></circle>
+                        <text x="315" y="102" font-size="10" fill="#00474C" font-weight="600">acertou</text>
+                        <circle cx="415" cy="65" r="6" fill="#00474C" stroke="#00E5E0" stroke-width="2"></circle>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between text-light-on-surface-variant">
+                    <span class="font-body text-body-sm" data-design-text-token="body-sm">Sua próxima questão depende da sua última resposta.</span>
+                    <button type="button" id="demo-next-btn" class="font-label text-label-md text-light-primary hover:underline whitespace-nowrap">Próximo passo →</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. TRI Simulator Section -->
+      <section id="nota" class="py-12 md:py-16 bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-gutter-xl">
+          <header class="max-w-2xl flex flex-col gap-gutter-md reveal-item">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              30 acertos podem valer 824 ou 641.
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              O Enem usa a TRI, que desconfia de quem erra as fáceis e acerta as difíceis. Arraste e veja acontecer com a prova de Matemática de 2024.
+            </p>
+          </header>
+
+          <div class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg shadow-sm reveal-item">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+              <div class="flex items-center gap-gutter-md">
+                <div class="rounded-lg bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md text-center min-w-[140px] transition-transform duration-state-change">
+                  <span class="font-label text-label-sm block opacity-90">Nota TRI estimada</span>
+                  <strong id="tri-score" class="font-display text-headline-lg tabular-nums block">824</strong>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <p id="tri-desc" class="font-title text-title-md text-light-on-surface">
+                    Acertou as <strong>30 questões mais fáceis</strong> da prova.
+                  </p>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Baseado nos microdados oficiais do Enem 2024 (45 questões de Matemática).</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-sm self-start md:self-center">
+                <img id="tri-mico-img" src="arte-08.svg" alt="Mico reagindo à nota TRI" class="w-16 h-16 object-contain mico-flutua transition-transform duration-state-change">
+              </div>
+            </div>
+
+            <!-- Interactive TRI Normal Distribution Graph -->
+            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm mb-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface">Distribuição da nota possível para os mesmos 30 acertos</span>
+                <div class="flex items-center gap-gutter-md font-label text-label-sm text-light-on-surface-variant">
+                  <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-mata inline-block"></span> Seu padrão atual</span>
+                  <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-light-outline inline-block"></span> Outros padrões (30 acertos)</span>
+                </div>
+              </div>
+              <svg id="tri-normal-svg" viewBox="0 0 720 190" class="w-full h-44 overflow-visible" role="img" aria-label="Gráfico de distribuição normal da TRI comparando padrões de resposta para 30 acertos">
+                <defs>
+                  <linearGradient id="tri-fill-grad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#00E5E0" stop-opacity="0.34"></stop>
+                    <stop offset="100%" stop-color="#00E5E0" stop-opacity="0.02"></stop>
+                  </linearGradient>
+                </defs>
+                <!-- Subtle Gridlines -->
+                <g stroke="#DBE4E5" stroke-width="1">
+                  <line x1="36" y1="35" x2="684" y2="35" stroke-dasharray="3 4"></line>
+                  <line x1="36" y1="90" x2="684" y2="90" stroke-dasharray="3 4"></line>
+                  <line x1="36" y1="150" x2="684" y2="150"></line>
+                </g>
+                <!-- Axis Ticks -->
+                <g font-family="Source Code Pro, monospace" font-size="11" fill="#404849" text-anchor="middle">
+                  <text x="60" y="172">500</text>
+                  <text x="210" y="172">600</text>
+                  <text x="360" y="172">700</text>
+                  <text x="510" y="172">800</text>
+                  <text x="660" y="172">900</text>
+                </g>
+                <!-- Overlapping Faded Normal Curves (populated by JS) -->
+                <g id="tri-ghost-curves"></g>
+                <!-- Active Normal Curve -->
+                <path id="tri-active-fill" fill="url(#tri-fill-grad)" d></path>
+                <path id="tri-active-stroke" fill="none" stroke="#00474C" stroke-width="3" stroke-linecap="round" d></path>
+                <!-- Live Score Marker -->
+                <line id="tri-marker-line" x1="546" y1="22" x2="546" y2="150" stroke="#00474C" stroke-width="1.5" stroke-dasharray="4 3"></line>
+                <circle id="tri-marker-dot" cx="546" cy="28" r="6" fill="#00E5E0" stroke="#00474C" stroke-width="2.5"></circle>
+                <g id="tri-marker-pill" transform="translate(546, 14)">
+                  <rect x="-26" y="-12" width="52" height="20" rx="10" fill="#00474C"></rect>
+                  <text id="tri-marker-text" x="0" y="2" text-anchor="middle" font-family="Source Code Pro, monospace" font-size="11" font-weight="600" fill="#FFFFFF">824</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Interactive Slider -->
+            <div class="flex flex-col gap-gutter-sm">
+              <label for="tri-slider" class="sr-only">Quais 30 questões você acertou</label>
+              <input id="tri-slider" type="range" min="0" max="15" value="0" class="w-full accent-mata cursor-pointer">
+              <div class="flex items-center justify-between font-label text-label-sm text-light-on-surface-variant">
+                <span>Acertou as 30 mais fáceis (824)</span>
+                <span class="text-light-on-surface font-mono tabular-nums">30 acertos</span>
+                <span>Errou 15 fáceis, acertou 15 difíceis (641)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Diagnostic Comparison (Ana vs Bruno) -->
+      <section class="py-12 md:py-16 border-b border-light-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-gutter-xl">
+          <header class="max-w-3xl flex flex-col gap-gutter-md reveal-item">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              Duas pessoas podem tirar a mesma nota e precisar de aulas completamente diferentes.
+            </h2>
+          </header>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch reveal-item">
+            <!-- Radar Graph comparing Ana vs Bruno -->
+            <div class="lg:col-span-4 rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-light-on-surface">Perfil por habilidade</span>
+                <span class="font-mono text-label-sm text-light-primary tabular-nums">Média 642</span>
+              </div>
+              <svg viewBox="0 0 260 230" class="w-full max-w-[260px] mx-auto" role="img" aria-label="Gráfico radar comparando Ana e Bruno nas quatro áreas de Matemática">
+                <!-- Concentric Grid Diamonds -->
+                <g fill="none" stroke="#DBE4E5" stroke-width="1">
+                  <polygon points="130,30 215,115 130,200 45,115"></polygon>
+                  <polygon points="130,58 187,115 130,172 73,115"></polygon>
+                  <polygon points="130,86 159,115 130,144 101,115"></polygon>
+                  <line x1="130" y1="30" x2="130" y2="200"></line>
+                  <line x1="45" y1="115" x2="215" y2="115"></line>
+                </g>
+                <!-- Ana Polygon (strong in Proporção & Gráficos, weak in Geometria) -->
+                <polygon points="130,98 199,115 130,172 59,115" fill="#00474C" fill-opacity="0.16" stroke="#00474C" stroke-width="2.2" stroke-linejoin="round"></polygon>
+                <!-- Bruno Polygon (strong in Geometria & Gráficos, weak in Proporção) -->
+                <polygon points="130,47 153,115 130,186 73,115" fill="#2B4BFF" fill-opacity="0.14" stroke="#2B4BFF" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="4 3"></polygon>
+                <!-- Axis Labels -->
+                <g font-family="Instrument Sans, sans-serif" font-size="11" font-weight="600" fill="#404849" text-anchor="middle">
+                  <text x="130" y="18">Geometria</text>
+                  <text x="224" y="119" text-anchor="start">Proporção</text>
+                  <text x="130" y="218">Gráficos</text>
+                  <text x="36" y="119" text-anchor="end">Números</text>
+                </g>
+              </svg>
+              <div class="flex items-center justify-center gap-gutter-md font-label text-label-sm pt-gutter-xs border-t border-light-outline-variant">
+                <span class="inline-flex items-center gap-1.5 text-light-on-surface"><span class="w-3 h-0.5 bg-mata inline-block"></span> Ana</span>
+                <span class="inline-flex items-center gap-1.5 text-light-on-surface"><span class="w-3 h-0.5 bg-azul inline-block"></span> Bruno</span>
+              </div>
+            </div>
+
+            <!-- Detailed Table -->
+            <div class="lg:col-span-8 rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg md:p-gutter-xl overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[520px]">
+              <thead>
+                <tr class="border-b border-light-outline-variant">
+                  <th scope="col" class="pb-gutter-md font-title text-title-lg text-light-on-surface w-1/3">Ana</th>
+                  <th scope="col" class="pb-gutter-md text-center w-1/3">
+                    <span class="font-headline text-headline-md text-light-primary tabular-nums block">642</span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant">25 acertos cada</span>
+                  </th>
+                  <th scope="col" class="pb-gutter-md font-title text-title-lg text-light-on-surface text-right w-1/3">Bruno</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant font-body text-body-sm">
+                <tr>
+                  <td class="py-3"><span class="inline-block w-2/12 h-2.5 rounded-full bg-light-error"></span> <span class="ml-2 tabular-nums text-light-on-surface-variant">2/10</span></td>
+                  <th scope="row" class="py-3 text-center font-label text-label-md text-light-on-surface">Geometria</th>
+                  <td class="py-3 text-right"><span class="mr-2 tabular-nums text-light-on-surface-variant">8/10</span> <span class="inline-block w-8/12 h-2.5 rounded-full bg-light-primary"></span></td>
+                </tr>
+                <tr>
+                  <td class="py-3"><span class="inline-block w-8/12 h-2.5 rounded-full bg-light-primary"></span> <span class="ml-2 tabular-nums text-light-on-surface-variant">9/11</span></td>
+                  <th scope="row" class="py-3 text-center font-label text-label-md text-light-on-surface">Proporção e porcentagem</th>
+                  <td class="py-3 text-right"><span class="mr-2 tabular-nums text-light-on-surface-variant">3/11</span> <span class="inline-block w-3/12 h-2.5 rounded-full bg-light-error"></span></td>
+                </tr>
+                <tr>
+                  <td class="py-3"><span class="inline-block w-6/12 h-2.5 rounded-full bg-light-primary"></span> <span class="ml-2 tabular-nums text-light-on-surface-variant">4/6</span></td>
+                  <th scope="row" class="py-3 text-center font-label text-label-md text-light-on-surface">Gráficos e estatística</th>
+                  <td class="py-3 text-right"><span class="mr-2 tabular-nums text-light-on-surface-variant">5/6</span> <span class="inline-block w-8/12 h-2.5 rounded-full bg-light-primary"></span></td>
+                </tr>
+                <tr>
+                  <td class="py-3"><span class="inline-block w-5/12 h-2.5 rounded-full bg-light-primary"></span> <span class="ml-2 tabular-nums text-light-on-surface-variant">5/6</span></td>
+                  <th scope="row" class="py-3 text-center font-label text-label-md text-light-on-surface">Números e sequências</th>
+                  <td class="py-3 text-right"><span class="mr-2 tabular-nums text-light-on-surface-variant">4/6</span> <span class="inline-block w-6/12 h-2.5 rounded-full bg-light-primary"></span></td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr class="border-t border-light-outline-variant">
+                  <td class="pt-gutter-md">
+                    <span class="font-label text-label-sm text-light-on-surface-variant block">Próxima aula</span>
+                    <strong class="font-title text-title-md text-light-primary block">Área de figuras planas</strong>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">12 min</span>
+                  </td>
+                  <td></td>
+                  <td class="pt-gutter-md text-right">
+                    <span class="font-label text-label-sm text-light-on-surface-variant block">Próxima aula</span>
+                    <strong class="font-title text-title-md text-light-primary block">Razão e proporção</strong>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">9 min</span>
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md reveal-item">
+            <div class="flex items-center gap-gutter-md">
+              <img src="arte-10.svg" alt="Mico acenando" class="w-14 h-14 object-contain shrink-0 mico-flutua">
+              <p class="font-body text-body-lg text-light-on-surface-variant max-w-xl text-pretty">
+                O Prepara faz essa conta com as suas respostas enquanto você estuda, e abre a aula que é sua.
+              </p>
+            </div>
+            <a href="#founder" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg hover:bg-tinta hover:-translate-y-0.5 transition-all duration-state-change self-start sm:self-center shrink-0">
+              <span data-design-text-token="label-lg">Quero ver a minha nota</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. How It Works (Two Models) -->
+      <section id="como-funciona" class="py-12 md:py-16 bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-gutter-xl">
+          <header class="max-w-2xl flex flex-col gap-gutter-md reveal-item">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              Enquanto você estuda, o Prepara estuda você.
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Cada resposta sua ensina alguma coisa aos modelos de inteligência artificial. Eles passam o dia respondendo a duas perguntas.
+            </p>
+          </header>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Card 1: Por que você errou -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" style="--stagger:0" class="reveal-item rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md h-full shadow-sm">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Por que você errou</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Cada alternativa errada entrega um raciocínio. A IA reconhece o seu e decide como o assunto volta.</p>
+                </div>
+                <img src="arte-11.svg" alt="Mico atento" class="w-10 h-10 object-contain shrink-0">
+              </header>
+
+              <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md flex-1">
+                <p class="font-body text-body-md text-light-on-surface font-semibold">Uma calça de R$ 80 está com 25% de desconto. Quanto você paga?</p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm" role="group" aria-label="Escolha uma resposta">
+                  <button type="button" data-err-opt="0" aria-pressed="true" class="err-opt-btn rounded-md border border-light-primary bg-light-primary text-light-on-primary px-3 py-2 font-label text-label-md transition-colors duration-state-change">A · R$ 20</button>
+                  <button type="button" data-err-opt="1" aria-pressed="false" class="err-opt-btn rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface px-3 py-2 font-label text-label-md hover:border-light-primary transition-colors duration-state-change">B · R$ 55</button>
+                  <button type="button" data-err-opt="2" aria-pressed="false" class="err-opt-btn rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface px-3 py-2 font-label text-label-md hover:border-light-primary transition-colors duration-state-change">C · R$ 60</button>
+                  <button type="button" data-err-opt="3" aria-pressed="false" class="err-opt-btn rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface px-3 py-2 font-label text-label-md hover:border-light-primary transition-colors duration-state-change">D · R$ 100</button>
+                </div>
+                <div id="err-feedback" class="rounded-md bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+                  <div class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">visibility</span>
+                    <div>
+                      <strong class="font-label text-label-md text-light-on-surface block">Parou no desconto</strong>
+                      <span class="font-body text-body-sm text-light-on-surface-variant">R$ 20 é o que sai do preço. Faltou tirar dos R$ 80.</span>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant font-body text-body-sm">
+                    <div><span class="text-light-on-surface-variant block">Tipo do erro</span><strong class="text-light-on-surface">Leitura da pergunta</strong></div>
+                    <div><span class="text-light-on-surface-variant block">Volta para você</span><strong class="text-light-on-surface">Em 3 dias, com outro enunciado</strong></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2: Quando você vai esquecer -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" style="--stagger:1" class="reveal-item rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md h-full shadow-sm">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Quando você vai esquecer</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">A IA estima a chance de você ainda lembrar de cada assunto e chama a revisão antes de ele sumir.</p>
+                </div>
+                <img src="arte-03.svg" alt="Mico piscando" class="w-10 h-10 object-contain shrink-0">
+              </header>
+
+              <div class="rounded-lg bg-light-surface-container-low text-light-on-surface border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md flex-1">
+                <div class="flex items-center justify-between font-mono text-label-sm">
+                  <span class="text-light-primary font-semibold">GENÉTICA · DOMÍNIO ESTIMADO</span>
+                  <span class="text-light-on-surface-variant">30 DIAS</span>
+                </div>
+                <div class="relative h-52 flex items-end">
+                  <svg viewBox="0 0 360 155" class="w-full h-full overflow-visible" role="img" aria-label="Curva de retenção de memória com faixa de incerteza e 3 revisões ao longo de 30 dias">
+                    <defs>
+                      <linearGradient id="mem-band-outer" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#00E5E0" stop-opacity="0.32"></stop>
+                        <stop offset="100%" stop-color="#00E5E0" stop-opacity="0.06"></stop>
+                      </linearGradient>
+                    </defs>
+                    <!-- Subtle light grid -->
+                    <g stroke="#DBE4E5" stroke-width="1">
+                      <line x1="34" y1="22" x2="346" y2="22"></line>
+                      <line x1="34" y1="54" x2="346" y2="54"></line>
+                      <line x1="34" y1="86" x2="346" y2="86"></line>
+                      <line x1="34" y1="118" x2="346" y2="118"></line>
+                      <line x1="88" y1="18" x2="88" y2="128"></line>
+                      <line x1="168" y1="18" x2="168" y2="128"></line>
+                      <line x1="252" y1="18" x2="252" y2="128"></line>
+                      <line x1="336" y1="18" x2="336" y2="128"></line>
+                    </g>
+                    <!-- Y-Axis Labels -->
+                    <g font-family="Source Code Pro, monospace" font-size="9" fill="#404849" text-anchor="end">
+                      <text x="29" y="25">100%</text>
+                      <text x="29" y="57">75%</text>
+                      <text x="29" y="89">50%</text>
+                      <text x="29" y="121">25%</text>
+                    </g>
+                    <!-- Without revision (dashed muted) -->
+                    <path d="M 38 30 Q 130 92, 340 122" fill="none" stroke="#899799" stroke-width="1.8" stroke-dasharray="4 4"></path>
+                    <!-- Layered uncertainty ribbon ("Faixa de incerteza") -->
+                    <path d="M 38 86 C 95 72, 130 62, 168 68 C 205 74, 222 50, 252 44 C 288 38, 312 36, 340 28 L 340 58 C 312 66, 288 68, 252 74 C 222 80, 205 104, 168 98 C 130 92, 95 102, 38 116 Z" fill="url(#mem-band-outer)"></path>
+                    <path d="M 38 92 C 95 78, 130 68, 168 74 C 205 80, 222 56, 252 50 C 288 44, 312 42, 340 34" fill="none" stroke="#00474C" stroke-opacity="0.18" stroke-width="1"></path>
+                    <path d="M 38 110 C 95 96, 130 86, 168 92 C 205 98, 222 74, 252 68 C 288 62, 312 60, 340 52" fill="none" stroke="#00474C" stroke-opacity="0.18" stroke-width="1"></path>
+                    <!-- Main mata retention curve -->
+                    <path pathLength="1" class="traca-svg traca-ativo" d="M 38 101 C 95 87, 130 77, 168 83 C 205 89, 222 65, 252 59 C 288 53, 312 51, 340 43" fill="none" stroke="#00474C" stroke-width="2.8" stroke-linecap="round"></path>
+                    <!-- Data nodes -->
+                    <circle cx="38" cy="101" r="3.5" fill="#FFFFFF" stroke="#00474C" stroke-width="1.8"></circle>
+                    <circle cx="88" cy="88" r="3.5" fill="#FFFFFF" stroke="#00474C" stroke-width="1.8"></circle>
+                    <circle cx="130" cy="79" r="3.5" fill="#FFFFFF" stroke="#00474C" stroke-width="1.8"></circle>
+                    <circle cx="168" cy="83" r="4.5" fill="#00E5E0" stroke="#00474C" stroke-width="1.8"></circle>
+                    <circle cx="212" cy="73" r="3.5" fill="#FFFFFF" stroke="#00474C" stroke-width="1.8"></circle>
+                    <circle cx="252" cy="59" r="4.5" fill="#00E5E0" stroke="#00474C" stroke-width="1.8"></circle>
+                    <circle cx="296" cy="51" r="3.5" fill="#FFFFFF" stroke="#00474C" stroke-width="1.8"></circle>
+                    <circle cx="340" cy="43" r="5" fill="#00474C" stroke="#00E5E0" stroke-width="2"></circle>
+                    <!-- Callout pin: Revisão de genética -->
+                    <line x1="168" y1="83" x2="168" y2="38" stroke="#00474C" stroke-width="1"></line>
+                    <rect x="112" y="18" width="112" height="20" rx="10" fill="#FFFFFF" stroke="#00474C" stroke-width="1.2"></rect>
+                    <text x="168" y="31" font-family="Instrument Sans, sans-serif" font-size="9.5" font-weight="600" fill="#00474C" text-anchor="middle">Revisão de genética</text>
+                    <!-- End score pill -->
+                    <text x="340" y="29" font-family="Source Code Pro, monospace" font-size="11" font-weight="600" fill="#00474C" text-anchor="end">89%</text>
+                    <text x="340" y="116" font-family="Source Code Pro, monospace" font-size="10" fill="#404849" text-anchor="end">21% sem revisar</text>
+                    <!-- X-Axis Day Markers -->
+                    <g font-family="Source Code Pro, monospace" font-size="9" fill="#404849" text-anchor="middle">
+                      <text x="38" y="145">01</text>
+                      <text x="88" y="145">04</text>
+                      <text x="168" y="145">08</text>
+                      <text x="252" y="145">18</text>
+                      <text x="336" y="145">30</text>
+                    </g>
+                  </svg>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm font-body text-body-sm border-t border-light-outline-variant pt-gutter-sm">
+                  <span class="inline-flex items-center gap-2 text-light-on-surface"><span class="w-4 h-0.5 bg-light-primary inline-block"></span> Estimativa por habilidade</span>
+                  <span class="inline-flex items-center gap-2 text-light-on-surface-variant"><span class="w-3 h-3 rounded-sm bg-light-secondary-container border border-light-primary inline-block"></span> Faixa de incerteza</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Constellation Knowledge Graph ("O que uma resposta revela?") -->
+          <article class="reveal-item rounded-xl bg-light-surface text-light-on-surface border border-light-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg overflow-hidden shadow-sm">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+              <div class="max-w-xl flex flex-col gap-gutter-xs">
+                <span class="font-mono text-label-sm text-light-primary font-semibold">GRAFO DE HABILIDADES · O QUE UMA RESPOSTA REVELA</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md-mobile md:text-headline-md text-light-on-surface text-balance">
+                  Um erro em Física puxa exatamente a fórmula e o minuto da aula.
+                </h3>
+              </div>
+              <span class="inline-flex items-center gap-2 self-start rounded-full bg-light-secondary-container border border-light-outline-variant px-3 py-1 font-mono text-label-sm text-light-on-secondary-container">
+                <span class="w-1.5 h-1.5 rounded-full bg-mata pulso-vivo" aria-hidden="true"></span>
+                <span>Pulso de diagnóstico ativo</span>
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+              <!-- Left: Constellation Graph SVG -->
+              <div class="lg:col-span-7 rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md relative overflow-hidden">
+                <svg viewBox="0 0 640 240" class="w-full h-auto overflow-visible" role="img" aria-label="Grafo de habilidades conectando Questão 60 a Densidade, Volume, Potências e Revisão">
+                  <!-- Background constellation mesh -->
+                  <g stroke="#00474C" stroke-opacity="0.16" stroke-width="1">
+                    <line x1="65" y1="150" x2="120" y2="95"></line><line x1="120" y1="95" x2="205" y2="48"></line>
+                    <line x1="205" y1="48" x2="285" y2="115"></line><line x1="285" y1="115" x2="365" y2="55"></line>
+                    <line x1="365" y1="55" x2="455" y2="180"></line><line x1="455" y1="180" x2="565" y2="112"></line>
+                    <line x1="120" y1="95" x2="175" y2="178"></line><line x1="175" y1="178" x2="285" y2="115"></line>
+                    <line x1="285" y1="115" x2="455" y2="180"></line><line x1="365" y1="55" x2="520" y2="52"></line>
+                    <line x1="520" y1="52" x2="565" y2="112"></line><line x1="205" y1="48" x2="365" y2="55"></line>
+                    <line x1="65" y1="150" x2="175" y2="178"></line><line x1="175" y1="178" x2="340" y2="205"></line>
+                    <line x1="340" y1="205" x2="455" y2="180"></line><line x1="455" y1="180" x2="590" y2="175"></line>
+                  </g>
+                  <!-- Ambient nodes -->
+                  <g fill="#00474C" fill-opacity="0.35">
+                    <circle cx="65" cy="150" r="3"></circle><circle cx="175" cy="178" r="3.5"></circle>
+                    <circle cx="365" cy="55" r="3.5"></circle><circle cx="520" cy="52" r="3"></circle>
+                    <circle cx="340" cy="205" r="3"></circle><circle cx="590" cy="175" r="3"></circle>
+                  </g>
+                  <!-- Floating ghost question tags -->
+                  <g font-family="Source Code Pro, monospace" font-size="9.5" fill="#404849">
+                    <rect x="26" y="136" width="44" height="18" rx="4" fill="#FFFFFF" stroke="#DBE4E5"></rect>
+                    <text x="48" y="148" text-anchor="middle">Q. 15</text>
+                    <rect x="342" y="38" width="44" height="18" rx="4" fill="#FFFFFF" stroke="#DBE4E5"></rect>
+                    <text x="364" y="50" text-anchor="middle">Q. 32</text>
+                    <rect x="150" y="186" width="44" height="18" rx="4" fill="#FFFFFF" stroke="#DBE4E5"></rect>
+                    <text x="172" y="198" text-anchor="middle">Q. 48</text>
+                    <rect x="526" y="40" width="44" height="18" rx="4" fill="#FFFFFF" stroke="#DBE4E5"></rect>
+                    <text x="548" y="52" text-anchor="middle">Q. 09</text>
+                  </g>
+                  <!-- Highlighted cyan diagnostic path -->
+                  <path d="M 120 95 C 165 90, 175 48, 225 48 C 270 48, 285 115, 330 115 C 385 115, 405 180, 455 180 C 505 180, 520 112, 565 112" fill="none" stroke="#00E5E0" stroke-opacity="0.45" stroke-width="8" stroke-linecap="round"></path>
+                  <path pathLength="1" class="traca-svg traca-ativo" d="M 120 95 C 165 90, 175 48, 225 48 C 270 48, 285 115, 330 115 C 385 115, 405 180, 455 180 C 505 180, 520 112, 565 112" fill="none" stroke="#00474C" stroke-width="2.6" stroke-linecap="round"></path>
+                  <!-- 5 Primary Nodes with Labels -->
+                  <g font-family="Instrument Sans, sans-serif" font-size="11" font-weight="600" fill="#0A1617">
+                    <circle cx="120" cy="95" r="7" fill="#FFFFFF" stroke="#00474C" stroke-width="2.5"></circle>
+                    <rect x="80" y="108" width="80" height="22" rx="11" fill="#FFFFFF" stroke="#00474C" stroke-width="1.2"></rect>
+                    <text x="120" y="123" text-anchor="middle">Questão 60</text>
+
+                    <circle cx="225" cy="48" r="7" fill="#FFFFFF" stroke="#00474C" stroke-width="2.5"></circle>
+                    <rect x="185" y="14" width="80" height="22" rx="11" fill="#FFFFFF" stroke="#00474C" stroke-width="1.2"></rect>
+                    <text x="225" y="29" text-anchor="middle">Densidade</text>
+
+                    <circle cx="330" cy="115" r="7" fill="#FFFFFF" stroke="#00474C" stroke-width="2.5"></circle>
+                    <rect x="295" y="128" width="70" height="22" rx="11" fill="#FFFFFF" stroke="#00474C" stroke-width="1.2"></rect>
+                    <text x="330" y="143" text-anchor="middle">Volume</text>
+
+                    <circle cx="455" cy="180" r="7" fill="#FFFFFF" stroke="#00474C" stroke-width="2.5"></circle>
+                    <rect x="415" y="193" width="80" height="22" rx="11" fill="#FFFFFF" stroke="#00474C" stroke-width="1.2"></rect>
+                    <text x="455" y="208" text-anchor="middle">Potências</text>
+
+                    <circle cx="565" cy="112" r="8" fill="#00E5E0" stroke="#00474C" stroke-width="2.5"></circle>
+                    <rect x="525" y="126" width="80" height="22" rx="11" fill="#00474C"></rect>
+                    <text x="565" y="141" text-anchor="middle" fill="#FFFFFF">Revisão</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Right: Question-to-Formula-to-Video Card -->
+              <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+                <div class="rounded-lg bg-light-surface-container-low text-light-on-surface p-gutter-md border border-light-outline-variant">
+                  <div class="flex items-center justify-between font-mono text-label-sm text-light-on-surface-variant pb-2 border-b border-light-outline-variant">
+                    <span>FUVEST 2026 · V1</span>
+                    <span>Q. 60</span>
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface mt-2">
+                    Um buraco negro tem a massa do Sol. Quantas vezes ele é mais denso que o Sol?
+                  </p>
+                  <div class="mt-3 flex items-center justify-between gap-2 font-mono text-label-sm">
+                    <span class="px-2 py-1 rounded-full bg-light-surface border border-light-outline-variant">A 10⁻²</span>
+                    <span class="px-2 py-1 rounded-full bg-light-surface border border-light-outline-variant">B 10⁴</span>
+                    <span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-semibold">C 10¹⁰</span>
+                    <span class="px-2 py-1 rounded-full bg-light-surface border border-light-outline-variant">D 10¹⁶</span>
+                  </div>
+                </div>
+
+                <div class="rounded-lg bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+                  <svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0" aria-hidden="true">
+                    <circle cx="40" cy="40" r="32" fill="none" stroke="#00474C" stroke-width="1.5" stroke-opacity="0.8"></circle>
+                    <ellipse cx="40" cy="40" rx="32" ry="12" fill="none" stroke="#00474C" stroke-width="1" stroke-opacity="0.5"></ellipse>
+                    <ellipse cx="40" cy="40" rx="14" ry="32" fill="none" stroke="#00474C" stroke-width="1" stroke-opacity="0.5"></ellipse>
+                    <line x1="40" y1="40" x2="66" y2="22" stroke="#00474C" stroke-width="1.8"></line>
+                    <circle cx="40" cy="40" r="2.5" fill="#00474C"></circle>
+                  </svg>
+                  <div class="flex-1">
+                    <p class="font-formula text-title-lg text-light-primary">V = (4/3) · πr³</p>
+                    <p class="font-body text-body-sm text-light-on-secondary-container mt-1">
+                      Você usou área no lugar de volume. A aula abre direto no minuto exato:
+                    </p>
+                    <div class="mt-2 flex items-center gap-2 font-mono text-label-sm text-light-primary">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">play_arrow</span>
+                      <div class="flex-1 h-1.5 rounded-full bg-light-surface overflow-hidden">
+                        <div class="w-2/3 h-full bg-light-primary rounded-full"></div>
+                      </div>
+                      <span>04:18</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. Adaptive Weekly Plan -->
+      <section id="plano" class="py-12 md:py-16 border-b border-light-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md reveal-item">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+                O que você aprende hoje muda o que você estuda amanhã.
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant">
+                Perdeu a terça? A quarta já está resolvida.
+              </p>
+
+              <fieldset class="flex flex-col gap-gutter-sm pt-gutter-sm">
+                <legend class="font-label text-label-md text-light-on-surface mb-gutter-xs">Como foi a sua terça?</legend>
+                <div class="flex flex-wrap gap-gutter-sm">
+                  <button type="button" data-plan-idx="0" class="plan-btn rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface px-gutter-md py-2 font-label text-label-md hover:border-light-primary transition-colors duration-state-change">Fui bem</button>
+                  <button type="button" data-plan-idx="1" class="plan-btn rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface px-gutter-md py-2 font-label text-label-md hover:border-light-primary transition-colors duration-state-change">Errei porcentagem</button>
+                  <button type="button" data-plan-idx="2" class="plan-btn rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface px-gutter-md py-2 font-label text-label-md hover:border-light-primary transition-colors duration-state-change">Só tive 20 minutos</button>
+                  <button type="button" data-plan-idx="3" class="plan-btn rounded-full border border-light-primary bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change">Não estudei</button>
+                </div>
+              </fieldset>
+
+              <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-start gap-gutter-sm mt-gutter-sm">
+                <img src="arte-06.svg" alt="Mico reorganizando o plano" class="w-12 h-12 object-contain shrink-0">
+                <div>
+                  <strong class="font-label text-label-md text-light-on-surface block">Mico</strong>
+                  <p id="plan-mico-text" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                    Genética é o que você está mais perto de esquecer, então abre a quarta. Era Vargas pode esperar até segunda, e o domingo continua livre.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg reveal-item flex flex-col gap-gutter-md">
+              <!-- Adaptive Weekly Flow Ribbon -->
+              <div class="rounded-lg bg-light-surface text-light-on-surface border border-light-outline-variant p-gutter-md relative overflow-hidden">
+                <svg viewBox="0 0 600 132" class="w-full h-auto overflow-visible" role="img" aria-label="Fluxo semanal adaptativo de segunda a domingo reorganizando revisões automaticamente">
+                  <!-- Day columns -->
+                  <g font-family="Source Code Pro, monospace" font-size="9.5" fill="#404849" text-anchor="middle">
+                    <text x="42" y="14">SEG</text><line x1="42" y1="22" x2="42" y2="122" stroke="#DBE4E5" stroke-width="1"></line>
+                    <text x="128" y="14">TER</text><line x1="128" y1="22" x2="128" y2="122" stroke="#DBE4E5" stroke-width="1"></line>
+                    <text x="214" y="14" fill="#00474C" font-weight="600">QUA</text><line x1="214" y1="22" x2="214" y2="122" stroke="#00474C" stroke-opacity="0.35" stroke-width="1.2"></line>
+                    <text x="300" y="14">QUI</text><line x1="300" y1="22" x2="300" y2="122" stroke="#DBE4E5" stroke-width="1"></line>
+                    <text x="386" y="14">SEX</text><line x1="386" y1="22" x2="386" y2="122" stroke="#DBE4E5" stroke-width="1"></line>
+                    <text x="472" y="14">SÁB</text><line x1="472" y1="22" x2="472" y2="122" stroke="#DBE4E5" stroke-width="1"></line>
+                    <text x="558" y="14">DOM</text><line x1="558" y1="22" x2="558" y2="122" stroke="#DBE4E5" stroke-width="1"></line>
+                  </g>
+                  <!-- Multi-strand cyan/mata flow ribbons -->
+                  <g fill="none" stroke-linecap="round">
+                    <path d="M 42 48 C 90 48, 100 88, 128 88 C 175 88, 250 48, 300 48 C 350 48, 360 104, 386 104 C 425 104, 440 68, 472 68 C 510 68, 525 48, 558 48" stroke="#00E5E0" stroke-opacity="0.35" stroke-width="10"></path>
+                    <path d="M 42 52 C 90 52, 100 92, 128 92 C 175 92, 250 52, 300 52 C 350 52, 360 108, 386 108 C 425 108, 440 72, 472 72 C 510 72, 525 52, 558 52" stroke="#00474C" stroke-opacity="0.65" stroke-width="2"></path>
+                    <path d="M 42 100 C 120 100, 180 78, 260 78 C 340 78, 420 50, 558 50" stroke="#00E5E0" stroke-opacity="0.28" stroke-width="6"></path>
+                  </g>
+                  <!-- Task Pill Nodes -->
+                  <g font-family="Instrument Sans, sans-serif" font-size="10" font-weight="600" fill="#0A1617" text-anchor="middle">
+                    <rect x="16" y="38" width="52" height="22" rx="11" fill="#FFFFFF" stroke="#00474C" stroke-width="1.2"></rect>
+                    <text x="42" y="53">Aula</text>
+
+                    <rect x="94" y="78" width="68" height="22" rx="11" fill="#FFFFFF" stroke="#00474C" stroke-width="1.2"></rect>
+                    <text x="128" y="93">Questões</text>
+
+                    <rect x="266" y="38" width="68" height="22" rx="11" fill="#00474C"></rect>
+                    <text x="300" y="53" fill="#FFFFFF">Revisão</text>
+
+                    <rect x="352" y="94" width="68" height="22" rx="11" fill="#FFFFFF" stroke="#00474C" stroke-width="1.2"></rect>
+                    <text x="386" y="109">Redação</text>
+
+                    <rect x="436" y="58" width="72" height="22" rx="11" fill="#FFFFFF" stroke="#00474C" stroke-width="1.2"></rect>
+                    <text x="472" y="73">Simulado</text>
+
+                    <rect x="520" y="38" width="74" height="22" rx="11" fill="#E2FAF9" stroke="#00474C" stroke-width="1.2"></rect>
+                    <text x="557" y="53">Inscrição</text>
+                  </g>
+                </svg>
+                <img src="arte-06.svg" alt="Mico reorganizando tarefas na quarta-feira" class="w-12 h-12 object-contain absolute bottom-2 left-[31%] mico-flutua pointer-events-none">
+              </div>
+
+              <div id="plan-week" class="flex flex-col gap-gutter-sm">
+                <!-- Populated by JS -->
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center gap-gutter-sm font-label text-label-sm text-light-on-surface-variant">
+                <span class="w-3 h-3 rounded-sm bg-light-secondary inline-block"></span>
+                <span>mudou por causa da terça</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. AI Tutors (Agentes: Cogui, Quivo, Nuno, Mico) -->
+      <section id="ia" class="py-12 md:py-16 bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-gutter-xl">
+          <header class="max-w-2xl flex flex-col gap-gutter-md reveal-item">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              Tem uma dúvida? A gente sabe quem chamar.
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              E a resposta mostra de onde saiu. A aula, a prova ou o edital abre do lado, no ponto exato, para você conferir.
+            </p>
+          </header>
+
+          <!-- COMPONENT: tabs-horizontal -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-gutter-lg reveal-item">
+            <div role="tablist" aria-label="Assuntos dos agentes" class="flex flex-wrap gap-gutter-xs p-1.5 rounded-full bg-light-surface-container self-start">
+              <button type="button" role="tab" data-agent-idx="0" aria-selected="true" class="agent-tab inline-flex items-center gap-2 rounded-full px-gutter-md py-1.5 font-label text-label-md bg-light-primary text-light-on-primary transition-colors duration-state-change">
+                <svg viewBox="108 96 372 372" class="w-5 h-5 rounded-full bg-light-surface shrink-0" aria-hidden="true"><path fill="#C7FAFF" stroke="#0A1617" stroke-width="24" d="M118 312 97 277 104 230 136 200 172 193 183 156 220 134 254 141 281 117 331 119 375 145 400 183 440 200 463 240 455 285 431 305 435 340 403 373 361 377 336 363 311 391 262 401 221 388 202 366 168 381 136 364 120 332z"></path><g transform="translate(352 288)"><path stroke="#0A1617" stroke-linecap="round" d="M-29-20v40M29-20v40" stroke-width="28"></path></g></svg>
+                Questões
+              </button>
+              <button type="button" role="tab" data-agent-idx="1" aria-selected="false" class="agent-tab inline-flex items-center gap-2 rounded-full px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                <svg viewBox="118 92 372 372" class="w-5 h-5 rounded-full bg-light-surface shrink-0" aria-hidden="true"><path fill="#FFD53D" stroke="#0A1617" stroke-width="24" d="M190 388 230 222 256 201 418 171 446 181 456 208 420 372 396 392 212 416z"></path><g transform="translate(352 322)"><path stroke="#0A1617" stroke-linecap="round" d="M-29-20v40M29-20v40" stroke-width="28"></path></g></svg>
+                Vestibulares
+              </button>
+              <button type="button" role="tab" data-agent-idx="2" aria-selected="false" class="agent-tab inline-flex items-center gap-2 rounded-full px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                <svg viewBox="92 78 420 420" class="w-5 h-5 rounded-full bg-light-surface shrink-0" aria-hidden="true"><path fill="#6FA8FF" stroke="#0A1617" stroke-width="24" d="M66 267 81 210 123 171 180 151 231 174 273 123 318 111 372 135 402 171 456 210 476 240 486 306 429 387 300 423 255 391 168 402 126 330z"></path><g transform="translate(389 298)"><path stroke="#0A1617" stroke-linecap="round" d="M-29-20v40M29-20v40" stroke-width="28"></path></g></svg>
+                Curso
+              </button>
+              <button type="button" role="tab" data-agent-idx="3" aria-selected="false" class="agent-tab inline-flex items-center gap-2 rounded-full px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                <svg viewBox="108 96 372 372" class="w-5 h-5 rounded-full bg-light-surface shrink-0" aria-hidden="true"><path fill="#C7FAFF" stroke="#0A1617" stroke-width="24" d="M118 312 97 277 104 230 136 200 172 193 183 156 220 134 254 141 281 117 331 119 375 145 400 183 440 200 463 240 455 285 431 305 435 340 403 373 361 377 336 363 311 391 262 401 221 388 202 366 168 381 136 364 120 332z"></path><g transform="translate(352 288)"><path stroke="#0A1617" stroke-linecap="round" d="M-29-20v40M29-20v40" stroke-width="28"></path></g></svg>
+                Redação
+              </button>
+              <button type="button" role="tab" data-agent-idx="4" aria-selected="false" class="agent-tab inline-flex items-center gap-2 rounded-full px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                <img src="arte-00.svg" alt class="w-5 h-5 rounded-full bg-light-surface object-contain shrink-0">
+                Rotina
+              </button>
+              <button type="button" role="tab" data-agent-idx="5" aria-selected="false" class="agent-tab inline-flex items-center gap-2 rounded-full px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                <svg viewBox="108 96 372 372" class="w-5 h-5 rounded-full bg-light-surface shrink-0" aria-hidden="true"><path fill="#C7FAFF" stroke="#0A1617" stroke-width="24" d="M118 312 97 277 104 230 136 200 172 193 183 156 220 134 254 141 281 117 331 119 375 145 400 183 440 200 463 240 455 285 431 305 435 340 403 373 361 377 336 363 311 391 262 401 221 388 202 366 168 381 136 364 120 332z"></path><g transform="translate(352 288)"><path stroke="#0A1617" stroke-linecap="round" d="M-29-20v40M29-20v40" stroke-width="28"></path></g></svg>
+                Matérias
+              </button>
+            </div>
+
+            <div id="agent-panel" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+              <!-- Left: Conversation -->
+              <div class="lg:col-span-6 rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="rounded-lg bg-light-surface-container-low p-gutter-md self-end max-w-md">
+                  <p id="ag-question" class="font-body text-body-md text-light-on-surface">Marquei A na 153 do Enem 2024 e não vi o erro.</p>
+                </div>
+                <span id="ag-called" class="font-label text-label-sm text-light-on-surface-variant">Mico chamou o Cogui</span>
+                <div class="rounded-lg bg-light-primary-container text-light-on-primary-container p-gutter-md flex items-start gap-gutter-sm">
+                  <div id="ag-who-avatar" class="w-10 h-10 rounded-full bg-light-surface border border-light-outline-variant shrink-0 flex items-center justify-center overflow-hidden">
+                    <svg viewBox="108 96 372 372" class="w-9 h-9" aria-hidden="true"><path fill="#C7FAFF" stroke="#0A1617" stroke-width="18" d="M118 312 97 277 104 230 136 200 172 193 183 156 220 134 254 141 281 117 331 119 375 145 400 183 440 200 463 240 455 285 431 305 435 340 403 373 361 377 336 363 311 391 262 401 221 388 202 366 168 381 136 364 120 332z"></path><g transform="translate(352 288)"><path class="mascote-olho" stroke="#0A1617" stroke-linecap="round" d="M-29-20v40M29-20v40" stroke-width="24"></path></g></svg>
+                  </div>
+                  <div class="flex flex-col gap-gutter-sm flex-1">
+                    <strong id="ag-who" class="font-label text-label-md">Cogui</strong>
+                    <p id="ag-answer" class="font-body text-body-md">Porcentagem vira decimal quando você divide por 100, e você multiplicou. 135,25 dividido por 100 dá 1,3525, a alternativa D.</p>
+                    <span id="ag-cite" class="inline-flex items-center gap-1.5 font-label text-label-sm pt-gutter-xs border-t border-light-outline-variant">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">menu_book</span>
+                      Enem 2024, caderno azul, página 20
+                    </span>
+                  </div>
+                </div>
+                <div class="rounded-lg bg-light-surface-container p-gutter-md flex items-start gap-gutter-sm">
+                  <img src="arte-00.svg" alt="Mico" class="w-8 h-8 object-contain">
+                  <div>
+                    <strong id="ag-followup-who" class="font-label text-label-md text-light-on-surface block">Mico</strong>
+                    <p id="ag-followup-text" class="font-body text-body-sm text-light-on-surface-variant">Já deixei duas parecidas no seu plano de amanhã.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Open Source Document -->
+              <div class="lg:col-span-6 rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+                  <span id="ag-source-title" class="font-label text-label-md text-light-on-surface">Enem 2024 · Questão 153</span>
+                  <span class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-label text-label-sm">Fonte aberta</span>
+                </div>
+                <div id="ag-source-body" class="font-body text-body-sm text-light-on-surface flex flex-col gap-gutter-sm">
+                  <p>Um instituto de pesquisa constatou que, nos últimos dez anos, o crescimento populacional de uma cidade foi de 135,25%.</p>
+                  <p>Qual é a <mark class="bg-light-secondary-container text-light-on-secondary-container px-1 rounded-sm">representação decimal da taxa percentual</mark> desse crescimento populacional?</p>
+                  <ol class="grid grid-cols-1 gap-gutter-xs pt-gutter-xs">
+                    <li class="rounded-sm bg-light-error-container text-light-on-error-container px-3 py-1.5 flex justify-between"><span><strong>A</strong> 13 525,0</span><span>você marcou</span></li>
+                    <li class="rounded-sm bg-light-surface-container-low px-3 py-1.5"><strong>B</strong> 135,25</li>
+                    <li class="rounded-sm bg-light-surface-container-low px-3 py-1.5"><strong>C</strong> 13,525</li>
+                    <li class="rounded-sm bg-light-primary-container text-light-on-primary-container px-3 py-1.5 flex justify-between"><span><strong>D</strong> 1,3525</span><span>gabarito</span></li>
+                    <li class="rounded-sm bg-light-surface-container-low px-3 py-1.5"><strong>E</strong> 0,13525</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Journey & Comparison -->
+      <section id="recursos" class="py-12 md:py-16 border-b border-light-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-gutter-xl">
+          <header class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg reveal-item">
+            <div class="max-w-2xl flex flex-col gap-gutter-md">
+              <div class="inline-flex items-center gap-gutter-sm self-start rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1">
+                <img src="arte-12.svg" alt="Ícone do app Prepara" class="w-5 h-5 rounded-sm object-contain">
+                <span class="font-label text-label-sm text-light-on-surface">Tudo no mesmo lugar</span>
+              </div>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+                Da primeira dúvida ao primeiro semestre.
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+                Da escolha do curso à matrícula, tudo o que você precisa para estudar, evoluir e chegar à universidade, num lugar só.
+              </p>
+            </div>
+            <img src="arte-13.svg" alt="Mico estudando no celular" class="w-24 h-24 md:w-28 md:h-28 object-contain shrink-0 mico-flutua hidden sm:block">
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+            <article style="--stagger:0" class="reveal-item rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm h-full hover:border-light-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">quiz</span>
+              <h3 class="font-title text-title-md text-light-on-surface">A primeira questão, do assunto certo</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-balance">1.839 do Enem desde 2017 e 2.107 do Provão Paulista, cada uma com a habilidade que ela cobra.</p>
+            </article>
+            <article style="--stagger:1" class="reveal-item rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm h-full hover:border-light-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">edit_note</span>
+              <h3 class="font-title text-title-md text-light-on-surface">O primeiro erro, com o motivo anotado</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Cada erro entra no caderno com o porquê e a data de volta. Só sai quando você acerta de novo dias depois.</p>
+            </article>
+            <article style="--stagger:2" class="reveal-item rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm h-full hover:border-light-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">play_circle</span>
+              <h3 class="font-title text-title-md text-light-on-surface">A primeira aula, no minuto certo</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Ela abre no pedaço que explica o seu erro, e você não assiste 40 minutos para achar 2.</p>
+            </article>
+            <article style="--stagger:3" class="reveal-item rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm h-full hover:border-light-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">article</span>
+              <h3 class="font-title text-title-md text-light-on-surface text-balance">A primeira redação, corrigida na hora</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Uma nota em cada competência do Enem, com o comentário no trecho que perdeu ponto e o que escrever no lugar.</p>
+            </article>
+            <article style="--stagger:4" class="reveal-item rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm h-full hover:border-light-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">monitoring</span>
+              <h3 class="font-title text-title-md text-light-on-surface text-balance">O primeiro simulado, com nota pela TRI</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">A nota sai por área, com a faixa em que ela pode cair, e não só com o número de acertos.</p>
+            </article>
+            <article style="--stagger:5" class="reveal-item rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm h-full hover:border-light-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">event_available</span>
+              <h3 class="font-title text-title-md text-light-on-surface">A primeira inscrição e a chamada</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Edital, isenção, documento e lista de espera acompanhados no dia em que importam até a matrícula.</p>
+            </article>
+          </div>
+
+          <!-- Comparison Table -->
+          <div class="pt-gutter-xl flex flex-col gap-gutter-lg">
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md-mobile md:text-headline-md text-light-on-surface text-balance">
+              O que a aula gravada e a IA comum não fazem por você.
+            </h3>
+            <div class="rounded-xl bg-light-surface border border-light-outline-variant overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[600px]">
+                <thead>
+                  <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                    <th scope="col" class="p-gutter-md font-label text-label-md text-light-on-surface-variant">Recurso</th>
+                    <th scope="col" class="p-gutter-md font-title text-title-md text-light-primary">Prepara</th>
+                    <th scope="col" class="p-gutter-md font-label text-label-md text-light-on-surface-variant">Cursinho gravado</th>
+                    <th scope="col" class="p-gutter-md font-label text-label-md text-light-on-surface-variant">IA comum</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant font-body text-body-sm">
+                  <tr>
+                    <th scope="row" class="p-gutter-md font-label text-label-md text-light-on-surface">Descobre por que você errou</th>
+                    <td class="p-gutter-md font-semibold text-light-primary">A cada questão</td>
+                    <td class="p-gutter-md text-light-on-surface-variant">Por sua conta</td>
+                    <td class="p-gutter-md text-light-on-surface-variant">Se você perguntar</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="p-gutter-md font-label text-label-md text-light-on-surface">Estima a sua nota pela TRI</th>
+                    <td class="p-gutter-md font-semibold text-light-primary">Todo dia</td>
+                    <td class="p-gutter-md text-light-on-surface-variant">Só no simulado</td>
+                    <td class="p-gutter-md text-light-on-surface-variant">Não</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="p-gutter-md font-label text-label-md text-light-on-surface">Muda o plano quando você falta</th>
+                    <td class="p-gutter-md font-semibold text-light-primary">Na hora</td>
+                    <td class="p-gutter-md text-light-on-surface-variant">Calendário da turma</td>
+                    <td class="p-gutter-md text-light-on-surface-variant">Se contar de novo</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="p-gutter-md font-label text-label-md text-light-on-surface">Mostra de onde tirou a resposta</th>
+                    <td class="p-gutter-md font-semibold text-light-primary">Aberta do lado</td>
+                    <td class="p-gutter-md text-light-on-surface-variant">No plantão</td>
+                    <td class="p-gutter-md text-light-on-surface-variant">Às vezes inventa</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="p-gutter-md font-label text-label-md text-light-on-surface">Corrige a sua redação</th>
+                    <td class="p-gutter-md font-semibold text-light-primary">Na mesma hora</td>
+                    <td class="p-gutter-md text-light-on-surface-variant">Em alguns dias</td>
+                    <td class="p-gutter-md text-light-on-surface-variant">Sem a régua do Enem</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="p-gutter-md font-label text-label-md text-light-on-surface">Tem gente estudando com você</th>
+                    <td class="p-gutter-md font-semibold text-light-primary">Sala e Ranking</td>
+                    <td class="p-gutter-md text-light-on-surface-variant">Depende da turma</td>
+                    <td class="p-gutter-md text-light-on-surface-variant">Não</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Study Room & Community -->
+      <section id="comunidade" class="py-12 md:py-16 bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-gutter-xl">
+          <header class="max-w-2xl flex flex-col gap-gutter-md reveal-item">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              Tem mais gente sonhando com a mesma coisa que você.
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Aqui ninguém estuda sozinho. Tem sala de estudo, grupo e Ranking da semana. Dá até vergonha de pegar o celular.
+            </p>
+          </header>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+            <!-- Study Room -->
+            <div style="--stagger:0" class="reveal-item lg:col-span-8 rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-md text-light-on-surface">Com o que você sonha?</span>
+                  <span class="inline-flex items-center gap-2 font-label text-label-sm text-light-primary">
+                    <span class="w-2 h-2 rounded-full bg-ciano pulso-vivo" aria-hidden="true"></span>
+                    Sala ao vivo
+                  </span>
+                </div>
+                <div class="flex flex-wrap gap-gutter-xs" role="group" aria-label="Escolha o curso">
+                  <button type="button" data-course="Medicina" class="course-btn rounded-full px-3 py-1.5 font-label text-label-sm bg-light-primary text-light-on-primary transition-colors duration-state-change">Medicina</button>
+                  <button type="button" data-course="Direito" class="course-btn rounded-full px-3 py-1.5 font-label text-label-sm bg-light-surface-container text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Direito</button>
+                  <button type="button" data-course="Engenharia" class="course-btn rounded-full px-3 py-1.5 font-label text-label-sm bg-light-surface-container text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Engenharia</button>
+                  <button type="button" data-course="Psicologia" class="course-btn rounded-full px-3 py-1.5 font-label text-label-sm bg-light-surface-container text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Psicologia</button>
+                  <button type="button" data-course="Computação" class="course-btn rounded-full px-3 py-1.5 font-label text-label-sm bg-light-surface-container text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Computação</button>
+                </div>
+              </div>
+
+              <ul id="study-room-list" class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+                <!-- Populated by JS -->
+              </ul>
+
+              <p class="font-body text-body-sm text-light-on-surface-variant">
+                Sala de exemplo. Só o seu cronômetro está contando de verdade.
+              </p>
+            </div>
+
+            <!-- Weekly Ranking -->
+            <div style="--stagger:1" class="reveal-item lg:col-span-4 rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <div>
+                <h3 class="font-title text-title-lg text-light-on-surface">Ranking da semana</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Vale a hora de estudo, não a nota, então dá para subir desde a primeira semana.</p>
+              </div>
+              <ol class="flex flex-col gap-gutter-xs font-body text-body-sm">
+                <li class="flex items-center justify-between px-3 py-2 rounded-md bg-light-surface-container-low"><span class="font-semibold">1. Bia</span><time class="font-mono tabular-nums text-light-on-surface-variant">14h20</time></li>
+                <li class="flex items-center justify-between px-3 py-2 rounded-md bg-light-secondary-container text-light-on-secondary-container"><span class="font-semibold">2. Você</span><time class="font-mono tabular-nums">13h45</time></li>
+                <li class="flex items-center justify-between px-3 py-2 rounded-md bg-light-surface-container-low"><span class="font-semibold">3. Rafa</span><time class="font-mono tabular-nums text-light-on-surface-variant">13h10</time></li>
+                <li class="flex items-center justify-between px-3 py-2 rounded-md bg-light-surface-container-low"><span class="font-semibold">4. Léo</span><time class="font-mono tabular-nums text-light-on-surface-variant">11h05</time></li>
+                <li class="flex items-center justify-between px-3 py-2 rounded-md bg-light-surface-container-low"><span class="font-semibold">5. Duda</span><time class="font-mono tabular-nums text-light-on-surface-variant">9h30</time></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Founder Offer -->
+      <section id="founder" class="py-12 md:py-16 border-b border-light-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-md reveal-item">
+              <div class="inline-flex items-center gap-gutter-sm self-start rounded-full bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-label text-label-sm">
+                <span class="w-2 h-2 rounded-full bg-mata pulso-vivo" aria-hidden="true"></span>
+                <span>Lançamento em 15 de janeiro</span>
+              </div>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+                Você chegou antes de todo mundo.
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+                Estamos formando a primeira geração do Prepara. Os 100 primeiros inscritos vão receber condições exclusivas de lançamento e uma carteira Founder numerada.
+              </p>
+
+              <!-- Live Countdown -->
+              <div id="founder-countdown" class="inline-flex items-center gap-gutter-md self-start rounded-lg bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm">
+                <div class="flex flex-col">
+                  <strong id="cd-days" class="font-mono text-title-lg text-light-primary tabular-nums">--</strong>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">dias</span>
+                </div>
+                <span class="font-mono text-title-md text-light-on-surface-variant">:</span>
+                <div class="flex flex-col">
+                  <strong id="cd-hours" class="font-mono text-title-lg text-light-primary tabular-nums">--</strong>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">horas</span>
+                </div>
+                <span class="font-mono text-title-md text-light-on-surface-variant">:</span>
+                <div class="flex flex-col">
+                  <strong id="cd-mins" class="font-mono text-title-lg text-light-primary tabular-nums">--</strong>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">min</span>
+                </div>
+              </div>
+
+              <form class="waitlist-form flex flex-col sm:flex-row gap-gutter-sm items-stretch sm:items-center max-w-lg pt-gutter-sm" novalidate>
+                <label class="flex-1 flex flex-col">
+                  <span class="sr-only">Seu melhor e-mail</span>
+                  <input type="email" required placeholder="Seu melhor e-mail" class="w-full rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+                </label>
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg hover:bg-tinta transition-all duration-state-change hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap">
+                  <span data-design-text-token="label-lg">Quero fazer parte</span>
+                </button>
+              </form>
+              <p class="waitlist-feedback hidden font-body text-body-sm text-light-primary" role="status"></p>
+
+              <p class="font-body text-body-sm text-light-on-surface-variant">
+                Edição limitada aos <strong class="text-light-on-surface">100 primeiros</strong> · Sem cartão para entrar na lista
+              </p>
+            </div>
+
+            <!-- Interactive 3D Founder Card -->
+            <div class="lg:col-span-5 flex flex-col items-center gap-gutter-md reveal-item" style="--stagger:1">
+              <div id="founder-stage" class="founder-stage w-full max-w-sm">
+                <div id="founder-card" class="carteira-3d carteira-tema-ciano relative overflow-hidden w-full rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-xl border border-light-outline-variant shadow-md">
+                  <svg id="founder-curves" viewBox="0 0 360 220" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none opacity-25 text-light-primary" aria-hidden="true"></svg>
+                  <div class="relative z-10 flex items-center justify-between">
+                    <img src="arte-01.svg" alt="Prepara" class="w-8 h-8 object-contain">
+                    <span class="rounded-full bg-light-primary text-light-on-primary px-3 py-0.5 font-mono text-label-sm font-semibold">1ST FOUNDER</span>
+                  </div>
+                  <div class="relative z-10 flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-light-on-surface-variant">Carteira de estudo</span>
+                    <div class="flex items-baseline justify-between">
+                      <strong class="font-title text-title-lg text-light-on-surface">Você</strong>
+                      <span class="font-mono text-mono-md tabular-nums text-light-primary font-semibold">13h45</span>
+                    </div>
+                  </div>
+                  <div class="relative z-10 flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant font-mono text-label-sm text-light-on-surface-variant">
+                    <span>Primeira geração</span>
+                    <span class="tabular-nums font-semibold text-light-on-surface">Nº 001 a 100</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center gap-gutter-sm" role="group" aria-label="Prove os 7 temas da carteira">
+                <span class="font-label text-label-sm text-light-on-surface-variant mr-1">Tema:</span>
+                <button type="button" data-card-theme="carteira-tema-ciano" class="theme-dot w-6 h-6 rounded-full bg-light-secondary-container border-2 border-light-on-surface transition-transform hover:scale-110" aria-label="Ciano" title="Ciano"></button>
+                <button type="button" data-card-theme="carteira-tema-azul" class="theme-dot w-6 h-6 rounded-full bg-gota border border-light-outline-variant transition-transform hover:scale-110" aria-label="Azul" title="Azul"></button>
+                <button type="button" data-card-theme="carteira-tema-prata" class="theme-dot w-6 h-6 rounded-full bg-light-surface-container-high border border-light-outline-variant transition-transform hover:scale-110" aria-label="Prata" title="Prata"></button>
+                <button type="button" data-card-theme="carteira-tema-ouro" class="theme-dot w-6 h-6 rounded-full bg-amarelo border border-light-outline-variant transition-transform hover:scale-110" aria-label="Ouro" title="Ouro"></button>
+                <button type="button" data-card-theme="carteira-tema-mare" class="theme-dot w-6 h-6 rounded-full bg-ciano border border-light-outline-variant transition-transform hover:scale-110" aria-label="Maré" title="Maré"></button>
+                <button type="button" data-card-theme="carteira-tema-aurora" class="theme-dot w-6 h-6 rounded-full bg-light-primary-container border border-light-outline-variant transition-transform hover:scale-110" aria-label="Aurora" title="Aurora"></button>
+                <button type="button" data-card-theme="carteira-tema-brilho" class="theme-dot w-6 h-6 rounded-full bg-lingua border border-light-outline-variant transition-transform hover:scale-110" aria-label="Brilho" title="Brilho"></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8 Founder Perks -->
+          <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <li style="--stagger:0" class="reveal-item rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">key</span>
+              <strong class="font-title text-title-md text-light-on-surface">Acesso antecipado</strong>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Antes de abrir para todo mundo.</span>
+            </li>
+            <li style="--stagger:1" class="reveal-item rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">sell</span>
+              <strong class="font-title text-title-md text-light-on-surface">Desconto de fundador</strong>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Você paga menos no lançamento.</span>
+            </li>
+            <li style="--stagger:2" class="reveal-item rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">badge</span>
+              <strong class="font-title text-title-md text-light-on-surface">Carteira numerada</strong>
+              <span class="font-body text-body-sm text-light-on-surface-variant">De 001 a 100, com os 7 temas liberados.</span>
+            </li>
+            <li style="--stagger:3" class="reveal-item rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">verified</span>
+              <strong class="font-title text-title-md text-light-on-surface">Selo 1ST</strong>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Na carteira compartilhada, no perfil e no Ranking.</span>
+            </li>
+            <li style="--stagger:4" class="reveal-item rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">forum</span>
+              <strong class="font-title text-title-md text-light-on-surface">Fala com quem cria</strong>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Canal direto com a equipe do Prepara.</span>
+            </li>
+            <li style="--stagger:5" class="reveal-item rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">tune</span>
+              <strong class="font-title text-title-md text-light-on-surface">Você ajuda a decidir</strong>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Seus pedidos entram primeiro no que a gente constrói.</span>
+            </li>
+            <li style="--stagger:6" class="reveal-item rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">rocket_launch</span>
+              <strong class="font-title text-title-md text-light-on-surface">Novidades em primeira mão</strong>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Testa novos agentes e simulados antes do público.</span>
+            </li>
+            <li style="--stagger:7" class="reveal-item rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">lock_open</span>
+              <strong class="font-title text-title-md text-light-on-surface">Vaga garantida</strong>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Sem fila quando a plataforma abrir em janeiro.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 10. FAQ -->
+      <section id="duvidas" class="py-12 md:py-16 bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-page-margin-mobile md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-4">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              Antes que você pergunte.
+            </h2>
+          </div>
+          <div class="lg:col-span-8 flex flex-col divide-y divide-light-outline-variant border-y border-light-outline-variant">
+            <details class="py-gutter-md group">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer font-title text-title-md text-light-on-surface list-none">
+                <span>Quanto custa?</span>
+                <span class="material-symbols-outlined faq-icon transition-transform duration-state-change" aria-hidden="true">add</span>
+              </summary>
+              <p class="font-body text-body-md text-light-on-surface-variant pt-gutter-sm text-pretty">Entrar na lista é de graça. O preço sai no lançamento, dia 15 de janeiro, e os 100 primeiros pagam menos.</p>
+            </details>
+            <details class="py-gutter-md group">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer font-title text-title-md text-light-on-surface list-none">
+                <span>O que acontece depois que eu deixo o e-mail?</span>
+                <span class="material-symbols-outlined faq-icon transition-transform duration-state-change" aria-hidden="true">add</span>
+              </summary>
+              <p class="font-body text-body-md text-light-on-surface-variant pt-gutter-sm text-pretty">A confirmação da pré-inscrição chega na hora. Depois alguém da equipe te escreve para saber como você estuda e o que está te travando. Para sair da lista, é só responder.</p>
+            </details>
+            <details class="py-gutter-md group">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer font-title text-title-md text-light-on-surface list-none">
+                <span>A nota do Prepara é igual à do Enem?</span>
+                <span class="material-symbols-outlined faq-icon transition-transform duration-state-change" aria-hidden="true">add</span>
+              </summary>
+              <p class="font-body text-body-md text-light-on-surface-variant pt-gutter-sm text-pretty">É uma estimativa, feita com o mesmo modelo da TRI que o Enem usa. Por isso ela vem com a faixa em que a sua nota pode cair, e a faixa aperta conforme você responde mais questões.</p>
+            </details>
+            <details class="py-gutter-md group">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer font-title text-title-md text-light-on-surface list-none">
+                <span>Já pago cursinho, preciso disso?</span>
+                <span class="material-symbols-outlined faq-icon transition-transform duration-state-change" aria-hidden="true">add</span>
+              </summary>
+              <p class="font-body text-body-md text-light-on-surface-variant pt-gutter-sm text-pretty">O cursinho dá a matéria inteira para a turma inteira. O Prepara acha o pedaço que está derrubando a sua nota, e um ajuda o outro.</p>
+            </details>
+            <details class="py-gutter-md group">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer font-title text-title-md text-light-on-surface list-none">
+                <span>E se eu só tiver 20 minutos por dia?</span>
+                <span class="material-symbols-outlined faq-icon transition-transform duration-state-change" aria-hidden="true">add</span>
+              </summary>
+              <p class="font-body text-body-md text-light-on-surface-variant pt-gutter-sm text-pretty">O plano cabe em 20 minutos e começa pelo que mais rende ponto. No dia em que nem isso der, o que faltou vai para os outros.</p>
+            </details>
+            <details class="py-gutter-md group">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer font-title text-title-md text-light-on-surface list-none">
+                <span>A IA inventa resposta?</span>
+                <span class="material-symbols-outlined faq-icon transition-transform duration-state-change" aria-hidden="true">add</span>
+              </summary>
+              <p class="font-body text-body-md text-light-on-surface-variant pt-gutter-sm text-pretty">Toda resposta vem com a fonte aberta do lado, que pode ser o edital, a aula ou a questão, e você confere na hora.</p>
+            </details>
+            <details class="py-gutter-md group">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer font-title text-title-md text-light-on-surface list-none">
+                <span>Serve para Fuvest, Unicamp e Provão Paulista?</span>
+                <span class="material-symbols-outlined faq-icon transition-transform duration-state-change" aria-hidden="true">add</span>
+              </summary>
+              <p class="font-body text-body-md text-light-on-surface-variant pt-gutter-sm text-pretty">Serve. Você diz qual prova vai fazer, e as questões, a redação e o plano seguem ela. Dá para estudar para mais de uma.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. Final CTA -->
+      <section class="py-12 md:py-16">
+        <div class="max-w-[1200px] mx-auto px-page-margin-mobile md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              A gente quer estar com você quando sair o seu nome.
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Deixe o seu e-mail, e a gente te chama antes de abrir para todo mundo.
+            </p>
+            <form class="waitlist-form flex flex-col sm:flex-row gap-gutter-sm items-stretch sm:items-center max-w-lg pt-gutter-sm" novalidate>
+              <label class="flex-1 flex flex-col">
+                <span class="sr-only">Seu melhor e-mail</span>
+                <input type="email" required placeholder="Seu melhor e-mail" class="w-full rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+              </label>
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg hover:bg-tinta transition-colors duration-state-change whitespace-nowrap">
+                <span data-design-text-token="label-lg">Entrar na lista</span>
+              </button>
+            </form>
+            <p class="waitlist-feedback hidden font-body text-body-sm text-light-primary" role="status"></p>
+          </div>
+
+          <div class="reveal-item lg:col-span-5 rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm flex-1">
+              <div class="h-3 w-3/4 rounded-full bg-light-surface-container-high"></div>
+              <div class="h-3 w-1/2 rounded-full bg-light-surface-container-high"></div>
+              <div class="rounded-md bg-light-secondary-container text-light-on-secondary-container px-3 py-2 flex items-center justify-between">
+                <strong class="font-label text-label-md">Seu nome</strong>
+                <span class="font-label text-label-sm">aprovado</span>
+              </div>
+              <div class="h-3 w-2/3 rounded-full bg-light-surface-container-high"></div>
+            </div>
+            <img src="arte-05.svg" alt="Mico pulando e comemorando sua aprovação" class="w-24 h-24 object-contain shrink-0 mico-flutua">
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low py-gutter-xl">
+      <div class="max-w-[1200px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="arte-01.svg" alt="Prepara" class="w-7 h-7 object-contain">
+          <strong class="font-title text-title-md text-light-primary">Prepara</strong>
+          <span class="font-body text-body-sm text-light-on-surface-variant ml-2">Da primeira dúvida ao primeiro semestre.</span>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant max-w-md">
+          O Prepara é independente e não tem ligação com o Inep nem com as universidades. As notas mostradas aqui são estimativas.
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Helper: Parametric SVG curves for Founder cards
+      function buildCardCurves(svgEl) {
+        if (!svgEl) return;
+        const paths = [];
+        for (let i = 0; i < 6; i++) {
+          const y0 = 28 + i * 30;
+          const y1 = 18 + ((i * 37) % 160);
+          const y2 = 40 + ((i * 53) % 150);
+          paths.push(`<path d="M-20 ${y0} C 90 ${y1}, 240 ${y2}, 380 ${y0 + 18}" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="${0.28 + (i % 3) * 0.14}"/>`);
+        }
+        svgEl.innerHTML = paths.join('');
+      }
+      buildCardCurves(document.getElementById('founder-curves'));
+      buildCardCurves(document.getElementById('ab-carteira-curves'));
+
+      // 1. Rotating Hero Headlines + 6-Step Auto-Playing Demo
+      const heroPhrases = document.querySelectorAll('.frases > .frase');
+      let phraseIdx = 0;
+      if (heroPhrases.length > 1 && !prefersReduced) {
+        setInterval(() => {
+          const prev = heroPhrases[phraseIdx];
+          phraseIdx = (phraseIdx + 1) % heroPhrases.length;
+          const next = heroPhrases[phraseIdx];
+          prev.classList.remove('on', 'primeira');
+          prev.classList.add('ja');
+          next.classList.remove('ja', 'primeira');
+          next.classList.add('on');
+          setTimeout(() => prev.classList.remove('ja'), 520);
+        }, 4600);
+      }
+
+      const demoTabs = document.querySelectorAll('.demo-tab');
+      const demoPanels = document.querySelectorAll('.demo-panel');
+      const demoNextBtn = document.getElementById('demo-next-btn');
+      const demoCard = demoNextBtn ? demoNextBtn.closest('.rounded-xl') : null;
+      let currentDemo = 0;
+      let demoPaused = false;
+
+      function setDemoStep(idx) {
+        currentDemo = idx;
+        demoTabs.forEach((t, i) => {
+          const active = i === idx;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.className = active
+            ? 'demo-tab rounded-full px-3 py-1.5 font-label text-label-sm bg-light-primary text-light-on-primary transition-colors duration-state-change'
+            : 'demo-tab rounded-full px-3 py-1.5 font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
+        });
+        demoPanels.forEach((p, i) => {
+          p.classList.toggle('hidden', i !== idx);
+        });
+      }
+
+      demoTabs.forEach((t) => t.addEventListener('click', () => {
+        demoPaused = true;
+        setDemoStep(Number(t.dataset.demoStep));
+      }));
+      if (demoNextBtn) {
+        demoNextBtn.addEventListener('click', () => {
+          demoPaused = true;
+          setDemoStep((currentDemo + 1) % demoTabs.length);
+        });
+      }
+      if (demoCard) {
+        demoCard.addEventListener('mouseenter', () => { demoPaused = true; });
+        demoCard.addEventListener('mouseleave', () => { demoPaused = false; });
+      }
+      if (demoTabs.length > 1 && !prefersReduced) {
+        setInterval(() => {
+          if (!demoPaused) setDemoStep((currentDemo + 1) % demoTabs.length);
+        }, 5200);
+      }
+
+      // 2. TRI Simulator + Interactive Normal Distribution Curves
+      const triScores = [824, 811, 798, 785, 772, 759, 747, 735, 722, 709, 697, 685, 673, 661, 650, 641];
+      const triSlider = document.getElementById('tri-slider');
+      const triScoreEl = document.getElementById('tri-score');
+      const triDescEl = document.getElementById('tri-desc');
+      const triMicoEl = document.getElementById('tri-mico-img');
+      const triGhostGroup = document.getElementById('tri-ghost-curves');
+      const triActiveFill = document.getElementById('tri-active-fill');
+      const triActiveStroke = document.getElementById('tri-active-stroke');
+      const triMarkerLine = document.getElementById('tri-marker-line');
+      const triMarkerDot = document.getElementById('tri-marker-dot');
+      const triMarkerPill = document.getElementById('tri-marker-pill');
+      const triMarkerText = document.getElementById('tri-marker-text');
+
+      function scoreToX(s) {
+        return 60 + (s - 500) * 1.5;
+      }
+
+      function buildNormalPaths(meanScore, sigmaScore, peakHeight) {
+        const baseY = 150;
+        const mu = scoreToX(meanScore);
+        const sigma = sigmaScore * 1.5;
+        const pts = [];
+        for (let x = 36; x <= 684; x += 6) {
+          const z = (x - mu) / sigma;
+          const y = baseY - peakHeight * Math.exp(-0.5 * z * z);
+          pts.push([x, Number(y.toFixed(1))]);
+        }
+        const strokeD = pts.map(([x, y], idx) => `${idx === 0 ? 'M' : 'L'} ${x} ${y}`).join(' ');
+        const fillD = `${strokeD} L 684 ${baseY} L 36 ${baseY} Z`;
+        return { strokeD, fillD, mu, peakY: baseY - peakHeight };
+      }
+
+      if (triGhostGroup) {
+        const ghostSpecs = [
+          { mean: 641, sigma: 38, peak: 88, op: 0.14 },
+          { mean: 697, sigma: 35, peak: 96, op: 0.18 },
+          { mean: 759, sigma: 32, peak: 104, op: 0.18 },
+          { mean: 824, sigma: 28, peak: 112, op: 0.14 }
+        ];
+        triGhostGroup.innerHTML = ghostSpecs.map((g) => {
+          const { strokeD, fillD } = buildNormalPaths(g.mean, g.sigma, g.peak);
+          return `<path d="${fillD}" fill="#899799" fill-opacity="${(g.op * 0.45).toFixed(2)}"/>
+                  <path d="${strokeD}" fill="none" stroke="#899799" stroke-opacity="${(g.op + 0.18).toFixed(2)}" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+        }).join('');
+      }
+
+      function updateTriGraph(score, mistakes) {
+        const sigmaScore = 26 + mistakes * 0.9;
+        const peakHeight = 114 - mistakes * 1.1;
+        const { strokeD, fillD, mu, peakY } = buildNormalPaths(score, sigmaScore, peakHeight);
+        if (triActiveFill) triActiveFill.setAttribute('d', fillD);
+        if (triActiveStroke) triActiveStroke.setAttribute('d', strokeD);
+        if (triMarkerLine) {
+          triMarkerLine.setAttribute('x1', mu.toFixed(1));
+          triMarkerLine.setAttribute('x2', mu.toFixed(1));
+          triMarkerLine.setAttribute('y1', (peakY - 4).toFixed(1));
+        }
+        if (triMarkerDot) {
+          triMarkerDot.setAttribute('cx', mu.toFixed(1));
+          triMarkerDot.setAttribute('cy', peakY.toFixed(1));
+        }
+        if (triMarkerPill) {
+          triMarkerPill.setAttribute('transform', `translate(${mu.toFixed(1)}, ${Math.max(14, peakY - 16).toFixed(1)})`);
+        }
+        if (triMarkerText) triMarkerText.textContent = String(score);
+      }
+
+      updateTriGraph(824, 0);
+
+      if (triSlider) {
+        triSlider.addEventListener('input', () => {
+          const m = Number(triSlider.value);
+          const score = triScores[m] ?? 641;
+          triScoreEl.textContent = String(score);
+          updateTriGraph(score, m);
+          if (m === 0) {
+            triDescEl.innerHTML = 'Acertou as <strong>30 questões mais fáceis</strong> da prova.';
+            triMicoEl.src = 'arte-08.svg';
+          } else {
+            const lost = 824 - score;
+            triDescEl.innerHTML = `Errou <strong>${m} ${m > 1 ? 'fáceis' : 'fácil'}</strong>, acertou <strong>${m} ${m > 1 ? 'difíceis' : 'difícil'}</strong> no lugar e perdeu <strong>${lost} pontos</strong>.`;
+            triMicoEl.src = m < 8 ? 'arte-02.svg' : 'arte-09.svg';
+          }
+        });
+      }
+
+      // 3. Error Diagnosis Options
+      const errorOptions = [
+        { title: 'Parou no desconto', desc: 'R$ 20 é o que sai do preço. Faltou tirar dos R$ 80.', type: 'Leitura da pergunta', back: 'Em 3 dias, com outro enunciado' },
+        { title: 'Leu 25% como R$ 25', desc: 'Um quarto de R$ 80 é R$ 20, e você tirou R$ 25.', type: 'Conceito de porcentagem', back: 'Hoje, depois de 4 min de aula' },
+        { title: 'Acertou, e do jeito certo', desc: 'Um quarto de R$ 80 é R$ 20, e sobram R$ 60.', type: 'Nenhum', back: 'Em 12 dias, para não esquecer' },
+        { title: 'Somou em vez de tirar', desc: 'R$ 100 é o preço com 25% de aumento.', type: 'Troca de operação', back: 'Amanhã, com uma mais simples' }
+      ];
+      const errBtns = document.querySelectorAll('.err-opt-btn');
+      const errFeedback = document.getElementById('err-feedback');
+
+      errBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.errOpt);
+          const item = errorOptions[idx];
+          errBtns.forEach((b, i) => {
+            const active = i === idx;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'err-opt-btn rounded-md border border-light-primary bg-light-primary text-light-on-primary px-3 py-2 font-label text-label-md transition-colors duration-state-change'
+              : 'err-opt-btn rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface px-3 py-2 font-label text-label-md hover:border-light-primary transition-colors duration-state-change';
+          });
+          errFeedback.innerHTML = `
+            <div class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">${idx === 2 ? 'check_circle' : 'visibility'}</span>
+              <div>
+                <strong class="font-label text-label-md text-light-on-surface block">${item.title}</strong>
+                <span class="font-body text-body-sm text-light-on-surface-variant">${item.desc}</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant font-body text-body-sm">
+              <div><span class="text-light-on-surface-variant block">Tipo do erro</span><strong class="text-light-on-surface">${item.type}</strong></div>
+              <div><span class="text-light-on-surface-variant block">Volta para você</span><strong class="text-light-on-surface">${item.back}</strong></div>
+            </div>`;
+        });
+      });
+
+      // 4. Adaptive Weekly Plan
+      const plans = [
+        {
+          mico: 'Porcentagem ficou firme e só volta daqui a 12 dias. Amanhã já dá para entrar em juros.',
+          days: [
+            ['Ter', [['Porcentagem · 20m', false], ['Genética · 20m', false], ['Crase · 20m', false]]],
+            ['Qua', [['Juros · 20m', true], ['Geometria espacial · 40m', false]]],
+            ['Qui', [['Gráficos · 20m', false], ['Ecologia · 20m', false]]],
+            ['Sex', [['Redação · 60m', false]]],
+            ['Sáb', [['Simulado · 40m', false], ['Era Vargas · 20m', true]]],
+            ['Dom', []]
+          ]
+        },
+        {
+          mico: 'Você leu 25% como R$ 25. A quarta começa por aí, com 4 minutos de aula, e Era Vargas foi para sábado.',
+          days: [
+            ['Ter', [['Porcentagem (erro)', false], ['Genética · 20m', false], ['Crase · 20m', false]]],
+            ['Qua', [['Porcentagem · 20m', true], ['Geometria espacial · 40m', false]]],
+            ['Qui', [['Gráficos · 20m', false], ['Ecologia · 20m', false]]],
+            ['Sex', [['Redação · 60m', false]]],
+            ['Sáb', [['Simulado · 40m', false], ['Era Vargas · 20m', true]]],
+            ['Dom', []]
+          ]
+        },
+        {
+          mico: 'Coube genética, que era o mais urgente. Porcentagem foi para quarta, crase para quinta, e o domingo continua livre.',
+          days: [
+            ['Ter', [['Genética · 20m', false]]],
+            ['Qua', [['Porcentagem · 20m', true], ['Geometria espacial · 40m', false]]],
+            ['Qui', [['Gráficos · 20m', false], ['Ecologia · 20m', false], ['Crase · 20m', true]]],
+            ['Sex', [['Redação · 60m', false]]],
+            ['Sáb', [['Simulado · 40m', false], ['Era Vargas · 20m', true]]],
+            ['Dom', []]
+          ]
+        },
+        {
+          mico: 'Genética é o que você está mais perto de esquecer, então abre a quarta. Era Vargas pode esperar até segunda, e o domingo continua livre.',
+          days: [
+            ['Ter', []],
+            ['Qua', [['Genética · 20m', true], ['Geometria espacial · 40m', false]]],
+            ['Qui', [['Gráficos · 20m', false], ['Ecologia · 20m', false], ['Porcentagem · 20m', true]]],
+            ['Sex', [['Redação · 60m', false]]],
+            ['Sáb', [['Simulado · 40m', false], ['Crase · 20m', true]]],
+            ['Dom', []]
+          ]
+        }
+      ];
+
+      const planBtns = document.querySelectorAll('.plan-btn');
+      const planWeekEl = document.getElementById('plan-week');
+      const planMicoText = document.getElementById('plan-mico-text');
+
+      function renderPlan(idx) {
+        const plan = plans[idx];
+        planMicoText.textContent = plan.mico;
+        planBtns.forEach((b, i) => {
+          const active = i === idx;
+          b.className = active
+            ? 'plan-btn rounded-full border border-light-primary bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change'
+            : 'plan-btn rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface px-gutter-md py-2 font-label text-label-md hover:border-light-primary transition-colors duration-state-change';
+        });
+        planWeekEl.innerHTML = plan.days.map(([day, blocks], rIdx) => {
+          const items = blocks.length
+            ? blocks.map(([label, changed], bIdx) =>
+                `<span style="--d:${rIdx * 45 + bIdx * 35}ms" class="bloco-entra rounded-md px-3 py-1.5 font-label text-label-sm transition-transform duration-state-change hover:-translate-y-0.5 ${changed ? 'bg-light-secondary-container text-light-on-secondary-container shadow-sm' : 'bg-light-surface border border-light-outline-variant text-light-on-surface'}">${label}</span>`
+              ).join('')
+            : `<span style="--d:${rIdx * 45}ms" class="bloco-entra font-body text-body-sm text-light-on-surface-variant">${day === 'Dom' ? 'Livre' : 'Sem estudo'}</span>`;
+          return `<div class="flex flex-col sm:flex-row sm:items-center gap-gutter-sm py-1.5">
+            <span class="font-label text-label-md text-light-on-surface w-12 shrink-0">${day}</span>
+            <div class="flex flex-wrap gap-gutter-xs flex-1">${items}</div>
+          </div>`;
+        }).join('');
+      }
+      planBtns.forEach((b) => b.addEventListener('click', () => renderPlan(Number(b.dataset.planIdx))));
+      renderPlan(3);
+
+      // 5. AI Agents Tabs (6 tabs with dynamic mascot avatars)
+      const agentAvatars = {
+        Cogui: '<svg viewBox="108 96 372 372" class="w-9 h-9" aria-hidden="true"><path fill="#C7FAFF" stroke="#0A1617" stroke-width="18" d="M118 312 97 277 104 230 136 200 172 193 183 156 220 134 254 141 281 117 331 119 375 145 400 183 440 200 463 240 455 285 431 305 435 340 403 373 361 377 336 363 311 391 262 401 221 388 202 366 168 381 136 364 120 332z"/><g transform="translate(352 288)"><path class="mascote-olho" stroke="#0A1617" stroke-linecap="round" d="M-29-20v40M29-20v40" stroke-width="24"/></g></svg>',
+        Quivo: '<svg viewBox="118 92 372 372" class="w-9 h-9" aria-hidden="true"><path fill="#FFD53D" stroke="#0A1617" stroke-width="18" d="M190 388 230 222 256 201 418 171 446 181 456 208 420 372 396 392 212 416z"/><g transform="translate(352 322)"><path class="mascote-olho" stroke="#0A1617" stroke-linecap="round" d="M-29-20v40M29-20v40" stroke-width="24"/></g></svg>',
+        Nuno: '<svg viewBox="92 78 420 420" class="w-9 h-9" aria-hidden="true"><path fill="#6FA8FF" stroke="#0A1617" stroke-width="18" d="M66 267 81 210 123 171 180 151 231 174 273 123 318 111 372 135 402 171 456 210 476 240 486 306 429 387 300 423 255 391 168 402 126 330z"/><g transform="translate(389 298)"><path class="mascote-olho" stroke="#0A1617" stroke-linecap="round" d="M-29-20v40M29-20v40" stroke-width="24"/></g></svg>',
+        Mico: '<img src="arte-00.svg" alt="Mico" class="w-8 h-8 object-contain">'
+      };
+
+      const agentsData = [
+        {
+          q: 'Marquei A na 153 do Enem 2024 e não vi o erro.',
+          called: 'Mico chamou o Cogui',
+          who: 'Cogui',
+          ans: 'Porcentagem vira decimal quando você divide por 100, e você multiplicou. 135,25 dividido por 100 dá 1,3525, a alternativa D.',
+          cite: 'Enem 2024, caderno azul, página 20',
+          fWho: 'Mico',
+          fText: 'Já deixei duas parecidas no seu plano de amanhã.',
+          sTitle: 'Enem 2024 · Questão 153',
+          sBody: '<p>Um instituto de pesquisa constatou que, nos últimos dez anos, o crescimento populacional de uma cidade foi de 135,25%.</p><p>Qual é a <mark class="bg-light-secondary-container text-light-on-secondary-container px-1 rounded-sm">representação decimal da taxa percentual</mark>?</p><p class="rounded-sm bg-light-primary-container text-light-on-primary-container px-3 py-2 font-semibold">D · 1,3525 (gabarito)</p>'
+        },
+        {
+          q: 'Fiz 7 linhas na redação do Enem. Zera?',
+          called: 'Mico chamou o Quivo',
+          who: 'Quivo',
+          ans: 'Pode zerar. O edital trata até 7 linhas escritas à mão como texto insuficiente, seja qual for o conteúdo. Escreva pelo menos 8.',
+          cite: 'Edital do Enem 2026, item 14.7.3',
+          fWho: 'Cogui',
+          fText: 'Me manda as 7 que a gente acha a oitava.',
+          sTitle: 'Edital do Enem 2026 · Item 14.7.3',
+          sBody: '<p>14.7 A banca avaliadora poderá atribuir nota 0 (zero) à redação que:</p><p><mark class="bg-light-secondary-container text-light-on-secondary-container px-1 rounded-sm">14.7.3 Apresente até 7 (sete) linhas manuscritas, qualquer que seja o conteúdo, o que configurará “Texto insuficiente”.</mark></p>'
+        },
+        {
+          q: 'Gosto de biologia e de programação. Vou ter que escolher uma?',
+          called: 'Mico chamou o Nuno',
+          who: 'Nuno',
+          ans: 'Não precisa. Em Informática Biomédica, na USP de Ribeirão Preto, computação e biologia celular já estão no primeiro semestre.',
+          cite: 'Grade do curso na USP, 1º semestre',
+          fWho: 'Quivo',
+          fText: 'Quando a inscrição abrir, eu te aviso.',
+          sTitle: 'USP Ribeirão Preto · 1º semestre',
+          sBody: '<p><strong>Informática Biomédica</strong> (8 semestres)</p><ul class="list-disc pl-5 space-y-1"><li><mark class="bg-light-secondary-container text-light-on-secondary-container px-1 rounded-sm">Introdução à Computação I</mark></li><li><mark class="bg-light-secondary-container text-light-on-secondary-container px-1 rounded-sm">Biologia Celular e Molecular</mark></li><li>Fundamentos de Matemática</li></ul>'
+        },
+        {
+          q: '“É importante mudar essa situação” serve de proposta de intervenção?',
+          called: 'Mico chamou o Cogui',
+          who: 'Cogui',
+          ans: 'Ainda não, porque falta dizer quem faz e como. Um caminho: as prefeituras podem abrir as bibliotecas das escolas no fim de semana, com monitores da própria comunidade.',
+          cite: 'Cartilha da redação do Enem 2025, página 34',
+          fWho: 'Mico',
+          fText: 'A reescrita ficou para quinta. São 15 minutos.',
+          sTitle: 'Cartilha da Redação · Enem 2025',
+          sBody: '<p>Ao elaborar sua proposta, procure responder:</p><ol class="list-decimal pl-5 space-y-1"><li>O que é possível apresentar como solução?</li><li><mark class="bg-light-secondary-container text-light-on-secondary-container px-1 rounded-sm">Quem deve executá-la?</mark></li><li><mark class="bg-light-secondary-container text-light-on-secondary-container px-1 rounded-sm">Como viabilizar essa solução?</mark></li></ol>'
+        },
+        {
+          q: 'Perdi dois dias. Por onde eu volto?',
+          called: 'Mico responde direto',
+          who: 'Mico',
+          ans: 'Por genética, que é o assunto que você está mais perto de esquecer. São 12 minutos. O resto dos dois dias já foi dividido entre sexta e sábado.',
+          cite: 'Seu histórico de estudo',
+          fWho: 'Nuno',
+          fText: 'Todo mundo perde uns dias. A sala está aberta, se quiser companhia.',
+          sTitle: 'Seu histórico de revisão',
+          sBody: '<p><strong>Genética</strong> · 19 dias sem ver · <mark class="bg-light-secondary-container text-light-on-secondary-container px-1 rounded-sm">28% de chance de lembrar</mark></p><p>Crase · 8 dias sem ver · 65% de chance de lembrar</p><p>Porcentagem · 2 dias sem ver · 90% de chance de lembrar</p>'
+        },
+        {
+          q: 'Não entendi estequiometria. Por onde começo?',
+          called: 'Mico chamou o Cogui',
+          who: 'Cogui',
+          ans: 'Comece pela proporção em mol antes de decorar fórmula. Na aula de 4 minutos, o professor resolve a reação do zero usando só regra de três.',
+          cite: 'Aula de Química · Minuto 03:12',
+          fWho: 'Mico',
+          fText: 'Coloquei 3 questões de nível fácil logo depois da aula.',
+          sTitle: 'Módulo Química · Estequiometria',
+          sBody: '<p><strong>03:12 · Proporção em mol</strong></p><p>Antes da massa em gramas, <mark class="bg-light-secondary-container text-light-on-secondary-container px-1 rounded-sm">leia os coeficientes da equação balanceada</mark> como proporção direta.</p>'
+        }
+      ];
+
+      const agentTabs = document.querySelectorAll('.agent-tab');
+      const agentAvatarEl = document.getElementById('ag-who-avatar');
+      agentTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const idx = Number(tab.dataset.agentIdx);
+          const d = agentsData[idx];
+          if (!d) return;
+          agentTabs.forEach((t, i) => {
+            const active = i === idx;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.className = active
+              ? 'agent-tab inline-flex items-center gap-2 rounded-full px-gutter-md py-1.5 font-label text-label-md bg-light-primary text-light-on-primary transition-colors duration-state-change'
+              : 'agent-tab inline-flex items-center gap-2 rounded-full px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
+          });
+          document.getElementById('ag-question').textContent = d.q;
+          document.getElementById('ag-called').textContent = d.called;
+          document.getElementById('ag-who').textContent = d.who;
+          if (agentAvatarEl && agentAvatars[d.who]) agentAvatarEl.innerHTML = agentAvatars[d.who];
+          document.getElementById('ag-answer').textContent = d.ans;
+          document.getElementById('ag-cite').innerHTML = `<span class="material-symbols-outlined text-body-md" aria-hidden="true">menu_book</span>${d.cite}`;
+          document.getElementById('ag-followup-who').textContent = d.fWho;
+          document.getElementById('ag-followup-text').textContent = d.fText;
+          document.getElementById('ag-source-title').textContent = d.sTitle;
+          document.getElementById('ag-source-body').innerHTML = d.sBody;
+        });
+      });
+
+      // 6. Study Room Course Switcher + Live Timer
+      const rooms = {
+        Medicina: [['Lara', 'USP', '1:23:01'], ['Téo', 'Unicamp', '0:12:22'], ['Isa', 'UFSCar', 'em pausa'], ['Caio', 'Unesp', '1:45:10'], ['Nanda', 'UFMG', '0:52:05'], ['Davi', 'Unifesp', '2:32:07'], ['Bel', 'UERJ', '0:38:04']],
+        Direito: [['Júlia', 'USP', '1:10:15'], ['Otávio', 'UERJ', '0:44:30'], ['Malu', 'Unesp', 'em pausa'], ['Breno', 'UFPR', '1:05:40'], ['Clara', 'UFBA', '0:29:12'], ['Igor', 'UFMG', '1:50:00'], ['Rosa', 'UFC', '0:41:18']],
+        Engenharia: [['Manu', 'Unicamp', '1:18:45'], ['Vitor', 'UFSCar', '0:55:10'], ['Duda', 'UFSC', 'em pausa'], ['Léo', 'USP', '1:32:05'], ['Carol', 'UFRJ', '0:47:20'], ['Enzo', 'Unesp', '2:01:33'], ['Gui', 'UTFPR', '0:22:50']],
+        Psicologia: [['Nina', 'USP', '0:58:12'], ['Lucas', 'UFMG', '1:14:05'], ['Tati', 'UFSCar', 'em pausa'], ['Bia', 'Unesp', '0:40:28'], ['Ju', 'UnB', '1:27:44'], ['Miguel', 'UFPE', '0:33:19'], ['Ana', 'UFRN', '1:02:11']],
+        Computação: [['Sofia', 'Unicamp', '1:40:02'], ['Hugo', 'USP', '0:48:35'], ['Lívia', 'UFPE', 'em pausa'], ['André', 'UFABC', '1:15:20'], ['Mel', 'UFCG', '0:51:08'], ['Pedro', 'UFSCar', '2:10:45'], ['Ravi', 'UFRGS', '0:36:14']]
+      };
+      const roomListEl = document.getElementById('study-room-list');
+      const courseBtns = document.querySelectorAll('.course-btn');
+      let mySeconds = 0;
+
+      function formatClock(s) {
+        const h = Math.floor(s / 3600);
+        const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+        const sec = String(s % 60).padStart(2, '0');
+        return `${h}:${m}:${sec}`;
+      }
+
+      function renderRoom(course) {
+        const peers = rooms[course] || rooms.Medicina;
+        const meCard = `<li class="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-3 flex flex-col gap-1">
+          <div class="flex items-center justify-between">
+            <img src="arte-00.svg" alt="Você" class="w-6 h-6 object-contain">
+            <span class="font-label text-label-sm">Você</span>
+          </div>
+          <strong class="font-label text-label-md">aqui agora</strong>
+          <time id="my-room-timer" class="font-mono text-label-sm tabular-nums">${formatClock(mySeconds)}</time>
+        </li>`;
+        const peerCards = peers.map(([name, uni, time]) =>
+          `<li class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3 flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span class="w-6 h-6 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center font-label text-label-sm">${name[0]}</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">${uni}</span>
+            </div>
+            <strong class="font-label text-label-md text-light-on-surface">${name}</strong>
+            <time class="font-mono text-label-sm tabular-nums text-light-on-surface-variant">${time}</time>
+          </li>`
+        ).join('');
+        roomListEl.innerHTML = meCard + peerCards;
+      }
+
+      courseBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          courseBtns.forEach((c) => {
+            const active = c === b;
+            c.className = active
+              ? 'course-btn rounded-full px-3 py-1.5 font-label text-label-sm bg-light-primary text-light-on-primary transition-colors duration-state-change'
+              : 'course-btn rounded-full px-3 py-1.5 font-label text-label-sm bg-light-surface-container text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
+          });
+          renderRoom(b.dataset.course);
+        });
+      });
+      renderRoom('Medicina');
+      setInterval(() => {
+        mySeconds += 1;
+        const timerEl = document.getElementById('my-room-timer');
+        if (timerEl) timerEl.textContent = formatClock(mySeconds);
+      }, 1000);
+
+      // 7. 3D Founder Card + 7 Themes + Auto-Cycle + Jan 15 Countdown
+      const founderStage = document.getElementById('founder-stage');
+      const founderCard = document.getElementById('founder-card');
+      const themeBtns = document.querySelectorAll('.theme-dot[data-card-theme]');
+      const allThemeClasses = Array.from(themeBtns).map((b) => b.dataset.cardTheme);
+      let themeIdx = 0;
+      let themeUserPicked = false;
+
+      function applyCardTheme(themeClass) {
+        if (!founderCard) return;
+        allThemeClasses.forEach((cls) => founderCard.classList.remove(cls));
+        founderCard.classList.add(themeClass);
+        themeBtns.forEach((b) => {
+          const active = b.dataset.cardTheme === themeClass;
+          b.classList.toggle('border-2', active);
+          b.classList.toggle('border-light-on-surface', active);
+          b.classList.toggle('border', !active);
+          b.classList.toggle('border-light-outline-variant', !active);
+        });
+      }
+
+      themeBtns.forEach((btn, i) => {
+        btn.addEventListener('click', () => {
+          themeUserPicked = true;
+          themeIdx = i;
+          applyCardTheme(btn.dataset.cardTheme);
+        });
+      });
+
+      if (themeBtns.length > 1 && !prefersReduced) {
+        setInterval(() => {
+          if (!themeUserPicked) {
+            themeIdx = (themeIdx + 1) % allThemeClasses.length;
+            applyCardTheme(allThemeClasses[themeIdx]);
+          }
+        }, 4200);
+      }
+
+      if (founderStage && founderCard && !prefersReduced) {
+        founderStage.addEventListener('mousemove', (e) => {
+          const rect = founderStage.getBoundingClientRect();
+          const px = ((e.clientX - rect.left) / rect.width) * 100;
+          const py = ((e.clientY - rect.top) / rect.height) * 100;
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          founderCard.style.setProperty('--glint-x', px + '%');
+          founderCard.style.setProperty('--glint-y', py + '%');
+          founderCard.style.transform = `rotateY(${(x * 16).toFixed(2)}deg) rotateX(${(-y * 14).toFixed(2)}deg) translateZ(8px)`;
+        });
+        founderStage.addEventListener('mouseleave', () => {
+          founderCard.style.transform = 'rotateY(0deg) rotateX(0deg) translateZ(0px)';
+        });
+      }
+
+      // Live Countdown to next Jan 15
+      function updateCountdown() {
+        const now = new Date();
+        let targetYear = now.getFullYear();
+        let target = new Date(targetYear, 0, 15, 0, 0, 0);
+        if (now >= target) target = new Date(targetYear + 1, 0, 15, 0, 0, 0);
+        const diff = Math.max(0, target.getTime() - now.getTime());
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor((diff % 86400000) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const dEl = document.getElementById('cd-days');
+        const hEl = document.getElementById('cd-hours');
+        const mEl = document.getElementById('cd-mins');
+        if (dEl) dEl.textContent = String(days).padStart(2, '0');
+        if (hEl) hEl.textContent = String(hours).padStart(2, '0');
+        if (mEl) mEl.textContent = String(mins).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 30000);
+
+      // 8. Scroll Reveal & SVG Curve Draw
+      if ('IntersectionObserver' in window && !prefersReduced) {
+        const revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove('espera');
+              entry.target.querySelectorAll('.traca-svg').forEach((p) => p.classList.add('traca-ativo'));
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '80px 0px' });
+        document.querySelectorAll('.reveal-item').forEach((el) => revealObserver.observe(el));
+      }
+
+      // 9. Waitlist Form Submission (with safe storage)
+      document.querySelectorAll('.waitlist-form').forEach((form) => {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const input = form.querySelector('input[type="email"]');
+          const feedback = form.nextElementSibling;
+          const email = input.value.trim();
+          if (!email || !email.includes('@')) {
+            feedback.textContent = 'Digite um e-mail válido para entrar na lista.';
+            feedback.classList.remove('hidden');
+            return;
+          }
+          try { sessionStorage.setItem('prepara_waitlist_email', email); } catch (_) {}
+          location.assign('confirmacao.html');
+          feedback.textContent = `Demonstração concluída. Nenhum cadastro foi enviado.`;
+          feedback.classList.remove('hidden');
+          input.value = '';
+        });
+      });
+      // 10. Scroll Progress Bar & Section Reveal
+      const progressFill = document.getElementById('scroll-progress-fill');
+      if (progressFill) {
+        const updateScrollBar = () => {
+          const docH = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+          progressFill.style.width = pct.toFixed(1) + '%';
+        };
+        window.addEventListener('scroll', updateScrollBar, { passive: true });
+        updateScrollBar();
+      }
+
+      const sections = Array.from(document.querySelectorAll('main > section'));
+      if ('IntersectionObserver' in window && !prefersReduced) {
+        sections.slice(1).forEach((sec) => sec.setAttribute('data-reveal', ''));
+        const secObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              secObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
+        sections.slice(1).forEach((sec) => secObserver.observe(sec));
+      }
+
+      document.querySelectorAll('main article, main details').forEach((el) => {
+        el.classList.add('hover-lift');
+      });
+    })();
+  </script>
+
+  <!-- Mico Agent Floating Launcher & Chat -->
+  <div id="mico-agent-widget" class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+    <div id="mico-chat-panel" hidden class="w-80 sm:w-96 rounded-xl bg-light-surface border border-light-outline-variant shadow-lg overflow-hidden flex flex-col">
+      <div class="bg-light-secondary-container/70 border-b border-light-outline-variant px-4 py-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <img src="arte-00.svg" alt="Mico" class="w-8 h-8 object-contain">
+          <div class="flex flex-col">
+            <strong class="font-title text-title-sm text-light-on-surface leading-tight">Mico · Agente Prepara</strong>
+            <span class="font-label text-label-sm text-light-primary">Tire dúvidas sobre o Prepara</span>
+          </div>
+        </div>
+        <button type="button" id="mico-chat-close" aria-label="Fechar chat do Mico" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="mico-chat-messages" class="p-4 flex flex-col gap-2.5 max-h-64 overflow-y-auto bg-light-surface-container-low/50">
+        <div class="rounded-lg rounded-tl-sm bg-light-surface border border-light-outline-variant p-3 font-body text-body-sm text-light-on-surface">
+          Oi! Quer saber como o Prepara estima sua TRI ou organiza seu plano diário? Pergunta aqui!
+        </div>
+      </div>
+      <form id="mico-chat-form" class="p-3 border-t border-light-outline-variant bg-light-surface flex items-center gap-2">
+        <input type="text" id="mico-chat-input" placeholder="Pergunte ao Mico..." aria-label="Mensagem para o Mico" class="flex-1 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3.5 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+        <button type="submit" aria-label="Enviar" class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">send</span>
+        </button>
+      </form>
+    </div>
+
+    <button type="button" id="mico-chat-fab" aria-expanded="false" aria-label="Conversar com o Mico" class="mico-flutua w-14 h-14 rounded-full bg-light-primary text-light-on-primary shadow-lg ring-8 ring-light-secondary-container/75 flex items-center justify-center hover:scale-105 active:scale-95 transition-transform duration-state-change">
+      <img src="arte-00.svg" alt="Abrir chat com o Mico" class="w-10 h-10 object-contain">
+    </button>
+  </div>
+  <script>
+    (function () {
+      const fab = document.getElementById('mico-chat-fab');
+      const panel = document.getElementById('mico-chat-panel');
+      const closeBtn = document.getElementById('mico-chat-close');
+      const form = document.getElementById('mico-chat-form');
+      const input = document.getElementById('mico-chat-input');
+      const msgs = document.getElementById('mico-chat-messages');
+      if (!fab || !panel) return;
+      const toggle = (open) => { panel.hidden = !open; fab.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+      fab.addEventListener('click', () => toggle(panel.hidden));
+      if (closeBtn) closeBtn.addEventListener('click', () => toggle(false));
+      if (form) form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const v = input.value.trim();
+        if (!v) return;
+        const u = document.createElement('div');
+        u.className = 'self-end rounded-lg rounded-tr-sm bg-light-primary text-light-on-primary px-3 py-2 font-body text-body-sm max-w-[85%]';
+        u.textContent = v;
+        msgs.appendChild(u);
+        input.value = '';
+        setTimeout(() => {
+          const r = document.createElement('div');
+          r.className = 'rounded-lg rounded-tl-sm bg-light-surface border border-light-outline-variant p-3 font-body text-body-sm text-light-on-surface max-w-[90%]';
+          r.textContent = 'O Prepara integra banco de questões, redação, TRI e plano diário em um só lugar — sem genérico!';
+          msgs.appendChild(r);
+          msgs.scrollTop = msgs.scrollHeight;
+        }, 250);
+      });
+    })();
+  </script>
+
+
+</body></html>

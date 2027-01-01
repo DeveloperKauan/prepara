@@ -1,0 +1,661 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="tela.js"></script>
+  <link rel="stylesheet" href="estilos.css">
+  <title>Hoje — Prepara</title>
+
+
+
+
+
+
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    .anim-enter { animation: fadeSlideUp 360ms cubic-bezier(0.22, 0.9, 0.24, 1) both; }
+    .anim-delay-1 { animation-delay: 60ms; }
+    .anim-delay-2 { animation-delay: 120ms; }
+    .mico-float { animation: gentleFloat 3.4s ease-in-out infinite; }
+    .hover-lift { transition: transform 160ms cubic-bezier(0.22, 0.9, 0.24, 1), border-color 150ms ease-out; }
+    .hover-lift:active { transform: scale(0.985); }
+    @keyframes panelEnter {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    #mico-chat-panel:not([hidden]) { animation: panelEnter 220ms cubic-bezier(0.22, 0.9, 0.24, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-enter, .mico-float, #mico-chat-panel:not([hidden]) { animation: none !important; }
+      .hover-lift { transition: none !important; }
+      .hover-lift:active { transform: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="movimento.css">
+  <script defer src="navegacao.js"></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Compact Mobile App Header -->
+    <header class="h-14 shrink-0 border-b border-light-outline-variant bg-light-surface px-page-margin-mobile flex items-center justify-between gap-gutter-sm sticky top-0 z-30">
+      <div class="flex items-center gap-gutter-sm">
+        <img src="arte-01.svg" alt="Prepara" class="w-7 h-7">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Hoje</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs">
+        <div class="inline-flex items-center gap-1 rounded-full bg-light-surface-container text-light-on-surface px-2.5 py-1">
+          <span class="material-symbols-outlined text-body-sm text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+          <span id="mobile-xp-val" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">1.240 XP</span>
+        </div>
+        <div class="inline-flex items-center gap-1 rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-1">
+          <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">12d</span>
+        </div>
+        <div id="m-notif-wrap" class="relative">
+          <button type="button" id="m-btn-notif" aria-label="Notificações" aria-expanded="false" aria-controls="m-notif-panel" class="relative w-8 h-8 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">notifications</span>
+            <span id="m-notif-badge" data-design-text-token="label-sm" class="absolute -top-1 -right-1 min-w-[16px] h-[16px] px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">3</span>
+          </button>
+          <div id="m-notif-panel" hidden role="region" aria-label="Notificações" class="fixed inset-x-3 top-16 rounded-xl bg-light-surface border border-light-outline-variant shadow-lg z-50 overflow-hidden">
+            <div class="bg-light-surface-container-low border-b border-light-outline-variant px-3.5 py-2.5 flex items-center justify-between">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Notificações</span>
+              <div class="flex items-center gap-2">
+                <span id="m-notif-count-label" data-design-text-token="label-sm" class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2 py-0.5 font-label text-label-sm">3 novas</span>
+                <button type="button" id="m-notif-close" aria-label="Fechar notificações" class="w-7 h-7 rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+                </button>
+              </div>
+            </div>
+            <div class="divide-y divide-light-outline-variant max-h-[65vh] overflow-y-auto">
+              <!-- Notif 1: Pacto -->
+              <div class="p-3 flex items-center justify-between gap-2">
+                <div class="flex items-start gap-2 min-w-0">
+                  <div class="w-8 h-8 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">handshake</span>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span id="mobile-pact-title" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">Pacto com Lucas T. (#3)</span>
+                    <span id="mobile-pact-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Ambos fecham: +120 XP · Lucas 3/4</span>
+                  </div>
+                </div>
+                <button type="button" id="btn-mobile-coop-pact" class="hover-lift shrink-0 rounded-full border border-light-primary bg-light-surface text-light-primary px-3 py-1.5 font-label text-label-sm">
+                  Aceitar pacto
+                </button>
+              </div>
+              <!-- Notif 2: Baú do Mico -->
+              <div class="p-3 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <img src="arte-05.svg" alt="Baú do Mico" class="w-8 h-8 object-contain shrink-0">
+                  <div class="flex flex-col min-w-0">
+                    <span id="mobile-chest-title" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">Baú do Mico · Bônus</span>
+                    <span id="mobile-chest-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">+100 XP, Gelinho ou Dica</span>
+                  </div>
+                </div>
+                <button type="button" id="btn-mobile-open-chest" class="hover-lift shrink-0 rounded-full bg-light-secondary-container text-light-on-secondary-container px-3 py-1.5 font-label text-label-sm">
+                  Abrir bônus
+                </button>
+              </div>
+              <!-- Notif 3: Ofensiva -->
+              <div class="p-3 flex items-center justify-between gap-2">
+                <div class="flex items-start gap-2 min-w-0">
+                  <div class="w-8 h-8 rounded-full bg-light-tertiary-container/45 text-light-on-tertiary-container flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">trending_up</span>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span id="mobile-streak-risk-title" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">68% Medicina · USP já bateu</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">18 min p/ passar Lucas T. (#3)</span>
+                  </div>
+                </div>
+                <button type="button" id="btn-mobile-lock-streak" class="hover-lift shrink-0 rounded-full bg-light-primary text-light-on-primary px-3 py-1.5 font-label text-label-sm">
+                  Travar 2x XP
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="perfil-m.html" aria-label="Perfil" class="w-8 h-8 rounded-full bg-light-primary-container flex items-center justify-center shrink-0">
+          <img src="arte-00.svg" alt="Perfil" class="w-6 h-6">
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Lean Mobile Content -->
+    <main class="flex-1 px-page-margin-mobile py-gutter-md pb-24 flex flex-col gap-gutter-md">
+
+      <!-- Slim Top Status Bar: Provas + Ofensiva -->
+      <section aria-label="Resumo de provas e ofensiva" class="anim-enter rounded-lg bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-2 flex items-center justify-between gap-gutter-xs">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-primary tabular-nums truncate">Enem 321d · Fuvest 300d</span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span class="inline-flex items-center gap-1 rounded-full bg-light-tertiary-container/45 px-2 py-0.5">
+            <span class="material-symbols-outlined text-body-sm text-light-on-tertiary-container animate-pulse" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+            <span id="mobile-streak-countdown" data-design-text-token="label-sm" class="font-mono text-label-sm text-light-primary tabular-nums">05:42:18</span>
+          </span>
+          <span class="inline-flex items-center gap-1 rounded-full bg-light-surface border border-light-outline-variant px-2 py-0.5 font-label text-label-sm text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-body-sm text-light-primary" aria-hidden="true">ac_unit</span>
+            <span id="mobile-freeze-count" data-design-text-token="label-sm">1</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- Trilha Personalizada Switcher -->
+      <section aria-label="Personalização por área" class="anim-enter flex items-center gap-1.5 overflow-x-auto pb-0.5">
+        <button type="button" data-trilha="saude" class="m-hoje-trilha-btn shrink-0 rounded-full border-2 border-light-primary bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-label text-label-sm">Saúde</button>
+        <button type="button" data-trilha="exatas" class="m-hoje-trilha-btn shrink-0 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm">Exatas</button>
+        <button type="button" data-trilha="tech" class="m-hoje-trilha-btn shrink-0 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm">Tech</button>
+        <button type="button" data-trilha="humanas" class="m-hoje-trilha-btn shrink-0 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm">Humanas</button>
+        <button type="button" data-trilha="biologicas" class="m-hoje-trilha-btn shrink-0 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm">Biológicas</button>
+      </section>
+
+      <!-- Above the Fold: Focus & Primary CTA -->
+      <section aria-labelledby="foco-mobile-title" class="anim-enter anim-delay-1 rounded-lg bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="inline-flex items-center gap-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-1">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">auto_awesome</span>
+            <span id="m-hero-badge" data-design-text-token="label-sm" class="font-label text-label-sm">Trilha Saúde · Foco</span>
+          </div>
+          <span id="m-hero-lesson" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Aula em 06:14</span>
+        </div>
+
+        <h1 id="foco-mobile-title" data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile text-light-on-surface text-balance">
+          Bom dia, Kauan.
+        </h1>
+
+        <p id="m-hero-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+          Na terça você confundiu osmose com transporte ativo na Q.42 (Fuvest). A IA separou 12 min de Fisiologia + trecho da aula.
+        </p>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" id="btn-mobile-start" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-tinta active:scale-95">
+          <span data-design-text-token="label-lg">Resolver bloco de 12 min</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </button>
+      </section>
+
+      <!-- Lean Roteiro do Dia -->
+      <section aria-labelledby="roteiro-mobile-title" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 id="roteiro-mobile-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Roteiro de hoje</h2>
+          <span id="mobile-roteiro-counter" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">1 de 4 feitos</span>
+        </div>
+        <div class="h-1.5 w-full rounded-full bg-light-surface-container overflow-hidden" role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" id="mobile-roteiro-progress-track">
+          <div id="mobile-roteiro-progress-bar" class="h-full rounded-full bg-light-primary transition-all duration-300" style="width: 25%;"></div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm" id="mobile-roteiro-list">
+          <button type="button" data-mobile-roteiro="true" data-done="true" data-default-icon="check_circle" data-pending-badge class="w-full text-left rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span data-roteiro-icon="true" class="material-symbols-outlined text-title-md text-light-primary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Biologia · Citologia</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">15 questões · 93%</span>
+              </div>
+            </div>
+            <span data-roteiro-badge="true" data-design-text-token="label-sm" class="rounded-full bg-light-surface-container text-light-on-surface-variant px-gutter-sm py-gutter-xs font-label text-label-sm shrink-0">Feito</span>
+          </button>
+
+          <button type="button" data-mobile-roteiro="true" data-done="false" data-default-icon="bolt" data-pending-badge="Agora" class="w-full text-left rounded-md bg-light-surface border-2 border-light-primary p-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span data-roteiro-icon="true" class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">bolt</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Matemática · Volume da Esfera</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">6 questões · ~12 min</span>
+              </div>
+            </div>
+            <span data-roteiro-badge="true" data-design-text-token="label-sm" class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-gutter-xs font-label text-label-sm shrink-0">Agora</span>
+          </button>
+
+          <button type="button" data-mobile-roteiro="true" data-done="false" data-default-icon="menu_book" data-pending-badge class="w-full text-left rounded-md bg-light-surface border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span data-roteiro-icon="true" class="material-symbols-outlined text-title-md text-light-on-surface-variant shrink-0" aria-hidden="true">menu_book</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Linguagens · Ironia</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">10 questões · ~18 min</span>
+              </div>
+            </div>
+            <span data-roteiro-badge="true" data-design-text-token="label-sm" class="hidden rounded-full bg-light-surface-container text-light-on-surface-variant px-gutter-sm py-gutter-xs font-label text-label-sm shrink-0"></span>
+          </button>
+
+          <button type="button" data-mobile-roteiro="true" data-done="false" data-default-icon="edit_note" data-pending-badge class="w-full text-left rounded-md bg-light-surface border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span data-roteiro-icon="true" class="material-symbols-outlined text-title-md text-light-on-surface-variant shrink-0" aria-hidden="true">edit_note</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Redação · Repertório D1</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">1 parágrafo · IA + Tutor</span>
+              </div>
+            </div>
+            <span data-roteiro-badge="true" data-design-text-token="label-sm" class="hidden rounded-full bg-light-surface-container text-light-on-surface-variant px-gutter-sm py-gutter-xs font-label text-label-sm shrink-0"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Compact Study Room Strip -->
+      <section aria-labelledby="sala-mobile-title" class="rounded-lg bg-light-surface border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="sala-mobile-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Sala · Saúde</h2>
+          <span id="m-sala-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">14 estudando agora · 25:00</span>
+        </div>
+        <a href="comunidade-m.html" class="rounded-full border border-light-outline-variant px-gutter-md py-2 font-label text-label-md text-light-primary shrink-0 hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md">Entrar</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Fixed Mobile Bottom Tab Bar -->
+    <nav aria-label="Abas do aplicativo" class="fixed bottom-0 inset-x-0 z-40 h-16 border-t border-light-outline-variant bg-light-surface px-2 grid grid-cols-4 items-center">
+      <a href="hoje-m.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 text-light-primary">
+        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">today</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Hoje</span>
+      </a>
+      <a href="questoes-m.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">quiz</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Questões</span>
+      </a>
+      <a href="redacao-m.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_note</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Redação</span>
+      </a>
+      <a href="progresso-m.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Progresso</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('btn-mobile-start');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          const label = btn.querySelector('[data-design-text-token="label-lg"]');
+          if (label) {
+            label.textContent = 'Bloco iniciado · 11:58';
+          }
+        });
+      }
+
+      const items = document.querySelectorAll('[data-mobile-roteiro="true"]');
+      const counter = document.getElementById('mobile-roteiro-counter');
+      const bar = document.getElementById('mobile-roteiro-progress-bar');
+      const track = document.getElementById('mobile-roteiro-progress-track');
+
+      const syncMobileRoteiro = () => {
+        let doneCount = 0;
+        items.forEach((item) => {
+          const isDone = item.getAttribute('data-done') === 'true';
+          if (isDone) doneCount += 1;
+          const icon = item.querySelector('[data-roteiro-icon="true"]');
+          const badge = item.querySelector('[data-roteiro-badge="true"]');
+          if (icon) {
+            if (isDone) {
+              icon.textContent = 'check_circle';
+              icon.style.fontVariationSettings = "'FILL' 1";
+              icon.classList.remove('text-light-on-surface-variant');
+              icon.classList.add('text-light-primary');
+            } else {
+              icon.textContent = item.getAttribute('data-default-icon') || 'radio_button_unchecked';
+              icon.style.fontVariationSettings = "'FILL' 0";
+              icon.classList.remove('text-light-primary');
+              icon.classList.add('text-light-on-surface-variant');
+            }
+          }
+          if (isDone) {
+            item.classList.remove('bg-light-surface', 'border-2', 'border-light-primary');
+            item.classList.add('bg-light-surface-container-low', 'border', 'border-light-outline-variant');
+          } else {
+            item.classList.remove('bg-light-surface-container-low');
+            item.classList.add('bg-light-surface');
+          }
+          if (badge) {
+            if (isDone) {
+              badge.textContent = 'Feito';
+              badge.classList.remove('hidden', 'bg-light-secondary-container', 'text-light-on-secondary-container');
+              badge.classList.add('bg-light-surface-container', 'text-light-on-surface-variant');
+            } else {
+              const pending = item.getAttribute('data-pending-badge');
+              if (pending) {
+                badge.textContent = pending;
+                badge.classList.remove('hidden', 'bg-light-surface-container', 'text-light-on-surface-variant');
+                badge.classList.add('bg-light-secondary-container', 'text-light-on-secondary-container');
+              } else {
+                badge.classList.add('hidden');
+              }
+            }
+          }
+        });
+        const pct = Math.round((doneCount / items.length) * 100);
+        if (counter) counter.textContent = doneCount + ' de ' + items.length + ' feitos';
+        if (bar) bar.style.width = pct + '%';
+        if (track) track.setAttribute('aria-valuenow', String(pct));
+      };
+
+      items.forEach((item) => {
+        item.addEventListener('click', () => {
+          const next = item.getAttribute('data-done') !== 'true';
+          item.setAttribute('data-done', next ? 'true' : 'false');
+          syncMobileRoteiro();
+        });
+      });
+
+      const countdownEl = document.getElementById('mobile-streak-countdown');
+      const mobileXpEl = document.getElementById('mobile-xp-val');
+      const lockBtn = document.getElementById('btn-mobile-lock-streak');
+      const riskTitleEl = document.getElementById('mobile-streak-risk-title');
+      const chestBtn = document.getElementById('btn-mobile-open-chest');
+      const chestTitleEl = document.getElementById('mobile-chest-title');
+      const chestSubEl = document.getElementById('mobile-chest-sub');
+      const freezeCountEl = document.getElementById('mobile-freeze-count');
+
+      let xpTotal = 1240;
+      const updateXp = (added) => {
+        xpTotal += added;
+        if (mobileXpEl) mobileXpEl.textContent = xpTotal.toLocaleString('pt-BR') + ' XP';
+      };
+
+      if (countdownEl) {
+        let remaining = 5 * 3600 + 42 * 60 + 18;
+        const fmt = (s) => [Math.floor(s / 3600), Math.floor((s % 3600) / 60), s % 60]
+          .map((n) => String(n).padStart(2, '0')).join(':');
+        setInterval(() => {
+          if (remaining > 0) remaining -= 1;
+          countdownEl.textContent = fmt(remaining);
+        }, 1000);
+      }
+
+      const mNotifWrap = document.getElementById('m-notif-wrap');
+      const mNotifBtn = document.getElementById('m-btn-notif');
+      const mNotifPanel = document.getElementById('m-notif-panel');
+      const mNotifClose = document.getElementById('m-notif-close');
+      const mNotifBadge = document.getElementById('m-notif-badge');
+      const mNotifCountLabel = document.getElementById('m-notif-count-label');
+      let mUnread = 3;
+      const decrementMNotifs = () => {
+        mUnread = Math.max(0, mUnread - 1);
+        if (mNotifBadge) {
+          mNotifBadge.textContent = String(mUnread);
+          mNotifBadge.hidden = mUnread === 0;
+        }
+        if (mNotifCountLabel) {
+          mNotifCountLabel.textContent = mUnread === 0 ? 'Tudo lido' : mUnread + (mUnread === 1 ? ' nova' : ' novas');
+        }
+      };
+
+      if (mNotifBtn && mNotifPanel) {
+        mNotifBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const opening = mNotifPanel.hidden;
+          mNotifPanel.hidden = !opening;
+          mNotifBtn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+        });
+        if (mNotifClose) {
+          mNotifClose.addEventListener('click', () => {
+            mNotifPanel.hidden = true;
+            mNotifBtn.setAttribute('aria-expanded', 'false');
+          });
+        }
+        document.addEventListener('click', (e) => {
+          if (!mNotifPanel.hidden && mNotifWrap && !mNotifWrap.contains(e.target)) {
+            mNotifPanel.hidden = true;
+            mNotifBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      if (lockBtn) {
+        let locked = false;
+        lockBtn.addEventListener('click', () => {
+          if (locked) return;
+          locked = true;
+          updateXp(50);
+          decrementMNotifs();
+          if (riskTitleEl) riskTitleEl.textContent = 'Ofensiva protegida ·';
+          if (countdownEl) countdownEl.textContent = '2x XP';
+          lockBtn.textContent = '2x XP ativo ✓';
+          lockBtn.classList.remove('bg-light-primary', 'text-light-on-primary');
+          lockBtn.classList.add('bg-light-secondary-container', 'text-light-on-secondary-container');
+          lockBtn.setAttribute('disabled', 'true');
+        });
+      }
+
+      if (chestBtn) {
+        let opened = false;
+        const rewards = [
+          { title: 'Você ganhou +100 XP!', sub: 'Subiu para #3 em Medicina · USP', xp: 100, freeze: false },
+          { title: 'Ganhou +1 Gelinho + 50 XP!', sub: 'Agora você tem 2 gelinhos de proteção', xp: 50, freeze: true },
+          { title: 'Ganhou +150 XP + Dica Fuvest!', sub: 'Recompensa épica liberada hoje', xp: 150, freeze: false }
+        ];
+        chestBtn.addEventListener('click', () => {
+          if (opened) return;
+          opened = true;
+          const pick = rewards[Math.floor(Math.random() * rewards.length)];
+          updateXp(pick.xp);
+          decrementMNotifs();
+          if (pick.freeze && freezeCountEl) freezeCountEl.textContent = '2 gelinhos';
+          if (chestTitleEl) chestTitleEl.textContent = pick.title;
+          if (chestSubEl) chestSubEl.textContent = pick.sub;
+          chestBtn.textContent = 'Resgatado ✓';
+          chestBtn.classList.remove('bg-light-secondary-container', 'text-light-on-secondary-container');
+          chestBtn.classList.add('bg-light-surface-container', 'text-light-on-surface-variant');
+          chestBtn.setAttribute('disabled', 'true');
+        });
+      }
+
+      const pactBtn = document.getElementById('btn-mobile-coop-pact');
+      const pactTitleEl = document.getElementById('mobile-pact-title');
+      const pactSubEl = document.getElementById('mobile-pact-sub');
+      if (pactBtn) {
+        let pactAccepted = false;
+        pactBtn.addEventListener('click', () => {
+          if (pactAccepted) return;
+          pactAccepted = true;
+          updateXp(20);
+          decrementMNotifs();
+          if (pactTitleEl) pactTitleEl.textContent = 'Pacto ativo · +20 XP de entrada';
+          if (pactSubEl) pactSubEl.textContent = 'Feche hoje para ganhar +120 XP com Lucas';
+          pactBtn.textContent = 'Travado ✓';
+          pactBtn.classList.remove('bg-light-surface', 'text-light-primary', 'border', 'border-light-primary');
+          pactBtn.classList.add('bg-light-secondary-container', 'text-light-on-secondary-container');
+          pactBtn.setAttribute('disabled', 'true');
+        });
+      }
+    })();
+  </script>
+
+  <!-- Mico Agent Floating Launcher & Chat (positioned above bottom nav) -->
+  <div id="mico-agent-widget" class="fixed bottom-20 right-4 z-50 flex flex-col items-end gap-2.5">
+    <div id="mico-chat-panel" hidden class="w-[calc(100vw-2rem)] max-w-sm rounded-xl bg-light-surface border border-light-outline-variant shadow-lg overflow-hidden flex flex-col">
+      <div class="bg-light-secondary-container/70 border-b border-light-outline-variant px-3.5 py-2.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <img src="arte-00.svg" alt="Mico" class="w-7 h-7 object-contain">
+          <div class="flex flex-col">
+            <strong class="font-title text-title-sm text-light-on-surface leading-tight">Mico · Agente Prepara</strong>
+            <span class="font-label text-label-sm text-light-primary">Online no seu plano</span>
+          </div>
+        </div>
+        <button type="button" id="mico-chat-close" aria-label="Fechar chat" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="mico-chat-messages" class="p-3.5 flex flex-col gap-2 max-h-52 overflow-y-auto bg-light-surface-container-low/50">
+        <div class="rounded-lg rounded-tl-sm bg-light-surface border border-light-outline-variant p-2.5 font-body text-body-sm text-light-on-surface">
+          Oi! Quer ajustar seu plano de hoje ou revisar algum erro?
+        </div>
+      </div>
+      <form id="mico-chat-form" class="p-2.5 border-t border-light-outline-variant bg-light-surface flex items-center gap-2">
+        <input type="text" id="mico-chat-input" placeholder="Fale com o Mico..." aria-label="Mensagem para o Mico" class="flex-1 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3 py-1.5 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+        <button type="submit" aria-label="Enviar" class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">send</span>
+        </button>
+      </form>
+    </div>
+
+    <button type="button" id="mico-chat-fab" aria-expanded="false" aria-label="Conversar com o Mico" class="mico-float w-12 h-12 rounded-full bg-light-primary text-light-on-primary shadow-lg ring-4 ring-light-secondary-container/75 flex items-center justify-center active:scale-95 transition-transform duration-state-change">
+      <img src="arte-00.svg" alt="Abrir chat com o Mico" class="w-8 h-8 object-contain">
+    </button>
+  </div>
+  <script>
+    (function () {
+      const fab = document.getElementById('mico-chat-fab');
+      const panel = document.getElementById('mico-chat-panel');
+      const closeBtn = document.getElementById('mico-chat-close');
+      const form = document.getElementById('mico-chat-form');
+      const input = document.getElementById('mico-chat-input');
+      const msgs = document.getElementById('mico-chat-messages');
+      if (!fab || !panel) return;
+      const toggle = (open) => { panel.hidden = !open; fab.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+      fab.addEventListener('click', () => toggle(panel.hidden));
+      if (closeBtn) closeBtn.addEventListener('click', () => toggle(false));
+      if (form) form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const v = input.value.trim();
+        if (!v) return;
+        const u = document.createElement('div');
+        u.className = 'self-end rounded-lg rounded-tr-sm bg-light-primary text-light-on-primary px-3 py-1.5 font-body text-body-sm max-w-[85%]';
+        u.textContent = v;
+        msgs.appendChild(u);
+        input.value = '';
+        setTimeout(() => {
+          const r = document.createElement('div');
+          r.className = 'rounded-lg rounded-tl-sm bg-light-surface border border-light-outline-variant p-2.5 font-body text-body-sm text-light-on-surface max-w-[90%]';
+          r.textContent = 'Já analisei seu pedido com base no seu plano de hoje!';
+          msgs.appendChild(r);
+          msgs.scrollTop = msgs.scrollHeight;
+        }, 250);
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var TRILHAS = {
+        saude: {
+          badge: 'Trilha Saúde · Foco',
+          lesson: 'Aula em 06:14',
+          desc: 'Na terça você confundiu osmose com transporte ativo na Q.42 (Fuvest). A IA separou 12 min de Fisiologia + trecho da aula.',
+          sala: 'Sala · Saúde',
+          online: '14 estudando agora · 25:00',
+          tasks: [
+            ['Biologia · Citologia', '15 questões · 93%'],
+            ['Fisiologia · Transporte Celular', '6 questões · ~12 min'],
+            ['Química · Equilíbrio Ácido-Base', '10 questões · ~18 min'],
+            ['Redação · Saúde Pública D1', '1 parágrafo · IA + Tutor']
+          ]
+        },
+        exatas: {
+          badge: 'Trilha Exatas · Foco',
+          lesson: 'Aula em 04:18',
+          desc: 'Na terça você usou r² no lugar de r³ na Q.60 (Fuvest). A IA separou 12 min de Geometria Espacial + trecho da aula.',
+          sala: 'Sala · Exatas',
+          online: '19 estudando agora · 25:00',
+          tasks: [
+            ['Física · Cinemática Vetorial', '15 questões · 91%'],
+            ['Matemática · Volume da Esfera', '6 questões · ~12 min'],
+            ['Física · Eletrodinâmica', '10 questões · ~18 min'],
+            ['Redação · Energia & Infraestrutura', '1 parágrafo · IA + Tutor']
+          ]
+        },
+        tech: {
+          badge: 'Trilha Tech · Foco',
+          lesson: 'Aula em 05:02',
+          desc: 'Na terça você trocou arranjo por combinação na Q.38 (Unicamp). A IA separou 12 min de Combinatória + trecho da aula.',
+          sala: 'Sala · Tech',
+          online: '11 estudando agora · 25:00',
+          tasks: [
+            ['Matemática · Funções e Log', '15 questões · 94%'],
+            ['Matemática · Análise Combinatória', '6 questões · ~12 min'],
+            ['Física · Circuitos Lógicos', '10 questões · ~18 min'],
+            ['Redação · IA & Ética Digital', '1 parágrafo · IA + Tutor']
+          ]
+        },
+        humanas: {
+          badge: 'Trilha Humanas · Foco',
+          lesson: 'Aula em 07:20',
+          desc: 'Na terça você deixou a tese implícita no D2 e errou a Q.19 de Era Vargas. A IA separou 12 min de História + repertório.',
+          sala: 'Sala · Humanas',
+          online: '16 estudando agora · 25:00',
+          tasks: [
+            ['Linguagens · Ironia e Sentido', '15 questões · 95%'],
+            ['História · Era Vargas & Constituição', '6 questões · ~12 min'],
+            ['Filosofia · Contratualismo', '10 questões · ~18 min'],
+            ['Redação · Direitos & Cidadania D2', '1 parágrafo · IA + Tutor']
+          ]
+        },
+        biologicas: {
+          badge: 'Trilha Biológicas · Foco',
+          lesson: 'Aula em 03:45',
+          desc: 'Na terça você trocou mitose por meiose I na Q.51 (Unicamp). A IA separou 12 min de Genética + trecho da aula.',
+          sala: 'Sala · Biológicas',
+          online: '9 estudando agora · 25:00',
+          tasks: [
+            ['Biologia · Ecologia de Biomas', '15 questões · 92%'],
+            ['Biologia · Divisão Celular & Genética', '6 questões · ~12 min'],
+            ['Química · Bioquímica & Proteínas', '10 questões · ~18 min'],
+            ['Redação · Bioética & Clima D1', '1 parágrafo · IA + Tutor']
+          ]
+        }
+      };
+
+      function applyMTrilha(id) {
+        var data = TRILHAS[id] || TRILHAS.saude;
+        try { localStorage.setItem('prepara_trilha', id); } catch (e) {}
+        document.querySelectorAll('.m-hoje-trilha-btn').forEach(function (b) {
+          var active = b.dataset.trilha === id;
+          b.className = active
+            ? 'm-hoje-trilha-btn shrink-0 rounded-full border-2 border-light-primary bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-label text-label-sm'
+            : 'm-hoje-trilha-btn shrink-0 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm';
+        });
+        var badge = document.getElementById('m-hero-badge');
+        var lesson = document.getElementById('m-hero-lesson');
+        var desc = document.getElementById('m-hero-desc');
+        var salaTitle = document.getElementById('sala-mobile-title');
+        var salaSub = document.getElementById('m-sala-sub');
+        if (badge) badge.textContent = data.badge;
+        if (lesson) lesson.textContent = data.lesson;
+        if (desc) desc.textContent = data.desc;
+        if (salaTitle) salaTitle.textContent = data.sala;
+        if (salaSub) salaSub.textContent = data.online;
+
+        var items = document.querySelectorAll('#mobile-roteiro-list [data-mobile-roteiro="true"]');
+        items.forEach(function (item, idx) {
+          if (!data.tasks[idx]) return;
+          var t = item.querySelector('.font-label.text-label-lg');
+          var s = item.querySelector('.font-body.text-body-sm');
+          if (t) t.textContent = data.tasks[idx][0];
+          if (s) s.textContent = data.tasks[idx][1];
+        });
+      }
+
+      document.querySelectorAll('.m-hoje-trilha-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { applyMTrilha(btn.dataset.trilha); });
+      });
+      var saved = 'saude';
+      try { saved = localStorage.getItem('prepara_trilha') || 'saude'; } catch (e) {}
+      applyMTrilha(TRILHAS[saved] ? saved : 'saude');
+    })();
+  </script>
+
+
+</body></html>
