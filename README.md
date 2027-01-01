@@ -84,3 +84,11 @@ Use Node.js 24. A versão atual é uma prévia de interface com dados demonstrat
 ## Versão anterior
 
 A To-Do List original está preservada na branch [`reserva-todo-list`](https://github.com/DeveloperKauan/to-do-list-ai/tree/reserva-todo-list). Se houver um deploy antigo ligado à `main`, troque sua branch de produção para `reserva-todo-list` (publicação na raiz, sem build) para continuar servindo a lista de tarefas.
+
+## Integração das telas do Stitch
+
+A rota inicial usa as telas de `prepara/stitch`. O banco de questões público usa o servidor Node deste projeto, incluindo imagens e correções sob demanda. Hospedar somente a pasta estática não serve `/v1/questoes`. O treino público não registra tentativas nas contas. As outras áreas com dados ilustrativos continuam identificadas como demonstração.
+
+Perfil e Hoje usam `/v1/perfil` e `/v1/hoje`. Sem sessão, as preferências básicas ficam no navegador. Para contas, o adaptador privado `PREPARA_API_ADAPTER` precisa fornecer `perfis` e pode incluir `autenticarSessao(cookie)`. Essa função deve validar a sessão no provedor e devolver o mesmo UUID opaco de `autenticar`, ou null. O adaptador é responsável pela emissão, expiração e revogação do cookie de sessão HttpOnly, Secure e SameSite. O servidor só aceita escrita com cookie na origem configurada. A API Bearer continua disponível.
+
+As inscrições usam a configuração existente de `prepara/landing/lista.js`. Com endereço nulo, os formulários ficam fechados. Uma inscrição só é confirmada com posição inteira positiva e campo booleano `confirmou` retornados pelo serviço. O recibo na aba não contém o e-mail.

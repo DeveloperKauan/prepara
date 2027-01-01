@@ -45,7 +45,7 @@ test('Hoje usa a meia-noite brasileira, não UTC nem o fuso do processo',()=>{
   assert.equal(antes.fim,depois.inicio);
 });
 
-async function ambiente(t,habilitar=true){
+async function ambiente(t,habilitar=true,sessao=false){
   const pasta=mkdtempSync(join(tmpdir(),'prepara-perfil-'));
   const db=join(pasta,'privado.sqlite');
   const tokens=[randomBytes(32).toString('base64url'),randomBytes(32).toString('base64url')];
@@ -60,6 +60,7 @@ async function ambiente(t,habilitar=true){
   return {avancar:ms=>agora+=ms, async abrir(){
     const tentativas=abrirTentativas(db);
     const s=criarApi({registros:dados,fonte,versaoLote:'teste',tentativas,chavePrivada,origem,
+      autenticarSessao:sessao ? cookie=>cookie==="teste=aluno" ? contas.get(tokens[0]) : null : null,
       autenticar:async token=>contas.get(token),agora:()=>agora,perfis:habilitar?tentativas.perfis:null});
     s.listen(0,'127.0.0.1');await once(s,'listening');
     const base='http://127.0.0.1:'+s.address().port;
@@ -135,4 +136,19 @@ test('Hoje mostra minutos planejados e tentativas respondidas reais da conta no 
   const amanha=await json(a.req('hoje'));
   assert.equal(amanha.plano.minutosHoje,90);
   assert.equal(amanha.atividade.respondidas,0);
+});
+
+test('sessão opcional do site compartilha Perfil e Hoje com a conta correta', async t=>{
+  const a=await (await ambiente(t,true,true)).abrir();
+  const cookie={Cookie:'teste=aluno'};
+  const corpo={versao:0,perfil:{nome:'Ana'}};
+  await json(a.req('perfil','PUT',corpo,-1,{...cookie,Origin:'https://outra.example'}),403);
+  await json(a.req('perfil','PUT',corpo,-1,{...cookie,Origin:''}),403);
+  await json(a.req('perfil','GET',undefined,-1,{Cookie:'teste=ausente'}),401);
+  await json(a.req('perfil','PUT',corpo,-1,cookie));
+  assert.equal((await json(a.req('hoje','GET',undefined,-1,cookie))).nome,'Ana');
+  assert.equal((await json(a.req('perfil'))).perfil.nome,'Ana');
+  assert.equal((await json(a.req('perfil','GET',undefined,1))).perfil,null);
+  const b=await (await ambiente(t)).abrir();
+  await json(b.req('perfil','GET',undefined,-1,cookie),401);
 });

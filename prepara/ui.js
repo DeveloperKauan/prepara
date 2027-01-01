@@ -7,7 +7,7 @@ export const safe = (s) =>
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#39;');
 export const icon = (name) =>
-  `<svg aria-hidden="true" class="ico"><use href="assets/icons.svg#${name}"></use></svg>`;
+  `<svg aria-hidden="true" class="ico"><use href="/assets/icons.svg#${name}"></use></svg>`;
 export const mascot = '<img alt="" class="face" src="assets/miolo.svg">';
 const brand = `<a class="brand" href="#inicio">${mascot}Prepara</a>`;
 export const link = (url, title, i = 'arrow-right', style = 'primary') =>

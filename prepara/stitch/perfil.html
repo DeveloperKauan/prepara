@@ -81,6 +81,7 @@
   </style>
   <link rel="stylesheet" href="movimento.css">
   <script defer src="navegacao.js"></script>
+  <script type="module" src="conta.js"></script>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
 
@@ -398,7 +399,7 @@
           </div>
           <button type="button" id="btn-save-profile" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-2.5 font-label text-label-md hover:bg-tinta active:scale-95 transition-all">
             <span class="material-symbols-outlined text-body-md" aria-hidden="true">sync</span>
-            <span id="btn-save-label" data-design-text-token="label-md">Salvar e recalibrar plataforma</span>
+            <span id="btn-save-label" data-design-text-token="label-md">Salvar perfil</span>
           </button>
         </div>
 
@@ -843,8 +844,6 @@
       const headerTargetPill = document.getElementById('header-target-pill');
       const headerUserName = document.getElementById('header-user-name');
       const metaCorteBadge = document.getElementById('meta-corte-badge');
-      const btnSaveProfile = document.getElementById('btn-save-profile');
-      const btnSaveLabel = document.getElementById('btn-save-label');
 
       const cutoffByCourse = {
         'Medicina': '798+ TRI',
@@ -895,31 +894,6 @@
           }
         });
       });
-
-      if (btnSaveProfile) {
-        btnSaveProfile.addEventListener('click', () => {
-          const interests = Array.from(document.querySelectorAll('.interest-chip.bg-light-secondary-container'))
-            .map((el) => el.textContent.trim());
-          try {
-            localStorage.setItem('prepara_profile_v1', JSON.stringify({
-              nome: inputNome ? inputNome.value.trim() : 'Kauan Yuri',
-              curso: selectCurso ? selectCurso.value : 'Medicina',
-              uni: selectUni ? selectUni.value : 'USP',
-              serie: selectSerie ? selectSerie.value : '3º ano EM',
-              idioma: selectIdioma ? selectIdioma.value : 'Inglês',
-              turno: selectTurno ? selectTurno.value : 'Manhã',
-              interests
-            }));
-          } catch (e) {}
-
-          if (btnSaveLabel) {
-            btnSaveLabel.textContent = 'Plataforma recalibrada!';
-            setTimeout(() => {
-              btnSaveLabel.textContent = 'Salvar e recalibrar plataforma';
-            }, 2200);
-          }
-        });
-      }
 
       // Avatar: Photo Upload & Mico Mascot Picker
       const avatarPreview = document.getElementById('profile-avatar-preview');

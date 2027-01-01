@@ -16,9 +16,9 @@
   menu.onchange = () => location.assign(menu.value + sufixo);
   const atalho = document.createElement('a');
   const publico = ['inicio', 'planos', 'lista', 'confirmacao'].includes(atual);
-  atalho.href = (publico ? 'onboarding' : 'inicio') + sufixo;
-  atalho.textContent = publico ? 'Testar o app →' : 'Voltar ao site';
-  barra.append('Demonstração', menu, atalho);
+  atalho.href = (publico ? 'questoes' : 'inicio') + sufixo;
+  atalho.textContent = publico ? 'Questões →' : 'Voltar ao site';
+  barra.append(atual === 'questoes' ? 'Banco de questões' : 'Demonstração', menu, atalho);
   document.body.prepend(barra);
 
   for (const [id, rota] of Object.entries({

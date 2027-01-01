@@ -92,6 +92,7 @@
   </style>
   <link rel="stylesheet" href="movimento.css">
   <script defer src="navegacao.js"></script>
+  <script type="module" src="inscricao.js"></script>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-screen flex flex-col">
@@ -106,7 +107,7 @@
           </a>
           <a href="#founder-pass" class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant px-2.5 py-0.5 font-mono text-label-sm text-light-on-surface-variant hover:border-light-primary transition-colors duration-state-change">
             <span class="w-1.5 h-1.5 rounded-full bg-mata pulso-vivo" aria-hidden="true"></span>
-            <span>1ª geração · 15 jan</span>
+            <span>1ª geração</span>
           </a>
         </div>
 
@@ -138,41 +139,20 @@
       <section id="planos" class="py-12 md:py-16 border-b border-light-outline-variant bg-light-surface-container-low">
         <div class="max-w-[1200px] mx-auto px-page-margin-mobile md:px-page-margin">
           <div class="max-w-3xl mx-auto text-center flex flex-col items-center gap-gutter-md">
-            <div class="flex flex-wrap items-center justify-center gap-2">
-              <span class="inline-flex items-center gap-gutter-sm rounded-full bg-light-error-container text-light-on-error-container px-gutter-md py-1.5 font-label text-label-md">
-                <span class="w-2 h-2 rounded-full bg-light-error pulso-vivo" aria-hidden="true"></span>
-                <span data-design-text-token="label-md">Lote Founder 86% esgotado · Restam 14 vagas · Expira em <strong id="pricing-countdown" class="font-mono tabular-nums">01:58:42</strong></span>
-              </span>
-              <span class="inline-flex items-center gap-1.5 rounded-full bg-light-surface border border-light-outline-variant px-3 py-1.5 font-mono text-label-sm text-light-on-surface-variant">
-                <span class="w-1.5 h-1.5 rounded-full bg-mata pulso-vivo" aria-hidden="true"></span>
-                <span id="live-viewers">37 vestibulandos vendo agora</span>
-              </span>
-            </div>
-
-            <!-- Scarcity Progress Bar -->
-            <div class="w-full max-w-md flex flex-col gap-1">
-              <div class="w-full h-2 rounded-full bg-light-surface-container-high overflow-hidden">
-                <div class="h-full w-[86%] rounded-full bg-light-primary"></div>
-              </div>
-              <div class="flex items-center justify-between font-mono text-label-sm text-light-on-surface-variant">
-                <span>86 de 100 vagas travadas</span>
-                <span class="text-light-primary font-semibold">Vaga #087 pré-reservada para você</span>
-              </div>
-            </div>
 
             <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
-              Trave sua vaga antes do reajuste de 15 de janeiro.
+              Compare os planos do Prepara.
             </h1>
 
             <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-2xl text-pretty">
-              Quem entra hoje congela o menor valor do ano até a matrícula. Quem deixa para depois paga o preço cheio de lançamento sem passe Founder.
+              Valores ilustrativos. Nenhuma compra ou reserva será feita nesta página.
             </p>
 
             <!-- Billing Switcher + Anchoring Nudge -->
             <div class="flex flex-col items-center gap-2">
               <div class="mt-gutter-sm inline-flex items-center gap-1 rounded-full bg-light-surface border border-light-outline-variant p-1.5" role="group" aria-label="Ciclo de cobrança">
                 <button type="button" id="btn-billing-anual" aria-pressed="true" class="billing-btn inline-flex items-center gap-2 rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change">
-                  <span>Anual (86% escolhem)</span>
+                  <span>Anual</span>
                   <span class="rounded-full bg-ciano text-tinta px-2 py-0.5 font-mono text-label-sm">58% OFF</span>
                 </button>
                 <button type="button" id="btn-billing-mensal" aria-pressed="false" class="billing-btn inline-flex items-center rounded-full px-gutter-md py-2 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
@@ -181,9 +161,6 @@
               </div>
               <p id="monthly-loss-warning" hidden class="rounded-full bg-light-error-container text-light-on-error-container px-4 py-1 font-label text-label-sm">
                 Atenção: no mensal você perde 58% de desconto, paga R$ 360,00 a mais até o ENEM e perde o congelamento de preço.
-              </p>
-              <p id="pricing-social-ticker" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
-                <strong class="font-label text-light-primary">Marina S. (Medicina · USP)</strong> travou a vaga #086 há 3 min
               </p>
             </div>
           </div>
@@ -309,21 +286,21 @@
                 <div class="flex items-center justify-between gap-gutter-sm">
                   <span class="inline-flex items-center gap-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-mono text-label-sm font-semibold">
                     <span class="w-1.5 h-1.5 rounded-full bg-mata pulso-vivo" aria-hidden="true"></span>
-                    <span>VAGA #087 RESERVADA · 14 RESTANTES</span>
+                    <span>PLANO FOUNDER</span>
                   </span>
                   <img src="arte-08.svg" alt="Mico fazendo joia" class="mico-flutua w-10 h-10 object-contain">
                 </div>
                 <div>
                   <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Founder · 1ª Geração</h2>
                   <p class="font-body text-body-md text-light-on-surface-variant mt-1">
-                    Por apenas +R$ 10/mês você trava preço congelado até a matrícula e leva o passe #087.
+                    Por apenas +R$ 10/mês você trava preço congelado até a matrícula e leva o passe.
                   </p>
                 </div>
 
                 <div class="pt-gutter-sm border-t border-light-outline-variant">
                   <div class="flex items-center gap-2 mb-0.5">
                     <span id="strike-founder" class="font-mono text-label-md text-light-on-surface-variant line-through">De R$ 119,90</span>
-                    <span id="badge-founder" class="rounded-full bg-light-error-container text-light-on-error-container px-2 py-0.5 font-mono text-label-sm">-58% · ÚLTIMAS 14</span>
+                    <span id="badge-founder" class="rounded-full bg-light-error-container text-light-on-error-container px-2 py-0.5 font-mono text-label-sm">-58%</span>
                   </div>
                   <div class="flex items-baseline gap-1.5">
                     <span id="price-founder" class="font-display text-headline-lg text-light-primary tabular-nums">R$ 49,90</span>
@@ -339,7 +316,7 @@
                   </li>
                   <li class="flex items-start gap-2">
                     <span class="material-symbols-outlined text-light-primary text-title-md shrink-0" aria-hidden="true">verified</span>
-                    <span>Carteira Founder #087 já pré-emitida para você</span>
+                    <span>Carteira Founder</span>
                   </li>
                   <li class="flex items-start gap-2">
                     <span class="material-symbols-outlined text-light-primary text-title-md shrink-0" aria-hidden="true">verified</span>
@@ -357,11 +334,11 @@
               </div>
 
               <div class="flex flex-col gap-1.5 relative z-10">
-                <a href="#lista-espera" data-plan-select="Founder · 1ª Geração (#087)" class="plan-cta inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg hover:bg-tinta transition-colors duration-state-change">
-                  <span>Travar minha vaga #087 agora</span>
+                <a href="#lista-espera" data-plan-select="Founder · 1ª Geração" class="plan-cta inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg hover:bg-tinta transition-colors duration-state-change">
+                  <span>Entrar na lista</span>
                   <span class="material-symbols-outlined text-body-md" aria-hidden="true">bolt</span>
                 </a>
-                <span id="founder-lock-timer" class="text-center font-mono text-label-sm text-light-primary">Reserva #087 expira em 09:59 se você sair</span>
+                <span id="founder-lock-timer" class="text-center font-mono text-label-sm text-light-primary">Sem cobrança nesta etapa</span>
               </div>
             </article>
 
@@ -424,7 +401,7 @@
                   <td class="py-3.5 px-gutter-md text-light-on-surface font-medium">Carteira Founder &amp; 7 temas</td>
                   <td class="py-3.5 px-gutter-md text-light-on-surface-variant">—</td>
                   <td class="py-3.5 px-gutter-md text-light-on-surface-variant">—</td>
-                  <td class="py-3.5 px-gutter-md text-light-primary font-medium">Numerada #087 garantida</td>
+                  <td class="py-3.5 px-gutter-md text-light-primary font-medium">Numerada</td>
                 </tr>
                 <tr>
                   <td class="py-3.5 px-gutter-md text-light-on-surface font-medium">Proteção contra reajuste até a matrícula</td>
@@ -436,7 +413,7 @@
                   <td class="py-3.5 px-gutter-md text-light-on-surface font-medium">Risco de perder a vaga da Turma 1</td>
                   <td class="py-3.5 px-gutter-md text-light-error">Alto · entra na fila geral</td>
                   <td class="py-3.5 px-gutter-md text-light-on-surface-variant">Médio</td>
-                  <td class="py-3.5 px-gutter-md text-light-primary font-medium">Zero · vaga #087 travada</td>
+                  <td class="py-3.5 px-gutter-md text-light-primary font-medium">Zero</td>
                 </tr>
               </tbody>
             </table>
@@ -483,7 +460,7 @@
                   <div>
                     <p class="font-mono text-label-sm text-light-on-surface-variant">MEMBRO FUNDADOR · #042</p>
                     <p class="font-headline text-headline-sm text-light-on-surface mt-0.5">Seu nome aqui</p>
-                    <p class="font-mono text-label-sm text-light-primary mt-1">Abertura em 15 de janeiro</p>
+                    <p class="font-mono text-label-sm text-light-primary mt-1">Lista de espera</p>
                   </div>
                   <img src="arte-05.svg" alt="Mico comemorando" class="w-16 h-16 object-contain shrink-0 mico-flutua">
                 </div>
@@ -553,32 +530,32 @@
           <div class="lg:col-span-7 flex flex-col gap-gutter-md">
             <div class="inline-flex items-center gap-2 self-start rounded-full bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-mono text-label-sm">
               <span class="w-1.5 h-1.5 rounded-full bg-mata pulso-vivo" aria-hidden="true"></span>
-              <span>Selecionado: <strong id="selected-plan-label">Founder · 1ª Geração (#087)</strong></span>
+              <span>Selecionado: <strong id="selected-plan-label">Founder · 1ª Geração</strong></span>
             </div>
             <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
-              Trave sua vaga #087 antes que volte para a fila de 412 vestibulandos.
+              Receba novidades do Prepara.
             </h2>
             <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
-              Sem cartão agora. Você garante o desconto de 58% e o preço congelado até a matrícula antes de 15 de janeiro.
+              O cadastro não exige cartão.
             </p>
-            <form class="waitlist-form flex flex-col gap-gutter-sm max-w-lg pt-gutter-xs" novalidate>
+            <form hidden class="waitlist-form flex flex-col gap-gutter-sm max-w-lg pt-gutter-xs" novalidate>
               <div class="flex flex-col sm:flex-row gap-gutter-sm items-stretch sm:items-center">
                 <label class="flex-1 flex flex-col">
                   <span class="sr-only">Seu melhor e-mail</span>
                   <input type="email" required placeholder="estudante@example.com" class="w-full rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
                 </label>
                 <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg hover:bg-tinta transition-colors duration-state-change whitespace-nowrap">
-                  <span data-design-text-token="label-lg">Travar vaga #087 agora</span>
+                  <span data-design-text-token="label-lg">Entrar na lista</span>
                 </button>
               </div>
               <div class="flex flex-col gap-1.5 pt-1">
                 <label class="inline-flex items-center gap-2 font-body text-body-sm text-light-on-surface cursor-pointer">
                   <input type="checkbox" checked class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
-                  <span>Travar desconto Founder de 58% e congelar mensalidade até a matrícula</span>
+                  <span>Receber novidades do Prepara</span>
                 </label>
                 <label class="inline-flex items-center gap-2 font-body text-body-sm text-light-on-surface-variant cursor-pointer">
                   <input type="checkbox" checked class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
-                  <span>Receber alerta prioritário 15 min antes de encerrar o lote no dia 15 jan</span>
+                  <span>Acompanhar o lançamento</span>
                 </label>
               </div>
             </form>
@@ -587,10 +564,10 @@
 
           <div class="lg:col-span-5 rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md">
             <div class="flex flex-col gap-1.5">
-              <span class="font-mono text-label-sm text-light-error">FILA GERAL · 412 ESPERANDO</span>
-              <strong class="font-title text-title-md text-light-on-surface">Sua vaga #087 está travada</strong>
+              <span class="font-mono text-label-sm text-light-error">PRÉ-INSCRIÇÃO</span>
+              <strong class="font-title text-title-md text-light-on-surface">Lista de espera</strong>
               <p class="font-body text-body-sm text-light-on-surface-variant">
-                Se fechar esta página sem confirmar seu e-mail, a vaga #087 é liberada para o próximo da fila.
+                O cadastro é gratuito e não garante desconto.
               </p>
             </div>
             <img src="arte-10.svg" alt="Mico dando oi" class="w-24 h-24 object-contain shrink-0 mico-flutua">
@@ -659,7 +636,7 @@
         }
         if (priceFounder) priceFounder.textContent = isAnual ? 'R$ 49,90' : 'R$ 89,90';
         if (strikeFounder) strikeFounder.textContent = 'De R$ 119,90';
-        if (badgeFounder) badgeFounder.textContent = isAnual ? '-58% · ÚLTIMAS 14' : '-25% · SEM CONGELAMENTO';
+        if (badgeFounder) badgeFounder.textContent = isAnual ? '-58%' : '-25% · SEM CONGELAMENTO';
         if (subFounder) {
           subFounder.textContent = isAnual
             ? 'R$ 1,66/dia · preço congelado para sempre · economize R$ 840/ano'
@@ -676,26 +653,6 @@
         });
       });
 
-      const lockTimerEl = document.getElementById('founder-lock-timer');
-      if (lockTimerEl) {
-        let lockSec = 9 * 60 + 59;
-        setInterval(() => {
-          if (lockSec > 0) lockSec -= 1;
-          const m = String(Math.floor(lockSec / 60)).padStart(2, '0');
-          const s = String(lockSec % 60).padStart(2, '0');
-          lockTimerEl.textContent = `Reserva #087 expira em ${m}:${s} se você sair`;
-        }, 1000);
-      }
-
-      const viewersEl = document.getElementById('live-viewers');
-      if (viewersEl) {
-        const counts = [37, 39, 41, 38, 42];
-        let vi = 0;
-        setInterval(() => {
-          vi = (vi + 1) % counts.length;
-          viewersEl.textContent = `${counts[vi]} vestibulandos vendo agora`;
-        }, 5500);
-      }
 
       // 2. Parametric SVG curves + 3D tilt + 7 themes for Founder Card
       const curvesEl = document.getElementById('founder-curves');
@@ -745,29 +702,7 @@
       }
 
       // 3. Waitlist Form with safe localStorage
-      const forms = document.querySelectorAll('.waitlist-form');
-      forms.forEach((form) => {
-        form.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const input = form.querySelector('input[type="email"]');
-          const feedback = form.parentElement.querySelector('.waitlist-feedback');
-          if (!input || !input.value || !input.value.includes('@')) {
-            if (feedback) {
-              feedback.textContent = 'Digite um e-mail válido para garantir sua vaga Founder.';
-              feedback.classList.remove('hidden');
-            }
-            return;
-          }
-          try {
-            sessionStorage.setItem('prepara_waitlist_email', input.value.trim());
-          } catch (_) {}
-          if (feedback) {
-            location.assign('lista.html');
-            feedback.classList.remove('hidden');
-          }
-          input.value = '';
-        });
-      });
+
     })();
   </script>
 
@@ -833,29 +768,6 @@
         }, 250);
       });
 
-      const cd = document.getElementById('pricing-countdown');
-      if (cd) {
-        let sec = 1 * 3600 + 58 * 60 + 42;
-        setInterval(() => {
-          if (sec > 0) sec -= 1;
-          cd.textContent = [Math.floor(sec / 3600), Math.floor((sec % 3600) / 60), sec % 60]
-            .map((n) => String(n).padStart(2, '0')).join(':');
-        }, 1000);
-      }
-
-      const ticker = document.getElementById('pricing-social-ticker');
-      if (ticker) {
-        const items = [
-          '<strong class="font-label text-light-primary">Marina S. (Medicina · USP)</strong> garantiu a vaga #086 há 3 min',
-          '<strong class="font-label text-light-primary">Lucas R. (Eng. Poli · USP)</strong> garantiu a vaga #085 há 7 min',
-          '<strong class="font-label text-light-primary">Ana C. (Direito · UFMG)</strong> garantiu a vaga #084 há 12 min'
-        ];
-        let i = 0;
-        setInterval(() => {
-          i = (i + 1) % items.length;
-          ticker.innerHTML = items[i];
-        }, 4000);
-      }
     })();
   </script>
 </body></html>

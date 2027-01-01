@@ -195,6 +195,7 @@
   </style>
   <link rel="stylesheet" href="movimento.css">
   <script defer src="navegacao.js"></script>
+  <script type="module" src="inscricao.js"></script>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div id="scroll-progress-bar" aria-hidden="true" class="fixed top-0 left-0 right-0 z-50 h-1 bg-transparent pointer-events-none">
@@ -212,7 +213,7 @@
           </a>
           <a href="#founder" class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant px-2.5 py-0.5 font-mono text-label-sm text-light-on-surface-variant hover:border-light-primary transition-colors duration-state-change">
             <span class="w-1.5 h-1.5 rounded-full bg-mata pulso-vivo" aria-hidden="true"></span>
-            <span>1ª geração · 15 jan</span>
+            <span>1ª geração</span>
           </a>
         </div>
 
@@ -288,7 +289,7 @@
               <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">O cursinho com IA que descobre onde você perde pontos pela TRI, monta seu plano diário e evolui a cada questão.</p>
 
               <!-- Waitlist Form -->
-              <form class="waitlist-form flex flex-col sm:flex-row gap-gutter-sm items-stretch sm:items-center max-w-lg" novalidate>
+              <form hidden class="waitlist-form flex flex-col sm:flex-row gap-gutter-sm items-stretch sm:items-center max-w-lg" novalidate>
                 <label class="flex-1 flex flex-col">
                   <span class="sr-only">Seu melhor e-mail</span>
                   <input type="email" required placeholder="Seu melhor e-mail" class="w-full rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
@@ -309,7 +310,7 @@
                     <span class="w-7 h-7 rounded-full bg-amarelo text-tinta border-2 border-light-surface inline-flex items-center justify-center font-label text-label-sm">T</span>
                   </div>
                   <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
-                    <strong class="text-light-on-surface">200+ aprovados</strong> na USP, Unicamp e Unesp começaram aqui
+                    Estude para a USP, Unicamp e Unesp
                   </span>
                 </div>
                 <div class="flex flex-wrap items-center gap-gutter-xs">
@@ -1330,7 +1331,7 @@
             <div class="lg:col-span-7 flex flex-col gap-gutter-md reveal-item">
               <div class="inline-flex items-center gap-gutter-sm self-start rounded-full bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-label text-label-sm">
                 <span class="w-2 h-2 rounded-full bg-mata pulso-vivo" aria-hidden="true"></span>
-                <span>Lançamento em 15 de janeiro</span>
+                <span>Novidades do lançamento</span>
               </div>
               <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
                 Você chegou antes de todo mundo.
@@ -1339,25 +1340,8 @@
                 Estamos formando a primeira geração do Prepara. Os 100 primeiros inscritos vão receber condições exclusivas de lançamento e uma carteira Founder numerada.
               </p>
 
-              <!-- Live Countdown -->
-              <div id="founder-countdown" class="inline-flex items-center gap-gutter-md self-start rounded-lg bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm">
-                <div class="flex flex-col">
-                  <strong id="cd-days" class="font-mono text-title-lg text-light-primary tabular-nums">--</strong>
-                  <span class="font-label text-label-sm text-light-on-surface-variant">dias</span>
-                </div>
-                <span class="font-mono text-title-md text-light-on-surface-variant">:</span>
-                <div class="flex flex-col">
-                  <strong id="cd-hours" class="font-mono text-title-lg text-light-primary tabular-nums">--</strong>
-                  <span class="font-label text-label-sm text-light-on-surface-variant">horas</span>
-                </div>
-                <span class="font-mono text-title-md text-light-on-surface-variant">:</span>
-                <div class="flex flex-col">
-                  <strong id="cd-mins" class="font-mono text-title-lg text-light-primary tabular-nums">--</strong>
-                  <span class="font-label text-label-sm text-light-on-surface-variant">min</span>
-                </div>
-              </div>
 
-              <form class="waitlist-form flex flex-col sm:flex-row gap-gutter-sm items-stretch sm:items-center max-w-lg pt-gutter-sm" novalidate>
+              <form hidden class="waitlist-form flex flex-col sm:flex-row gap-gutter-sm items-stretch sm:items-center max-w-lg pt-gutter-sm" novalidate>
                 <label class="flex-1 flex flex-col">
                   <span class="sr-only">Seu melhor e-mail</span>
                   <input type="email" required placeholder="Seu melhor e-mail" class="w-full rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
@@ -1469,7 +1453,7 @@
                 <span>Quanto custa?</span>
                 <span class="material-symbols-outlined faq-icon transition-transform duration-state-change" aria-hidden="true">add</span>
               </summary>
-              <p class="font-body text-body-md text-light-on-surface-variant pt-gutter-sm text-pretty">Entrar na lista é de graça. O preço sai no lançamento, dia 15 de janeiro, e os 100 primeiros pagam menos.</p>
+              <p class="font-body text-body-md text-light-on-surface-variant pt-gutter-sm text-pretty">Entrar na lista é de graça. O preço sai no lançamento.</p>
             </details>
             <details class="py-gutter-md group">
               <summary class="flex items-center justify-between gap-gutter-md cursor-pointer font-title text-title-md text-light-on-surface list-none">
@@ -1527,7 +1511,7 @@
             <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
               Deixe o seu e-mail, e a gente te chama antes de abrir para todo mundo.
             </p>
-            <form class="waitlist-form flex flex-col sm:flex-row gap-gutter-sm items-stretch sm:items-center max-w-lg pt-gutter-sm" novalidate>
+            <form hidden class="waitlist-form flex flex-col sm:flex-row gap-gutter-sm items-stretch sm:items-center max-w-lg pt-gutter-sm" novalidate>
               <label class="flex-1 flex flex-col">
                 <span class="sr-only">Seu melhor e-mail</span>
                 <input type="email" required placeholder="Seu melhor e-mail" class="w-full rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
@@ -2066,24 +2050,6 @@
       }
 
       // Live Countdown to next Jan 15
-      function updateCountdown() {
-        const now = new Date();
-        let targetYear = now.getFullYear();
-        let target = new Date(targetYear, 0, 15, 0, 0, 0);
-        if (now >= target) target = new Date(targetYear + 1, 0, 15, 0, 0, 0);
-        const diff = Math.max(0, target.getTime() - now.getTime());
-        const days = Math.floor(diff / 86400000);
-        const hours = Math.floor((diff % 86400000) / 3600000);
-        const mins = Math.floor((diff % 3600000) / 60000);
-        const dEl = document.getElementById('cd-days');
-        const hEl = document.getElementById('cd-hours');
-        const mEl = document.getElementById('cd-mins');
-        if (dEl) dEl.textContent = String(days).padStart(2, '0');
-        if (hEl) hEl.textContent = String(hours).padStart(2, '0');
-        if (mEl) mEl.textContent = String(mins).padStart(2, '0');
-      }
-      updateCountdown();
-      setInterval(updateCountdown, 30000);
 
       // 8. Scroll Reveal & SVG Curve Draw
       if ('IntersectionObserver' in window && !prefersReduced) {
@@ -2100,24 +2066,7 @@
       }
 
       // 9. Waitlist Form Submission (with safe storage)
-      document.querySelectorAll('.waitlist-form').forEach((form) => {
-        form.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const input = form.querySelector('input[type="email"]');
-          const feedback = form.nextElementSibling;
-          const email = input.value.trim();
-          if (!email || !email.includes('@')) {
-            feedback.textContent = 'Digite um e-mail válido para entrar na lista.';
-            feedback.classList.remove('hidden');
-            return;
-          }
-          try { sessionStorage.setItem('prepara_waitlist_email', email); } catch (_) {}
-          location.assign('confirmacao.html');
-          feedback.textContent = `Demonstração concluída. Nenhum cadastro foi enviado.`;
-          feedback.classList.remove('hidden');
-          input.value = '';
-        });
-      });
+
       // 10. Scroll Progress Bar & Section Reveal
       const progressFill = document.getElementById('scroll-progress-fill');
       if (progressFill) {
