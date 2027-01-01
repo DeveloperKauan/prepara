@@ -1,0 +1,746 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="tela.js"></script>
+  <link rel="stylesheet" href="estilos.css">
+  <title>Comunidade — Prepara</title>
+
+
+
+
+
+
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes softFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .anim-enter {
+      animation: fadeSlideUp 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .anim-float {
+      animation: softFloat 3.2s ease-in-out infinite;
+    }
+    .tactile-press {
+      transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease, border-color 150ms ease;
+    }
+    .tactile-press:active {
+      transform: scale(0.98);
+    }
+  </style>
+  <link rel="stylesheet" href="movimento.css">
+  <script defer src="navegacao.js"></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Compact Mobile App Header -->
+    <header class="h-14 shrink-0 border-b border-light-outline-variant bg-light-surface/95 backdrop-blur px-page-margin-mobile flex items-center justify-between gap-gutter-sm sticky top-0 z-30">
+      <div class="flex items-center gap-gutter-sm">
+        <img src="arte-01.svg" alt="Prepara" class="w-7 h-7">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Comunidade</span>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="inline-flex items-center gap-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-1 font-label text-label-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-light-primary animate-pulse"></span>
+          41 ao vivo
+        </span>
+        <a href="perfil-m.html" class="w-8 h-8 rounded-full bg-light-primary-container flex items-center justify-center tactile-press">
+          <img src="arte-00.svg" alt="Perfil" class="w-6 h-6">
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Mobile Content -->
+    <main class="flex-1 px-page-margin-mobile py-gutter-md pb-24 flex flex-col gap-gutter-md">
+
+      <!-- YPT Live Focus Hero Card -->
+      <section class="anim-enter rounded-2xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <span id="m-hero-live" class="inline-flex items-center gap-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-label text-label-sm shrink-0">
+            <span class="w-2 h-2 rounded-full bg-light-primary animate-pulse"></span>
+            <span id="m-hero-count">18 estudando</span>
+          </span>
+          <span id="m-room-timer" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">01:24:00</span>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <h1 id="m-hero-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Sala Medicina · Fuvest</h1>
+          <p id="m-hero-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Ciclo 50/10 · Foco em Bio &amp; Quím</p>
+        </div>
+
+        <!-- Participant Avatar Stack -->
+        <div class="flex items-center justify-between gap-2 py-1">
+          <div class="flex items-center -space-x-2">
+            <div class="w-7 h-7 rounded-full bg-light-primary-container border-2 border-light-surface flex items-center justify-center overflow-hidden">
+              <img src="arte-00.svg" alt="Marina" class="w-5 h-5">
+            </div>
+            <div class="w-7 h-7 rounded-full bg-light-secondary-container border-2 border-light-surface flex items-center justify-center overflow-hidden">
+              <img src="arte-03.svg" alt="Lucas" class="w-5 h-5">
+            </div>
+            <div class="w-7 h-7 rounded-full bg-light-tertiary-container border-2 border-light-surface flex items-center justify-center overflow-hidden">
+              <img src="arte-04.svg" alt="Ana" class="w-5 h-5">
+            </div>
+            <div class="w-7 h-7 rounded-full bg-light-surface-container border-2 border-light-surface flex items-center justify-center">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">+15</span>
+            </div>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant truncate">Marina 03h14 · Lucas 02h40</span>
+        </div>
+
+        <div class="grid grid-cols-5 gap-2 pt-0.5">
+          <button type="button" id="m-join-room" class="col-span-3 tactile-press inline-flex items-center justify-center gap-1.5 rounded-full bg-light-primary text-light-on-primary py-2.5 px-3 font-label text-label-sm shadow-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">play_arrow</span>
+            <span>Iniciar foco</span>
+          </button>
+          <button type="button" id="m-open-create" class="col-span-2 tactile-press inline-flex items-center justify-center gap-1 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface py-2.5 px-3 font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-sm text-light-primary" aria-hidden="true">add</span>
+            <span>Criar</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Mobile 3-Tab Switcher -->
+      <div class="grid grid-cols-3 gap-1 p-1 rounded-full bg-light-surface-container" role="tablist" aria-label="Seções da comunidade">
+        <button type="button" data-m-tab="salas" class="m-tab-btn tactile-press rounded-full py-2 font-label text-label-sm bg-light-primary text-light-on-primary transition-all">Salas (3)</button>
+        <button type="button" data-m-tab="chat" class="m-tab-btn tactile-press rounded-full py-2 font-label text-label-sm text-light-on-surface-variant transition-all">Chat</button>
+        <button type="button" data-m-tab="forum" class="m-tab-btn tactile-press rounded-full py-2 font-label text-label-sm text-light-on-surface-variant transition-all">Fórum</button>
+      </div>
+
+      <!-- Tab Panel 1: Salas ao Vivo & Ranking YPT -->
+      <div id="m-panel-salas" class="anim-enter flex flex-col gap-gutter-md">
+
+        <!-- Live Study Rooms (3) -->
+        <section class="rounded-2xl bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Salas ao vivo</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary shrink-0">Toque para trocar</span>
+          </div>
+
+          <div id="m-rooms-list" class="flex flex-col gap-2">
+            <button type="button" data-room-title="Sala Medicina · Fuvest" data-room-sub="Ciclo 50/10 · Foco em Bio &amp; Quím" data-room-count="18 estudando" class="m-room-card tactile-press w-full text-left rounded-xl bg-light-primary-container/40 border-2 border-light-primary px-3 py-2.5 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center shrink-0">
+                  <img src="arte-00.svg" alt class="w-6 h-6">
+                </div>
+                <div class="min-w-0">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface block truncate">Sala Medicina · Fuvest</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant block truncate">18 estudando · Ciclo 50/10</span>
+                </div>
+              </div>
+              <span data-design-text-token="label-sm" class="m-room-badge rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-label text-label-sm shrink-0">Ativa</span>
+            </button>
+
+            <button type="button" data-room-title="Redação Nota 1000" data-room-sub="Ciclo 45/15 · Repertório &amp; C5" data-room-count="14 estudando" class="m-room-card tactile-press w-full text-left rounded-xl bg-light-surface-container-low border border-light-outline-variant px-3 py-2.5 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center shrink-0">
+                  <img src="arte-02.svg" alt class="w-6 h-6">
+                </div>
+                <div class="min-w-0">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface block truncate">Redação Nota 1000</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant block truncate">14 estudando · Ciclo 45/15</span>
+                </div>
+              </div>
+              <span data-design-text-token="label-sm" class="m-room-badge rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface-variant px-2.5 py-0.5 font-label text-label-sm shrink-0">Entrar</span>
+            </button>
+
+            <button type="button" data-room-title="Revisão Exatas · Enem" data-room-sub="Ciclo 25/5 · Listas de Física" data-room-count="9 estudando" class="m-room-card tactile-press w-full text-left rounded-xl bg-light-surface-container-low border border-light-outline-variant px-3 py-2.5 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center shrink-0">
+                  <img src="arte-03.svg" alt class="w-6 h-6">
+                </div>
+                <div class="min-w-0">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface block truncate">Revisão Exatas · Enem</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant block truncate">9 estudando · Ciclo 25/5</span>
+                </div>
+              </div>
+              <span data-design-text-token="label-sm" class="m-room-badge rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface-variant px-2.5 py-0.5 font-label text-label-sm shrink-0">Entrar</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- YPT Groups & Weekly Consistency Ranking -->
+        <section class="rounded-2xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Ranking da Semana</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary shrink-0">Foco · Horas</span>
+          </div>
+
+          <div id="m-groups-list" class="flex flex-col gap-2">
+            <div class="rounded-xl bg-light-surface border border-light-outline-variant px-3 py-2 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="material-symbols-outlined text-body-md text-light-primary shrink-0" aria-hidden="true">groups</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md truncate">Medicina USP 2027</span>
+              </div>
+              <span data-design-text-token="label-sm" class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2 py-0.5 font-label text-label-sm shrink-0">Membro</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <div class="rounded-xl bg-light-surface border border-light-outline-variant px-3 py-2.5 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary w-6 shrink-0">01</span>
+                <img src="arte-04.svg" alt="Marina" class="w-7 h-7 rounded-full bg-light-secondary-container p-0.5 shrink-0">
+                <div class="min-w-0">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface block truncate">Marina S.</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block truncate">14 dias seguidos</span>
+                </div>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary shrink-0">28h</span>
+            </div>
+
+            <div class="rounded-xl bg-light-primary-container/40 border border-light-primary px-3 py-2.5 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary w-6 shrink-0">02</span>
+                <img src="arte-00.svg" alt="Kauan" class="w-7 h-7 rounded-full bg-light-surface p-0.5 shrink-0">
+                <div class="min-w-0">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface block truncate">Kauan Yuri (Você)</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary block truncate">12 dias seguidos</span>
+                </div>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary shrink-0">26h</span>
+            </div>
+
+            <div class="rounded-xl bg-light-surface border border-light-outline-variant px-3 py-2.5 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant w-6 shrink-0">03</span>
+                <img src="arte-03.svg" alt="Lucas" class="w-7 h-7 rounded-full bg-light-surface-container p-0.5 shrink-0">
+                <div class="min-w-0">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface block truncate">Lucas T.</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block truncate">9 dias seguidos</span>
+                </div>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant shrink-0">21h</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Tab Panel 2: Chat da Comunidade -->
+      <section id="m-panel-chat" hidden class="anim-enter rounded-2xl bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Chat do grupo</h2>
+          <span data-design-text-token="label-sm" class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-label text-label-sm shrink-0">#Medicina</span>
+        </div>
+
+        <div id="m-community-feed" class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-2.5 flex flex-col gap-2.5 max-h-64 overflow-y-auto">
+          <div class="flex items-start gap-2 max-w-[90%]">
+            <img src="arte-04.svg" alt="Marina" class="w-7 h-7 rounded-full bg-light-secondary-container p-0.5 shrink-0 mt-0.5">
+            <div class="rounded-2xl rounded-tl-sm bg-light-surface border border-light-outline-variant px-3 py-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary block">Marina S. · 03h14</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Fechando o 3º bloco de Genética! Alguém vai fazer simulado às 16h?</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-2 max-w-[90%]">
+            <img src="arte-03.svg" alt="Lucas" class="w-7 h-7 rounded-full bg-light-primary-container p-0.5 shrink-0 mt-0.5">
+            <div class="rounded-2xl rounded-tl-sm bg-light-surface border border-light-outline-variant px-3 py-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary block">Lucas T. · 02h40</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Eu topo! Só terminando estequiometria.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Reaction Chips -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+          <button type="button" data-quick-msg="Bora! Tô dentro" class="m-quick-chat tactile-press shrink-0 rounded-full bg-light-surface-container-low border border-light-outline-variant px-2.5 py-1 font-label text-label-sm text-light-on-surface-variant">Bora! Tô dentro</button>
+          <button type="button" data-quick-msg="Fechando bloco aqui" class="m-quick-chat tactile-press shrink-0 rounded-full bg-light-surface-container-low border border-light-outline-variant px-2.5 py-1 font-label text-label-sm text-light-on-surface-variant">Fechando bloco aqui</button>
+          <button type="button" data-quick-msg="Boa! Foco total" class="m-quick-chat tactile-press shrink-0 rounded-full bg-light-surface-container-low border border-light-outline-variant px-2.5 py-1 font-label text-label-sm text-light-on-surface-variant">Boa! Foco total</button>
+        </div>
+
+        <form id="m-community-form" class="flex items-center gap-2">
+          <input type="text" id="m-community-input" placeholder="Enviar no chat..." aria-label="Enviar mensagem no chat" class="flex-1 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3.5 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+          <button type="submit" aria-label="Enviar no chat" class="tactile-press w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">send</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Tab Panel 3: Fórum de Dúvidas -->
+      <section id="m-panel-forum" hidden class="anim-enter rounded-2xl bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Fórum de Dúvidas</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary shrink-0">Mico + Colegas</span>
+        </div>
+
+        <form id="m-forum-form" class="flex flex-col gap-2">
+          <input type="text" id="m-forum-input" placeholder="Mandar dúvida no fórum (ex: Fuvest Q.42)..." aria-label="Mandar dúvida no fórum" class="w-full rounded-xl border border-light-outline-variant bg-light-surface-container-low px-3 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+          <button type="submit" class="tactile-press w-full rounded-full bg-light-primary text-light-on-primary py-2 font-label text-label-sm">Publicar dúvida</button>
+        </form>
+
+        <div id="m-qa-list" class="flex flex-col gap-2.5">
+          <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-3 flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2 py-0.5 font-label text-label-sm">Matemática</span>
+              <button type="button" class="m-upvote tactile-press inline-flex items-center gap-1 rounded-full bg-light-surface border border-light-outline-variant px-2 py-0.5 font-label text-label-sm text-light-on-surface-variant" data-count="12">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">thumb_up</span>
+                <span>12</span>
+              </button>
+            </div>
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Por que o volume da esfera varia com r³?</h3>
+            <div class="rounded-lg bg-light-surface border border-light-outline-variant p-2.5 flex items-start gap-2">
+              <img src="arte-00.svg" alt="Mico" class="w-5 h-5 shrink-0 mt-0.5">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Porque o volume é tridimensional (<span class="font-formula text-formula-lg text-light-on-surface">2³ = 8</span>).
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-3 flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="rounded-full bg-light-tertiary-container text-light-on-tertiary-container px-2 py-0.5 font-label text-label-sm">Biologia</span>
+              <button type="button" class="m-upvote tactile-press inline-flex items-center gap-1 rounded-full bg-light-surface border border-light-outline-variant px-2 py-0.5 font-label text-label-sm text-light-on-surface-variant" data-count="7">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">thumb_up</span>
+                <span>7</span>
+              </button>
+            </div>
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Diferença entre mitose e meiose na Fuvest?</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Mitose mantém a ploidia (2n → 2n); meiose reduz à metade (2n → n) gerando variabilidade.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Mobile Full-Screen Focus Room Overlay -->
+    <div id="m-focus-overlay" hidden class="fixed inset-0 z-50 bg-light-surface flex flex-col justify-between p-gutter-md overflow-y-auto">
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-light-outline-variant">
+        <div class="min-w-0">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-label text-label-sm mb-1">
+            <span class="w-2 h-2 rounded-full bg-light-primary animate-pulse"></span>
+            18 estudando
+          </span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Sala Medicina · Fuvest</h2>
+        </div>
+        <button type="button" id="m-exit-focus" class="inline-flex items-center gap-1 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface shrink-0">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">close_fullscreen</span>
+          <span>Sair</span>
+        </button>
+      </div>
+
+      <div class="my-auto py-6 flex flex-col items-center text-center gap-gutter-md">
+        <div class="w-52 h-52 rounded-full bg-light-surface-container-low border-2 border-light-primary ring-8 ring-light-secondary-container/60 flex flex-col items-center justify-center">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-primary">Bloco 50/10</span>
+          <span id="m-focus-hero-timer" data-design-text-token="display-md" class="font-mono text-display-md text-light-on-surface tabular-nums my-1">24:12</span>
+          <span id="m-focus-status" data-design-text-token="label-sm" class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-label text-label-sm">Focando agora</span>
+        </div>
+
+        <button type="button" id="m-focus-toggle" class="inline-flex items-center gap-2 rounded-full bg-light-primary text-light-on-primary px-6 py-2.5 font-label text-label-md">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">pause</span>
+          <span>Pausar bloco</span>
+        </button>
+
+        <div class="w-full rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-2.5">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">headphones</span>
+              Áudio ambiente
+            </span>
+            <input type="range" id="m-audio-vol" min="0" max="100" value="35" aria-label="Volume do áudio ambiente" class="w-24 accent-light-primary">
+          </div>
+          <div class="grid grid-cols-4 gap-1.5">
+            <button type="button" data-msound="off" class="m-sound-btn rounded-full py-1.5 font-label text-label-sm bg-light-primary text-light-on-primary">Silêncio</button>
+            <button type="button" data-msound="rain" class="m-sound-btn rounded-full py-1.5 font-label text-label-sm bg-light-surface border border-light-outline-variant text-light-on-surface-variant">Chuva</button>
+            <button type="button" data-msound="brown" class="m-sound-btn rounded-full py-1.5 font-label text-label-sm bg-light-surface border border-light-outline-variant text-light-on-surface-variant">Marrom</button>
+            <button type="button" data-msound="lofi" class="m-sound-btn rounded-full py-1.5 font-label text-label-sm bg-light-surface border border-light-outline-variant text-light-on-surface-variant">Lofi</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-2">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Marina (03h14) · Lucas (02h40)</span>
+        <img src="arte-00.svg" alt="Mico" class="w-7 h-7 object-contain">
+      </div>
+    </div>
+
+    <!-- Mobile Create Room/Group Modal -->
+    <div id="m-create-modal" hidden class="fixed inset-0 z-50 bg-tinta/40 flex items-center justify-center p-4">
+      <div class="w-full max-w-sm rounded-xl bg-light-surface border border-light-outline-variant shadow-xl p-gutter-md flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Criar sala ou grupo</h2>
+          <button type="button" id="m-close-create" aria-label="Fechar" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <form id="m-create-form" class="flex flex-col gap-2.5">
+          <input type="text" id="m-create-name" placeholder="Nome da sala ou grupo..." required class="rounded-md border border-light-outline-variant bg-light-surface-container-low px-3 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+          <button type="submit" class="w-full rounded-full bg-light-primary text-light-on-primary py-2 font-label text-label-md">Criar agora</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Navegação principal" class="fixed bottom-0 inset-x-0 z-40 h-16 border-t border-light-outline-variant bg-light-surface grid grid-cols-4">
+      <a href="hoje-m.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">today</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Hoje</span>
+      </a>
+      <a href="questoes-m.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">quiz</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Questões</span>
+      </a>
+      <a href="redacao-m.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_note</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Redação</span>
+      </a>
+      <a href="progresso-m.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Progresso</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <!-- Mico Agent Floating Launcher & Chat -->
+  <div id="mico-agent-widget" class="fixed bottom-20 right-4 z-50 flex flex-col items-end gap-2.5">
+    <div id="mico-chat-panel" hidden class="w-[calc(100vw-2rem)] max-w-sm rounded-xl bg-light-surface border border-light-outline-variant shadow-lg overflow-hidden flex flex-col">
+      <div class="bg-light-secondary-container/70 border-b border-light-outline-variant px-3.5 py-2.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <img src="arte-00.svg" alt="Mico" class="w-7 h-7 object-contain">
+          <strong data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Mico · Comunidade</strong>
+        </div>
+        <button type="button" id="mico-chat-close" aria-label="Fechar chat" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="mico-chat-messages" class="p-3.5 flex flex-col gap-2 max-h-52 overflow-y-auto bg-light-surface-container-low/50">
+        <div class="rounded-lg rounded-tl-sm bg-light-surface border border-light-outline-variant p-2.5 font-body text-body-sm text-light-on-surface">
+          Quer entrar na sala de Medicina Fuvest?
+        </div>
+      </div>
+      <form id="mico-chat-form" class="p-2.5 border-t border-light-outline-variant bg-light-surface flex items-center gap-2">
+        <input type="text" id="mico-chat-input" placeholder="Fale com o Mico..." aria-label="Mensagem para o Mico" class="flex-1 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3 py-1.5 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+        <button type="submit" aria-label="Enviar" class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">send</span>
+        </button>
+      </form>
+    </div>
+    <button type="button" id="mico-chat-fab" aria-expanded="false" aria-label="Conversar com o Mico" class="w-12 h-12 rounded-full bg-light-primary text-light-on-primary shadow-lg ring-[6px] ring-light-secondary-container/75 flex items-center justify-center">
+      <img src="arte-00.svg" alt="Abrir chat com o Mico" class="w-8 h-8 object-contain">
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile 3-Tab Switcher
+      const mPanels = {
+        salas: document.getElementById('m-panel-salas'),
+        chat: document.getElementById('m-panel-chat'),
+        forum: document.getElementById('m-panel-forum')
+      };
+      document.querySelectorAll('.m-tab-btn').forEach((tabBtn) => {
+        tabBtn.addEventListener('click', () => {
+          const target = tabBtn.dataset.mTab;
+          document.querySelectorAll('.m-tab-btn').forEach((b) => {
+            const active = b.dataset.mTab === target;
+            b.classList.toggle('bg-light-primary', active);
+            b.classList.toggle('text-light-on-primary', active);
+            b.classList.toggle('text-light-on-surface-variant', !active);
+          });
+          Object.keys(mPanels).forEach((k) => {
+            if (mPanels[k]) mPanels[k].hidden = k !== target;
+          });
+        });
+      });
+
+      const btn = document.getElementById('m-join-room');
+      const timerEl = document.getElementById('m-room-timer');
+      const mFocusOverlay = document.getElementById('m-focus-overlay');
+      const mExitFocus = document.getElementById('m-exit-focus');
+      const mFocusHeroTimer = document.getElementById('m-focus-hero-timer');
+      const mFocusStatus = document.getElementById('m-focus-status');
+      const mFocusToggle = document.getElementById('m-focus-toggle');
+      const mAudioVol = document.getElementById('m-audio-vol');
+
+      let focusInt = null;
+      let focusSec = 5040;
+      let heroSec = 1452;
+      let heroPaused = false;
+      let mAudioCtx = null;
+      let mAudioGain = null;
+      let mAudioNodes = [];
+
+      const stopMAudio = () => {
+        mAudioNodes.forEach((n) => {
+          try { if (n.stop) n.stop(); } catch (_) {}
+          try { n.disconnect(); } catch (_) {}
+        });
+        mAudioNodes = [];
+      };
+
+      const startMAudio = (type) => {
+        stopMAudio();
+        if (type === 'off') return;
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        if (!mAudioCtx) mAudioCtx = new AudioContext();
+        if (mAudioCtx.state === 'suspended') mAudioCtx.resume();
+        if (!mAudioGain) {
+          mAudioGain = mAudioCtx.createGain();
+          mAudioGain.connect(mAudioCtx.destination);
+        }
+        const vol = mAudioVol ? parseInt(mAudioVol.value, 10) / 100 : 0.35;
+        mAudioGain.gain.setValueAtTime(vol * 0.35, mAudioCtx.currentTime);
+
+        if (type === 'rain' || type === 'brown') {
+          const buf = mAudioCtx.createBuffer(1, mAudioCtx.sampleRate * 2, mAudioCtx.sampleRate);
+          const data = buf.getChannelData(0);
+          let last = 0;
+          for (let i = 0; i < data.length; i++) {
+            const w = Math.random() * 2 - 1;
+            last = (last + 0.02 * w) / 1.02;
+            data[i] = type === 'brown' ? last * 3.2 : (w * 0.25 + last * 1.4);
+          }
+          const src = mAudioCtx.createBufferSource();
+          src.buffer = buf;
+          src.loop = true;
+          const flt = mAudioCtx.createBiquadFilter();
+          flt.type = 'lowpass';
+          flt.frequency.value = type === 'rain' ? 1400 : 420;
+          src.connect(flt);
+          flt.connect(mAudioGain);
+          src.start();
+          mAudioNodes.push(src, flt);
+        } else if (type === 'lofi') {
+          [220, 277.18, 329.63, 415.30].forEach((f) => {
+            const osc = mAudioCtx.createOscillator();
+            osc.type = 'sine';
+            osc.frequency.value = f;
+            const g = mAudioCtx.createGain();
+            g.gain.value = 0.08;
+            osc.connect(g);
+            g.connect(mAudioGain);
+            osc.start();
+            mAudioNodes.push(osc, g);
+          });
+        }
+      };
+
+      document.querySelectorAll('.m-sound-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          const s = b.dataset.msound;
+          document.querySelectorAll('.m-sound-btn').forEach((x) => {
+            const a = x.dataset.msound === s;
+            x.classList.toggle('bg-light-primary', a);
+            x.classList.toggle('text-light-on-primary', a);
+            x.classList.toggle('bg-light-surface', !a);
+            x.classList.toggle('border', !a);
+            x.classList.toggle('border-light-outline-variant', !a);
+            x.classList.toggle('text-light-on-surface-variant', !a);
+          });
+          startMAudio(s);
+        });
+      });
+
+      if (mAudioVol) {
+        mAudioVol.addEventListener('input', () => {
+          if (mAudioGain && mAudioCtx) {
+            mAudioGain.gain.setValueAtTime((parseInt(mAudioVol.value, 10) / 100) * 0.35, mAudioCtx.currentTime);
+          }
+        });
+      }
+
+      if (btn) {
+        btn.addEventListener('click', () => {
+          if (mFocusOverlay) mFocusOverlay.hidden = false;
+          heroPaused = false;
+          if (focusInt) clearInterval(focusInt);
+          focusInt = setInterval(() => {
+            if (heroPaused) return;
+            focusSec += 1;
+            heroSec = Math.max(0, heroSec - 1);
+            const h = String(Math.floor(focusSec / 3600)).padStart(2, '0');
+            const m = String(Math.floor((focusSec % 3600) / 60)).padStart(2, '0');
+            const s = String(focusSec % 60).padStart(2, '0');
+            if (timerEl) timerEl.textContent = h + ':' + m + ':' + s;
+            if (mFocusHeroTimer) {
+              mFocusHeroTimer.textContent = String(Math.floor(heroSec / 60)).padStart(2, '0') + ':' + String(heroSec % 60).padStart(2, '0');
+            }
+          }, 1000);
+        });
+      }
+
+      if (mFocusToggle) {
+        mFocusToggle.addEventListener('click', () => {
+          heroPaused = !heroPaused;
+          if (mFocusStatus) mFocusStatus.textContent = heroPaused ? 'Em pausa' : 'Focando agora';
+          mFocusToggle.innerHTML = heroPaused
+            ? '<span class="material-symbols-outlined text-body-md" aria-hidden="true">play_arrow</span><span>Retomar bloco</span>'
+            : '<span class="material-symbols-outlined text-body-md" aria-hidden="true">pause</span><span>Pausar bloco</span>';
+        });
+      }
+
+      if (mExitFocus && mFocusOverlay) {
+        mExitFocus.addEventListener('click', () => {
+          mFocusOverlay.hidden = true;
+          if (focusInt) { clearInterval(focusInt); focusInt = null; }
+          stopMAudio();
+        });
+      }
+
+      // Mobile Create Room/Group
+      const mModal = document.getElementById('m-create-modal');
+      const mOpenCreate = document.getElementById('m-open-create');
+      const mCloseCreate = document.getElementById('m-close-create');
+      const mCreateForm = document.getElementById('m-create-form');
+      const mCreateName = document.getElementById('m-create-name');
+      const mGroupsList = document.getElementById('m-groups-list');
+      if (mOpenCreate && mModal) mOpenCreate.addEventListener('click', () => { mModal.hidden = false; });
+      if (mCloseCreate && mModal) mCloseCreate.addEventListener('click', () => { mModal.hidden = true; });
+      if (mCreateForm && mGroupsList && mModal) {
+        mCreateForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = mCreateName ? mCreateName.value.trim() : '';
+          if (!name) return;
+          const row = document.createElement('div');
+          row.className = 'rounded-md bg-light-primary-container/30 border border-light-primary px-3 py-2 flex items-center justify-between';
+          row.innerHTML = '<span data-design-text-token="label-md" class="font-label text-label-md"></span><span data-design-text-token="label-sm" class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2 py-0.5 font-label text-label-sm">Criador</span>';
+          row.querySelector('span').textContent = name;
+          mGroupsList.prepend(row);
+          if (mCreateName) mCreateName.value = '';
+          mModal.hidden = true;
+        });
+      }
+
+      // Mobile Live Room Switcher
+      const mHeroTitle = document.getElementById('m-hero-title');
+      const mHeroSub = document.getElementById('m-hero-sub');
+      const mHeroCount = document.getElementById('m-hero-count');
+      document.querySelectorAll('.m-room-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const title = card.dataset.roomTitle;
+          const sub = card.dataset.roomSub;
+          const count = card.dataset.roomCount;
+          if (mHeroTitle && title) mHeroTitle.textContent = title;
+          if (mHeroSub && sub) mHeroSub.textContent = sub;
+          if (mHeroCount && count) mHeroCount.textContent = count;
+          document.querySelectorAll('.m-room-card').forEach((c) => {
+            const isSel = c === card;
+            c.classList.toggle('bg-light-primary-container/40', isSel);
+            c.classList.toggle('border-2', isSel);
+            c.classList.toggle('border-light-primary', isSel);
+            c.classList.toggle('bg-light-surface-container-low', !isSel);
+            c.classList.toggle('border', !isSel);
+            c.classList.toggle('border-light-outline-variant', !isSel);
+            const badge = c.querySelector('.m-room-badge');
+            if (badge) {
+              badge.textContent = isSel ? 'Ativa' : 'Entrar';
+              badge.classList.toggle('bg-light-secondary-container', isSel);
+              badge.classList.toggle('text-light-on-secondary-container', isSel);
+              badge.classList.toggle('bg-light-surface', !isSel);
+              badge.classList.toggle('border', !isSel);
+              badge.classList.toggle('border-light-outline-variant', !isSel);
+              badge.classList.toggle('text-light-on-surface-variant', !isSel);
+            }
+          });
+        });
+      });
+
+      // Mobile Community Chat
+      const mChatForm = document.getElementById('m-community-form');
+      const mChatInput = document.getElementById('m-community-input');
+      const mChatFeed = document.getElementById('m-community-feed');
+      const appendMChat = (text) => {
+        if (!text || !mChatFeed) return;
+        const msg = document.createElement('div');
+        msg.className = 'rounded-2xl rounded-tr-sm bg-light-primary text-light-on-primary px-3 py-2 self-end max-w-[85%] anim-enter';
+        msg.innerHTML = '<span data-design-text-token="label-sm" class="font-label text-label-sm opacity-80 block">Você · agora</span><p data-design-text-token="body-sm" class="font-body text-body-sm"></p>';
+        msg.querySelector('p').textContent = text;
+        mChatFeed.appendChild(msg);
+        mChatFeed.scrollTop = mChatFeed.scrollHeight;
+      };
+      if (mChatForm && mChatInput && mChatFeed) {
+        mChatForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const v = mChatInput.value.trim();
+          if (!v) return;
+          appendMChat(v);
+          mChatInput.value = '';
+        });
+      }
+      document.querySelectorAll('.m-quick-chat').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          appendMChat(chip.dataset.quickMsg || chip.textContent.trim());
+        });
+      });
+
+      // Mobile Forum Question & Upvotes
+      const mForumForm = document.getElementById('m-forum-form');
+      const mForumInput = document.getElementById('m-forum-input');
+      const mQaList = document.getElementById('m-qa-list');
+      if (mForumForm && mForumInput && mQaList) {
+        mForumForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const v = mForumInput.value.trim();
+          if (!v) return;
+          const card = document.createElement('div');
+          card.className = 'rounded-xl bg-light-surface-container-low border border-light-primary p-3 flex flex-col gap-1.5 anim-enter';
+          card.innerHTML = '<span data-design-text-token="label-sm" class="self-start rounded-full bg-light-secondary-container text-light-on-secondary-container px-2 py-0.5 font-label text-label-sm">Nova dúvida</span><h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface"></h3><p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Publicada agora · Aguardando colegas ou Mico</p>';
+          card.querySelector('h3').textContent = v;
+          mQaList.prepend(card);
+          mForumInput.value = '';
+        });
+      }
+      document.querySelectorAll('.m-upvote').forEach((upBtn) => {
+        upBtn.addEventListener('click', () => {
+          const active = upBtn.classList.toggle('border-light-primary');
+          upBtn.classList.toggle('text-light-primary', active);
+          upBtn.classList.toggle('border-light-outline-variant', !active);
+          upBtn.classList.toggle('text-light-on-surface-variant', !active);
+          const base = parseInt(upBtn.dataset.count || '0', 10);
+          const span = upBtn.querySelector('span:last-child');
+          if (span) span.textContent = String(active ? base + 1 : base);
+        });
+      });
+
+      const fab = document.getElementById('mico-chat-fab');
+      const panel = document.getElementById('mico-chat-panel');
+      const closeBtn = document.getElementById('mico-chat-close');
+      const form = document.getElementById('mico-chat-form');
+      const input = document.getElementById('mico-chat-input');
+      const msgs = document.getElementById('mico-chat-messages');
+      if (fab && panel) {
+        const toggle = (open) => { panel.hidden = !open; fab.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+        fab.addEventListener('click', () => toggle(panel.hidden));
+        if (closeBtn) closeBtn.addEventListener('click', () => toggle(false));
+        if (form) form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const v = input.value.trim();
+          if (!v) return;
+          const u = document.createElement('div');
+          u.className = 'self-end rounded-lg rounded-tr-sm bg-light-primary text-light-on-primary px-3 py-1.5 font-body text-body-sm max-w-[85%]';
+          u.textContent = v;
+          msgs.appendChild(u);
+          input.value = '';
+          setTimeout(() => {
+            const r = document.createElement('div');
+            r.className = 'rounded-lg rounded-tl-sm bg-light-surface border border-light-outline-variant p-2.5 font-body text-body-sm text-light-on-surface max-w-[90%]';
+            r.textContent = 'Conectei você à sala Medicina · Fuvest!';
+            msgs.appendChild(r);
+            msgs.scrollTop = msgs.scrollHeight;
+          }, 250);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

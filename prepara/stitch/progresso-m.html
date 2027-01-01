@@ -1,0 +1,607 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="tela.js"></script>
+  <link rel="stylesheet" href="estilos.css">
+  <title>Progresso — Prepara</title>
+
+
+
+
+
+
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes barGrow {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    @keyframes peakPulse {
+      0%, 100% { r: 5; opacity: 0.45; }
+      50% { r: 9; opacity: 0.15; }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .anim-enter { animation: fadeSlideUp 380ms cubic-bezier(0.22, 0.9, 0.24, 1) both; }
+    .anim-delay-1 { animation-delay: 60ms; }
+    .anim-delay-2 { animation-delay: 120ms; }
+    .bar-fill {
+      transform-origin: left center;
+      transition: width 550ms cubic-bezier(0.22, 0.9, 0.24, 1);
+      animation: barGrow 700ms cubic-bezier(0.22, 0.9, 0.24, 1) both;
+    }
+    .curve-morph { transition: all 420ms cubic-bezier(0.22, 0.9, 0.24, 1); }
+    .peak-halo { animation: peakPulse 2.4s ease-in-out infinite; }
+    .pop-in { animation: popIn 260ms cubic-bezier(0.22, 0.9, 0.24, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-enter, .bar-fill, .curve-morph, .peak-halo, .pop-in { animation: none !important; transition: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="movimento.css">
+  <script defer src="navegacao.js"></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Compact Mobile App Header -->
+    <header class="h-14 shrink-0 border-b border-light-outline-variant bg-light-surface px-page-margin-mobile flex items-center justify-between gap-gutter-sm sticky top-0 z-30">
+      <div class="flex items-center gap-gutter-sm">
+        <img src="arte-01.svg" alt="Prepara" class="w-7 h-7">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Progresso</span>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <span id="m-header-pill" data-design-text-token="mono-md" class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-1 font-mono text-mono-md tabular-nums">742 TRI</span>
+        <a href="perfil-m.html" class="w-8 h-8 rounded-full bg-light-primary-container flex items-center justify-center">
+          <img src="arte-00.svg" alt="Perfil" class="w-6 h-6">
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Mobile Content -->
+    <main class="flex-1 px-page-margin-mobile py-gutter-lg pb-24 flex flex-col gap-gutter-md">
+
+      <!-- Trilha Personalizada -->
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5" role="radiogroup" aria-label="Trilha de conhecimento">
+        <button type="button" data-trilha="saude" class="m-prog-trilha-btn shrink-0 rounded-full border-2 border-light-primary bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-label text-label-sm">Saúde</button>
+        <button type="button" data-trilha="exatas" class="m-prog-trilha-btn shrink-0 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm">Exatas</button>
+        <button type="button" data-trilha="tech" class="m-prog-trilha-btn shrink-0 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm">Tech</button>
+        <button type="button" data-trilha="humanas" class="m-prog-trilha-btn shrink-0 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm">Humanas</button>
+        <button type="button" data-trilha="biologicas" class="m-prog-trilha-btn shrink-0 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm">Biológicas</button>
+      </div>
+
+      <!-- Exam + Prioritization Selectors -->
+      <div class="anim-enter flex flex-col gap-2">
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5" role="tablist" aria-label="Prova alvo">
+          <button type="button" data-mexam="enem" class="m-exam-btn shrink-0 rounded-full px-3 py-1 font-label text-label-sm bg-light-primary text-light-on-primary transition-colors">Enem</button>
+          <button type="button" data-mexam="fuvest" class="m-exam-btn shrink-0 rounded-full px-3 py-1 font-label text-label-sm bg-light-surface-container text-light-on-surface-variant transition-colors">Fuvest</button>
+          <button type="button" data-mexam="unicamp" class="m-exam-btn shrink-0 rounded-full px-3 py-1 font-label text-label-sm bg-light-surface-container text-light-on-surface-variant transition-colors">Unicamp</button>
+          <button type="button" data-mexam="ita" class="m-exam-btn shrink-0 rounded-full px-3 py-1 font-label text-label-sm bg-light-surface-container text-light-on-surface-variant transition-colors">ITA</button>
+        </div>
+
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5" role="tablist" aria-label="Priorização do estudo">
+          <button type="button" data-mprio="alavanca" class="m-prio-btn shrink-0 rounded-full px-3 py-1 font-label text-label-sm bg-light-secondary-container text-light-on-secondary-container border border-light-primary transition-colors">Maior alavanca</button>
+          <button type="button" data-mprio="peso" class="m-prio-btn shrink-0 rounded-full px-3 py-1 font-label text-label-sm bg-light-surface border border-light-outline-variant text-light-on-surface-variant transition-colors">Peso do curso</button>
+          <button type="button" data-mprio="equilibrado" class="m-prio-btn shrink-0 rounded-full px-3 py-1 font-label text-label-sm bg-light-surface border border-light-outline-variant text-light-on-surface-variant transition-colors">Equilibrado</button>
+        </div>
+      </div>
+
+      <!-- Period Switcher -->
+      <div class="anim-enter grid grid-cols-3 gap-1 p-1 rounded-full bg-light-surface-container border border-light-outline-variant" role="tablist" aria-label="Período TRI">
+        <button type="button" data-mperiod="sem1" class="m-tri-btn rounded-full py-1.5 font-label text-label-sm text-light-on-surface-variant transition-colors">Sem 1</button>
+        <button type="button" data-mperiod="sem4" class="m-tri-btn rounded-full py-1.5 font-label text-label-sm text-light-on-surface-variant transition-colors">Sem 4</button>
+        <button type="button" data-mperiod="hoje" class="m-tri-btn rounded-full py-1.5 font-label text-label-sm bg-light-primary text-light-on-primary transition-colors">Hoje</button>
+      </div>
+
+      <!-- TRI Score + Gaussian Card -->
+      <section class="anim-enter anim-delay-1 rounded-lg bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-start justify-between">
+          <div>
+            <span id="m-metric-kicker" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">ESTIMATIVA TRI</span>
+            <div class="flex items-baseline gap-1.5">
+              <strong id="m-tri-score" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-primary tabular-nums">742</strong>
+              <span id="m-tri-band" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant">± 24</span>
+            </div>
+          </div>
+          <span id="m-cutoff-pill" data-design-text-token="mono-md" class="rounded-sm bg-light-tertiary-container text-light-on-tertiary-container px-2 py-1 font-mono text-mono-md">Meta 798</span>
+        </div>
+
+        <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-2">
+          <svg viewBox="0 0 320 110" class="w-full h-28 overflow-visible" role="img" aria-label="Curva gaussiana de desempenho">
+            <line x1="10" y1="92" x2="310" y2="92" stroke="#BFC8C9" stroke-width="1"></line>
+            <line id="m-mean-line" x1="165" y1="12" x2="165" y2="92" stroke="#00474C" stroke-dasharray="3 3" stroke-width="1.5" class="curve-morph"></line>
+            <path d="M 30 91 C 75 90, 95 48, 130 48 C 165 48, 185 90, 230 91" fill="none" stroke="#BFC8C9" stroke-width="1.5" stroke-dasharray="4 4"></path>
+            <path id="m-curve-fill" d="M 90 92 C 125 90, 140 18, 165 18 C 190 18, 205 90, 240 92 Z" fill="#AFFFFB" fill-opacity="0.55" class="curve-morph"></path>
+            <path id="m-curve-stroke" d="M 90 92 C 125 90, 140 18, 165 18 C 190 18, 205 90, 240 92" fill="none" stroke="#00474C" stroke-width="2.5" stroke-linecap="round" class="curve-morph"></path>
+            <circle id="m-peak-halo" cx="165" cy="18" r="5" fill="#00E5E0" fill-opacity="0.4" class="peak-halo curve-morph"></circle>
+            <circle id="m-peak-dot" cx="165" cy="18" r="3.5" fill="#00474C" class="curve-morph"></circle>
+          </svg>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5">
+          <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-2 py-1.5 text-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Coerência</span>
+            <strong id="m-tri-coh" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">94%</strong>
+          </div>
+          <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-2 py-1.5 text-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Questões</span>
+            <strong id="m-q-count" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">1.284</strong>
+          </div>
+          <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-2 py-1.5 text-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Ritmo</span>
+            <strong id="m-pace-val" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">+5,4/sem</strong>
+          </div>
+        </div>
+
+        <div class="rounded-md bg-light-secondary-container/45 border border-light-outline-variant px-3 py-2 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <img src="arte-00.svg" alt="Mico" class="w-6 h-6 shrink-0">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface truncate">Nesse ritmo, você cruza a meta em ~11 semanas.</span>
+          </div>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary shrink-0">+22/mês</span>
+        </div>
+      </section>
+
+      <!-- 4 Areas (Interactive on tap + Adaptive Priority) -->
+      <section class="anim-enter anim-delay-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-2.5">
+        <div class="flex items-center justify-between">
+          <h2 id="m-areas-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Áreas do Enem</h2>
+          <span id="m-areas-delta" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">+21 pts/mês</span>
+        </div>
+
+        <button type="button" data-idx="0" class="m-area-btn text-left rounded-md bg-light-surface border-2 border-light-primary p-2 transition-all">
+          <div class="flex justify-between items-center mb-1 gap-1.5">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span id="m-area-name-0" data-design-text-token="label-sm" class="font-label text-label-sm truncate">Natureza</span>
+              <span id="m-area-prio-0" data-design-text-token="label-sm" class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-1.5 py-0.5 font-label text-label-sm shrink-0">Prio 1</span>
+            </div>
+            <span id="m-area-score-0" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary shrink-0">764</span>
+          </div>
+          <div class="h-2 rounded-full bg-light-surface-container overflow-hidden"><div id="m-area-bar-0" class="bar-fill h-full rounded-full bg-light-primary" style="width:84%"></div></div>
+        </button>
+
+        <button type="button" data-idx="1" class="m-area-btn text-left rounded-md bg-light-surface border border-light-outline-variant p-2 transition-all">
+          <div class="flex justify-between items-center mb-1 gap-1.5">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span id="m-area-name-1" data-design-text-token="label-sm" class="font-label text-label-sm truncate">Matemática</span>
+              <span id="m-area-prio-1" data-design-text-token="label-sm" class="rounded-full bg-light-surface-container text-light-on-surface-variant px-1.5 py-0.5 font-label text-label-sm shrink-0">Peso 2</span>
+            </div>
+            <span id="m-area-score-1" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary shrink-0">751</span>
+          </div>
+          <div class="h-2 rounded-full bg-light-surface-container overflow-hidden"><div id="m-area-bar-1" class="bar-fill h-full rounded-full bg-azul" style="width:79%"></div></div>
+        </button>
+
+        <button type="button" data-idx="2" class="m-area-btn text-left rounded-md bg-light-surface border border-light-outline-variant p-2 transition-all">
+          <div class="flex justify-between items-center mb-1 gap-1.5">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span id="m-area-name-2" data-design-text-token="label-sm" class="font-label text-label-sm truncate">Humanas</span>
+              <span id="m-area-prio-2" data-design-text-token="label-sm" class="rounded-full bg-light-surface-container text-light-on-surface-variant px-1.5 py-0.5 font-label text-label-sm shrink-0">Peso 1</span>
+            </div>
+            <span id="m-area-score-2" data-design-text-token="mono-md" class="font-mono text-mono-md shrink-0">736</span>
+          </div>
+          <div class="h-2 rounded-full bg-light-surface-container overflow-hidden"><div id="m-area-bar-2" class="bar-fill h-full rounded-full bg-gota" style="width:74%"></div></div>
+        </button>
+
+        <button type="button" data-idx="3" class="m-area-btn text-left rounded-md bg-light-surface border border-light-outline-variant p-2 transition-all">
+          <div class="flex justify-between items-center mb-1 gap-1.5">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span id="m-area-name-3" data-design-text-token="label-sm" class="font-label text-label-sm truncate">Linguagens</span>
+              <span id="m-area-prio-3" data-design-text-token="label-sm" class="rounded-full bg-light-surface-container text-light-on-surface-variant px-1.5 py-0.5 font-label text-label-sm shrink-0">Peso 1</span>
+            </div>
+            <span id="m-area-score-3" data-design-text-token="mono-md" class="font-mono text-mono-md shrink-0">718</span>
+          </div>
+          <div class="h-2 rounded-full bg-light-surface-container overflow-hidden"><div id="m-area-bar-3" class="bar-fill h-full rounded-full bg-amarelo" style="width:70%"></div></div>
+        </button>
+
+        <div class="rounded-md bg-light-surface border border-light-outline-variant px-3 py-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary block">Alavanca de estudo</span>
+          <span id="m-area-lever-text" data-design-text-token="body-sm" class="pop-in font-body text-body-sm text-light-on-surface block">Eletrodinâmica (+11 pts) · Estequiometria (+8 pts)</span>
+        </div>
+      </section>
+
+      <!-- Caderno de Erros (3 items) -->
+      <section class="anim-enter anim-delay-2 rounded-lg bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Caderno de Erros</h2>
+          <span id="m-due-badge" data-design-text-token="label-sm" class="rounded-full bg-light-error-container text-light-on-error-container px-2 py-0.5 font-label text-label-sm">3 hoje</span>
+        </div>
+
+        <div class="m-caderno-item rounded-md bg-light-surface-container-low border border-light-outline-variant p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface block truncate">Geometria Espacial</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Retenção 68% · 4d</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" class="m-mark-btn rounded-full border border-light-outline-variant bg-light-surface px-2.5 py-1.5 font-label text-label-sm text-light-on-surface-variant">OK</button>
+            <a href="questoes-m.html" class="rounded-full bg-light-primary text-light-on-primary px-3 py-1.5 font-label text-label-sm">Revisar</a>
+          </div>
+        </div>
+
+        <div class="m-caderno-item rounded-md bg-light-surface-container-low border border-light-outline-variant p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface block truncate">Leis de Kirchhoff</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Retenção 73% · 6d</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" class="m-mark-btn rounded-full border border-light-outline-variant bg-light-surface px-2.5 py-1.5 font-label text-label-sm text-light-on-surface-variant">OK</button>
+            <a href="questoes-m.html" class="rounded-full border border-light-primary text-light-primary px-3 py-1.5 font-label text-label-sm">Revisar</a>
+          </div>
+        </div>
+
+        <div class="m-caderno-item rounded-md bg-light-surface-container-low border border-light-outline-variant p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface block truncate">Estequiometria</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Retenção 75% · 7d</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" class="m-mark-btn rounded-full border border-light-outline-variant bg-light-surface px-2.5 py-1.5 font-label text-label-sm text-light-on-surface-variant">OK</button>
+            <a href="questoes-m.html" class="rounded-full border border-light-primary text-light-primary px-3 py-1.5 font-label text-label-sm">Revisar</a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Navegação principal" class="fixed bottom-0 inset-x-0 z-40 h-16 border-t border-light-outline-variant bg-light-surface grid grid-cols-4">
+      <a href="hoje-m.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">today</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Hoje</span>
+      </a>
+      <a href="questoes-m.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">quiz</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Questões</span>
+      </a>
+      <a href="redacao-m.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_note</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Redação</span>
+      </a>
+      <a href="progresso-m.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 text-light-primary">
+        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monitoring</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Progresso</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <!-- Mico Agent Floating Launcher & Chat -->
+  <div id="mico-agent-widget" class="fixed bottom-20 right-4 z-50 flex flex-col items-end gap-2.5">
+    <div id="mico-chat-panel" hidden class="w-[calc(100vw-2rem)] max-w-sm rounded-xl bg-light-surface border border-light-outline-variant shadow-lg overflow-hidden flex flex-col">
+      <div class="bg-light-secondary-container/70 border-b border-light-outline-variant px-3.5 py-2.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <img src="arte-00.svg" alt="Mico" class="w-7 h-7 object-contain">
+          <strong data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Mico · Analista TRI</strong>
+        </div>
+        <button type="button" id="mico-chat-close" aria-label="Fechar chat" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="mico-chat-messages" class="p-3.5 flex flex-col gap-2 max-h-52 overflow-y-auto bg-light-surface-container-low/50">
+        <div class="rounded-lg rounded-tl-sm bg-light-surface border border-light-outline-variant p-2.5 font-body text-body-sm text-light-on-surface">
+          Quer revisar os 3 erros que estão vencendo hoje?
+        </div>
+      </div>
+      <form id="mico-chat-form" class="p-2.5 border-t border-light-outline-variant bg-light-surface flex items-center gap-2">
+        <input type="text" id="mico-chat-input" placeholder="Fale com o Mico..." aria-label="Mensagem para o Mico" class="flex-1 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3 py-1.5 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+        <button type="submit" aria-label="Enviar" class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">send</span>
+        </button>
+      </form>
+    </div>
+    <button type="button" id="mico-chat-fab" aria-expanded="false" aria-label="Conversar com o Mico" class="w-12 h-12 rounded-full bg-light-primary text-light-on-primary shadow-lg ring-[6px] ring-light-secondary-container/75 flex items-center justify-center">
+      <img src="arte-00.svg" alt="Abrir chat com o Mico" class="w-8 h-8 object-contain">
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      const mHeaderPill = document.getElementById('m-header-pill');
+      const mKicker = document.getElementById('m-metric-kicker');
+      const mScore = document.getElementById('m-tri-score');
+      const mBand = document.getElementById('m-tri-band');
+      const mCutoff = document.getElementById('m-cutoff-pill');
+      const mCoh = document.getElementById('m-tri-coh');
+      const mQ = document.getElementById('m-q-count');
+      const mPace = document.getElementById('m-pace-val');
+      const mFill = document.getElementById('m-curve-fill');
+      const mStroke = document.getElementById('m-curve-stroke');
+      const mMean = document.getElementById('m-mean-line');
+      const mPeakHalo = document.getElementById('m-peak-halo');
+      const mPeakDot = document.getElementById('m-peak-dot');
+      const mAreasHeading = document.getElementById('m-areas-heading');
+      const mAreasDelta = document.getElementById('m-areas-delta');
+      const mLeverText = document.getElementById('m-area-lever-text');
+
+      const examData = {
+        enem: {
+          pill: '742 TRI', kicker: 'ESTIMATIVA TRI', cutoff: 'Meta 798', q: '1.284', pace: '+5,4/sem',
+          areaTitle: 'Áreas do Enem', areaDelta: '+21 pts/mês',
+          periods: {
+            sem1: { s: 668, unit: '', b: '± 62', c: '78%', x: 130, y: 48, fill: 'M 30 92 C 75 90, 95 48, 130 48 C 165 48, 185 90, 230 92 Z', stroke: 'M 30 92 C 75 90, 95 48, 130 48 C 165 48, 185 90, 230 92' },
+            sem4: { s: 704, unit: '', b: '± 41', c: '86%', x: 148, y: 32, fill: 'M 65 92 C 100 90, 120 32, 148 32 C 176 32, 196 90, 231 92 Z', stroke: 'M 65 92 C 100 90, 120 32, 148 32 C 176 32, 196 90, 231 92' },
+            hoje: { s: 742, unit: '', b: '± 24', c: '94%', x: 165, y: 18, fill: 'M 90 92 C 125 90, 140 18, 165 18 C 190 18, 205 90, 240 92 Z', stroke: 'M 90 92 C 125 90, 140 18, 165 18 C 190 18, 205 90, 240 92' }
+          },
+          areas: [
+            { name: 'Natureza', score: '764', pct: 84, weight: 3, leverScore: 95, wLabel: 'Peso 3', lever: 'Eletrodinâmica (+11 pts) · Estequiometria (+8 pts)' },
+            { name: 'Matemática', score: '751', pct: 79, weight: 2, leverScore: 88, wLabel: 'Peso 2', lever: 'Geometria Espacial (+10 pts) · Combinatória (+7 pts)' },
+            { name: 'Humanas', score: '736', pct: 74, weight: 1, leverScore: 72, wLabel: 'Peso 1', lever: 'Brasil República (+6 pts) · Geopolítica (+5 pts)' },
+            { name: 'Linguagens', score: '718', pct: 70, weight: 1, leverScore: 68, wLabel: 'Peso 1', lever: 'Interpretação (+8 pts) · Vanguardas (+4 pts)' }
+          ]
+        },
+        fuvest: {
+          pill: '75 FUVEST', kicker: 'NOTA FUVEST', cutoff: 'Meta 81,5', q: '640', pace: '+2,1/sem',
+          areaTitle: 'Disciplinas · Fuvest', areaDelta: '+5,8 pts/mês',
+          periods: {
+            sem1: { s: 64, unit: ' pts', b: '± 5,4', c: '74%', x: 125, y: 48, fill: 'M 25 92 C 70 90, 90 48, 125 48 C 160 48, 180 90, 225 92 Z', stroke: 'M 25 92 C 70 90, 90 48, 125 48 C 160 48, 180 90, 225 92' },
+            sem4: { s: 70, unit: ' pts', b: '± 3,6', c: '83%', x: 150, y: 32, fill: 'M 67 92 C 102 90, 122 32, 150 32 C 178 32, 198 90, 233 92 Z', stroke: 'M 67 92 C 102 90, 122 32, 150 32 C 178 32, 198 90, 233 92' },
+            hoje: { s: 75, unit: ' pts', b: '± 2,1', c: '91%', x: 172, y: 18, fill: 'M 97 92 C 132 90, 147 18, 172 18 C 197 18, 212 90, 247 92 Z', stroke: 'M 97 92 C 132 90, 147 18, 172 18 C 197 18, 212 90, 247 92' }
+          },
+          areas: [
+            { name: 'Bio & Química', score: '78%', pct: 78, weight: 4, leverScore: 96, wLabel: 'Peso 4', lever: 'Fisiologia Humana (+4,2 pts) · Equilíbrio (+3,1 pts)' },
+            { name: 'Física & Mat', score: '71%', pct: 71, weight: 3, leverScore: 89, wLabel: 'Peso 3', lever: 'Óptica Geométrica (+2,8 pts) · Logaritmos (+2,2 pts)' },
+            { name: 'Português & Obras', score: '74%', pct: 74, weight: 2, leverScore: 76, wLabel: 'Peso 2', lever: 'Água Funda (+2,0 pts) · Nebulosas (+1,5 pts)' },
+            { name: 'Humanas & Ing', score: '80%', pct: 80, weight: 1, leverScore: 62, wLabel: 'Peso 1', lever: 'Geopolítica (+1,2 pts) · Era Vargas (+1,0 pts)' }
+          ]
+        },
+        unicamp: {
+          pill: '676 COMVEST', kicker: 'NOTA PADRONIZADA', cutoff: 'Meta 712', q: '480', pace: '+6,2/sem',
+          areaTitle: 'Eixos · Unicamp', areaDelta: '+24 pts/mês',
+          periods: {
+            sem1: { s: 598, unit: '', b: '± 48', c: '76%', x: 122, y: 48, fill: 'M 22 92 C 67 90, 87 48, 122 48 C 157 48, 177 90, 222 92 Z', stroke: 'M 22 92 C 67 90, 87 48, 122 48 C 157 48, 177 90, 222 92' },
+            sem4: { s: 638, unit: '', b: '± 31', c: '85%', x: 146, y: 32, fill: 'M 63 92 C 98 90, 118 32, 146 32 C 174 32, 194 90, 229 92 Z', stroke: 'M 63 92 C 98 90, 118 32, 146 32 C 174 32, 194 90, 229 92' },
+            hoje: { s: 676, unit: '', b: '± 19', c: '92%', x: 168, y: 18, fill: 'M 93 92 C 128 90, 143 18, 168 18 C 193 18, 208 90, 243 92 Z', stroke: 'M 93 92 C 128 90, 143 18, 168 18 C 193 18, 208 90, 243 92' }
+          },
+          areas: [
+            { name: 'Bio & Química', score: '704', pct: 82, weight: 3, leverScore: 94, wLabel: 'Peso 3', lever: 'Bioquímica (+12 pts) · Termoquímica (+9 pts)' },
+            { name: 'Linguagens', score: '688', pct: 77, weight: 2, leverScore: 86, wLabel: 'Peso 2', lever: 'Carta Aberta (+9 pts) · Obrigatórias (+7 pts)' },
+            { name: 'Matemática', score: '662', pct: 72, weight: 2, leverScore: 79, wLabel: 'Peso 2', lever: 'Probabilidade (+8 pts) · Trigonometria (+6 pts)' },
+            { name: 'Humanas', score: '651', pct: 69, weight: 1, leverScore: 65, wLabel: 'Peso 1', lever: 'Urbanização (+5 pts) · Contemporânea (+4 pts)' }
+          ]
+        },
+        ita: {
+          pill: '71 ITA', kicker: 'MÉDIA PROJETADA', cutoff: 'Meta 78,0', q: '390', pace: '+2,4/sem',
+          areaTitle: 'Matérias · ITA', areaDelta: '+6,4 pts/mês',
+          periods: {
+            sem1: { s: 58, unit: ' pts', b: '± 6,2', c: '71%', x: 120, y: 48, fill: 'M 20 92 C 65 90, 85 48, 120 48 C 155 48, 175 90, 220 92 Z', stroke: 'M 20 92 C 65 90, 85 48, 120 48 C 155 48, 175 90, 220 92' },
+            sem4: { s: 65, unit: ' pts', b: '± 4,0', c: '82%', x: 148, y: 32, fill: 'M 65 92 C 100 90, 120 32, 148 32 C 176 32, 196 90, 231 92 Z', stroke: 'M 65 92 C 100 90, 120 32, 148 32 C 176 32, 196 90, 231 92' },
+            hoje: { s: 71, unit: ' pts', b: '± 2,4', c: '89%', x: 170, y: 18, fill: 'M 95 92 C 130 90, 145 18, 170 18 C 195 18, 210 90, 245 92 Z', stroke: 'M 95 92 C 130 90, 145 18, 170 18 C 195 18, 210 90, 245 92' }
+          },
+          areas: [
+            { name: 'Física ITA', score: '74%', pct: 74, weight: 4, leverScore: 98, wLabel: 'Peso 4', lever: 'Eletromagnetismo (+4,5 pts) · Rotação (+3,4 pts)' },
+            { name: 'Matemática ITA', score: '72%', pct: 72, weight: 4, leverScore: 94, wLabel: 'Peso 4', lever: 'Complexos (+3,8 pts) · Analítica (+2,9 pts)' },
+            { name: 'Química ITA', score: '68%', pct: 68, weight: 3, leverScore: 84, wLabel: 'Peso 3', lever: 'Eletroquímica (+3,0 pts) · Cinética (+2,2 pts)' },
+            { name: 'Port & Inglês', score: '79%', pct: 79, weight: 1, leverScore: 55, wLabel: 'Peso 1', lever: 'Interpretação (+1,1 pts) · Gramática (+0,9 pts)' }
+          ]
+        }
+      };
+
+      let curExam = 'enem';
+      let curPeriod = 'hoje';
+      let curPrio = 'alavanca';
+      let curAreaIdx = 0;
+      let animId = null;
+
+      function animateNum(el, target, suffix) {
+        if (!el) return;
+        if (animId) cancelAnimationFrame(animId);
+        const start = parseInt(el.textContent, 10) || target;
+        const t0 = performance.now();
+        function tick(now) {
+          const p = Math.min(1, (now - t0) / 380);
+          const e = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(start + (target - start) * e) + (suffix || '');
+          if (p < 1) animId = requestAnimationFrame(tick);
+          else el.textContent = target + (suffix || '');
+        }
+        animId = requestAnimationFrame(tick);
+      }
+
+      function getAreas() {
+        const list = examData[curExam].areas.slice();
+        if (curPrio === 'alavanca') list.sort((a, b) => b.leverScore - a.leverScore);
+        else if (curPrio === 'peso') list.sort((a, b) => b.weight - a.weight);
+        return list;
+      }
+
+      function updateLever(a) {
+        if (!mLeverText || !a) return;
+        mLeverText.textContent = a.lever;
+        mLeverText.classList.remove('pop-in');
+        void mLeverText.offsetWidth;
+        mLeverText.classList.add('pop-in');
+      }
+
+      function renderMobile() {
+        const ex = examData[curExam];
+        const p = ex.periods[curPeriod];
+        if (mHeaderPill) mHeaderPill.textContent = ex.pill;
+        if (mKicker) mKicker.textContent = ex.kicker;
+        if (mCutoff) mCutoff.textContent = ex.cutoff;
+        if (mQ) mQ.textContent = ex.q;
+        if (mPace) mPace.textContent = ex.pace;
+
+        animateNum(mScore, p.s, p.unit);
+        if (mBand) mBand.textContent = p.b;
+        if (mCoh) mCoh.textContent = p.c;
+
+        if (mFill) mFill.setAttribute('d', p.fill);
+        if (mStroke) mStroke.setAttribute('d', p.stroke);
+        if (mMean) { mMean.setAttribute('x1', String(p.x)); mMean.setAttribute('x2', String(p.x)); }
+        if (mPeakHalo) { mPeakHalo.setAttribute('cx', String(p.x)); mPeakHalo.setAttribute('cy', String(p.y)); }
+        if (mPeakDot) { mPeakDot.setAttribute('cx', String(p.x)); mPeakDot.setAttribute('cy', String(p.y)); }
+
+        if (mAreasHeading) mAreasHeading.textContent = ex.areaTitle;
+        if (mAreasDelta) mAreasDelta.textContent = ex.areaDelta;
+
+        const sorted = getAreas();
+        sorted.forEach((a, i) => {
+          const nEl = document.getElementById('m-area-name-' + i);
+          const pEl = document.getElementById('m-area-prio-' + i);
+          const sEl = document.getElementById('m-area-score-' + i);
+          const bEl = document.getElementById('m-area-bar-' + i);
+          if (nEl) nEl.textContent = a.name;
+          if (pEl) {
+            if (curPrio === 'alavanca') pEl.textContent = 'Prio ' + (i + 1);
+            else if (curPrio === 'peso') pEl.textContent = a.wLabel;
+            else pEl.textContent = 'Equil.';
+          }
+          if (sEl) sEl.textContent = a.score;
+          if (bEl) bEl.style.width = a.pct + '%';
+        });
+        updateLever(sorted[curAreaIdx] || sorted[0]);
+      }
+
+      document.querySelectorAll('.m-exam-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          curExam = btn.dataset.mexam;
+          curAreaIdx = 0;
+          document.querySelectorAll('.m-exam-btn').forEach((b) => {
+            b.classList.remove('bg-light-primary', 'text-light-on-primary');
+            b.classList.add('bg-light-surface-container', 'text-light-on-surface-variant');
+          });
+          btn.classList.remove('bg-light-surface-container', 'text-light-on-surface-variant');
+          btn.classList.add('bg-light-primary', 'text-light-on-primary');
+          renderMobile();
+        });
+      });
+
+      document.querySelectorAll('.m-prio-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          curPrio = btn.dataset.mprio;
+          curAreaIdx = 0;
+          document.querySelectorAll('.m-prio-btn').forEach((b) => {
+            b.classList.remove('bg-light-secondary-container', 'text-light-on-secondary-container', 'border-light-primary');
+            b.classList.add('bg-light-surface', 'border-light-outline-variant', 'text-light-on-surface-variant');
+          });
+          btn.classList.remove('bg-light-surface', 'border-light-outline-variant', 'text-light-on-surface-variant');
+          btn.classList.add('bg-light-secondary-container', 'text-light-on-secondary-container', 'border-light-primary');
+          document.querySelectorAll('.m-area-btn').forEach((x, idx) => {
+            x.classList.toggle('border-2', idx === 0);
+            x.classList.toggle('border-light-primary', idx === 0);
+            x.classList.toggle('border', idx !== 0);
+            x.classList.toggle('border-light-outline-variant', idx !== 0);
+          });
+          renderMobile();
+        });
+      });
+
+      document.querySelectorAll('.m-tri-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          curPeriod = btn.dataset.mperiod;
+          document.querySelectorAll('.m-tri-btn').forEach((b) => {
+            b.classList.remove('bg-light-primary', 'text-light-on-primary');
+            b.classList.add('text-light-on-surface-variant');
+          });
+          btn.classList.add('bg-light-primary', 'text-light-on-primary');
+          btn.classList.remove('text-light-on-surface-variant');
+          renderMobile();
+        });
+      });
+
+      document.querySelectorAll('.m-area-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          curAreaIdx = parseInt(b.dataset.idx, 10) || 0;
+          document.querySelectorAll('.m-area-btn').forEach((x) => {
+            x.classList.remove('border-2', 'border-light-primary');
+            x.classList.add('border', 'border-light-outline-variant');
+          });
+          b.classList.remove('border', 'border-light-outline-variant');
+          b.classList.add('border-2', 'border-light-primary');
+          updateLever(getAreas()[curAreaIdx]);
+        });
+      });
+
+      const mDueBadge = document.getElementById('m-due-badge');
+      let mDue = 3;
+      document.querySelectorAll('.m-mark-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (btn.dataset.done === '1') return;
+          btn.dataset.done = '1';
+          btn.textContent = 'Feito';
+          btn.classList.add('bg-light-secondary-container', 'text-light-on-secondary-container', 'border-light-secondary-container');
+          const row = btn.closest('.m-caderno-item');
+          if (row) row.classList.add('opacity-70');
+          mDue = Math.max(0, mDue - 1);
+          if (mDueBadge) mDueBadge.textContent = mDue === 0 ? 'Em dia!' : mDue + ' hoje';
+        });
+      });
+
+      const fab = document.getElementById('mico-chat-fab');
+      const panel = document.getElementById('mico-chat-panel');
+      const closeBtn = document.getElementById('mico-chat-close');
+      const form = document.getElementById('mico-chat-form');
+      const input = document.getElementById('mico-chat-input');
+      const msgs = document.getElementById('mico-chat-messages');
+      if (fab && panel) {
+        const toggle = (open) => { panel.hidden = !open; fab.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+        fab.addEventListener('click', () => toggle(panel.hidden));
+        if (closeBtn) closeBtn.addEventListener('click', () => toggle(false));
+        if (form) form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const v = input.value.trim();
+          if (!v) return;
+          const u = document.createElement('div');
+          u.className = 'self-end rounded-lg rounded-tr-sm bg-light-primary text-light-on-primary px-3 py-1.5 font-body text-body-sm max-w-[85%]';
+          u.textContent = v;
+          msgs.appendChild(u);
+          input.value = '';
+          setTimeout(() => {
+            const r = document.createElement('div');
+            r.className = 'rounded-lg rounded-tl-sm bg-light-surface border border-light-outline-variant p-2.5 font-body text-body-sm text-light-on-surface max-w-[90%]';
+            r.textContent = 'Priorizei ' + getAreas()[0].name + ' para sua prova atual!';
+            msgs.appendChild(r);
+            msgs.scrollTop = msgs.scrollHeight;
+          }, 250);
+        });
+      }
+
+      const M_TRILHAS_PROG = {
+        saude: { meta: 'Meta 798', heading: 'Áreas · Saúde' },
+        exatas: { meta: 'Meta 774', heading: 'Áreas · Exatas' },
+        tech: { meta: 'Meta 768', heading: 'Áreas · Tech' },
+        humanas: { meta: 'Meta 746', heading: 'Áreas · Humanas' },
+        biologicas: { meta: 'Meta 728', heading: 'Áreas · Biológicas' }
+      };
+
+      const applyMobileProgTrilha = (key) => {
+        const d = M_TRILHAS_PROG[key] || M_TRILHAS_PROG.saude;
+        document.querySelectorAll('.m-prog-trilha-btn').forEach((b) => {
+          const active = b.dataset.trilha === key;
+          b.className = active
+            ? 'm-prog-trilha-btn shrink-0 rounded-full border-2 border-light-primary bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-label text-label-sm'
+            : 'm-prog-trilha-btn shrink-0 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm';
+        });
+        if (mCutoff) mCutoff.textContent = d.meta;
+        if (mAreasHeading) mAreasHeading.textContent = d.heading;
+        try { localStorage.setItem('prepara_trilha', key); } catch (e) {}
+      };
+
+      document.querySelectorAll('.m-prog-trilha-btn').forEach((btn) => {
+        btn.addEventListener('click', () => applyMobileProgTrilha(btn.dataset.trilha));
+      });
+      try {
+        const savedTrilha = localStorage.getItem('prepara_trilha');
+        if (savedTrilha && M_TRILHAS_PROG[savedTrilha]) applyMobileProgTrilha(savedTrilha);
+      } catch (e) {}
+    })();
+  </script>
+
+
+</body></html>

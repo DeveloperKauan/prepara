@@ -12,7 +12,13 @@ const tipos = {
   '.css':'text/css; charset=utf-8', '.json':'application/json; charset=utf-8',
   '.svg':'image/svg+xml', '.woff2':'font/woff2', '.txt':'text/plain; charset=utf-8'
 };
+const telas = ['inicio','planos','lista','confirmacao','onboarding','hoje','aulas','questoes',
+  'redacao','progresso','comunidade','perfil'];
 const arquivos = [
+  ...telas.flatMap(nome=>['stitch/'+nome+'.html','stitch/'+nome+'-m.html']),
+  ...Array.from({length:15},(_,i)=>'stitch/arte-'+String(i).padStart(2,'0')+'.svg'),
+  ...['tela.js','navegacao.js','estilos.css','movimento.css','fontes.css','material-LICENSE.txt',
+    'instrument-serif-LICENSE.txt','source-code-pro-LICENSE.txt'].map(nome=>'stitch/'+nome),
   'index.html','app.js','demo.js','state.js','ui.js','workspace.js','practice.js','report.js',
   'plano-semanal.js','plano-ui.js','acervo.js','acervo-indice.js','acervo-provao-indice.js',
   'banco.js',

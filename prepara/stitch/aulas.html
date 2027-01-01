@@ -1,0 +1,612 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="tela.js"></script>
+  <link rel="stylesheet" href="estilos.css">
+  <title>Aulas — Prepara</title>
+
+
+
+
+
+
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes panelEnter {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .anim-enter { animation: fadeSlideUp 380ms cubic-bezier(0.22, 0.9, 0.24, 1) both; }
+    .anim-delay-1 { animation-delay: 60ms; }
+    .anim-delay-2 { animation-delay: 120ms; }
+    .mico-float { animation: gentleFloat 3.6s ease-in-out infinite; }
+    #mico-chat-panel:not([hidden]) { animation: panelEnter 220ms cubic-bezier(0.22, 0.9, 0.24, 1) both; }
+    .hover-lift { transition: transform 180ms cubic-bezier(0.22, 0.9, 0.24, 1), border-color 150ms ease-out; }
+    .hover-lift:hover { transform: translateY(-2px); }
+    .hover-lift:active { transform: scale(0.985); }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-enter, .mico-float, #mico-chat-panel:not([hidden]) { animation: none !important; }
+      .hover-lift { transition: none !important; }
+      .hover-lift:hover, .hover-lift:active { transform: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="movimento.css">
+  <script defer src="navegacao.js"></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Top App Shell Header -->
+    <header class="h-16 shrink-0 border-b border-light-outline-variant bg-light-surface sticky top-0 z-30">
+      <div class="max-w-[1200px] mx-auto px-page-margin h-full flex items-center justify-between gap-gutter-md">
+        <a href="inicio.html" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azul rounded-sm">
+          <img src="arte-01.svg" alt="Prepara" class="w-8 h-8">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Prepara</span>
+        </a>
+
+        <nav aria-label="Navegação do aplicativo" class="inline-flex items-center gap-gutter-xs p-1 rounded-full bg-light-surface-container">
+          <a href="hoje.html" class="inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">today</span>
+            <span data-design-text-token="label-md">Hoje</span>
+          </a>
+          <a href="questoes.html" class="inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">quiz</span>
+            <span data-design-text-token="label-md">Questões</span>
+          </a>
+          <a href="redacao.html" class="inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit_note</span>
+            <span data-design-text-token="label-md">Redação</span>
+          </a>
+          <a href="progresso.html" class="inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">monitoring</span>
+            <span data-design-text-token="label-md">Progresso</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <div id="header-xp-pill" class="inline-flex items-center gap-1 rounded-full bg-light-surface-container text-light-on-surface px-gutter-sm py-1.5">
+            <span class="material-symbols-outlined text-body-md text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+            <span id="xp-val" data-design-text-token="label-md" class="font-label text-label-md tabular-nums">1.240 XP</span>
+          </div>
+          <div class="inline-flex items-center gap-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-1.5">
+            <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">12 dias</span>
+          </div>
+          <div class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container text-light-on-surface px-gutter-md py-1.5">
+            <span id="aulas-header-goal" data-design-text-token="label-md" class="font-label text-label-md">Medicina · USP</span>
+          </div>
+          <a href="perfil.html" class="inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant bg-light-surface pl-1 pr-gutter-sm py-1 hover:border-light-primary transition-colors">
+            <span class="w-7 h-7 rounded-full bg-light-primary-container flex items-center justify-center overflow-hidden">
+              <img src="arte-00.svg" alt="Avatar de Kauan" class="w-6 h-6">
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Kauan</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Lesson Player Content -->
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-page-margin py-gutter-xl pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Contextual Back Bar -->
+      <div class="anim-enter flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <a href="hoje.html" class="hover-lift inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-1.5 font-label text-label-md text-light-on-surface hover:border-light-primary">
+            <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md">Voltar para Hoje</span>
+          </a>
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="aulas-subject-pill" data-design-text-token="label-sm" class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-label text-label-sm">Matemática · Geometria Espacial</span>
+            <span id="aulas-error-ref" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Puxado da Q.60 (Fuvest) · Minuto exato 04:18</span>
+          </div>
+        </div>
+
+        <button type="button" id="btn-mark-understood" class="hover-lift inline-flex items-center gap-1.5 rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-md transition-colors hover:bg-tinta active:scale-95">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+          <span id="mark-btn-label" data-design-text-token="label-md">Marcar trecho entendido (+15 XP)</span>
+        </button>
+      </div>
+
+      <!-- Trilha Personalizada Bar -->
+      <div class="anim-enter flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex flex-wrap items-center gap-1.5" role="radiogroup" aria-label="Trilha de conhecimento">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant mr-1">Trilha:</span>
+          <button type="button" data-trilha="saude" class="aulas-trilha-btn rounded-full border-2 border-light-primary bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-label text-label-sm">Saúde</button>
+          <button type="button" data-trilha="exatas" class="aulas-trilha-btn rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm hover:border-light-primary">Exatas</button>
+          <button type="button" data-trilha="tech" class="aulas-trilha-btn rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm hover:border-light-primary">Tech</button>
+          <button type="button" data-trilha="humanas" class="aulas-trilha-btn rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm hover:border-light-primary">Humanas</button>
+          <button type="button" data-trilha="biologicas" class="aulas-trilha-btn rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm hover:border-light-primary">Biológicas</button>
+        </div>
+        <span id="aulas-trilha-hint" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Aula recomendada para Saúde</span>
+      </div>
+
+      <!-- Main 12-Col Grid: Player (8 cols) + Chapters/Summary (4 cols) -->
+      <section aria-label="Player de aula inteligente" class="anim-enter anim-delay-1 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left 8 Cols: Video Stage + Formula Callout -->
+        <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+
+          <!-- Video Stage Card -->
+          <div class="rounded-xl border border-light-outline-variant bg-light-surface-container-low overflow-hidden">
+            <!-- 16:9 Lesson Canvas -->
+            <div class="relative aspect-video bg-light-surface-container flex flex-col justify-between p-gutter-lg border-b border-light-outline-variant">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-sm" class="inline-flex items-center gap-1.5 rounded-full bg-light-surface border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-primary">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">auto_awesome</span>
+                  Trecho exato do seu erro
+                </span>
+                <span id="player-chapter-badge" data-design-text-token="mono-md" class="rounded-full bg-light-surface border border-light-outline-variant px-3 py-1 font-mono text-mono-md text-light-on-surface tabular-nums">
+                  04:18 · Fórmula da Esfera
+                </span>
+              </div>
+
+              <!-- Visual Whiteboard Illustration -->
+              <div class="flex items-center justify-center gap-gutter-xl my-auto">
+                <div class="flex flex-col items-center gap-2 rounded-lg bg-light-surface border border-light-outline-variant px-gutter-xl py-gutter-lg shadow-sm">
+                  <span id="aulas-formula-title" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Volume da Esfera (3D)</span>
+                  <div id="aulas-formula-main" class="font-formula text-display-md text-light-primary">
+                    V = (4/3) · π · r³
+                  </div>
+                  <span id="aulas-formula-tip" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                    Atenção ao expoente r³ (não r² de área).
+                  </span>
+                </div>
+
+                <div class="hidden sm:flex flex-col items-center gap-1.5">
+                  <img src="arte-02.svg" alt="Mico explicando" class="w-16 h-16 object-contain mico-float">
+                  <span data-design-text-token="label-sm" class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-label text-label-sm">Prof. Rafa · 04:18</span>
+                </div>
+              </div>
+
+              <!-- Bottom Overlay Status -->
+              <div class="flex items-center justify-between text-light-on-surface-variant">
+                <span id="aulas-bottom-meta" data-design-text-token="body-sm" class="font-body text-body-sm">Aula 08 · Geometria Espacial · 14 min 30 s</span>
+                <span id="player-state-pill" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Pausado no ponto do erro</span>
+              </div>
+            </div>
+
+            <!-- Player Controls & Scrubber -->
+            <div class="p-gutter-md bg-light-surface flex flex-col gap-gutter-sm">
+              <!-- Scrubber with Mico Error Marker -->
+              <div class="relative flex items-center gap-3">
+                <span id="time-current" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums w-12">04:18</span>
+                <div class="relative flex-1 h-2 rounded-full bg-light-surface-container cursor-pointer" id="scrubber-track" role="slider" aria-label="Linha do tempo da aula" aria-valuemin="0" aria-valuemax="870" aria-valuenow="258">
+                  <div id="scrubber-fill" class="h-full rounded-full bg-light-primary transition-all duration-150" style="width: 29.6%;"></div>
+                  <button type="button" id="scrubber-marker" title="Ir para 04:18 (seu erro)" class="absolute top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-ciano border-2 border-light-surface shadow-sm" style="left: 29.6%;"></button>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums w-12 text-right">14:30</span>
+              </div>
+
+              <!-- Action Row -->
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-1">
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" id="btn-play-toggle" class="inline-flex items-center gap-1.5 rounded-full bg-light-primary text-light-on-primary px-gutter-md py-1.5 font-label text-label-md hover:bg-tinta transition-colors active:scale-95">
+                    <span id="play-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">play_arrow</span>
+                    <span id="play-label" data-design-text-token="label-md">Continuar de 04:18</span>
+                  </button>
+                  <button type="button" id="btn-jump-error" class="inline-flex items-center gap-1 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3 py-1.5 font-label text-label-sm text-light-primary hover:border-light-primary">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">replay_10</span>
+                    <span>Rever 04:18</span>
+                  </button>
+                  <button type="button" id="btn-bookmark-min" class="inline-flex items-center gap-1 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:border-light-primary transition-colors">
+                    <span class="material-symbols-outlined text-body-sm text-light-primary" aria-hidden="true">bookmark_add</span>
+                    <span id="bookmark-label">Salvar 04:18</span>
+                  </button>
+                </div>
+
+                <div class="flex items-center gap-1.5" role="group" aria-label="Velocidade da aula">
+                  <button type="button" data-speed="1x" class="speed-btn rounded-full px-2.5 py-1 font-mono text-label-sm bg-light-secondary-container text-light-on-secondary-container">1x</button>
+                  <button type="button" data-speed="1.25x" class="speed-btn rounded-full px-2.5 py-1 font-mono text-label-sm bg-light-surface-container text-light-on-surface-variant hover:text-light-on-surface">1.25x</button>
+                  <button type="button" data-speed="1.5x" class="speed-btn rounded-full px-2.5 py-1 font-mono text-label-sm bg-light-surface-container text-light-on-surface-variant hover:text-light-on-surface">1.5x</button>
+                  <button type="button" data-speed="2x" class="speed-btn rounded-full px-2.5 py-1 font-mono text-label-sm bg-light-surface-container text-light-on-surface-variant hover:text-light-on-surface">2x</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formula & Error Context Card -->
+          <div class="rounded-lg border border-light-outline-variant bg-light-surface-container-low p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-md min-w-0 flex-1">
+              <div class="w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">psychology</span>
+              </div>
+              <div class="flex flex-col gap-1 min-w-0">
+                <h1 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Por que a IA abriu este minuto?</h1>
+                <p id="aulas-why-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  Na terça você errou a <strong class="font-label text-light-on-surface">Q.60 (Fuvest)</strong> usando <span class="font-formula text-formula-lg text-light-on-surface">4πr²</span> (superfície) no lugar de <span class="font-formula text-formula-lg text-light-primary">4/3·πr³</span> (volume). Este trecho de 90s resolve exatamente essa troca.
+                </p>
+              </div>
+            </div>
+            <a href="questoes.html" class="hover-lift shrink-0 inline-flex items-center gap-1.5 rounded-full border border-light-primary bg-light-surface text-light-primary px-gutter-md py-2 font-label text-label-md hover:bg-light-primary hover:text-light-on-primary transition-colors">
+              <span data-design-text-token="label-md">Praticar 4 questões</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right 4 Cols: Chapters, Summary & Practice -->
+        <aside class="lg:col-span-4 rounded-xl border border-light-outline-variant bg-light-surface p-gutter-lg flex flex-col gap-gutter-md">
+          <!-- Tabs -->
+          <div class="grid grid-cols-3 gap-1 p-1 rounded-full bg-light-surface-container" role="tablist" aria-label="Conteúdo da aula">
+            <button type="button" role="tab" aria-selected="true" data-tab="capitulos" class="aula-tab rounded-full py-1.5 font-label text-label-sm bg-light-primary text-light-on-primary transition-colors">Capítulos</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="resumo" class="aula-tab rounded-full py-1.5 font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors">Resumo</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="questoes" class="aula-tab rounded-full py-1.5 font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors">Questões</button>
+          </div>
+
+          <!-- Panel: Capítulos -->
+          <div id="panel-capitulos" class="flex flex-col gap-2">
+            <button type="button" data-time="00:00" data-pct="0" data-name="Intuição de sólidos" class="chapter-btn hover-lift flex items-center justify-between gap-2 rounded-lg border border-light-outline-variant bg-light-surface-container-low p-3 text-left">
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">1. Intuição de sólidos</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Base conceitual</span>
+              </div>
+              <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums shrink-0">00:00</span>
+            </button>
+
+            <button type="button" data-time="02:10" data-pct="14.9" data-name="Área superficial (4πr²)" class="chapter-btn hover-lift flex items-center justify-between gap-2 rounded-lg border border-light-outline-variant bg-light-surface-container-low p-3 text-left">
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">2. Área superficial (4πr²)</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Casca da esfera</span>
+              </div>
+              <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums shrink-0">02:10</span>
+            </button>
+
+            <button type="button" data-time="04:18" data-pct="29.6" data-name="Fórmula da Esfera" class="chapter-btn hover-lift flex items-center justify-between gap-2 rounded-lg border-2 border-light-primary bg-light-secondary-container/45 p-3 text-left">
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary truncate">3. Volume da Esfera (seu erro)</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Puxado da Q.60 · Fuvest</span>
+              </div>
+              <span class="font-mono text-label-sm text-light-primary tabular-nums shrink-0">04:18</span>
+            </button>
+
+            <button type="button" data-time="08:45" data-pct="60.3" data-name="Aplicação em vestibular" class="chapter-btn hover-lift flex items-center justify-between gap-2 rounded-lg border border-light-outline-variant bg-light-surface-container-low p-3 text-left">
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">4. Aplicação em vestibular</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Razão entre raios</span>
+              </div>
+              <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums shrink-0">08:45</span>
+            </button>
+
+            <button type="button" data-time="12:10" data-pct="83.9" data-name="Checklist de revisão" class="chapter-btn hover-lift flex items-center justify-between gap-2 rounded-lg border border-light-outline-variant bg-light-surface-container-low p-3 text-left">
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">5. Checklist de revisão</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">3 armadilhas comuns</span>
+              </div>
+              <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums shrink-0">12:10</span>
+            </button>
+          </div>
+
+          <!-- Panel: Resumo -->
+          <div id="panel-resumo" hidden class="flex flex-col gap-3">
+            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3.5 flex flex-col gap-1.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Fórmula essencial</span>
+              <span class="font-formula text-title-lg text-light-on-surface">V = (4/3) · π · r³</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Se o raio dobra, o volume multiplica por 2³ = 8 vezes.</p>
+            </div>
+            <ul class="flex flex-col gap-2 font-body text-body-sm text-light-on-surface-variant pl-4 list-disc">
+              <li>Área usa <strong class="font-label text-light-on-surface">r²</strong> (2 dimensões: cm², m²).</li>
+              <li>Volume usa <strong class="font-label text-light-on-surface">r³</strong> (3 dimensões: cm³, m³).</li>
+              <li>Sempre confira se a questão deu o <strong class="font-label text-light-on-surface">diâmetro</strong> (divida por 2 antes).</li>
+            </ul>
+          </div>
+
+          <!-- Panel: Questões deste trecho -->
+          <div id="panel-questoes" hidden class="flex flex-col gap-2.5">
+            <a href="questoes.html" class="hover-lift rounded-lg border border-light-outline-variant bg-light-surface-container-low p-3.5 flex flex-col gap-1 hover:border-light-primary">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Fuvest · Q.60 (Seu erro)</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant">TRI 680</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Razão entre o volume de duas esferas com raios r e 2r.</p>
+            </a>
+            <a href="questoes.html" class="hover-lift rounded-lg border border-light-outline-variant bg-light-surface-container-low p-3.5 flex flex-col gap-1 hover:border-light-primary">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Enem 2024 · Q.148</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant">TRI 640</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Reservatório esférico e conversão de litros para m³.</p>
+            </a>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mico Agent Floating Launcher & Chat -->
+  <div id="mico-agent-widget" class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+    <div id="mico-chat-panel" hidden class="w-80 sm:w-96 rounded-xl bg-light-surface border border-light-outline-variant shadow-lg overflow-hidden flex flex-col">
+      <div class="bg-light-secondary-container/70 border-b border-light-outline-variant px-4 py-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <img src="arte-00.svg" alt="Mico" class="w-8 h-8 object-contain">
+          <div class="flex flex-col">
+            <strong class="font-title text-title-sm text-light-on-surface leading-tight">Mico · Tutor da Aula</strong>
+            <span class="font-label text-label-sm text-light-primary">Assistindo 04:18 com você</span>
+          </div>
+        </div>
+        <button type="button" id="mico-chat-close" aria-label="Fechar chat do Mico" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="mico-chat-messages" class="p-4 flex flex-col gap-2.5 max-h-64 overflow-y-auto bg-light-surface-container-low/50">
+        <div class="rounded-lg rounded-tl-sm bg-light-surface border border-light-outline-variant p-3 font-body text-body-sm text-light-on-surface">
+          Estou vendo o minuto 04:18 de Volume da Esfera com você. Quer um macete rápido para nunca mais trocar r² por r³?
+        </div>
+      </div>
+      <form id="mico-chat-form" class="p-3 border-t border-light-outline-variant bg-light-surface flex items-center gap-2">
+        <input type="text" id="mico-chat-input" placeholder="Pergunte sobre este trecho..." aria-label="Mensagem para o Mico" class="flex-1 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3.5 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+        <button type="submit" aria-label="Enviar" class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">send</span>
+        </button>
+      </form>
+    </div>
+
+    <button type="button" id="mico-chat-fab" aria-expanded="false" aria-label="Conversar com o Mico" class="mico-float w-14 h-14 rounded-full bg-light-primary text-light-on-primary shadow-lg ring-8 ring-light-secondary-container/75 flex items-center justify-center hover:scale-105 active:scale-95 transition-transform duration-state-change">
+      <img src="arte-00.svg" alt="Abrir chat com o Mico" class="w-10 h-10 object-contain">
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      let xp = 1240;
+      let understood = false;
+      let playing = false;
+
+      const xpVal = document.getElementById('xp-val');
+      const markBtn = document.getElementById('btn-mark-understood');
+      const markLabel = document.getElementById('mark-btn-label');
+      if (markBtn && markLabel && xpVal) {
+        markBtn.addEventListener('click', () => {
+          if (understood) return;
+          understood = true;
+          xp += 15;
+          xpVal.textContent = xp.toLocaleString('pt-BR') + ' XP';
+          markLabel.textContent = 'Trecho concluído (+15 XP)';
+          markBtn.classList.remove('bg-light-primary', 'text-light-on-primary');
+          markBtn.classList.add('bg-light-secondary-container', 'text-light-on-secondary-container');
+        });
+      }
+
+      const playBtn = document.getElementById('btn-play-toggle');
+      const playIcon = document.getElementById('play-icon');
+      const playLabel = document.getElementById('play-label');
+      const statePill = document.getElementById('player-state-pill');
+      if (playBtn) {
+        playBtn.addEventListener('click', () => {
+          playing = !playing;
+          playIcon.textContent = playing ? 'pause' : 'play_arrow';
+          playLabel.textContent = playing ? 'Pausar aula' : 'Continuar de 04:18';
+          if (statePill) statePill.textContent = playing ? 'Reproduzindo trecho...' : 'Pausado no ponto do erro';
+        });
+      }
+
+      const timeCurrent = document.getElementById('time-current');
+      const scrubberFill = document.getElementById('scrubber-fill');
+      const scrubberMarker = document.getElementById('scrubber-marker');
+      const chapterBadge = document.getElementById('player-chapter-badge');
+      const setChapter = (time, pct, name) => {
+        if (timeCurrent) timeCurrent.textContent = time;
+        if (scrubberFill) scrubberFill.style.width = pct + '%';
+        if (scrubberMarker) scrubberMarker.style.left = pct + '%';
+        if (chapterBadge) chapterBadge.textContent = time + ' · ' + name;
+      };
+
+      document.querySelectorAll('.chapter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.chapter-btn').forEach((b) => {
+            b.classList.remove('border-2', 'border-light-primary', 'bg-light-secondary-container/45');
+            b.classList.add('border', 'border-light-outline-variant', 'bg-light-surface-container-low');
+          });
+          btn.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface-container-low');
+          btn.classList.add('border-2', 'border-light-primary', 'bg-light-secondary-container/45');
+          setChapter(btn.dataset.time, btn.dataset.pct, btn.dataset.name);
+        });
+      });
+
+      const jumpError = document.getElementById('btn-jump-error');
+      if (jumpError) jumpError.addEventListener('click', () => setChapter('04:18', '29.6', 'Fórmula da Esfera'));
+
+      const bookmarkBtn = document.getElementById('btn-bookmark-min');
+      const bookmarkLabel = document.getElementById('bookmark-label');
+      let bookmarked = false;
+      if (bookmarkBtn && bookmarkLabel) {
+        bookmarkBtn.addEventListener('click', () => {
+          bookmarked = !bookmarked;
+          bookmarkLabel.textContent = bookmarked ? 'Salvo no caderno' : 'Salvar 04:18';
+          bookmarkBtn.classList.toggle('bg-light-secondary-container', bookmarked);
+          bookmarkBtn.classList.toggle('border-light-primary', bookmarked);
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          const pb = document.getElementById('btn-play-toggle');
+          if (pb) pb.click();
+        } else if (e.key === 'r' || e.key === 'R') {
+          setChapter('04:18', '29.6', 'Fórmula da Esfera');
+        }
+      });
+
+      document.querySelectorAll('.speed-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.speed-btn').forEach((b) => {
+            b.classList.remove('bg-light-secondary-container', 'text-light-on-secondary-container');
+            b.classList.add('bg-light-surface-container', 'text-light-on-surface-variant');
+          });
+          btn.classList.remove('bg-light-surface-container', 'text-light-on-surface-variant');
+          btn.classList.add('bg-light-secondary-container', 'text-light-on-secondary-container');
+        });
+      });
+
+      const tabs = document.querySelectorAll('.aula-tab');
+      const panels = {
+        capitulos: document.getElementById('panel-capitulos'),
+        resumo: document.getElementById('panel-resumo'),
+        questoes: document.getElementById('panel-questoes')
+      };
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.tab;
+          tabs.forEach((t) => {
+            const active = t.dataset.tab === target;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.classList.toggle('bg-light-primary', active);
+            t.classList.toggle('text-light-on-primary', active);
+            t.classList.toggle('text-light-on-surface-variant', !active);
+          });
+          Object.entries(panels).forEach(([k, el]) => {
+            if (el) el.hidden = k !== target;
+          });
+        });
+      });
+
+      // Mico Chat
+      const fab = document.getElementById('mico-chat-fab');
+      const panel = document.getElementById('mico-chat-panel');
+      const closeBtn = document.getElementById('mico-chat-close');
+      const form = document.getElementById('mico-chat-form');
+      const input = document.getElementById('mico-chat-input');
+      const msgs = document.getElementById('mico-chat-messages');
+      if (fab && panel) {
+        const toggle = (open) => { panel.hidden = !open; fab.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+        fab.addEventListener('click', () => toggle(panel.hidden));
+        if (closeBtn) closeBtn.addEventListener('click', () => toggle(false));
+        if (form) form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const v = input.value.trim();
+          if (!v) return;
+          const u = document.createElement('div');
+          u.className = 'self-end rounded-lg rounded-tr-sm bg-light-primary text-light-on-primary px-3 py-2 font-body text-body-sm max-w-[85%]';
+          u.textContent = v;
+          msgs.appendChild(u);
+          input.value = '';
+          setTimeout(() => {
+            const r = document.createElement('div');
+            r.className = 'rounded-lg rounded-tl-sm bg-light-surface border border-light-outline-variant p-3 font-body text-body-sm text-light-on-surface max-w-[90%]';
+            r.textContent = 'Pense assim: área é superfície (2D, r²) e volume é espaço dentro (3D, r³). Agora vamos testar na Q.60!';
+            msgs.appendChild(r);
+            msgs.scrollTop = msgs.scrollHeight;
+          }, 220);
+        });
+      }
+
+      const TRILHAS_AULAS = {
+        saude: {
+          goal: 'Medicina · USP',
+          hint: 'Aula recomendada para Saúde',
+          subject: 'Biologia · Fisiologia Celular',
+          ref: 'Puxado da Q.42 (Fuvest) · Minuto exato 06:14',
+          formulaTitle: 'Transporte Ativo vs. Osmose',
+          formulaMain: 'Na⁺ / K⁺ (com ATP)',
+          formulaTip: 'Contra o gradiente de concentração exige gasto de ATP.',
+          bottomMeta: 'Aula 05 · Fisiologia Celular · 14 min 30 s',
+          whyDesc: 'Na terça você confundiu osmose com transporte ativo na <strong class="font-label text-light-on-surface">Q.42 (Fuvest)</strong>. Este trecho de 90s fixa quando há gasto de ATP.'
+        },
+        exatas: {
+          goal: 'Eng. Civil · Poli-USP',
+          hint: 'Aula recomendada para Exatas',
+          subject: 'Matemática · Geometria Espacial',
+          ref: 'Puxado da Q.60 (Fuvest) · Minuto exato 04:18',
+          formulaTitle: 'Volume da Esfera (3D)',
+          formulaMain: 'V = (4/3) · π · r³',
+          formulaTip: 'Atenção ao expoente r³ (não r² de área).',
+          bottomMeta: 'Aula 08 · Geometria Espacial · 14 min 30 s',
+          whyDesc: 'Na terça você errou a <strong class="font-label text-light-on-surface">Q.60 (Fuvest)</strong> usando <span class="font-formula text-formula-lg text-light-on-surface">4πr²</span> (superfície) no lugar de <span class="font-formula text-formula-lg text-light-primary">4/3·πr³</span> (volume).'
+        },
+        tech: {
+          goal: 'Ciência da Comp. · USP',
+          hint: 'Aula recomendada para Tech',
+          subject: 'Matemática · Análise Combinatória',
+          ref: 'Puxado da Q.34 (Unicamp) · Minuto exato 05:02',
+          formulaTitle: 'Permutação com Repetição',
+          formulaMain: 'Pₙ = n! / (a! · b!)',
+          formulaTip: 'Divida sempre pelos fatoriais dos elementos repetidos.',
+          bottomMeta: 'Aula 11 · Combinatória · 14 min 30 s',
+          whyDesc: 'Na terça você esqueceu de dividir pelas repetições na <strong class="font-label text-light-on-surface">Q.34 (Unicamp)</strong>. Este trecho mostra como identificar repetições.'
+        },
+        humanas: {
+          goal: 'Direito · São Francisco',
+          hint: 'Aula recomendada para Humanas',
+          subject: 'História · Era Vargas',
+          ref: 'Puxado da Q.21 (Fuvest) · Minuto exato 03:45',
+          formulaTitle: 'Estado Novo (1937–1945)',
+          formulaMain: 'DIP + CLT + Nacionalismo',
+          formulaTip: 'Diferencie a fase constitucional (1934) da ditadura de 1937.',
+          bottomMeta: 'Aula 04 · Brasil República · 14 min 30 s',
+          whyDesc: 'Na terça você trocou a Constituição de 1934 pela Polaca de 1937 na <strong class="font-label text-light-on-surface">Q.21 (Fuvest)</strong>. Este trecho organiza a linha do tempo.'
+        },
+        biologicas: {
+          goal: 'Ciências Biológicas · USP',
+          hint: 'Aula recomendada para Biológicas',
+          subject: 'Biologia · Ecologia e Ciclos',
+          ref: 'Puxado da Q.19 (Enem) · Minuto exato 07:10',
+          formulaTitle: 'Ciclo do Nitrogênio',
+          formulaMain: 'N₂ → NH₃ → NO₂⁻ → NO₃⁻',
+          formulaTip: 'Nitrosação forma nitrito; nitratação forma nitrato assimilável.',
+          bottomMeta: 'Aula 09 · Ecologia · 14 min 30 s',
+          whyDesc: 'Na terça você inverteu nitrosação e nitratação na <strong class="font-label text-light-on-surface">Q.19 (Enem)</strong>. Este trecho de 90s fixa a sequência bacteriana.'
+        }
+      };
+
+      const applyAulasTrilha = (key) => {
+        const d = TRILHAS_AULAS[key] || TRILHAS_AULAS.saude;
+        document.querySelectorAll('.aulas-trilha-btn').forEach((b) => {
+          const active = b.dataset.trilha === key;
+          b.className = active
+            ? 'aulas-trilha-btn rounded-full border-2 border-light-primary bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-label text-label-sm'
+            : 'aulas-trilha-btn rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm hover:border-light-primary';
+        });
+        const hg = document.getElementById('aulas-header-goal');
+        const hint = document.getElementById('aulas-trilha-hint');
+        const sp = document.getElementById('aulas-subject-pill');
+        const er = document.getElementById('aulas-error-ref');
+        const ft = document.getElementById('aulas-formula-title');
+        const fm = document.getElementById('aulas-formula-main');
+        const ftip = document.getElementById('aulas-formula-tip');
+        const bm = document.getElementById('aulas-bottom-meta');
+        const wd = document.getElementById('aulas-why-desc');
+        if (hg) hg.textContent = d.goal;
+        if (hint) hint.textContent = d.hint;
+        if (sp) sp.textContent = d.subject;
+        if (er) er.textContent = d.ref;
+        if (ft) ft.textContent = d.formulaTitle;
+        if (fm) fm.textContent = d.formulaMain;
+        if (ftip) ftip.textContent = d.formulaTip;
+        if (bm) bm.textContent = d.bottomMeta;
+        if (wd) wd.innerHTML = d.whyDesc;
+        try { localStorage.setItem('prepara_trilha', key); } catch (e) {}
+      };
+
+      document.querySelectorAll('.aulas-trilha-btn').forEach((btn) => {
+        btn.addEventListener('click', () => applyAulasTrilha(btn.dataset.trilha));
+      });
+      try {
+        const savedTrilha = localStorage.getItem('prepara_trilha');
+        if (savedTrilha && TRILHAS_AULAS[savedTrilha]) applyAulasTrilha(savedTrilha);
+      } catch (e) {}
+    })();
+  </script>
+
+
+</body></html>
