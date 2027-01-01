@@ -67,6 +67,7 @@
   </style>
   <link rel="stylesheet" href="movimento.css">
   <script defer src="navegacao.js"></script>
+  <script type="module" src="conta.js"></script>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
 
@@ -297,7 +298,7 @@
             </div>
           </div>
 
-          <button type="button" id="m-btn-save-profile" class="w-full rounded-full bg-light-primary text-light-on-primary py-2.5 font-label text-label-md active:scale-95 transition-transform">Salvar e recalibrar</button>
+          <button type="button" id="m-btn-save-profile" class="w-full rounded-full bg-light-primary text-light-on-primary py-2.5 font-label text-label-md active:scale-95 transition-transform">Salvar perfil</button>
         </section>
 
         <!-- Ritmo Semanal com Barrinhas -->
@@ -564,15 +565,6 @@
         if (el) el.addEventListener('input', syncMobileProfile);
         if (el) el.addEventListener('change', syncMobileProfile);
       });
-
-      const mSaveBtn = document.getElementById('m-btn-save-profile');
-      if (mSaveBtn) {
-        mSaveBtn.addEventListener('click', () => {
-          syncMobileProfile();
-          mSaveBtn.textContent = 'Plataforma recalibrada!';
-          setTimeout(() => { mSaveBtn.textContent = 'Salvar e recalibrar'; }, 2200);
-        });
-      }
 
       const toneImg = document.getElementById('m-tone-img');
       const toneQuote = document.getElementById('m-tone-quote');

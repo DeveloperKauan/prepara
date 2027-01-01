@@ -85,7 +85,7 @@ const apenas = (corpo, chaves) => {
 // Não inicia a escuta. Aceita somente dependências do servidor, nunca importações da prévia.
 export function criarApiHandler({
   registros, fonte, versaoLote, tentativas, autenticar, chavePrivada, origem,
-  agora = Date.now, laboratorio = null, perfis = null
+  agora = Date.now, laboratorio = null, perfis = null, autenticarSessao = null
 }) {
   if (typeof autenticar !== 'function' || !Buffer.isBuffer(chavePrivada) ||
       chavePrivada.length < 32 || typeof versaoLote !== 'string' || !codigo.test(versaoLote) ||
@@ -126,8 +126,15 @@ export function criarApiHandler({
   async function privado(req) {
     if (req.headers.origin != null && req.headers.origin !== origem) negar(403,'origem_invalida');
     const acesso = token.exec(req.headers.authorization ?? '')?.[1];
-    if (!acesso) negar(401,'sessao_necessaria');
-    const principal = await autenticar(acesso);
+    let principal;
+    if (acesso) {
+      principal = await autenticar(acesso);
+    } else if (autenticarSessao && !req.headers.authorization && req.headers.cookie &&
+               ['/v1/perfil','/v1/hoje'].includes(req.url)) {
+      // O adaptador privado valida a sessão. Escritas exigem a origem exata.
+      if (req.method !== 'GET' && req.headers.origin !== origem) negar(403,'origem_invalida');
+      principal = await autenticarSessao(req.headers.cookie);
+    }
     if (typeof principal !== 'string' || !idOpaco.test(principal)) negar(401,'sessao_necessaria');
     return hmac('dono',principal);
   }

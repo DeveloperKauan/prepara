@@ -53,7 +53,9 @@
     }
   </style>
   <link rel="stylesheet" href="movimento.css">
+  <style>@view-transition { navigation: none; }</style>
   <script defer src="navegacao.js"></script>
+  <script type="module" src="inscricao.js"></script>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
 
@@ -75,7 +77,7 @@
 
       <div class="max-w-[1200px] mx-auto px-page-margin py-section flex-1 grid grid-cols-12 gap-gutter-xl items-center">
         <div class="col-span-7 flex flex-col gap-gutter-md">
-          <span class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-1 self-start font-label text-label-sm">1ª geração · 15 de janeiro</span>
+          <span class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-1 self-start font-label text-label-sm">1ª geração</span>
           <p class="font-display text-display-lg text-light-on-surface">A mesma prova. Mil caminhos até a matrícula.</p>
           <p class="font-body text-body-lg text-light-on-surface-variant">O cursinho com IA que descobre onde você perde pontos e monta seu plano de estudos.</p>
         </div>
@@ -95,7 +97,7 @@
         <div class="flex items-center justify-between gap-gutter-md">
           <span data-design-text-token="label-sm" class="inline-flex items-center gap-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-mono text-label-sm">
             <span class="w-2 h-2 rounded-full bg-light-primary animate-pulse"></span>
-            VAGA #043 DE 100 · TURMA FOUNDER
+            VAGA  DE 100 · TURMA FOUNDER
           </span>
 
           <a href="inicio.html#inicio" aria-label="Fechar janela" class="tactile-press inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
@@ -112,7 +114,7 @@
           <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
             <div class="anim-progress h-full rounded-full bg-light-primary" style="width: 43%;"></div>
           </div>
-          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Restam 57 vagas com mensalidade congelada para sempre.</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Lista de espera do Prepara</span>
         </div>
 
         <!-- Headline & Concise Value Prop + Animated Mico -->
@@ -122,7 +124,7 @@
               Você chegou antes de todo mundo.
             </h1>
             <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
-              Garanta sua carteira Founder numerada <strong class="text-light-on-surface">#043</strong> e acesso antecipado em 15 de janeiro.
+              Escolha sua prova e acompanhe as novidades do Prepara.
             </p>
           </div>
           <div class="w-16 h-16 rounded-2xl bg-light-primary-container/50 border border-light-outline-variant flex items-center justify-center shrink-0">
@@ -138,11 +140,11 @@
           </div>
           <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant px-2.5 py-2 flex items-center gap-1.5">
             <span class="material-symbols-outlined text-body-md text-light-primary shrink-0" aria-hidden="true">badge</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface truncate">Carteira #043</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface truncate">Carteira </span>
           </div>
           <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant px-2.5 py-2 flex items-center gap-1.5">
             <span class="material-symbols-outlined text-body-md text-light-primary shrink-0" aria-hidden="true">bolt</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface truncate">Acesso 15 jan</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface truncate">Novidades</span>
           </div>
         </div>
 
@@ -150,7 +152,7 @@
         <div class="flex flex-col gap-1.5">
           <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Qual prova você vai prestar?</span>
           <div class="grid grid-cols-4 gap-2" role="group" aria-label="Prova principal">
-            <button type="button" data-exam="ENEM" class="exam-pill tactile-press rounded-full py-1.5 px-3 font-label text-label-sm bg-light-primary text-light-on-primary">ENEM</button>
+            <button type="button" data-exam="ENEM" aria-pressed="true" class="exam-pill tactile-press rounded-full py-1.5 px-3 font-label text-label-sm bg-light-primary text-light-on-primary">ENEM</button>
             <button type="button" data-exam="Fuvest" class="exam-pill tactile-press rounded-full py-1.5 px-3 font-label text-label-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant">Fuvest</button>
             <button type="button" data-exam="Unicamp" class="exam-pill tactile-press rounded-full py-1.5 px-3 font-label text-label-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant">Unicamp</button>
             <button type="button" data-exam="Medicina" class="exam-pill tactile-press rounded-full py-1.5 px-3 font-label text-label-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant">Medicina</button>
@@ -158,7 +160,7 @@
         </div>
 
         <!-- Zero-Friction Single-Input Form -->
-        <form id="popup-waitlist-form" class="flex flex-col gap-gutter-sm" novalidate>
+        <form hidden id="popup-waitlist-form" class="flex flex-col gap-gutter-sm" novalidate>
           <label class="flex flex-col gap-1.5">
             <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Seu melhor e-mail</span>
             <div class="relative flex items-center">
@@ -169,10 +171,10 @@
 
           <p id="popup-error" hidden class="rounded-lg bg-light-error-container text-light-on-error-container px-gutter-md py-2 font-body text-body-sm" role="alert"></p>
 
-          <a id="popup-cta" href="confirmacao.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="tactile-press w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-3.5 font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change hover:bg-tinta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azul">
-            <span data-design-text-token="label-lg">Garantir vaga #043</span>
+          <button type="submit" id="popup-cta" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="tactile-press w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-3.5 font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change hover:bg-tinta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azul">
+            <span data-design-text-token="label-lg">Entrar na lista</span>
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-          </a>
+          </button>
         </form>
 
         <!-- Reassurance Microcopy -->
@@ -186,18 +188,11 @@
 
   <script>
     (function () {
-      const form = document.getElementById('popup-waitlist-form');
-      const input = document.getElementById('popup-email');
-      try { input.value = sessionStorage.getItem('prepara_waitlist_email') || ''; } catch (_) {}
-      const err = document.getElementById('popup-error');
-      const cta = document.getElementById('popup-cta');
-      let selectedExam = 'ENEM';
-
       document.querySelectorAll('.exam-pill').forEach((pill) => {
         pill.addEventListener('click', () => {
-          selectedExam = pill.dataset.exam || 'ENEM';
           document.querySelectorAll('.exam-pill').forEach((p) => {
             const active = p === pill;
+            p.setAttribute('aria-pressed', String(active));
             p.classList.toggle('bg-light-primary', active);
             p.classList.toggle('text-light-on-primary', active);
             p.classList.toggle('bg-light-surface-container-low', !active);
@@ -205,36 +200,9 @@
             p.classList.toggle('border-light-outline-variant', !active);
             p.classList.toggle('text-light-on-surface-variant', !active);
           });
-          try { sessionStorage.setItem('prepara_waitlist_exam', selectedExam); } catch (_) {}
         });
       });
 
-      if (cta && input && err) {
-        cta.addEventListener('click', function (e) {
-          const email = (input.value || '').trim();
-          if (!email || !input.checkValidity()) {
-            e.preventDefault();
-            err.textContent = 'Digite um e-mail válido para garantir sua vaga #043.';
-            err.hidden = false;
-            err.classList.remove('anim-shake');
-            void err.offsetWidth;
-            err.classList.add('anim-shake');
-            return;
-          }
-          err.hidden = true;
-          try {
-            sessionStorage.setItem('prepara_waitlist_exam', selectedExam);
-            if (email) sessionStorage.setItem('prepara_waitlist_email', email);
-          } catch (_) {}
-        });
-      }
-
-      if (form && cta) {
-        form.addEventListener('submit', function (e) {
-          e.preventDefault();
-          cta.click();
-        });
-      }
     })();
   </script>
 

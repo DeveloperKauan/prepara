@@ -3,7 +3,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script src="tela.js"></script>
   <link rel="stylesheet" href="estilos.css">
-  <title>Prepara — Reserva Founder e Confirmação</title>
+  <title>Lista de espera — Prepara</title>
 
 
 
@@ -96,7 +96,9 @@
     }
   </style>
   <link rel="stylesheet" href="movimento.css">
+  <style>@view-transition { navigation: none; }</style>
   <script defer src="navegacao.js"></script>
+  <script type="module" src="inscricao.js"></script>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-screen flex flex-col">
@@ -125,116 +127,14 @@
       </div>
     </header>
 
-    <main class="flex-1 bg-light-surface-container-low py-12 md:py-16 flex items-center">
-      <div class="max-w-[1120px] w-full mx-auto px-page-margin-mobile md:px-page-margin">
-
-        <!-- Confirmed Founder Spot -->
-        <section id="step-confirmed" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-
-          <div class="anim-enter lg:col-span-6 rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg shadow-sm">
-            <div class="flex items-center gap-gutter-md">
-              <img src="arte-05.svg" alt="Mico comemorando" class="w-16 h-16 object-contain shrink-0 mico-flutua">
-              <div class="flex flex-col gap-1">
-                <span class="inline-flex items-center gap-1.5 self-start rounded-full bg-light-secondary-container text-light-on-secondary-container px-3 py-0.5 font-mono text-label-sm font-semibold">
-                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified</span>
-                  <span>VAGA #043 RESERVADA</span>
-                </span>
-                <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-md text-light-on-surface">
-                  Seu lugar está travado, <span id="confirmed-name">Kauan</span>.
-                </h1>
-              </div>
-            </div>
-
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
-              Sua pré-inscrição na 1ª geração está confirmada para <strong id="confirmed-email" class="text-light-on-surface">estudante@example.com</strong>.
-            </p>
-
-            <ol class="flex flex-col gap-gutter-sm border-y border-light-outline-variant py-gutter-md">
-              <li class="flex items-start gap-3">
-                <span class="w-6 h-6 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-label-sm inline-flex items-center justify-center shrink-0">1</span>
-                <div class="text-body-sm">
-                  <strong class="font-label text-light-on-surface block">Confirmação enviada no seu e-mail</strong>
-                  <span class="text-light-on-surface-variant">Se quiser contar o que mais trava sua nota hoje, é só responder lá.</span>
-                </div>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="w-6 h-6 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-label-sm inline-flex items-center justify-center shrink-0">2</span>
-                <div class="text-body-sm">
-                  <strong class="font-label text-light-on-surface block">Abertura antecipada em 15 de janeiro</strong>
-                  <span class="text-light-on-surface-variant">Você entra antes do público geral com a condição Founder congelada.</span>
-                </div>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="w-6 h-6 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-label-sm inline-flex items-center justify-center shrink-0">3</span>
-                <div class="text-body-sm">
-                  <strong class="font-label text-light-on-surface block">Convide um amigo da sua sala</strong>
-                  <span class="text-light-on-surface-variant">Quem entra pelo seu link também garante prioridade na fila Founder.</span>
-                </div>
-              </li>
-            </ol>
-
-            <!-- Referral Link Copy -->
-            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3 flex items-center justify-between gap-2">
-              <span id="referral-link" class="font-mono text-label-md text-light-on-surface truncate">prepara.edu.br/f/043</span>
-              <button type="button" id="copy-referral-btn" class="tactile-press inline-flex items-center gap-1.5 rounded-full bg-light-surface border border-light-outline-variant px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:border-light-primary transition-colors duration-state-change shrink-0">
-                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">content_copy</span>
-                <span id="copy-referral-label">Copiar link</span>
-              </button>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-gutter-sm">
-              <a href="planos.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="tactile-press inline-flex items-center justify-center gap-1.5 rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-md hover:bg-tinta transition-colors duration-state-change">
-                <span>Explorar planos</span>
-                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
-              </a>
-              <a href="lista.html" class="tactile-press inline-flex items-center justify-center rounded-full border border-light-outline-variant bg-light-surface px-gutter-lg py-3 font-label text-label-md text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
-                Alterar e-mail
-              </a>
-            </div>
-          </div>
-
-          <!-- Right: Confirmed 3D Founder Card -->
-          <div class="anim-enter lg:col-span-6 flex flex-col items-center gap-gutter-md">
-            <div id="founder-stage-2" class="founder-stage w-full max-w-md">
-              <div id="founder-card-2" class="carteira-3d carteira-tema-ciano rounded-xl p-gutter-xl border border-light-outline-variant shadow-md relative overflow-hidden aspect-[16/10] flex flex-col justify-between">
-                <svg class="founder-curves-svg absolute inset-0 w-full h-full pointer-events-none opacity-25 text-light-primary" viewBox="0 0 360 220" aria-hidden="true"></svg>
-                <div class="relative z-10 flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <img src="arte-01.svg" alt="Prepara" class="w-7 h-7 object-contain">
-                    <span class="font-title text-title-md text-light-on-surface">Prepara</span>
-                  </div>
-                  <span class="rounded-full bg-light-primary/10 text-light-primary px-3 py-0.5 font-mono text-label-sm font-semibold">1ST FOUNDER · #043</span>
-                </div>
-                <div class="relative z-10 flex items-end justify-between gap-gutter-md">
-                  <div>
-                    <p id="confirmed-card-exam" class="font-mono text-label-sm text-light-on-surface-variant">TURMA FOUNDER · 1ª GERAÇÃO</p>
-                    <p id="confirmed-card-name" class="font-headline text-headline-md-mobile text-light-on-surface mt-0.5">Kauan Yuri</p>
-                    <p class="font-mono text-label-sm text-light-primary mt-1">Ativação · 15 de janeiro</p>
-                  </div>
-                  <img src="arte-05.svg" alt="Mico comemorando" class="w-16 h-16 object-contain shrink-0 mico-flutua">
-                </div>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Temas da carteira confirmada">
-              <button type="button" data-card-theme="carteira-tema-ciano" class="theme-dot tactile-press w-6 h-6 rounded-full border-2 border-light-on-surface bg-light-secondary-container" aria-label="Tema Ciano"></button>
-              <button type="button" data-card-theme="carteira-tema-azul" class="theme-dot tactile-press w-6 h-6 rounded-full border border-light-outline-variant bg-gota" aria-label="Tema Azul"></button>
-              <button type="button" data-card-theme="carteira-tema-prata" class="theme-dot tactile-press w-6 h-6 rounded-full border border-light-outline-variant bg-light-surface-container-high" aria-label="Tema Prata"></button>
-              <button type="button" data-card-theme="carteira-tema-ouro" class="theme-dot tactile-press w-6 h-6 rounded-full border border-light-outline-variant bg-amarelo" aria-label="Tema Ouro"></button>
-              <button type="button" data-card-theme="carteira-tema-mare" class="theme-dot tactile-press w-6 h-6 rounded-full border border-light-outline-variant bg-ciano" aria-label="Tema Maré"></button>
-              <button type="button" data-card-theme="carteira-tema-aurora" class="theme-dot tactile-press w-6 h-6 rounded-full border border-light-outline-variant bg-light-primary-container" aria-label="Tema Aurora"></button>
-              <button type="button" data-card-theme="carteira-tema-brilho" class="theme-dot tactile-press w-6 h-6 rounded-full border border-light-outline-variant bg-lingua" aria-label="Tema Brilho"></button>
-            </div>
-
-            <div class="w-full max-w-md rounded-xl bg-light-surface border border-light-outline-variant px-3.5 py-2.5 flex items-center gap-2">
-              <span class="material-symbols-outlined text-body-md text-light-primary shrink-0" aria-hidden="true">edit</span>
-              <input id="card-name-input" type="text" maxlength="28" placeholder="Personalize seu nome na carteira..." aria-label="Personalize seu nome na carteira" class="flex-1 bg-transparent border-0 p-0 font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0 focus:outline-none">
-            </div>
-          </div>
-
-        </section>
-
-      </div>
+    <main class="flex-1 bg-light-surface-container-low py-12 px-page-margin-mobile">
+      <section class="anim-enter max-w-lg mx-auto rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <img src="arte-05.svg" alt="Mico" class="w-16 h-16 object-contain mico-flutua">
+        <h1 id="recibo-titulo" class="font-headline text-headline-md text-light-primary">Lista de espera</h1>
+        <p id="recibo-texto" role="status">Nenhuma inscrição confirmada nesta aba.</p>
+        <a class="rounded-full bg-light-primary text-light-on-primary text-center py-3" href="questoes.html">Resolver questões</a>
+        <a href="lista.html">Voltar à lista de espera</a>
+      </section>
     </main>
 
     <!-- Footer -->
@@ -252,90 +152,5 @@
     </footer>
 
   </div>
-
-  <script>
-    (function () {
-      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      // Parametric SVG curves on Founder card
-      document.querySelectorAll('.founder-curves-svg').forEach((svgEl) => {
-        const paths = [];
-        for (let i = 0; i < 6; i++) {
-          const y0 = 28 + i * 30, y1 = 18 + ((i * 37) % 160), y2 = 40 + ((i * 53) % 150);
-          paths.push(`<path d="M-20 ${y0} C 90 ${y1}, 240 ${y2}, 380 ${y0 + 18}" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="${0.28 + (i % 3) * 0.14}"/>`);
-        }
-        svgEl.innerHTML = paths.join('');
-      });
-
-      // Hydrate confirmed email & exam from popup localStorage
-      try {
-        const savedEmail = sessionStorage.getItem('prepara_waitlist_email');
-        const emailEl = document.getElementById('confirmed-email');
-        if (savedEmail && emailEl) emailEl.textContent = savedEmail;
-        const savedExam = sessionStorage.getItem('prepara_waitlist_exam');
-        const examEl = document.getElementById('confirmed-card-exam');
-        if (savedExam && examEl) examEl.textContent = `TURMA FOUNDER · ${savedExam.toUpperCase()}`;
-      } catch (_) {}
-
-      // Live Founder Card Name Personalization
-      const nameInput = document.getElementById('card-name-input');
-      const cardNameEl = document.getElementById('confirmed-card-name');
-      const heroNameEl = document.getElementById('confirmed-name');
-      if (nameInput && cardNameEl) {
-        nameInput.addEventListener('input', () => {
-          const val = nameInput.value.trim();
-          cardNameEl.textContent = val || 'Kauan Yuri';
-          if (heroNameEl) heroNameEl.textContent = (val.split(' ')[0]) || 'Kauan';
-        });
-      }
-
-      // Copy Referral Link
-      const copyBtn = document.getElementById('copy-referral-btn');
-      const copyLabel = document.getElementById('copy-referral-label');
-      if (copyBtn) {
-        copyBtn.addEventListener('click', () => {
-          try { navigator.clipboard.writeText('https://prepara.edu.br/f/043'); } catch (_) {}
-          copyLabel.textContent = 'Copiado!';
-          setTimeout(() => { copyLabel.textContent = 'Copiar link'; }, 2000);
-        });
-      }
-
-      // 7 Light Themes + 3D Tilt
-      const card = document.getElementById('founder-card-2');
-      const stage = document.getElementById('founder-stage-2');
-      const themeDots = document.querySelectorAll('.theme-dot[data-card-theme]');
-      const allThemes = Array.from(new Set(Array.from(themeDots).map((d) => d.dataset.cardTheme)));
-
-      themeDots.forEach((dot) => {
-        dot.addEventListener('click', () => {
-          const theme = dot.dataset.cardTheme;
-          if (card) {
-            allThemes.forEach((t) => card.classList.remove(t));
-            card.classList.add(theme);
-          }
-          themeDots.forEach((d) => {
-            const active = d.dataset.cardTheme === theme;
-            d.classList.toggle('border-2', active);
-            d.classList.toggle('border-light-on-surface', active);
-            d.classList.toggle('border', !active);
-            d.classList.toggle('border-light-outline-variant', !active);
-          });
-        });
-      });
-
-      if (!prefersReduced && stage && card) {
-        stage.addEventListener('mousemove', (e) => {
-          const rect = stage.getBoundingClientRect();
-          const x = (e.clientX - rect.left) / rect.width - 0.5;
-          const y = (e.clientY - rect.top) / rect.height - 0.5;
-          card.style.transform = `rotateY(${(x * 14).toFixed(2)}deg) rotateX(${(-y * 12).toFixed(2)}deg)`;
-        });
-        stage.addEventListener('mouseleave', () => {
-          card.style.transform = 'rotateY(0deg) rotateX(0deg)';
-        });
-      }
-    })();
-  </script>
-
 
 </body></html>
