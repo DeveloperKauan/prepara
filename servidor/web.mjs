@@ -26,7 +26,7 @@ const arquivos = [
   'assets/icone.svg','assets/instrument-sans.woff2','assets/OFL-instrument-sans.txt',
   'assets/stix-italico.woff2','assets/stix-reto.woff2','assets/OFL-stix-two-text.txt'
 ];
-const rotasApi = new Set(['/v1/catalog','/v1/tentativas','/v1/tentativas/responder','/v1/tentativas/consultar']);
+const rotasApi = new Set(['/v1/catalog','/v1/tentativas','/v1/tentativas/responder','/v1/tentativas/consultar','/v1/perfil','/v1/hoje']);
 const cabecalhos = {
   'X-Content-Type-Options':'nosniff',
   'X-Frame-Options':'DENY',

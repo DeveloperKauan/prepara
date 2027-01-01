@@ -1,6 +1,7 @@
 import {createServer} from 'node:http';
 import {createHmac} from 'node:crypto';
 import {prepararLote} from '../motor/integracao.mjs';
+import {normalizarPerfil, janelaHoje, montarHoje} from './perfil.mjs';
 
 const idOpaco = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const codigo = /^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$/u;
@@ -84,13 +85,15 @@ const apenas = (corpo, chaves) => {
 // Não inicia a escuta. Aceita somente dependências do servidor, nunca importações da prévia.
 export function criarApiHandler({
   registros, fonte, versaoLote, tentativas, autenticar, chavePrivada, origem,
-  agora = Date.now, laboratorio = null
+  agora = Date.now, laboratorio = null, perfis = null
 }) {
   if (typeof autenticar !== 'function' || !Buffer.isBuffer(chavePrivada) ||
       chavePrivada.length < 32 || typeof versaoLote !== 'string' || !codigo.test(versaoLote) ||
       typeof origem !== 'string' || new URL(origem).origin !== origem ||
       !['emitir','olhar','responder'].every(k=>typeof tentativas?.[k]==='function'))
     throw new TypeError('Forneça versão, armazenamento, origem e autenticação privada');
+  if (perfis!==null && (!['ler','salvar'].every(k=>typeof perfis?.[k]==='function') ||
+      typeof tentativas.resumoDia!=='function')) throw new TypeError('Perfil requer armazenamento e resumo privados');
   const segredo = Buffer.from(chavePrivada);
   const hmac = (tipo,...args) =>
     createHmac('sha256',segredo).update(JSON.stringify([tipo,...args])).digest('hex');
@@ -148,6 +151,27 @@ export function criarApiHandler({
           .filter(k=>Array.isArray(facetas?.[k])).map(k=>[k,facetas[k]
             .filter(f=>atomo(f.valor) && Number.isSafeInteger(f.total) && f.total>=0)
             .map(({valor,total})=>({valor,total}))]))});
+      }
+      if (pathname==='/v1/perfil' || pathname==='/v1/hoje') {
+        if (!perfis) negar(503,'perfil_nao_configurado');
+        if (searchParams.size) negar(400,'pedido_invalido');
+        const dono=await privado(req);
+        if (req.method==='GET') {
+          const snapshot=perfis.ler(dono);
+          if (pathname==='/v1/perfil') return enviar(200,snapshot);
+          const j=janelaHoje(agora());
+          return enviar(200,montarHoje(snapshot,j,tentativas.resumoDia(dono,versaoLote,j.inicio,j.fim)));
+        }
+        if (pathname!=='/v1/perfil' || req.method!=='PUT') negar(405,'metodo_invalido');
+        const corpo=await ler(req);
+        apenas(corpo,['versao','perfil']);
+        if (!Number.isSafeInteger(corpo.versao) || corpo.versao<0 || corpo.versao>=Number.MAX_SAFE_INTEGER)
+          negar(400,'perfil_invalido');
+        let perfil;
+        try { perfil=normalizarPerfil(corpo.perfil); } catch { negar(400,'perfil_invalido'); }
+        const salvo=perfis.salvar(dono,corpo.versao,perfil);
+        if (!salvo) negar(409,'perfil_atualizado');
+        return enviar(200,salvo);
       }
       const local = laboratorio?.rotas.includes(pathname);
       if (req.method !== 'POST' || searchParams.size ||

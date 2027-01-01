@@ -40,6 +40,10 @@ function abrir(caminho, efemero) {
         UNIQUE (dono, operacao)
       ) STRICT;
       CREATE INDEX IF NOT EXISTS tentativa_por_dono_e_data ON tentativas (dono, aberta);
+      CREATE INDEX IF NOT EXISTS tentativa_por_dono_resposta ON tentativas (dono, lote, respondida);
+      CREATE TABLE IF NOT EXISTS perfis (
+        dono TEXT PRIMARY KEY, versao INTEGER NOT NULL CHECK(versao>0), dados TEXT
+      ) STRICT;
     `);
   } catch (e) {
     db.close();
@@ -57,6 +61,17 @@ function abrir(caminho, efemero) {
     WHERE dono = ? AND recibo = ? AND digest IS NULL
   `);
   const limpar = db.prepare('DELETE FROM tentativas WHERE aberta < ?');
+  const lerPerfil = db.prepare('SELECT versao, dados FROM perfis WHERE dono = ?');
+  const gravarPerfil = db.prepare(`INSERT INTO perfis(dono,versao,dados) VALUES(?,?,?)
+    ON CONFLICT(dono) DO UPDATE SET versao=excluded.versao,dados=excluded.dados`);
+  const resumoDia = db.prepare(`SELECT count(*) AS respondidas,
+      coalesce(sum(CASE WHEN json_extract(resultado,'$.acertou')=1 THEN 1 ELSE 0 END),0) AS acertos
+    FROM tentativas WHERE dono=? AND lote=? AND respondida>=? AND respondida<?
+      AND digest IS NOT NULL`);
+  const perfilAtual = dono => {
+    const r=lerPerfil.get(dono);
+    return r?{versao:r.versao,perfil:r.dados===null?null:JSON.parse(r.dados)}:{versao:0,perfil:null};
+  };
   function atomico(acao) {
     db.exec('BEGIN IMMEDIATE');
     try {
@@ -69,6 +84,26 @@ function abrir(caminho, efemero) {
     }
   }
   return {
+    // O adaptador precisa habilitar a persistência de perfil explicitamente.
+    // Dados do dono permanecem opacos; revisões impedem sobrescritas entre aparelhos.
+    perfis: {
+      ler: perfilAtual,
+      salvar(dono,versao,perfil) {
+        return atomico(()=>{
+          const atual=perfilAtual(dono);
+          const igual=JSON.stringify(atual.perfil)===JSON.stringify(perfil);
+          if (atual.versao!==versao) return igual && atual.versao===versao+1?atual:null;
+          if (igual) return atual;
+          const nova=versao+1;
+          gravarPerfil.run(dono,nova,perfil===null?null:JSON.stringify(perfil));
+          return perfilAtual(dono);
+        });
+      },
+    },
+    resumoDia(dono,lote,inicio,fim) {
+      const {respondidas,acertos}=resumoDia.get(dono,lote,inicio,fim);
+      return {respondidas,acertos,erros:respondidas-acertos};
+    },
     emitir(dono, operacao, lote, {id,versao,ocorrencia}, agora) {
       return atomico(() => {
         const anterior = pelaOperacao.get(dono, operacao);

@@ -52,3 +52,75 @@ persistente, nem que o frontend já usa a API. O Free do Render não possui
 disco persistente; só use armazenamento externo durável e autorizado quando
 ele estiver disponível. Nenhuma configuração privada é necessária para
 publicar a prévia.
+
+## Integração do front-end do Stitch — Perfil, Onboarding e Hoje
+
+O projeto Stitch **Prepara Landing Page** (ID `12241326273788539046`) é a referência
+visual; as telas não devem fornecer as notas, contadores ou identidade do aluno.
+O primeiro corte do backend mantém o HTML/CSS/JS do produto intacto e acrescenta
+as rotas abaixo. A API usa a autenticação Bearer, a origem e o dono opaco por HMAC
+já documentados. Não há CORS nem ativação automática da persistência.
+
+| Método | Recurso | Resultado |
+|---|---|---|
+| GET | `/v1/perfil` | `{versao,perfil}`; inicialmente `{versao:0,perfil:null}`. |
+| PUT | `/v1/perfil` | Valida e salva a fotografia completa `{versao,perfil}`. Campos omitidos são limpos; não é merge. Retorna a nova fotografia. |
+| GET | `/v1/hoje` | Preferências relevantes do aluno, minutos planejados, contagem de tentativas corrigidas no dia e próxima ação. |
+
+Exemplo de PUT (valores canônicos; campos opcionais podem ser omitidos):
+
+```json
+{
+  "versao": 0,
+  "perfil": {
+    "nome": "Estudante",
+    "curso": "Estatística",
+    "universidade": "USP",
+    "trilha": "exatas",
+    "serie": "em3",
+    "provas": ["enem", "fuvest"],
+    "idioma": "ingles",
+    "turno": "manha",
+    "minutosSemana": 840,
+    "tomMico": "direto",
+    "prioridade": "equilibrado",
+    "dificuldades": ["geometria"],
+    "interesses": ["tecnologia-ia"],
+    "alertas": {"editais": true},
+    "onboardingConcluido": true
+  }
+}
+```
+
+- Trilhas: `saude`, `exatas`, `tech`, `humanas`, `biologicas`. Provas: `enem`, `fuvest`, `unicamp`, `unesp`, `provao-paulista`, `ita`, `outra`.
+- Série: `em1`, `em2`, `em3`, `cursinho`, `outro`. Idioma: `ingles`, `espanhol`. Turno: `manha`, `tarde`, `noite`.
+- Tom do Mico: `socratico`, `direto`, `acolhedor`, `banca`. Prioridade: `alavanca`, `peso_curso`, `equilibrado`. O onboarding marca conclusão só por ação do aluno, ainda que ele tenha pulado campos.
+- Dificuldades: `eletrodinamica`, `geometria`, `quimica-organica`, `genetica`, `historia-brasil`. Interesses: `saude-publica`, `tecnologia-ia`, `meio-ambiente`, `cinema-literatura`, `filosofia-contemporanea`.
+- Se o estudante preencher a disponibilidade diária, envie `disponibilidade:{"seg":60,"ter":30,"qua":60,"qui":0,"sex":45,"sab":90,"dom":0}`. Cada valor é em minutos (0–1.440); a soma é calculada no servidor. Quando só houver meta semanal, `minutosHoje` retorna `null`; não dividir a meta automaticamente.
+- Alertas: `editais`, `simulados`, `revisoes`, todos falsos por padrão. São **preferências**, não um serviço de notificação ativo. As rotas não recebem e-mail, telefone, avatar/foto, dados de pagamento ou anexos.
+
+O front deve carregar a fotografia antes de salvar, e manter a revisão no
+reenvio após timeout. Um reenvio igual da última operação é inofensivo;
+`409 perfil_atualizado` indica que deve reler e permitir ao aluno comparar/editar.
+Para apagar as preferências, envie `{ "versao": <revisão atual>, "perfil": null }`.
+Isso remove o conteúdo do perfil e conserva apenas a revisão junto ao identificador
+opaco para bloquear gravações antigas; **não exclui a conta nem o histórico**.
+Respostas privadas são `no-store`; renderize strings recebidas como texto.
+
+`/v1/hoje` usa `America/Sao_Paulo` como fuso inicial. Contagens em
+`atividade:{respondidas,acertos,erros}` são **tentativas registradas hoje**,
+não questões distintas, e novas tentativas do mesmo exercício contam novamente.
+O servidor conta apenas o lote ativo; `minutosHoje` é a intenção do plano,
+não tempo medido. `proximaAcao` é `onboarding`, `iniciar_treino` ou
+`continuar_treino`. Não existe TRI personalizada, XP, ranking, ofensiva,
+cronograma automatizado ou agente generativo nesta entrega.
+
+Para um adaptador autorizado, injete `perfis: tentativas.perfis` nas opções
+de `criarApiHandler`, usando a instância privada de `abrirTentativas`. O banco
+acrescenta uma tabela de perfis e índice de respostas automaticamente. Sem o
+adaptador, ambas as rotas retornam 503; nenhum dado real é coletado por padrão.
+Antes do piloto, configure uma identidade real, política de retenção e exclusão,
+backups protegidos e banco durável. Integre o front exportado do Stitch em etapa
+separada; este corte não modifica seus arquivos visuais.
+
+Teste: `node --test tests/perfil-stitch.test.mjs tests/api-prepara.test.mjs tests/web-render.test.mjs`.
