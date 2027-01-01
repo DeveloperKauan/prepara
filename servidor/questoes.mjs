@@ -20,7 +20,7 @@ function opcoesDe(registros, campo) {
 }
 
 // A projeção contém apenas material de estudo. O servidor nunca abre o SQLite privado.
-export async function carregarQuestoes() {
+export async function carregarQuestoes(indice) {
   const porId = new Map(), imagens = new Map(), registros = [];
   // Os recortes ficam em disco. Manter apenas os quatro últimos pacotes evita
   // carregar o acervo inteiro na memória do serviço.
@@ -104,6 +104,14 @@ export async function carregarQuestoes() {
     ordem.indexOf(a.meta.prova)-ordem.indexOf(b.meta.prova)||(b.meta.ano||0)-(a.meta.ano||0)||
     Number(!!a.figuras)-Number(!!b.figuras)||a.meta.numero-b.meta.numero||
     largura(a)-largura(b)||a.meta.id.localeCompare(b.meta.id));
+  if(indice){
+    const posicoes=new Map();
+    for(const q of registros){
+      const pos=(posicoes.get(q.meta.tipo)||0)+1;
+      posicoes.set(q.meta.tipo,pos);
+      indice.set(q.meta.id,{...q,pos});
+    }
+  }
   const porTipo=tipos.map(tipo=>({tipo,total:registros.filter(q=>q.meta.tipo===tipo).length}));
   function buscar(p) {
     const permitidos=new Set([...campos,'q','tipo','pos']);

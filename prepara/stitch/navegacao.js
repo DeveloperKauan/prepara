@@ -20,6 +20,13 @@
   atalho.textContent = publico ? 'Questões →' : 'Voltar ao site';
   barra.append(atual === 'questoes' ? 'Banco de questões' : 'Demonstração', menu, atalho);
   document.body.prepend(barra);
+  if (publico) fetch('/health').then(r=>r.json()).then(({modo})=>{
+    if(modo!=='estudo')return;
+    const conta=document.createElement('a');
+    conta.href='estudo.html#hoje';
+    conta.textContent='Minha conta →';
+    barra.replaceChildren('Prepara', atalho, conta);
+  }).catch(()=>{});
 
   for (const [id, rota] of Object.entries({
     'btn-open-lesson': 'aulas', 'btn-focus-block': 'questoes', 'btn-mobile-start': 'questoes'

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#00474c">
+  <title>Prepara · Área de estudos</title>
+  <link rel="icon" href="arte-01.svg">
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="movimento.css">
+  <link rel="stylesheet" href="banco.css">
+  <link rel="stylesheet" href="estudo.css">
+  <script type="module" src="estudo.js"></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <a class="salto" href="#conteudo">Pular para o conteúdo</a>
+  <header><div class="barra">
+    <a href="inicio.html" class="marca"><img src="arte-01.svg" width="32" alt="">Prepara</a>
+    <nav aria-label="Estudos"></nav>
+    <div id="usuario"></div>
+  </div></header>
+  <main id="conteudo" tabindex="-1"><p role="status">Abrindo sua área de estudos…</p></main>
+  <div id="alerta" role="alert" hidden></div>
+  <template id="provas">
+      <details class="panel">
+        <summary>Provas da Unicamp em PDF · Comvest</summary>
+        <div class="stack">
+          <a class="btn plain" target="_blank" rel="noopener" href="https://www.comvest.unicamp.br/vest2025/F2/provas/2025F2CE.pdf">Vestibular Unicamp 2025 · 2ª fase, 2º dia (CET) ↗</a>
+          <a class="btn plain" target="_blank" rel="noopener" href="https://www.comvest.unicamp.br/vest2026/F1/f12026Q_X.pdf">Vestibular Unicamp 2026 · 1ª fase (Q e X) ↗</a>
+          <a class="btn plain" target="_blank" rel="noopener" href="https://www.comvest.unicamp.br/vest2026/F2/provas/2026F2CB.pdf">Vestibular Unicamp 2026 · 2ª fase, 2º dia (CBS) ↗</a>
+          <a class="btn plain" target="_blank" rel="noopener" href="https://www.comvest.unicamp.br/vest2027/F2/provas/2027F2CE.pdf">Vestibular Unicamp 2027 · 2ª fase, 2º dia (CET) ↗</a>
+        </div>
+      </details>
+  </template>
+  <dialog id="mico" aria-labelledby="nome-mico">
+    <div class="between"><h2 id="nome-mico">Mico</h2><button class="btn" id="fechar">Fechar</button></div>
+    <form class="stack" id="pergunta">
+      <label>Qual é sua dúvida?<textarea name="pergunta" rows="3" maxlength="900" required></textarea></label>
+      <label hidden id="externo"><input type="checkbox" name="ia"> Enviar pergunta e contexto ao serviço de IA externo</label>
+      <button class="btn primary">Perguntar</button>
+      <p role="status"></p>
+    </form>
+  </dialog>
+</body>
+</html>

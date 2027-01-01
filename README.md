@@ -1,6 +1,35 @@
 # Prepara
 
-Cursinho digital independente para vestibulares, com diagnóstico por habilidade, aulas, questões comentadas, progresso e tutor demonstrativo.
+Cursinho digital independente para vestibulares, com diagnóstico por habilidade, aulas, questões comentadas, progresso e tutor de estudos.
+
+## Área de estudos com contas
+
+Use o processo Node 24 com um disco persistente privado, gravável e fora da pasta pública. A implantação prevista é uma única instância com SQLite local. Hospedagem estática ou disco descartável não atende à persistência de contas.
+
+| Variável | Valor |
+| --- | --- |
+| `PREPARA_DB` | Caminho absoluto do SQLite, por exemplo `/var/data/prepara.sqlite`. A pasta precisa existir. |
+| `PREPARA_ORIGEM` | Origem HTTPS exata do site, sem barra final ou caminho. HTTP somente em localhost ou 127.0.0.1. |
+| `PREPARA_TUTOR_URL` | Opcional. Endpoint HTTPS do serviço do Mico descrito abaixo. |
+| `PREPARA_TUTOR_CHAVE` | Opcional. Chave Bearer do serviço, restrita ao servidor. |
+
+Com as duas primeiras variáveis, execute `npm start`. Confira `/health` com modo `estudo` e abra “Minha conta” na página inicial. A área responsiva usa `/stitch/estudo.html`. Sem `PREPARA_DB`, as telas de demonstração permanecem disponíveis. O modo SQLite e o adaptador de contas anterior `PREPARA_API_ADAPTER` são mutuamente exclusivos.
+
+Para testar o modo com contas em ambiente local Unix:
+
+```sh
+mkdir -p "$HOME/.prepara"
+chmod 700 "$HOME/.prepara"
+PREPARA_DB="$HOME/.prepara/prepara.sqlite" PREPARA_ORIGEM=http://localhost:4173 PORT=4173 npm start
+```
+
+O arquivo é criado com permissão 0600. A conta usa apelido, senha e código de recuperação exibido uma única vez. A recuperação troca o código e invalida as sessões. Não existe recuperação por e-mail. O banco armazena dados pessoais, redações e conversas de grupo. Configure backups consistentes com SQLite em WAL e valide a restauração antes de receber alunos. A limitação de requisições em memória é por processo. Em proxy compartilhado, o limite de acessos pode atingir usuários distintos.
+
+O histórico da área de estudos guarda respostas objetivas e somatórias verificadas no servidor. Discursivas continuam com estudo pela resolução. O XP é para prática, sem validade de nota oficial. Os grupos são privados por convite. Membros veem apelidos, mensagens e ranking. O criador pode moderar mensagens.
+
+### Mico e redações
+
+Sem integração externa, o Mico consulta dicas e aulas locais e a revisão de redações usa regras estruturais. Não há nota oficial ou correção humana. Para usar IA, o endpoint configurado deve aceitar POST JSON com `pergunta`, `materia` e, conforme a tela, `questao`, `dica` ou `redacao`. Deve devolver JSON com `resposta` textual. É um contrato de integração próprio. O envio externo depende da seleção explícita na caixa de diálogo. Nunca inclua a chave no HTML ou no Git.
 
 ## Executar localmente
 
@@ -79,7 +108,7 @@ Cada seção é um arquivo de `prepara/landing/`, e `landing.js` diz a ordem del
 npm test
 ```
 
-Use Node.js 24. A versão atual é uma prévia de interface com dados demonstrativos; IA, banco real de questões e serviços de produção ainda não estão integrados. Consulte [PREPARA.md](PREPARA.md) para a arquitetura e próximos passos.
+Use Node.js 24. A suíte inclui integração HTTP com duas contas e SQLite temporário. Consulte [PREPARA.md](PREPARA.md) para a arquitetura e próximos passos.
 
 ## Versão anterior
 
@@ -89,6 +118,6 @@ A To-Do List original está preservada na branch [`reserva-todo-list`](https://g
 
 A rota inicial usa as telas de `prepara/stitch`. O banco de questões público usa o servidor Node deste projeto, incluindo imagens e correções sob demanda. Hospedar somente a pasta estática não serve `/v1/questoes`. O treino público não registra tentativas nas contas. As outras áreas com dados ilustrativos continuam identificadas como demonstração.
 
-Perfil e Hoje usam `/v1/perfil` e `/v1/hoje`. Sem sessão, as preferências básicas ficam no navegador. Para contas, o adaptador privado `PREPARA_API_ADAPTER` precisa fornecer `perfis` e pode incluir `autenticarSessao(cookie)`. Essa função deve validar a sessão no provedor e devolver o mesmo UUID opaco de `autenticar`, ou null. O adaptador é responsável pela emissão, expiração e revogação do cookie de sessão HttpOnly, Secure e SameSite. O servidor só aceita escrita com cookie na origem configurada. A API Bearer continua disponível.
+No modo anterior, Perfil e Hoje usam `/v1/perfil` e `/v1/hoje`. Sem sessão, as preferências básicas ficam no navegador. Para contas, o adaptador privado `PREPARA_API_ADAPTER` precisa fornecer `perfis` e pode incluir `autenticarSessao(cookie)`. Essa função deve validar a sessão no provedor e devolver o mesmo UUID opaco de `autenticar`, ou null. O adaptador é responsável pela emissão, expiração e revogação do cookie de sessão HttpOnly, Secure e SameSite. O servidor só aceita escrita com cookie na origem configurada. A API Bearer continua disponível.
 
 As inscrições usam a configuração existente de `prepara/landing/lista.js`. Com endereço nulo, os formulários ficam fechados. Uma inscrição só é confirmada com posição inteira positiva e campo booleano `confirmou` retornados pelo serviço. O recibo na aba não contém o e-mail.
