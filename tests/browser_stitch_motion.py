@@ -151,7 +151,14 @@ def outras_telas(page, origem):
     el(".paper-filter-btn").nth(1).click()
     assert 0 < el(".paper-card:visible").count() < artigos
     layout(page)
+    # Os atalhos de comparação e prática são exclusivos do modo sem planilha.
+    modulo = origem + "/landing/lista.js"
+    def sem_planilha(route):
+        resposta = route.fetch()
+        route.fulfill(response=resposta, body=resposta.text() + "\nlista.endereco = null;")
+    page.route(modulo, sem_planilha)
     page.goto(origem + "/stitch/planos.html")
+    page.unroute(modulo, sem_planilha)
     anual = el("#price-completo").inner_text()
     el("#btn-billing-mensal").click()
     expect(el("#price-completo")).not_to_have_text(anual)
