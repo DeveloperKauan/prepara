@@ -37,7 +37,7 @@
   color: var(--marinho);
   background:
     radial-gradient(circle, #fff 27.5px, transparent 28px),
-    conic-gradient(var(--marinho) calc(var(--s, 0) * 1turn / 60), #cfdaee 0);
+    conic-gradient(var(--marinho) calc(var(--s, 0) * 1turn / 60), #d9e8e6 0);
   border-radius: 50%;
 }
 .sa-cadeiras b {
@@ -52,7 +52,7 @@
 }
 .sa-cadeiras .pausa > i {
   color: #6d7fae;
-  background: radial-gradient(circle, var(--gelo) 27.5px, #cfdaee 28px);
+  background: radial-gradient(circle, var(--gelo) 27.5px, #d9e8e6 28px);
 }
 .sa-cadeiras .pausa :is(b, time) {
   color: var(--suave);
@@ -60,7 +60,7 @@
 .sa-cadeiras .sa-eu > i {
   background:
     radial-gradient(circle, #fff 27.5px, transparent 28px),
-    conic-gradient(var(--ciano) calc(var(--s, 0) * 1turn / 60), #cfdaee 0);
+    conic-gradient(var(--ciano) calc(var(--s, 0) * 1turn / 60), #d9e8e6 0);
 }
 .sa-eu .mico {
   width: 74%;
@@ -101,7 +101,7 @@
 .ranking li {
   display: flex;
   align-items: center;
-  height: 47px;
+  height: 42px;
   color: var(--marinho);
   counter-increment: lugar;
 }
@@ -126,15 +126,15 @@
   padding: 0 14px;
   margin: 0 -14px;
   font-weight: 600;
-  color: #fff;
-  background: var(--marinho);
+  color: var(--marinho);
+  background: #bdf8f1;
   border-radius: 14px;
 }
 .ranking .eu b {
   font-weight: 600;
 }
 .ranking .eu::before {
-  color: var(--ciano);
+  color: var(--realce);
 }
 .aprovados {
   display: flex;
@@ -155,33 +155,33 @@
 }
 @media (min-width: 734px) {
   .sa-cadeiras {
-    gap: 34px 12px;
-    margin-top: 44px;
+    gap: 22px 12px;
+    margin-top: 28px;
   }
   .sa-cadeiras li {
     font: var(--corpo);
     line-height: 1.35;
   }
   .sa-cadeiras li > i {
-    width: 104px;
-    height: 104px;
+    width: 82px;
+    height: 82px;
     margin-bottom: 12px;
     font: var(--tempo);
     background:
-      radial-gradient(circle, #fff 47px, transparent 47.6px),
-      conic-gradient(var(--marinho) calc(var(--s, 0) * 1turn / 60), #cfdaee 0);
+      radial-gradient(circle, #fff 37px, transparent 37.6px),
+      conic-gradient(var(--marinho) calc(var(--s, 0) * 1turn / 60), #d9e8e6 0);
   }
   .sa-cadeiras .pausa > i {
-    background: radial-gradient(circle, var(--gelo) 47px, #cfdaee 47.6px);
+    background: radial-gradient(circle, var(--gelo) 37px, #d9e8e6 37.6px);
   }
   .sa-cadeiras .sa-eu > i {
     background:
-      radial-gradient(circle, #fff 47px, transparent 47.6px),
-      conic-gradient(var(--ciano) calc(var(--s, 0) * 1turn / 60), #cfdaee 0);
+      radial-gradient(circle, #fff 37px, transparent 37.6px),
+      conic-gradient(var(--ciano) calc(var(--s, 0) * 1turn / 60), #d9e8e6 0);
   }
   .aprovados {
     gap: 28px;
-    margin-top: 56px;
+    margin-top: 34px;
   }
 }
 @media (min-width: 1068px) {
@@ -191,7 +191,7 @@
     align-items: start;
   }
   .ranking {
-    padding: 40px;
+    padding: 26px;
   }
 }
 
@@ -255,8 +255,8 @@
   height: 44px;
   font: var(--corpo);
   font-weight: 600;
-  color: #fff;
-  background: var(--marinho);
+  color: var(--marinho);
+  background: #bdf8f1;
   border-radius: 50%;
 }
 .pessoa b {
@@ -342,7 +342,7 @@
     gap: 72px;
   }
   .du-lista summary {
-    padding: 23px 0;
+    padding: 18px 0;
     font: var(--lead);
     font-weight: 600;
   }
@@ -351,7 +351,7 @@
 /* Founder */
 .fo-grade {
   display: grid;
-  gap: 48px;
+  gap: 32px;
 }
 .fo-texto .lead {
   max-width: 580px;
@@ -378,18 +378,18 @@
 }
 .fo-lado {
   justify-self: center;
-  width: min(100%, 300px);
+  width: min(100%, 420px);
 }
 .fo-carta {
   perspective: 1100px;
 }
 .fo-carta .carteira {
-  box-shadow: 0 40px 60px -36px #0a246399;
+  box-shadow: 0 20px 38px -18px #0a423b40, 0 3px 7px #10312e0b;
 }
 .fo-temas {
   display: flex;
   justify-content: center;
-  margin: 24px -12px 0;
+  margin: 19px -12px 0;
 }
 .fo-temas legend {
   width: 100%;
@@ -424,93 +424,55 @@
   outline: 3px solid var(--azul);
   outline-offset: 6px;
 }
+.fo-turma { margin-bottom: 16px; }
 .fo-ganhos {
   display: grid;
-  gap: 0 32px;
-  margin-top: 48px;
+  gap: 12px;
+  margin-top: 34px;
 }
 .fo-ganhos li {
   display: grid;
-  grid-template-columns: 44px 1fr;
-  align-content: center;
+  grid-template-columns: 38px 1fr;
   align-items: center;
-  padding: 10px 0;
-  border-top: 1px solid var(--linha);
+  padding: 14px;
+  border: 1px solid var(--linha);
+  border-radius: 16px;
+  background: white;
 }
-.fo-ganhos .ic {
-  grid-row: 1 / 3;
-  width: 26px;
-  height: 26px;
-  color: var(--marinho);
+.fo-ganhos .ic { grid-row: 1 / 3; width: 22px; height: 22px; color: var(--realce); }
+.fo-ganhos b { color: var(--marinho); }
+.fo-ganhos span { grid-column: 2; font: var(--mini); }
+@media (min-width: 360px) and (max-width: 639px) {
+  .fo-ganhos { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .fo-ganhos li { display: block; padding: 12px; }
+  .fo-ganhos :is(b, span) { display: block; font-size: .8rem; text-wrap: pretty; }
+  .fo-ganhos b { margin: 5px 0 3px; }
+  .fo-ganhos .ic { width: 18px; height: 18px; }
 }
-.fo-ganhos b {
-  color: var(--marinho);
+@media (min-width: 640px) {
+  .fo-ganhos { grid-template-columns: 1fr 1fr; }
 }
-.fo-ganhos span {
-  grid-column: 2;
-  font: var(--mini);
+@media (min-width: 960px) {
+  .fo-grade { grid-template-columns: minmax(0, 1.16fr) minmax(0,1fr); align-items: center; }
+  .fo-lado { width: min(100%, 432px); }
+  .fo-ganhos { grid-template-columns: repeat(4, 1fr); }
+  .fo-ganhos li { display: block; padding: 18px; }
+  .fo-ganhos :is(b, span) { display: block; text-wrap: pretty; }
+  .fo-ganhos b { margin: 10px 0 4px; }
 }
-@media (min-width: 734px) {
-  .fo-lado {
-    width: min(100%, 384px);
-  }
-  .fo-carta .carteira {
-    padding: 28px 28px 22px;
-    border-radius: 32px;
-  }
-  .fo-ganhos {
-    grid-template-columns: 1fr 1fr;
-    margin-top: 80px;
-  }
-}
-@media (min-width: 1068px) {
-  .fo-grade {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 72px;
-    align-items: center;
-  }
-  .fo-lado {
-    justify-self: end;
-  }
-  .fo-inscreve {
-    margin-top: 36px;
-  }
-  .fo-relogio {
-    margin-top: 40px;
-  }
-  .fo-ganhos {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 40px 32px;
-    padding-top: 0;
-    margin-top: 96px;
-  }
-  .fo-ganhos li {
-    display: block;
-    align-content: normal;
-    padding: 20px 0 0;
-  }
-  .fo-ganhos :is(b, span) {
-    display: block;
-    text-wrap: balance;
-  }
-  .fo-ganhos b {
-    margin: 14px 0 2px;
-  }
-}
-
 /* O fim: a lista de quem passou, com o lugar da pessoa marcado */
 .fim {
   padding-bottom: 36px;
   overflow: clip;
-  color: var(--noite);
-  background: var(--marinho);
+  color: var(--texto);
+  background: #fff;
 }
 .fim h2 {
-  color: #fff;
+  color: var(--marinho);
 }
 .fi-grade {
   display: grid;
-  gap: 48px;
+  gap: 32px;
 }
 .fi-grade .lead {
   max-width: 560px;
@@ -521,6 +483,8 @@
 }
 .fi-lista {
   position: relative;
+  border-radius: var(--raio);
+  border: 1px solid var(--linha);
 }
 .fi-lista ol {
   padding: 12px 24px 20px;
@@ -540,7 +504,7 @@
 .fi-lista li i {
   width: calc(var(--w) * 1%);
   height: 9px;
-  background: #d9e2f2;
+  background: #e3edec;
   border-radius: 9px;
 }
 .fi-lista .eu {
@@ -611,25 +575,25 @@
   }
 }
 .fim .aviso.erro {
-  color: #ffc2bc;
+  color: var(--erro);
 }
 .fim .aviso .liga {
-  color: #fff;
+  color: var(--marinho);
 }
 .rodape {
-  margin-top: 88px;
+  margin-top: 56px;
   font: var(--mini);
 }
 .fi-marca .marca {
   height: 40px;
   margin-left: -2px;
-  fill: #fff;
+  color: var(--marinho);
 }
 .fi-marca b {
   display: block;
   margin-top: 12px;
   font: var(--lead);
-  color: #fff;
+  color: var(--marinho);
 }
 .fi-app {
   display: flex;
@@ -639,7 +603,7 @@
 }
 .fi-app a {
   padding: 11px 0;
-  color: #dbe6f8;
+  color: var(--texto);
   text-decoration: none;
 }
 .fi-app a:hover {
@@ -651,7 +615,7 @@
   padding-top: 18px;
   margin-top: 14px;
   text-wrap: pretty;
-  border-top: 1px solid #2a4588;
+  border-top: 1px solid var(--linha);
 }
 @media (min-width: 734px) {
   .fi-lista ol {
@@ -659,10 +623,10 @@
     border-radius: 30px;
   }
   .fi-lista li {
-    height: 52px;
+    height: 40px;
   }
   .fi-lista .eu {
-    height: 78px;
+    height: 64px;
   }
   .fi-lista .eu::before {
     inset: 4px -18px;
@@ -673,16 +637,16 @@
   }
   .fi-lista .mico {
     right: -18px;
-    bottom: -52px;
-    width: 168px;
+    bottom: -36px;
+    width: 132px;
   }
   .fi-mao {
-    top: 288px;
+    top: 230px;
     width: 5.4px;
     height: 5.4px;
   }
   .rodape {
-    margin-top: 130px;
+    margin-top: 84px;
   }
   .fi-marca .marca {
     height: 64px;
@@ -699,11 +663,11 @@
   }
 }
 
-/* A entrega: o Mico segura a carteira na frente dele. */
+/* O Mico comemora na carteira entregue depois da inscrição. */
 .ja-palco {
   position: relative;
-  width: 232px;
-  margin: 0 auto 22px;
+  width: min(100%, 310px);
+  margin: 24px auto 22px;
 }
 /* em tela baixa a carteira encolhe, para o botão e o aviso do e-mail caberem junto */
 @media (max-height: 700px) {
@@ -714,35 +678,13 @@
 .ja-palco > .mico {
   display: block;
   width: 140px;
-  margin: 0 auto -25px;
-}
-.ja-palco > .mico:only-child {
-  margin-bottom: 0;
+  margin: auto;
 }
 .ja-palco .carteira {
-  aspect-ratio: 1 / 1.12;
-  padding: 30px 20px 12px;
-  border-radius: 24px;
-  box-shadow: 0 30px 40px -26px #0a2463b3;
+  border-radius: 18px;
+  box-shadow: 0 24px 36px -26px #06292766;
 }
-.ja-palco .ca-topo {
-  font: var(--mini);
-  font-weight: 600;
-}
-.ja-palco .ca-topo .marca {
-  height: 18px;
-}
-.ja-palco .ca-selo {
-  font-size: 4.25rem;
-}
-/* As mãos seguram a carteira pela borda de cima. */
-.ja-segura {
-  position: relative;
-}
-.ja-maos {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  overflow: visible;
+.anima .ja-palco .ca-mico { animation: comemora .5s .3s var(--sai); }
+@keyframes comemora {
+  45% { transform: translateY(-5px) rotate(-4deg); }
 }

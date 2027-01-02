@@ -5,6 +5,7 @@
   transform: none;
 }
 .topo-linha { gap: 12px; }
+.acesso { white-space: nowrap; }
 .acesso {
   color: var(--marinho);
   font: var(--mini);
@@ -19,26 +20,29 @@
   height: 8px;
   margin-left: 4px;
   border-radius: 50%;
-  background: #0086aa;
-  box-shadow: 0 0 0 4px #00d9f02e;
+  background: #00837b;
+  box-shadow: 0 0 0 4px #04daca2e;
 }
 .anima .ab-oferta i { animation: chamada 2.6s ease-out 3; }
 @keyframes chamada {
-  65%, 100% { box-shadow: 0 0 0 10px #00d9f000; }
+  65%, 100% { box-shadow: 0 0 0 10px #04daca00; }
 }
 @media (min-width: 900px) and (max-width: 1150px) {
-  .topo-menu { gap: 16px; left: 46%; }
+  .topo-menu { gap: clamp(10px, 8vw - 62px, 16px); left: 45%; }
+  .topo-linha { gap: 8px; }
   .topo-menu a { font-size: .8125rem; }
 }
 @media (max-width: 430px) {
   .topo-linha { gap: 6px; }
-  .topo-linha .marca { height: 20px; }
+  .topo-linha .marca { font-size: 1.1rem; gap: 4px; }
+  .topo-linha .marca img { width: 26px; }
   .topo-linha .bt { padding-inline: 12px; }
   .ab-oferta { font-size: clamp(.7rem, 3.32vw, .875rem); }
 }
 @media (max-width: 360px) {
   .capa { --margem: 16px; }
-  .topo-linha .marca { height: 17px; }
+  .topo-linha .marca { font-size: 1rem; }
+  .topo-linha .marca img { width: 22px; }
   .topo-linha .bt { padding-inline: 9px; }
   .acesso { font-size: .8rem; }
 }
@@ -52,9 +56,9 @@
   color: var(--texto);
   border: 0;
   border-radius: var(--raio);
-  box-shadow: 0 24px 72px #07133830;
+  box-shadow: 0 24px 72px #08292530;
 }
-#conta::backdrop { background: #07133870; }
+#conta::backdrop { background: #08292570; }
 #conta .fechar {
   position: absolute;
   top: 14px;
@@ -68,7 +72,7 @@
   font-size: 24px;
 }
 #acesso, #acesso form { display: grid; gap: 16px; }
-#acesso .mico { width: 60px; }
+#acesso .arte { width: 60px; }
 #acesso h2 { font: var(--tempo); overflow-wrap: anywhere; }
 #acesso :is(label, .atalhos, p, small) { font: var(--mini); }
 #acesso label { font-weight: 600; color: var(--marinho); }
@@ -105,7 +109,7 @@
 .mo-titulo { display: flex; justify-content: space-between; color: var(--marinho); font: var(--mini); }
 .mo-memoria .mo-curvas {
   margin: 30px 56px 0 0;
-  height: clamp(155px, 16vw, 220px);
+  height: clamp(138px, 13vw, 186px);
   background:
     linear-gradient(var(--linha) 1px, transparent 1px) 0 0 / 100% 25%,
     linear-gradient(90deg, var(--gelo) 1px, transparent 1px) 0 0 / 20% 100%;
@@ -121,4 +125,97 @@
   .ab-oferta { font-size: clamp(.67rem, 3vw, .875rem); letter-spacing: -.015em; padding-inline: 8px; }
   .mo-memoria figure { padding: 14px; }
   .mo-titulo, .mo-memoria .mo-eixo { font-size: .77rem; }
+}
+
+/* Em telas estreitas o Mico fica no cabeçalho, livre dos campos e dos controles da demonstração. */
+#mico-chat-fab {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 3px;
+  border-radius: 50%;
+  border: 1px solid #a0e7e1;
+  background: linear-gradient(160deg, white, #b9f8ee);
+}
+#mico-chat-fab .arte { width: 100%; }
+#mico-chat-fab:hover, #mico-chat-fab[aria-expanded=true] { background: #8df8ec; }
+#mico-chat-panel {
+  position: fixed;
+  inset: 65px max(var(--margem), (100% - var(--largura)) / 2) auto auto;
+  width: min(340px, 100vw - 2 * var(--margem));
+  max-height: calc(100dvh - 96px);
+  overflow: auto;
+  margin: 0;
+  padding: 12px 16px 16px;
+  color: var(--texto);
+  background: white;
+  border: 1px solid var(--linha);
+  border-radius: 22px;
+  box-shadow: 0 14px 45px #0b3c3824, 0 4px 10px #07312e0b;
+}
+#mico-chat-panel header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--suave);
+  font: var(--mini);
+}
+#mico-chat-panel b { color: var(--marinho); font: var(--corpo); font-weight: 600; }
+#mico-chat-panel header button {
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: inherit;
+  background: var(--gelo);
+  border: 0;
+  border-radius: 50%;
+}
+.guia-fala { display: flex; align-items: center; gap: 10px; margin: 12px 0 18px; }
+.guia-fala .arte { width: 62px; }
+.guia-fala p { background: #e2f9f6; border-radius: 16px 16px 16px 4px; padding: 12px; outline: none; }
+.guia-opcoes { display: grid; gap: 6px; }
+.guia-opcoes button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 42px;
+  text-align: left;
+  color: var(--marinho);
+  font: var(--mini);
+  font-weight: 600;
+  border-radius: 12px;
+  border: 1px solid var(--linha);
+  background: white;
+  padding: 8px 12px;
+}
+.guia-opcoes button:hover { background: var(--gelo); border-color: #52d6ce; }
+.guia-opcoes button:first-child:nth-last-child(2) { background: var(--ciano); border-color: transparent; }
+.guia-opcoes .ic { color: var(--realce); width: 16px; }
+@media (max-width: 354px) {
+  .topo-linha { gap: 4px; }
+  .topo-linha .marca { font-size: .92rem; }
+  .acesso { font-size: .75rem; padding-inline: 0; }
+  #mico-chat-fab { width: 32px; height: 32px; }
+}
+@media (min-width: 1270px) {
+  #mico-chat-fab {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 56px;
+    height: 56px;
+    padding: 5px;
+    box-shadow: 0 5px 18px #0b3c3821, 0 0 0 3px #fff;
+  }
+  #mico-chat-panel { inset: auto 24px 94px auto; max-height: calc(100dvh - 112px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #mico-chat-panel:popover-open { animation: abre-conta .25s var(--sai); }
+  #mico-chat-fab img { transition: transform .3s var(--sai); }
+  #mico-chat-fab:is(:hover,:focus-visible) img { transform: rotate(-9deg) translateY(-2px); }
 }

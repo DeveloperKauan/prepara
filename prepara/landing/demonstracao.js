@@ -1,8 +1,8 @@
 // A demonstração da primeira dobra: uma questão de verdade, a alternativa errada e o que o Prepara faz com ela.
-// A questão é a 70 da primeira fase da Fuvest 2025, prova V1, com o enunciado resumido. O gabarito oficial é A.
+// A questão é a 70 da primeira fase da Fuvest 2025, prova V1, com o Progressão aritmética. O gabarito oficial é A.
 // Cada passo diz o que está na tela, e o CSS faz o resto. Nada depende da animação: tocando nas partes dá para ver tudo parado.
-import { icone } from './icones.js';
-import { em, mao, marcador, mico } from './mico.js';
+import { arte, icone } from './icones.js';
+import { em, mao, marcador } from './mico.js';
 import { agente } from './turma.js';
 import { anima, aoVer, calmo } from './movimento.js';
 
@@ -26,7 +26,7 @@ const PARTES = [
   ['O detalhe', 'O Cogui marca duas partes do enunciado e diz: Viu esse tracinho aqui? A questão pede a razão da segunda sequência'],
   ['A conta', 'Ele mostra que cada salto da segunda sequência é um termo da primeira. Como os saltos são iguais, a razão dela é o primeiro termo, alternativa A'],
   ['O caderno', 'A questão vira uma anotação no caderno de erros. Cogui: Anotei o motivo. Ela volta na quinta, antes de você esquecer'],
-  ['O seu dia', 'O Mico diz: Separei mais duas questões pra você treinar essa diferença hoje. O plano do dia se reorganiza e um assunto vai para amanhã'],
+  ['O seu dia', 'O Mico diz: Encaixei duas questões no treino de hoje. Crase ficou pra amanhã. O plano do dia se reorganiza e um assunto vai para amanhã'],
   ['A próxima', 'Sua próxima questão depende da sua última resposta'],
 ];
 // [parte, segundos, o que está na tela]. troca pede para a frase do título mudar.
@@ -110,13 +110,14 @@ const caminhos = `<div class="de-caminhos"><p>Sua próxima questão depende da s
   <svg viewBox="0 0 780 ${ALTO}" preserveAspectRatio="xMinYMid slice"><path class="de-galhos" d="${abre(RAIZ, 0, 128).join('')}"/><path class="de-meu" pathLength="1" d="${MEU.slice(1).map((p, i) => curva(MEU[i], p)).join('')}"/>${MEU.slice(0, 4).map(([x, y], i) => `<g style="--i:${i}"><circle cx="${x}" cy="${y}" r="${i ? 9 : 13}"/><text x="${x}" y="${y + (i ? 38 : 44)}">${i ? 'acertou' : 'errou'}</text></g>`).join('')}</svg></div>`;
 
 const fala = (n, quem, texto) => `<p class="de-fala" data-fala="${n}"><b>${quem}</b>${texto}</p>`;
-export const htmlDemonstracao = () => `<div class="demo" role="group" aria-label="Demonstração do Prepara" data-tem="questao">
+export const htmlDemonstracao = () => `<div class="demo" role="group" aria-label="Demonstração do Prepara com questão resumida da Fuvest" data-tem="questao">
   <ol class="so-leitor">${PARTES.map(([, diz]) => `<li>${diz}</li>`).join('')}</ol>
   <div class="de-palco" aria-hidden="true">
-    <div class="de-folha"><p class="de-fonte"><b>Fuvest 2025, questão 70</b><span>enunciado resumido</span></p><div class="de-telas">${questao}${escada}${caderno}${dia}</div></div>
+    <div class="de-folha"><p class="de-fonte"><b>Fuvest 2025 · Q70</b><span>Progressão aritmética</span></p><div class="de-telas">${questao}${escada}${caderno}${dia}</div></div>
     <div class="de-turma">
-      <div class="de-quem" data-quem="aluno">${mico('pensa')}</div><div class="de-quem" data-quem="cogui">${agente('cogui')}</div><div class="de-quem" data-quem="mico">${mico('mostra')}</div>
-      ${fala(1, 'Cogui', 'Viu esse tracinho aqui? A questão pede a razão da segunda sequência.')}${fala(2, 'Cogui', 'Cada salto da segunda é um termo da primeira.')}${fala(3, 'Cogui', `Como ela também é PA, os saltos são todos iguais. Então ${conta('r′ = a_1')}.`)}${fala(4, 'Cogui', 'Anotei o motivo. Ela volta na quinta, antes de você esquecer.')}${fala(5, 'Mico', 'Separei mais duas questões pra você treinar essa diferença hoje.')}</div>
+      <div class="de-quem" data-quem="aluno">${arte('10')}</div><div class="de-quem" data-quem="cogui">${agente('cogui')}</div><div class="de-quem" data-quem="mico">${arte('06')}</div>
+      ${fala(0, 'Mico', 'Olha a alternativa C. Tem um detalhe no enunciado que muda a resposta.')}
+      ${fala(1, 'Cogui', 'Viu o tracinho? A questão pede a razão da segunda sequência.')}${fala(2, 'Cogui', 'Cada salto da segunda é um termo da primeira.')}${fala(3, 'Cogui', `Como ela também é PA, os saltos são todos iguais. Então ${conta('r′ = a_1')}.`)}${fala(4, 'Cogui', 'Anotei a troca de sequências. Vamos rever isso na quinta.')}${fala(5, 'Mico', 'Encaixei duas questões no treino de hoje. Crase ficou pra amanhã.')}</div>
     ${caminhos}
     <svg class="de-mao" viewBox="0 0 10 10">${em(0, 0, 52, marcador(150))}${mao(62, 78, 34)}</svg>
   </div>
@@ -189,6 +190,9 @@ export function ligaDemonstracao(main, sinal, aoTrocar) {
     const [parte, , tem, troca] = PASSOS[n],
       lista = tem.split(' ');
     demo.dataset.tem = tem;
+    const mico = demo.querySelector('[data-quem="aluno"] img');
+    const pose = lista.includes('marcou') ? '07' : '10';
+    if (!mico.src.endsWith(`arte-${pose}.svg`)) mico.src = `../stitch/arte-${pose}.svg`;
     botoes.forEach((b, i) => {
       b.classList.toggle('esta', i === parte);
       if (i === parte) b.setAttribute('aria-current', 'step');

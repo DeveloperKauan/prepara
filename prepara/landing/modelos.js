@@ -1,6 +1,6 @@
 // Como funciona: as duas perguntas que os modelos do Prepara respondem o tempo todo, por que a pessoa errou e quando ela
 // vai esquecer. O que sai daqui vira o plano, em plano.js.
-import { icone } from './icones.js';
+import { arte, icone } from './icones.js';
 import { calmo, chega } from './movimento.js';
 
 // 1. Cada alternativa errada denuncia um raciocínio, e a volta do assunto depende dele.
@@ -27,7 +27,7 @@ const inteiro = (t) => t.replaceAll('R$ ', () => 'R$&nbsp;').replace(/(\d) min/g
 const leitura = ({ diz, porque, tipo, volta, certa }) =>
   inteiro(`<p class="mo-diz">${icone(certa ? 'certo' : 'olho')}<span><b>${diz}</b>${porque}.</span></p>
   <dl><div><dt>Tipo do erro</dt><dd>${tipo}</dd></div><div><dt>Volta para você</dt><dd>${volta}</dd></div></dl>`);
-const erro = `<article class="quadro mo-erro"><h3>Por que você errou</h3><p>Cada alternativa errada entrega um raciocínio. A IA reconhece o seu e decide como o assunto volta.</p>
+const erro = `<article class="quadro mo-erro"><h3>Por que você errou${arte('11')}</h3><p>Escolha uma alternativa. O Mico explica como você pode ter chegado a esse valor.</p>
   <div class="mo-tela"><p class="mo-pergunta">Uma calça de R$&nbsp;80 está com 25% de desconto. Quanto você paga?</p>
   <div class="mo-opcoes" role="group" aria-label="Escolha uma resposta">${LEITURAS.map(({ valor }, i) => `<button type="button" data-opcao="${i}" aria-pressed="${!i}"><i>${'ABCD'[i]}</i>${inteiro(valor)}</button>`).join('')}</div>
   <div class="mo-leitura" aria-live="polite">${leitura(LEITURAS[0])}</div></div></article>`;
@@ -51,7 +51,7 @@ const traco = (revisoes) => {
   return d;
 };
 const cento = (v) => `${Math.round(v * 100)}%`;
-const memoria = `<article class="quadro mo-memoria"><h3>Quando você vai esquecer</h3><p>A IA estima a chance de você ainda lembrar de cada assunto e chama a revisão antes de ele sumir.</p>
+const memoria = `<article class="quadro mo-memoria"><h3>Quando você vai esquecer${arte('03')}</h3><p>Veja como três revisões curtas mudam a chance de lembrar de genética um mês depois.</p>
   <figure><figcaption class="so-leitor">Depois de ${DIAS} dias, quem não revisa tem ${cento(lembra(DIAS))} de chance de lembrar, e quem fez três revisões tem ${cento(lembra(DIAS, REVISOES))}</figcaption>
   <p class="mo-titulo"><b>Genética</b><span>Chance de lembrar</span></p>
   <div class="mo-curvas" aria-hidden="true"><svg viewBox="0 0 300 100" preserveAspectRatio="none"><path class="mo-sem" d="${traco([])}"/><path class="mo-halo" d="${traco(REVISOES)}"/><path class="mo-com" d="${traco(REVISOES)}"/></svg>
@@ -61,7 +61,7 @@ const memoria = `<article class="quadro mo-memoria"><h3>Quando você vai esquece
   <p class="mo-chave" aria-hidden="true"><span><i class="com"></i>com 3 revisões de 12 min</span><span><i></i>sem revisar</span></p></figure></article>`;
 
 export const htmlModelos = () => `<section class="secao modelos" id="como-funciona"><div class="miolo">
-  <header class="cabeca par"><h2>Enquanto você estuda, o Prepara estuda você.</h2><p class="lead">Cada resposta sua ensina alguma coisa aos modelos de inteligência artificial. Eles passam o dia respondendo a duas perguntas.</p></header>
+  <header class="cabeca par"><h2>Enquanto você estuda, o Prepara estuda você.</h2><p class="lead">Duas respostas ajudam a decidir o que entra no seu plano. Onde você se confundiu? Quando vale a pena revisar?</p></header>
   <div class="mo-grade">${erro}${memoria}</div></div></section>`;
 
 export function ligaModelos(main, sinal) {
@@ -74,7 +74,9 @@ export function ligaModelos(main, sinal) {
       const b = e.target.closest('[data-opcao]');
       if (!b) return;
       for (const o of opcoes) o.setAttribute('aria-pressed', o === b);
-      lida.innerHTML = leitura(LEITURAS[b.dataset.opcao]);
+      const resposta = LEITURAS[b.dataset.opcao];
+      lida.innerHTML = leitura(resposta);
+      secao.querySelector('.mo-erro .arte').src = `../stitch/arte-${resposta.certa ? '00' : '02'}.svg`;
       if (!calmo()) lida.animate([{ opacity: 0 }, {}], { duration: 260, easing: 'ease-out' });
     },
     { signal: sinal },

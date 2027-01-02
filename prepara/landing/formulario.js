@@ -1,7 +1,7 @@
 // O caminho único da página: entrar na lista de espera com o e-mail. O mesmo formulário aparece na primeira dobra,
 // na oferta, no fim e na janela que os outros botões abrem. Quem entra numa ponta entra em todas.
 // Depois da inscrição o Mico entrega a carteira numerada e faz quatro perguntas, uma por tela, que a pessoa pode pular.
-import { em, mao, mico } from './mico.js';
+import { mico } from './mico.js';
 import { carteira, numerada } from './carteira.js';
 import { icone } from './icones.js';
 import { estado, guarda, origem, aberto, provas, esc } from './dados.js';
@@ -105,17 +105,16 @@ export function ligaListas(main, janela, sinal, aoEntrar = () => {}) {
     parte('entrar').querySelector('.bt span').textContent = acao;
     mostra('entrar');
   };
-  // O Mico aparece atrás da carteira, com as duas mãos soltas na borda de cima.
+  // A carteira entregue usa o tema escolhido e a posição confirmada pela lista.
   const entrega = () => {
     const p = parte('entrega'),
       founder = ehFounder(),
       n = lugar();
-    p.querySelector('.ja-palco').innerHTML = founder
-      ? `${mico('so', { olhos: 'feliz', boca: 'riso' })}<div class="ja-segura">${minhaCarteira()}<svg class="ja-maos" viewBox="0 0 660 100" aria-hidden="true">${mao(78, 4)}${mao(582, 4)}</svg></div>`
-      : mico('le');
-    p.querySelector('h2').textContent = founder ? 'Você é um dos primeiros.' : 'Seu lugar está guardado.';
+    p.querySelector('.ja-palco').innerHTML = founder ? minhaCarteira() : mico('le');
+    if (founder) p.querySelector('.carteira').dataset.tema = main.querySelector('.fo-temas :checked')?.value || 'ciano';
+    p.querySelector('h2').textContent = founder ? 'Boas-vindas à Turma Founder!' : 'Seu lugar está guardado.';
     p.querySelector('.ja-texto').innerHTML = founder
-      ? 'Quando o Prepara tiver milhares de estudantes, você vai poder dizer que estava aqui desde o começo.'
+      ? 'Sua carteira já tem número. A gente te avisa por e-mail quando o acesso antecipado abrir.'
       : `${n ? `Você é a pessoa <b>${n}</b> da lista. ` : ''}${aberto() ? `As ${LUGARES} carteiras de Founder já saíram, e a gente te chama assim que abrir.` : 'A gente te chama assim que abrir uma vaga.'}`;
     p.querySelector('.ja-correio').innerHTML =
       `${avisoPrevia()}${correio((t) => `<b>${t}</b>`)}. Se não aparecer, olha no spam. <button type="button" class="liga" data-troca>Trocar o e-mail</button>`;
@@ -129,7 +128,11 @@ export function ligaListas(main, janela, sinal, aoEntrar = () => {}) {
   // Quem já entrou vê o lugar guardado no lugar do campo.
   const vesteTodas = () => {
     if (!estado.email) return;
-    for (const b of main.querySelectorAll('[data-entrar]')) (b.querySelector('span') || b).textContent = ehFounder() ? 'Ver a minha carteira' : 'Ver o meu lugar';
+    for (const b of main.querySelectorAll('[data-entrar]')) {
+      const nome = ehFounder() ? 'Ver a minha carteira' : 'Ver o meu lugar';
+      if (b.closest('.topo')) b.textContent = ehFounder() ? 'Carteira' : 'Meu lugar';
+      else (b.querySelector('span') || b).textContent = nome;
+    }
     for (const f of main.querySelectorAll('.lista')) {
       if (janela.contains(f)) continue;
       f.replaceWith(

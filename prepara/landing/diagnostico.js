@@ -1,5 +1,6 @@
 // O mesmo número, duas pessoas. As duas acertam 25 das 45 questões de Matemática do Enem 2024 e tiram a mesma nota na conta
 // da TRI, mas perdem ponto em lugares diferentes. As respostas são inventadas; as questões e a conta são de verdade.
+import { arte } from './icones.js';
 import { botao } from './formulario.js';
 import { QUESTOES, nota } from './tri.js';
 import { chega } from './movimento.js';
@@ -59,7 +60,7 @@ export const htmlDiagnostico = () => `<section class="secao junta diagnostico"><
     <thead><tr><th scope="col">${PESSOAS[0][0]}</th><td class="di-nota"><b>${NOTA}</b><span>25 acertos cada</span></td><th scope="col">${PESSOAS[1][0]}</th></tr></thead>
     <tbody>${GRUPOS.map(([nome], g) => `<tr>${lado(g, 0)}<th scope="row">${nome}</th>${lado(g, 1)}</tr>`).join('')}</tbody>
     <tfoot><tr>${aula(PESSOAS[0])}<td></td>${aula(PESSOAS[1])}</tr></tfoot></table></div></div>
-  <div class="di-fim"><p class="lead">O Prepara faz essa conta com as suas respostas enquanto você estuda, e abre a aula que é sua.</p>${botao('Entrar na lista', 'grande', 'type="button" data-entrar')}<p class="di-nota-pe">Ana e Bruno são exemplos. As questões são as de Matemática do Enem 2024.</p></div></div></section>`;
+  <div class="di-fim"><p class="lead">${arte('10')}<span><b>Mico</b>A Ana acertou só 2 de 10 em geometria. O Bruno acertou 8. Por isso, separei uma aula diferente para cada um.</span></p>${botao('Entrar na lista', 'grande', 'type="button" data-entrar')}<p class="di-nota-pe">Ana e Bruno são exemplos. As questões são as de Matemática do Enem 2024.</p></div></div></section>`;
 
 export function ligaDiagnostico(main, sinal) {
   chega(main.querySelector('.di-perfis'), sinal, undefined, '0px 0px -30%');

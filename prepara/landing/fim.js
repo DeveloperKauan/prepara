@@ -15,7 +15,7 @@ const perguntas = () => [
   ],
   [
     'O que acontece depois que eu deixo o e-mail?',
-    'A confirmação da pré-inscrição chega na hora. Depois alguém da equipe te escreve para saber como você estuda e o que está te travando. Para sair da lista, é só responder.',
+    'Você recebe a confirmação por e-mail. Depois, a equipe entra em contato para entender o que está mais difícil nos seus estudos. Para sair da lista, é só responder.',
   ],
   [
     'A nota do Prepara é igual à do Enem?',
@@ -49,7 +49,7 @@ const LINHAS = [62, 48, 71, 55, 0, 66, 44, 58];
 const lista = `<div class="fi-lista" aria-hidden="true"><ol>${LINHAS.map((w, i) => (w ? `<li><i style="--w:${w}"></i><i style="--w:${26 + ((i * 7) % 13)}"></i></li>` : '<li class="eu"><b>Seu nome</b><span>aprovado</span></li>')).join('')}</ol><svg class="fi-mao" viewBox="0 0 10 10">${em(0, 0, 52, marcador(150))}${mao(62, 78, 34)}</svg>${mico('so', { olhos: 'feliz', boca: 'riso' })}</div>`;
 // entradas: os links do app, que ui.js monta conforme o que a pessoa já fez.
 export const htmlFim = (entradas = '') => `<section class="secao fim"><div class="miolo">
-  <div class="fi-grade"><div><h2>A gente quer estar com você quando sair o seu nome.</h2><p class="lead">${aberto() ? 'Deixe o seu e-mail, e a gente te chama antes de abrir para todo mundo.' : 'Deixe o seu e-mail, e a gente te chama assim que abrir uma vaga.'}</p>
+  <div class="fi-grade"><div><h2>Imagina encontrar seu nome na lista de aprovados.</h2><p class="lead">${aberto() ? 'Por enquanto, entre na lista de espera. A gente te avisa por e-mail assim que o Prepara abrir.' : 'Deixe o seu e-mail, e a gente te chama assim que abrir uma vaga.'}</p>
     <div class="fi-inscreve">${htmlLista()}</div></div>${lista}</div>
   <footer class="rodape"><p class="fi-marca">${marca()}<b>Da primeira dúvida ao primeiro semestre.</b></p>${entradas}<p class="fi-aviso">O Prepara é independente e não tem ligação com o Inep nem com as universidades. As notas mostradas aqui são estimativas.</p></footer></div></section>`;
 

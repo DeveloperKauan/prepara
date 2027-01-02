@@ -1,6 +1,6 @@
 // O caminho inteiro, da primeira questão à matrícula: cada parada mostra um pedaço da tela que resolve aquele momento.
 // Depois, a comparação com o que a pessoa já conhece.
-import { icone } from './icones.js';
+import { arte, icone } from './icones.js';
 import { foto } from './turma.js';
 import { calmo } from './movimento.js';
 
@@ -60,7 +60,7 @@ const PARADAS = [
   [chamada, 'A primeira chamada, e a lista de espera', 'O seu nome pode sair depois. A gente acompanha a lista e diz o que fazer até a matrícula.', true],
 ];
 export const htmlRecursos = () => `<section class="secao recursos" id="recursos"><div class="miolo">
-  <header class="cabeca par"><h2>Da primeira dúvida ao primeiro semestre.</h2><p class="lead">Da escolha do curso à matrícula, tudo o que você precisa para estudar, evoluir e chegar à universidade, num lugar só.</p></header></div>
+  <header class="cabeca par"><div><span class="re-marca">${arte('12')} Prepara</span><h2>Da primeira dúvida ao primeiro semestre.</h2></div><p class="lead">${arte('13')}Veja como uma questão vira uma revisão e como o Prepara acompanha você até a matrícula.</p></header></div>
   <ol class="fila re-fila" aria-label="O caminho no Prepara">${PARADAS.map(([tela, nome, diz, exemplo]) => `<li><div class="re-tela">${exemplo ? '<span class="exemplo">Exemplo</span>' : ''}${tela}</div><h3>${nome}</h3><p>${diz}</p></li>`).join('')}<li class="re-fim"><p>O primeiro semestre já é com você.</p></li></ol>
   <div class="miolo re-anda so-larga"><button type="button" data-anda="-1" aria-label="Voltar no caminho">${icone('anda')}</button><button type="button" data-anda="1" aria-label="Seguir no caminho">${icone('anda')}</button></div></section>`;
 

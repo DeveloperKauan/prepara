@@ -2,8 +2,8 @@
 // O número de acertos não muda. O que muda é quais questões a pessoa acertou, e a nota anda na frente dela.
 import { ACERTOS, MICRODADOS, PROVA, QUESTOES, TROCAS, chance, curva, erradaNoPasso, naEscala, nota, respostas } from './tri.js';
 import { conta } from './demonstracao.js';
-import { icone } from './icones.js';
-import { cara, mico } from './mico.js';
+import { arte, icone } from './icones.js';
+
 import { anima, aoVer, calmo } from './movimento.js';
 
 // O gráfico atravessa a página inteira, da nota 240 à nota 1040.
@@ -46,7 +46,7 @@ const diz = (m) =>
     ? `Errou <b>${m} ${m > 1 ? 'fáceis' : 'fácil'}</b>, acertou <b>${m} ${m > 1 ? 'difíceis' : 'difícil'}</b> no lugar e perdeu <b>${MAIOR - Math.round(NOTAS[m])} pontos</b>.`
     : `Acertou as <b>${ACERTOS} questões mais fáceis</b> da prova.`;
 // O Mico assiste da ponta do gráfico, e a cara dele acompanha a nota.
-const reage = (m) => (m < 3 ? {} : m < 11 ? { olhos: 'curioso', boca: 'reta' } : { olhos: 'nervoso', boca: 'onda' });
+const reage = (m) => (m < 3 ? '08' : m < 11 ? '07' : '09');
 const LETRAS = [
   ['a', 'separa quem sabe'],
   ['b', 'dificuldade'],
@@ -65,13 +65,13 @@ const formula = `<div><p class="no-formula m" role="img" aria-label="P de teta �
 export const htmlNota = () => {
   const inicio = respostas(0);
   return `<section class="secao nota" id="nota"><div class="miolo">
-  <header class="cabeca par"><h2>${ACERTOS} acertos podem valer ${MAIOR}&nbsp;ou&nbsp;${MENOR}.</h2><p class="lead">O Enem usa a TRI, que desconfia de quem erra as fáceis e acerta as difíceis. Arraste e veja acontecer com a prova de Matemática de 2024.</p></header></div>
+  <header class="cabeca par"><h2>${ACERTOS} acertos podem valer ${MAIOR}&nbsp;ou&nbsp;${MENOR}.</h2><p class="lead">Na TRI do Enem, a nota depende de quais questões você acertou. Arraste a barra para trocar os acertos na prova de Matemática de 2024.</p></header></div>
   <div class="no-grafico" aria-hidden="true">
-    <svg viewBox="0 0 1000 100" preserveAspectRatio="none"><defs><linearGradient id="no-luz" x2="0" y2="1"><stop stop-color="#6ea8ff" stop-opacity=".46"/><stop offset="1" stop-color="#6ea8ff" stop-opacity=".04"/></linearGradient></defs>
+    <svg viewBox="0 0 1000 100" preserveAspectRatio="none"><defs><linearGradient id="no-luz" x2="0" y2="1"><stop stop-color="#07c7c0" stop-opacity=".46"/><stop offset="1" stop-color="#07c7c0" stop-opacity=".04"/></linearGradient></defs>
       <path class="no-extremo" d="${caminho(forma(inicio))}"/><path class="no-extremo" d="${caminho(forma(respostas(TROCAS)))}"/>
       <path class="no-area" d="${caminho(forma(inicio))}V100H0Z"/><path class="no-curva" d="${caminho(forma(inicio))}"/></svg>
     <p class="no-valor" style="--x:${lugar(NOTAS[0]).toFixed(2)}%;--y:96"><b>${MAIOR}</b></p>
-    <div class="no-mico">${mico('so', { olhar: [-0.9, 0.2] })}</div>
+    <div class="no-mico">${arte('08')}</div>
   </div>
   <ul class="no-eixo" aria-hidden="true">${[300, 400, 500, 600, 700, 800, 900, 1000].map((v) => `<li${v % 200 ? '' : ' class="so-larga"'} style="left:${lugar(v)}%">${v}</li>`).join('')}</ul>
   <div class="no-questoes" aria-hidden="true">${QUESTOES.map((q, i) => `<i data-q="${i}"${inicio[i] ? ' class="certa"' : ''} style="--xl:${LARGO[i][0].toFixed(2)}%;--yl:${LARGO[i][1]};--xe:${ESTREITO[i][0].toFixed(2)}%;--ye:${ESTREITO[i][1]}"></i>`).join('')}
@@ -95,7 +95,7 @@ export function ligaNota(main, sinal) {
     caixa = secao.querySelector('.no-questoes'),
     frase = secao.querySelector('.no-diz'),
     lado = secao.querySelector('.no-ficha'),
-    rosto = secao.querySelector('.no-mico .cara');
+    rosto = secao.querySelector('.no-mico img');
   let passo = 0,
     olhando = erradaNoPasso(1),
     agora = forma(respostas(0)),
@@ -126,7 +126,8 @@ export function ligaNota(main, sinal) {
     olhando = erradaNoPasso(Math.max(1, m));
     mostraFicha();
     frase.innerHTML = diz(m);
-    rosto.innerHTML = cara(reage(m));
+    const pose = reage(m);
+    if (!rosto.src.endsWith(`arte-${pose}.svg`)) rosto.src = `../stitch/arte-${pose}.svg`;
     arrasta.setAttribute('aria-valuetext', `${diz(m).replace(/<[^>]+>/g, '')} Nota ${Math.round(NOTAS[m])}`);
     if (calmo()) {
       agora = alvo;

@@ -143,7 +143,7 @@ export async function criarWeb({apiOptions=null,plataforma=null,publicRoot=raizP
       }
       // Sem atalhos para o app, mesmo com sessão ou um link direto para o banco de questões.
       const permitido = caminho==='/' || caminho==='/index.html' || caminho.startsWith('/landing/')
-        || caminho.startsWith('/assets/') || /^\/stitch\/inicio(-m)?\.(html|js|css)$/.test(caminho);
+        || caminho.startsWith('/assets/') || /^\/stitch\/arte-\d{2}\.svg$/.test(caminho) || /^\/stitch\/inicio(-m)?\.(html|js|css)$/.test(caminho);
       if (!permitido) return json(req,res,404,{erro:'rota_indisponivel'});
     }
     if (caminho==='/v1/questoes'||caminho.startsWith('/v1/questoes/')) return questoes(req,res,url,json);
