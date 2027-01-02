@@ -74,8 +74,9 @@ def publico(page, origem, reduzido):
     expect(el(".de-partes button").last).to_have_attribute("aria-current", "step")
     el(".de-partes button").last.press("Home")
     expect(el(".de-partes button").first).to_have_attribute("aria-current", "step")
-    expect(el(".topo-marca img")).to_have_attribute("src", "../stitch/arte-01.svg")
+    expect(el(".topo-marca img")).to_have_attribute("src", "arte-01.svg")
     assert el(".topo-marca img").evaluate("img => img.naturalWidth > 0")
+    assert "/stitch" not in page.url, page.url
     mico = el("#mico-chat-fab")
     mico.click()
     expect(mico).to_have_attribute("aria-expanded", "true")
@@ -91,20 +92,20 @@ def publico(page, origem, reduzido):
     expect(el("#mico-chat-panel")).to_be_hidden()
     el("#no-arrasta").press("Home")
     expect(el(".no-valor b")).to_have_text("421")
-    expect(el(".no-mico img")).to_have_attribute("src", "../stitch/arte-09.svg")
+    expect(el(".no-mico img")).to_have_attribute("src", "arte-09.svg")
     el("#no-arrasta").press("End")
     expect(el(".no-valor b")).to_have_text("743")
-    expect(el(".no-mico img")).to_have_attribute("src", "../stitch/arte-08.svg")
+    expect(el(".no-mico img")).to_have_attribute("src", "arte-08.svg")
     expect(el(".di-barra")).to_have_count(12)
     el(".di-radar").scroll_into_view_if_needed()
     expect(el(".di-radar .Bruno")).to_be_visible()
     el("[data-opcao='2']").click()
     expect(el(".mo-leitura")).to_contain_text("Acertou")
-    expect(el(".mo-erro img")).to_have_attribute("src", "../stitch/arte-00.svg")
+    expect(el(".mo-erro img")).to_have_attribute("src", "arte-00.svg")
     semana = el(".pl-semana").inner_text()
     el(".pl-terca label").nth(2).click()
     expect(el(".pl-terca input").nth(2)).to_be_checked()
-    expect(el(".pl-mico img")).to_have_attribute("src", "../stitch/arte-13.svg")
+    expect(el(".pl-mico img")).to_have_attribute("src", "arte-13.svg")
     assert semana != el(".pl-semana").inner_text()
     agente = el("#ag-painel").inner_text()
     el(".ag-abas button").first.press("ArrowRight")
@@ -146,7 +147,8 @@ def publico(page, origem, reduzido):
 
 def outras_telas(page, origem):
     el = page.locator
-    page.goto(origem + "/stitch/metodologia.html")
+    page.goto(origem + "/metodologia.html")
+    assert "/stitch" not in page.url, page.url
     artigos = el(".paper-card:visible").count()
     el(".paper-filter-btn").nth(1).click()
     assert 0 < el(".paper-card:visible").count() < artigos
@@ -157,7 +159,8 @@ def outras_telas(page, origem):
         resposta = route.fetch()
         route.fulfill(response=resposta, body=resposta.text() + "\nlista.endereco = null;")
     page.route(modulo, sem_planilha)
-    page.goto(origem + "/stitch/planos.html")
+    page.goto(origem + "/planos.html")
+    assert "/stitch" not in page.url, page.url
     page.unroute(modulo, sem_planilha)
     anual = el("#price-completo").inner_text()
     el("#btn-billing-mensal").click()
@@ -173,7 +176,8 @@ def outras_telas(page, origem):
 
 
 def estudo(page, origem):
-    page.goto(origem + "/stitch/estudo.html#cadastrar")
+    page.goto(origem + "/estudo.html#cadastrar")
+    assert "/stitch" not in page.url, page.url
     el = page.locator
     el("input[name=usuario]").fill("aluno_motion_" + str(page.viewport_size["width"]))
     el("input[name=senha]").fill("teste-senha-motion")
