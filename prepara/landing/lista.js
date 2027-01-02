@@ -1,8 +1,8 @@
-// Lista de espera. FALTA PREENCHER o endereço que guarda os contatos.
+// Lista de espera do Prepara no Google Apps Script.
 // É o endereço da planilha que roda servidor/lista-de-espera.gs. Ela guarda o contato, manda o e-mail de confirmação
 // e responde { "lugar": 37, "confirmou": true }. Enquanto o endereço for null, o formulário avisa que nada foi guardado.
 // medicao é opcional: um endereço que recebe os passos do funil, sem nada que identifique a pessoa.
-export const lista = { endereco: null, medicao: null, previa: false };
+export const lista = { endereco: 'https://script.google.com/macros/s/AKfycbzhD8KAuUlj26jSb3r-ivjoK4FWLlTss-TlBNyQNUhwGLaYRZ_m1ljqDkZXU8N9Bpx2ag/exec', medicao: null, previa: false };
 // Quantas carteiras de Founder existem. O script da planilha tem o mesmo número, em FOUNDERS.
 export const LUGARES = 100;
 // Depoimentos reais, com autorização de cada pessoa: { de: '480', para: '690', onde: 'em Matemática', fala, nome, detalhe }.
