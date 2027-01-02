@@ -100,7 +100,7 @@ export function ligaPlano(main, sinal) {
       ),
     );
     fala.innerHTML = TERCAS[qual].diz;
-    secao.querySelector('.pl-mico img').src = `../stitch/arte-${['08', '07', '13', '06'][qual]}.svg`;
+    secao.querySelector('.pl-mico img').src = `arte-${['08', '07', '13', '06'][qual]}.svg`;
     if (!anda) return;
     // Cada bloco sai de onde estava e anda até o lugar novo. Quem não estava na semana aparece no lugar.
     for (const [id, b] of blocos()) {

@@ -27,7 +27,7 @@ const DESENHOS = {
 export const icone = (nome, classe = '') =>
   `<svg class="ic ${classe}" viewBox="0 0 24 24" aria-hidden="true">${DESENHOS[nome]}</svg>`;
 
-// Os SVGs originais do Stitch ficam no mesmo endereço na raiz e em /stitch/.
+// Os SVGs originais ficam na raiz pública junto com as demais páginas.
 export const arte = (id, classe = '') =>
-  `<img class="arte ${classe}" src="../stitch/arte-${id}.svg" alt="" width="96" height="96">`;
+  `<img class="arte ${classe}" src="arte-${id}.svg" alt="" width="96" height="96">`;
 export const marca = () => `<span class="marca">${arte('01')}Prepara</span>`;

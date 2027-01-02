@@ -1,11 +1,6 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-contas="off">
   <head>
-    <script>
-      if (!location.hash && !new URLSearchParams(location.search).has('legado')) {
-        location.replace('stitch/inicio.html' + location.search);
-      }
-    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#ffffff" />
@@ -41,6 +36,17 @@
     <link rel="stylesheet" href="landing/demonstracao.css" data-de="capa" media="not all" />
     <link rel="stylesheet" href="landing/produto.css" data-de="capa" media="not all" />
     <link rel="stylesheet" href="landing/gente.css" data-de="capa" media="not all" />
+    <script>
+      const modoCapa = (!location.hash || location.hash === '#entrar') && !new URLSearchParams(location.search).has('legado');
+      if (modoCapa) {
+        document.documentElement.classList.add('capa');
+        for (const folha of document.querySelectorAll('link[data-de]'))
+          folha.media = folha.dataset.de === 'capa' ? 'all' : 'not all';
+        const icone = document.querySelector('link[rel="icon"]');
+        if (icone) icone.href = 'arte-12.svg';
+        document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'inicio.css', dataset: { de: 'capa' } }));
+      }
+    </script>
     <style>
       .capa,
       .capa body {
@@ -51,7 +57,17 @@
         display: none;
       }
     </style>
-    <script type="module" src="app.js"></script>
+    <script type="module">
+      if ((!location.hash || location.hash === '#entrar') && !new URLSearchParams(location.search).has('legado')) {
+        await import('./inicio.js');
+        addEventListener('hashchange', () => {
+          const h = location.hash;
+          if (h && h !== '#entrar' && !document.getElementById(h.slice(1))) location.reload();
+        });
+      } else {
+        await import('./app.js');
+      }
+    </script>
   </head>
   <body>
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>

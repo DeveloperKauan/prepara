@@ -76,7 +76,7 @@ export function ligaModelos(main, sinal) {
       for (const o of opcoes) o.setAttribute('aria-pressed', o === b);
       const resposta = LEITURAS[b.dataset.opcao];
       lida.innerHTML = leitura(resposta);
-      secao.querySelector('.mo-erro .arte').src = `../stitch/arte-${resposta.certa ? '00' : '02'}.svg`;
+      secao.querySelector('.mo-erro .arte').src = `arte-${resposta.certa ? '00' : '02'}.svg`;
       if (!calmo()) lida.animate([{ opacity: 0 }, {}], { duration: 260, easing: 'ease-out' });
     },
     { signal: sinal },

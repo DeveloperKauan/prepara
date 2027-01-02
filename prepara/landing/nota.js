@@ -127,7 +127,7 @@ export function ligaNota(main, sinal) {
     mostraFicha();
     frase.innerHTML = diz(m);
     const pose = reage(m);
-    if (!rosto.src.endsWith(`arte-${pose}.svg`)) rosto.src = `../stitch/arte-${pose}.svg`;
+    if (!rosto.src.endsWith(`arte-${pose}.svg`)) rosto.src = `arte-${pose}.svg`;
     arrasta.setAttribute('aria-valuetext', `${diz(m).replace(/<[^>]+>/g, '')} Nota ${Math.round(NOTAS[m])}`);
     if (calmo()) {
       agora = alvo;
