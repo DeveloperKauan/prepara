@@ -134,7 +134,6 @@
     </header>
 
     <main class="flex-1">
-      <p class="text-center font-label text-label-md bg-light-secondary-container px-4 py-3 text-light-on-secondary-container">Valores previstos · assinaturas e pagamentos ainda não disponíveis. Entre na lista de espera gratuitamente.</p>
 
       <!-- 1. Pricing Hero & Billing Toggle -->
       <section id="planos" class="py-12 md:py-16 border-b border-light-outline-variant bg-light-surface-container-low">
@@ -146,40 +145,36 @@
             </h1>
 
             <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-2xl text-pretty">
-              Valores ilustrativos. Nenhuma compra ou reserva será feita nesta página.
+              Valores previstos. As assinaturas ainda não estão abertas.
             </p>
 
-            <!-- Billing Switcher + Anchoring Nudge -->
+            <!-- Billing Switcher -->
             <div class="flex flex-col items-center gap-2">
               <div class="mt-gutter-sm inline-flex items-center gap-1 rounded-full bg-light-surface border border-light-outline-variant p-1.5" role="group" aria-label="Ciclo de cobrança">
                 <button type="button" id="btn-billing-anual" aria-pressed="true" class="billing-btn inline-flex items-center gap-2 rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change">
                   <span>Anual</span>
-                  <span class="rounded-full bg-ciano text-tinta px-2 py-0.5 font-mono text-label-sm">Anual</span>
                 </button>
                 <button type="button" id="btn-billing-mensal" aria-pressed="false" class="billing-btn inline-flex items-center rounded-full px-gutter-md py-2 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
                   <span>Mensal</span>
                 </button>
               </div>
-              <p id="monthly-loss-warning" hidden class="rounded-full bg-light-error-container text-light-on-error-container px-4 py-1 font-label text-label-sm">
-                Compare os valores previstos de cada ciclo.
-              </p>
             </div>
           </div>
 
           <!-- 2. 3 Plan Cards -->
           <div class="mt-gutter-xl grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
 
-            <!-- Plan 1: Diagnóstico (Gratuito com Confirmshaming & Fricção) -->
+            <!-- Plan 1: Diagnóstico -->
             <article class="hover-lift rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg opacity-95">
               <div class="flex flex-col gap-gutter-md">
                 <div class="flex items-center justify-between gap-gutter-sm">
-                  <span class="rounded-full bg-light-surface-container text-light-on-surface-variant px-3 py-1 font-label text-label-sm">Acesso restrito</span>
+                  <span class="rounded-full bg-light-surface-container text-light-on-surface-variant px-3 py-1 font-label text-label-sm">Plano gratuito</span>
                   <img src="arte-09.svg" alt="Mico preocupado" class="mico-flutua w-9 h-9 object-contain">
                 </div>
                 <div>
                   <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Diagnóstico</h2>
                   <p class="font-body text-body-md text-light-on-surface-variant mt-1">
-                    Apenas uma amostra limitada antes de perder o ritmo da semana.
+                    Conheça a plataforma e comece a praticar.
                   </p>
                 </div>
 
@@ -212,10 +207,9 @@
               </div>
 
               <div class="flex flex-col gap-1.5">
-                <a href="#lista-espera" class="inline-flex items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant px-gutter-lg py-3 font-label text-label-md hover:border-light-primary transition-colors duration-state-change">
-                  Continuar arriscando no gratuito
+                <a href="questoes.html" class="inline-flex items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant px-gutter-lg py-3 font-label text-label-md hover:border-light-primary transition-colors duration-state-change">
+                  Resolver questões grátis
                 </a>
-                <span class="text-center font-body text-label-sm text-light-on-surface-variant">Explore o plano gratuito</span>
               </div>
             </article>
 
@@ -225,7 +219,7 @@
                 <div class="flex items-center justify-between gap-gutter-sm">
                   <span class="inline-flex items-center gap-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-label text-label-sm">
                     <span class="material-symbols-outlined text-body-sm" aria-hidden="true">star</span>
-                    <span>Mais escolhido (62%)</span>
+                    <span>Plano completo</span>
                   </span>
                   <img src="arte-00.svg" alt="Mico feliz" class="mico-flutua w-9 h-9 object-contain">
                 </div>
@@ -238,7 +232,7 @@
 
                 <div class="pt-gutter-sm border-t border-light-outline-variant">
                   <div class="flex items-center gap-2 mb-0.5">
-                    <span id="strike-completo" class="font-mono text-label-md text-light-on-surface-variant ">Ciclo escolhido</span>
+                    <span id="strike-completo" class="font-mono text-label-md text-light-on-surface-variant ">R$ 1.078,80/ano</span>
                     <span id="badge-completo" class="rounded-full bg-light-tertiary-container text-light-on-tertiary-container px-2 py-0.5 font-mono text-label-sm">Anual</span>
                   </div>
                   <div class="flex items-baseline gap-1.5">
@@ -281,7 +275,7 @@
               </div>
             </article>
 
-            <!-- Plan 3: Founder · 1ª Geração (Decoy + Endowment + Maximum Scarcity) -->
+            <!-- Plan 3: Founder · 1ª Geração -->
             <article class="hover-lift rounded-xl bg-light-surface border-2 border-ciano p-gutter-lg flex flex-col justify-between gap-gutter-lg relative overflow-hidden shadow-md">
               <div class="flex flex-col gap-gutter-md relative z-10">
                 <div class="flex items-center justify-between gap-gutter-sm">
@@ -300,7 +294,7 @@
 
                 <div class="pt-gutter-sm border-t border-light-outline-variant">
                   <div class="flex items-center gap-2 mb-0.5">
-                    <span id="strike-founder" class="font-mono text-label-md text-light-on-surface-variant ">Ciclo escolhido</span>
+                    <span id="strike-founder" class="font-mono text-label-md text-light-on-surface-variant ">R$ 898,80/ano</span>
                     <span id="badge-founder" class="rounded-full bg-light-error-container text-light-on-error-container px-2 py-0.5 font-mono text-label-sm">Anual</span>
                   </div>
                   <div class="flex items-baseline gap-1.5">
@@ -348,7 +342,7 @@
       </section>
 
       <!-- 3. Detailed Comparison Table -->
-      <section class="py-12 md:py-16 border-b border-light-outline-variant">
+      <section id="comparar" class="py-12 md:py-16 border-b border-light-outline-variant">
         <div class="max-w-[1200px] mx-auto px-page-margin-mobile md:px-page-margin">
           <div class="max-w-2xl mb-gutter-xl">
             <p class="font-label text-label-md text-light-primary mb-gutter-xs">Comparativo transparente</p>
@@ -596,9 +590,8 @@
 
   <script>
     (function () {
-      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // 1. Billing Toggle (Anual vs Mensal) + Loss Aversion
+      // 1. Billing Toggle (Anual vs Mensal)
       const btnAnual = document.getElementById('btn-billing-anual');
       const btnMensal = document.getElementById('btn-billing-mensal');
       const priceCompleto = document.getElementById('price-completo');
@@ -609,7 +602,6 @@
       const subFounder = document.getElementById('sub-founder');
       const strikeFounder = document.getElementById('strike-founder');
       const badgeFounder = document.getElementById('badge-founder');
-      const monthlyLossWarning = document.getElementById('monthly-loss-warning');
       const selectedPlanLabel = document.getElementById('selected-plan-label');
 
       function setBilling(mode) {
@@ -626,10 +618,9 @@
             ? 'billing-btn inline-flex items-center rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change'
             : 'billing-btn inline-flex items-center rounded-full px-gutter-md py-2 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
         }
-        if (monthlyLossWarning) monthlyLossWarning.hidden = isAnual;
         if (priceCompleto) priceCompleto.textContent = isAnual ? 'R$ 89,90' : 'R$ 119,90';
         if (strikeCompleto) strikeCompleto.textContent = isAnual ? 'R$ 1.078,80/ano' : 'Cobrança mensal';
-        if (badgeCompleto) badgeCompleto.textContent = isAnual ? 'Anual' : 'SEM DESCONTO ANUAL';
+        if (badgeCompleto) badgeCompleto.textContent = isAnual ? 'Anual' : 'Mensal';
         if (subCompleto) {
           subCompleto.textContent = isAnual
             ? 'R$ 3,00/dia · equivalente mensal no anual'
@@ -645,6 +636,7 @@
         }
       }
 
+      setBilling('anual');
       if (btnAnual) btnAnual.addEventListener('click', () => setBilling('anual'));
       if (btnMensal) btnMensal.addEventListener('click', () => setBilling('mensal'));
 
@@ -668,48 +660,12 @@
         curvesEl.innerHTML = paths.join('');
       }
 
-      const founderStage = document.getElementById('founder-stage');
-      const founderCard = document.getElementById('founder-card');
-      const themeBtns = document.querySelectorAll('.theme-dot[data-card-theme]');
-      const allThemeClasses = Array.from(themeBtns).map((b) => b.dataset.cardTheme);
-
-      function applyCardTheme(themeClass) {
-        if (!founderCard) return;
-        allThemeClasses.forEach((cls) => founderCard.classList.remove(cls));
-        founderCard.classList.add(themeClass);
-        themeBtns.forEach((b) => {
-          const active = b.dataset.cardTheme === themeClass;
-          b.classList.toggle('border-2', active);
-          b.classList.toggle('border-light-on-surface', active);
-          b.classList.toggle('border', !active);
-          b.classList.toggle('border-light-outline-variant', !active);
-        });
-      }
-
-      themeBtns.forEach((btn) => {
-        btn.addEventListener('click', () => applyCardTheme(btn.dataset.cardTheme));
-      });
-
-      if (founderStage && founderCard && !prefersReduced) {
-        founderStage.addEventListener('mousemove', (e) => {
-          const rect = founderStage.getBoundingClientRect();
-          const x = (e.clientX - rect.left) / rect.width - 0.5;
-          const y = (e.clientY - rect.top) / rect.height - 0.5;
-          founderCard.style.transform = `rotateY(${(x * 14).toFixed(2)}deg) rotateX(${(-y * 12).toFixed(2)}deg)`;
-        });
-        founderStage.addEventListener('mouseleave', () => {
-          founderCard.style.transform = 'rotateY(0deg) rotateX(0deg)';
-        });
-      }
-
-      // 3. Waitlist Form with safe localStorage
-
     })();
   </script>
 
   <!-- Mico Agent Floating Launcher & Chat -->
   <div id="mico-agent-widget" class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
-    <div id="mico-chat-panel" hidden class="w-80 sm:w-96 rounded-xl bg-light-surface border border-light-outline-variant shadow-lg overflow-hidden flex flex-col">
+    <div id="mico-chat-panel" role="region" aria-label="Conversa com Mico" hidden class="w-80 sm:w-96 rounded-xl bg-light-surface border border-light-outline-variant shadow-lg overflow-hidden flex flex-col">
       <div class="bg-light-secondary-container/70 border-b border-light-outline-variant px-4 py-3 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
           <img src="arte-00.svg" alt="Mico" class="w-8 h-8 object-contain">
@@ -722,7 +678,7 @@
           <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
         </button>
       </div>
-      <div id="mico-chat-messages" class="p-4 flex flex-col gap-2.5 max-h-64 overflow-y-auto bg-light-surface-container-low/50">
+      <div id="mico-chat-messages" role="log" aria-live="polite" class="p-4 flex flex-col gap-2.5 max-h-64 overflow-y-auto bg-light-surface-container-low/50">
         <div class="rounded-lg rounded-tl-sm bg-light-surface border border-light-outline-variant p-3 font-body text-body-sm text-light-on-surface">
           Ficou com dúvida sobre o passe Founder ou o que está incluso no Prepara? Pergunta aqui!
         </div>
@@ -735,7 +691,7 @@
       </form>
     </div>
 
-    <button type="button" id="mico-chat-fab" aria-expanded="false" aria-label="Conversar com o Mico" class="w-14 h-14 rounded-full bg-light-primary text-light-on-primary shadow-lg ring-8 ring-light-secondary-container/75 flex items-center justify-center hover:scale-105 transition-transform duration-state-change">
+    <button type="button" id="mico-chat-fab" aria-controls="mico-chat-panel" aria-expanded="false" aria-label="Conversar com o Mico" class="w-14 h-14 rounded-full bg-light-primary text-light-on-primary shadow-lg ring-8 ring-light-secondary-container/75 flex items-center justify-center hover:scale-105 transition-transform duration-state-change">
       <img src="arte-00.svg" alt="Abrir chat com o Mico" class="w-10 h-10 object-contain">
     </button>
   </div>
@@ -759,6 +715,7 @@
         u.className = 'self-end rounded-lg rounded-tr-sm bg-light-primary text-light-on-primary px-3 py-2 font-body text-body-sm max-w-[85%]';
         u.textContent = v;
         msgs.appendChild(u);
+        msgs.scrollTop = msgs.scrollHeight;
         input.value = '';
         setTimeout(() => {
           const r = document.createElement('div');

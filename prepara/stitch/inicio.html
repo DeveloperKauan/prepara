@@ -145,32 +145,6 @@
     }
     .pulso-vivo { animation: pulso-vivo 2s ease-in-out infinite; }
 
-    /* Section scroll reveal & tactile hover physics */
-    @keyframes sectionRise {
-      from { opacity: 0.72; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    [data-reveal].is-visible {
-      animation: sectionRise 520ms cubic-bezier(.22,.9,.24,1) both;
-    }
-    .hover-lift {
-      transition: transform 240ms cubic-bezier(.22,.9,.24,1), box-shadow 240ms ease, border-color 200ms ease;
-    }
-    .hover-lift:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px -10px rgba(0, 71, 76, 0.14);
-    }
-    .hover-lift:active {
-      transform: translateY(0) scale(0.99);
-    }
-    @keyframes panel-enter {
-      from { opacity: 0; transform: translateY(10px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    #mico-chat-panel:not([hidden]) {
-      animation: panel-enter 220ms cubic-bezier(.22,.9,.24,1) both;
-    }
-
     @media (prefers-reduced-motion: reduce) {
       .frases > .frase > span > span,
       .mascote-olho,
@@ -233,7 +207,7 @@
           </a>
           <!-- COMPONENT: button-primary -->
           <a href="#founder" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-1.5 rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-tinta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azul">
-            <span data-design-text-token="label-md">Garantir vaga</span>
+            <span data-design-text-token="label-md">Ver Founder</span>
             <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
           </a>
         </div>
@@ -245,7 +219,7 @@
       <!-- 1. Hero Section -->
       <section id="inicio" class="py-12 md:py-16 border-b border-light-outline-variant overflow-hidden">
         <div class="max-w-[1200px] mx-auto px-page-margin-mobile md:px-page-margin">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="grade-abertura grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
 
             <!-- Left Column: Rotating Headline + Waitlist Form + Social Proof + Peeking Founder Card -->
             <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
@@ -344,7 +318,7 @@
 
             <!-- Right Column: 6-Step Animated Product Demo -->
             <div class="lg:col-span-6">
-              <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+              <div class="demo-prepara rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
                 <div class="flex items-center justify-between gap-gutter-sm">
                   <div class="flex items-center gap-gutter-sm">
                     <span class="rounded-full bg-light-primary/10 text-light-primary px-3 py-1 font-label text-label-sm" data-design-text-token="label-sm">Fuvest 2025 · Q70</span>
@@ -495,7 +469,7 @@
                                  M230 105 C280 105, 280 85, 330 85 M230 105 C280 105, 280 125, 330 125
                                  M330 85 C375 85, 375 65, 415 65 M330 85 C375 85, 375 95, 415 95" fill="none" stroke="#BFC8C9" stroke-width="2" stroke-linecap="round"></path>
                         <!-- Active student path -->
-                        <path pathLength="1" class="traca-svg traca-ativo" d="M30 85 C80 85, 80 135, 130 135 C180 135, 180 105, 230 105 C280 105, 280 85, 330 85 C375 85, 375 65, 415 65" fill="none" stroke="#00474C" stroke-width="3.5" stroke-linecap="round"></path>
+                        <path pathLength="1" class="traca-svg" d="M30 85 C80 85, 80 135, 130 135 C180 135, 180 105, 230 105 C280 105, 280 85, 330 85 C375 85, 375 65, 415 65" fill="none" stroke="#00474C" stroke-width="3.5" stroke-linecap="round"></path>
                         <circle cx="30" cy="85" r="6" fill="#FF7D86" stroke="#0A1617" stroke-width="1.5"></circle>
                         <text x="20" y="106" font-size="10" fill="#BA1A1A" font-weight="600">errou</text>
                         <circle cx="130" cy="135" r="5" fill="#00E5E0" stroke="#0A1617" stroke-width="1.5"></circle>
@@ -600,7 +574,7 @@
             <!-- Interactive Slider -->
             <div class="flex flex-col gap-gutter-sm">
               <label for="tri-slider" class="sr-only">Quais 30 questões você acertou</label>
-              <input id="tri-slider" type="range" min="0" max="15" value="0" class="w-full accent-mata cursor-pointer">
+              <input id="tri-slider" aria-label="Questões fáceis trocadas por difíceis" type="range" min="0" max="15" value="0" class="w-full accent-mata cursor-pointer">
               <div class="flex items-center justify-between font-label text-label-sm text-light-on-surface-variant">
                 <span>Acertou as 30 mais fáceis (824)</span>
                 <span class="text-light-on-surface font-mono tabular-nums">30 acertos</span>
@@ -817,7 +791,7 @@
                     <path d="M 38 92 C 95 78, 130 68, 168 74 C 205 80, 222 56, 252 50 C 288 44, 312 42, 340 34" fill="none" stroke="#00474C" stroke-opacity="0.18" stroke-width="1"></path>
                     <path d="M 38 110 C 95 96, 130 86, 168 92 C 205 98, 222 74, 252 68 C 288 62, 312 60, 340 52" fill="none" stroke="#00474C" stroke-opacity="0.18" stroke-width="1"></path>
                     <!-- Main mata retention curve -->
-                    <path pathLength="1" class="traca-svg traca-ativo" d="M 38 101 C 95 87, 130 77, 168 83 C 205 89, 222 65, 252 59 C 288 53, 312 51, 340 43" fill="none" stroke="#00474C" stroke-width="2.8" stroke-linecap="round"></path>
+                    <path pathLength="1" class="traca-svg" d="M 38 101 C 95 87, 130 77, 168 83 C 205 89, 222 65, 252 59 C 288 53, 312 51, 340 43" fill="none" stroke="#00474C" stroke-width="2.8" stroke-linecap="round"></path>
                     <!-- Data nodes -->
                     <circle cx="38" cy="101" r="3.5" fill="#FFFFFF" stroke="#00474C" stroke-width="1.8"></circle>
                     <circle cx="88" cy="88" r="3.5" fill="#FFFFFF" stroke="#00474C" stroke-width="1.8"></circle>
@@ -901,7 +875,7 @@
                   </g>
                   <!-- Highlighted cyan diagnostic path -->
                   <path d="M 120 95 C 165 90, 175 48, 225 48 C 270 48, 285 115, 330 115 C 385 115, 405 180, 455 180 C 505 180, 520 112, 565 112" fill="none" stroke="#00E5E0" stroke-opacity="0.45" stroke-width="8" stroke-linecap="round"></path>
-                  <path pathLength="1" class="traca-svg traca-ativo" d="M 120 95 C 165 90, 175 48, 225 48 C 270 48, 285 115, 330 115 C 385 115, 405 180, 455 180 C 505 180, 520 112, 565 112" fill="none" stroke="#00474C" stroke-width="2.6" stroke-linecap="round"></path>
+                  <path pathLength="1" class="traca-svg" d="M 120 95 C 165 90, 175 48, 225 48 C 270 48, 285 115, 330 115 C 385 115, 405 180, 455 180 C 505 180, 520 112, 565 112" fill="none" stroke="#00474C" stroke-width="2.6" stroke-linecap="round"></path>
                   <!-- 5 Primary Nodes with Labels -->
                   <g font-family="Instrument Sans, sans-serif" font-size="11" font-weight="600" fill="#0A1617">
                     <circle cx="120" cy="95" r="7" fill="#FFFFFF" stroke="#00474C" stroke-width="2.5"></circle>
@@ -1565,7 +1539,6 @@
 
   <script>
     (function () {
-      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       // Helper: Parametric SVG curves for Founder cards
       function buildCardCurves(svgEl) {
@@ -1582,64 +1555,7 @@
       buildCardCurves(document.getElementById('founder-curves'));
       buildCardCurves(document.getElementById('ab-carteira-curves'));
 
-      // 1. Rotating Hero Headlines + 6-Step Auto-Playing Demo
-      const heroPhrases = document.querySelectorAll('.frases > .frase');
-      let phraseIdx = 0;
-      if (heroPhrases.length > 1 && !prefersReduced) {
-        setInterval(() => {
-          const prev = heroPhrases[phraseIdx];
-          phraseIdx = (phraseIdx + 1) % heroPhrases.length;
-          const next = heroPhrases[phraseIdx];
-          prev.classList.remove('on', 'primeira');
-          prev.classList.add('ja');
-          next.classList.remove('ja', 'primeira');
-          next.classList.add('on');
-          setTimeout(() => prev.classList.remove('ja'), 520);
-        }, 4600);
-      }
-
-      const demoTabs = document.querySelectorAll('.demo-tab');
-      const demoPanels = document.querySelectorAll('.demo-panel');
-      const demoNextBtn = document.getElementById('demo-next-btn');
-      const demoCard = demoNextBtn ? demoNextBtn.closest('.rounded-xl') : null;
-      let currentDemo = 0;
-      let demoPaused = false;
-
-      function setDemoStep(idx) {
-        currentDemo = idx;
-        demoTabs.forEach((t, i) => {
-          const active = i === idx;
-          t.setAttribute('aria-selected', active ? 'true' : 'false');
-          t.className = active
-            ? 'demo-tab rounded-full px-3 py-1.5 font-label text-label-sm bg-light-primary text-light-on-primary transition-colors duration-state-change'
-            : 'demo-tab rounded-full px-3 py-1.5 font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
-        });
-        demoPanels.forEach((p, i) => {
-          p.classList.toggle('hidden', i !== idx);
-        });
-      }
-
-      demoTabs.forEach((t) => t.addEventListener('click', () => {
-        demoPaused = true;
-        setDemoStep(Number(t.dataset.demoStep));
-      }));
-      if (demoNextBtn) {
-        demoNextBtn.addEventListener('click', () => {
-          demoPaused = true;
-          setDemoStep((currentDemo + 1) % demoTabs.length);
-        });
-      }
-      if (demoCard) {
-        demoCard.addEventListener('mouseenter', () => { demoPaused = true; });
-        demoCard.addEventListener('mouseleave', () => { demoPaused = false; });
-      }
-      if (demoTabs.length > 1 && !prefersReduced) {
-        setInterval(() => {
-          if (!demoPaused) setDemoStep((currentDemo + 1) % demoTabs.length);
-        }, 5200);
-      }
-
-      // 2. TRI Simulator + Interactive Normal Distribution Curves
+      // Simulador de TRI
       const triScores = [824, 811, 798, 785, 772, 759, 747, 735, 722, 709, 697, 685, 673, 661, 650, 641];
       const triSlider = document.getElementById('tri-slider');
       const triScoreEl = document.getElementById('tri-score');
@@ -1707,14 +1623,31 @@
         if (triMarkerText) triMarkerText.textContent = String(score);
       }
 
+      // Curva, guia e valor usam a mesma posição interpolada.
+      const movimentoReduzido = matchMedia('(prefers-reduced-motion: reduce)');
+      let quadro, atual = 0;
+      function animarNota(destino) {
+        cancelAnimationFrame(quadro);
+        const origem = atual, inicio = performance.now();
+        const desenhar = agora => {
+          const t = movimentoReduzido.matches ? 1 : Math.min(1, Math.max(0, (agora - inicio) / 235));
+          atual = origem + (destino - origem) * (1 - (1 - t) ** 3);
+          const i = Math.floor(atual);
+          const nota = Math.round(triScores[i] + ((triScores[i+1] ?? triScores[i]) - triScores[i]) * (atual-i));
+          triScoreEl.textContent = String(nota);
+          updateTriGraph(nota, atual);
+          if (t < 1) quadro = requestAnimationFrame(desenhar);
+        };
+        desenhar(inicio);
+      }
       updateTriGraph(824, 0);
 
       if (triSlider) {
         triSlider.addEventListener('input', () => {
           const m = Number(triSlider.value);
           const score = triScores[m] ?? 641;
-          triScoreEl.textContent = String(score);
-          updateTriGraph(score, m);
+          triSlider.setAttribute('aria-valuetext', m + ' trocas, ' + score + ' pontos');
+          animarNota(m);
           if (m === 0) {
             triDescEl.innerHTML = 'Acertou as <strong>30 questões mais fáceis</strong> da prova.';
             triMicoEl.src = 'arte-08.svg';
@@ -1999,118 +1932,18 @@
       });
       renderRoom('Medicina');
       setInterval(() => {
+        if(document.hidden)return;
         mySeconds += 1;
         const timerEl = document.getElementById('my-room-timer');
         if (timerEl) timerEl.textContent = formatClock(mySeconds);
       }, 1000);
 
-      // 7. 3D Founder Card + 7 Themes + Auto-Cycle + Jan 15 Countdown
-      const founderStage = document.getElementById('founder-stage');
-      const founderCard = document.getElementById('founder-card');
-      const themeBtns = document.querySelectorAll('.theme-dot[data-card-theme]');
-      const allThemeClasses = Array.from(themeBtns).map((b) => b.dataset.cardTheme);
-      let themeIdx = 0;
-      let themeUserPicked = false;
-
-      function applyCardTheme(themeClass) {
-        if (!founderCard) return;
-        allThemeClasses.forEach((cls) => founderCard.classList.remove(cls));
-        founderCard.classList.add(themeClass);
-        themeBtns.forEach((b) => {
-          const active = b.dataset.cardTheme === themeClass;
-          b.classList.toggle('border-2', active);
-          b.classList.toggle('border-light-on-surface', active);
-          b.classList.toggle('border', !active);
-          b.classList.toggle('border-light-outline-variant', !active);
-        });
-      }
-
-      themeBtns.forEach((btn, i) => {
-        btn.addEventListener('click', () => {
-          themeUserPicked = true;
-          themeIdx = i;
-          applyCardTheme(btn.dataset.cardTheme);
-        });
-      });
-
-      if (themeBtns.length > 1 && !prefersReduced) {
-        setInterval(() => {
-          if (!themeUserPicked) {
-            themeIdx = (themeIdx + 1) % allThemeClasses.length;
-            applyCardTheme(allThemeClasses[themeIdx]);
-          }
-        }, 4200);
-      }
-
-      if (founderStage && founderCard && !prefersReduced) {
-        founderStage.addEventListener('mousemove', (e) => {
-          const rect = founderStage.getBoundingClientRect();
-          const px = ((e.clientX - rect.left) / rect.width) * 100;
-          const py = ((e.clientY - rect.top) / rect.height) * 100;
-          const x = (e.clientX - rect.left) / rect.width - 0.5;
-          const y = (e.clientY - rect.top) / rect.height - 0.5;
-          founderCard.style.setProperty('--glint-x', px + '%');
-          founderCard.style.setProperty('--glint-y', py + '%');
-          founderCard.style.transform = `rotateY(${(x * 16).toFixed(2)}deg) rotateX(${(-y * 14).toFixed(2)}deg) translateZ(8px)`;
-        });
-        founderStage.addEventListener('mouseleave', () => {
-          founderCard.style.transform = 'rotateY(0deg) rotateX(0deg) translateZ(0px)';
-        });
-      }
-
-      // Live Countdown to next Jan 15
-
-      // 8. Scroll Reveal & SVG Curve Draw
-      if ('IntersectionObserver' in window && !prefersReduced) {
-        const revealObserver = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.remove('espera');
-              entry.target.querySelectorAll('.traca-svg').forEach((p) => p.classList.add('traca-ativo'));
-              revealObserver.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.08, rootMargin: '80px 0px' });
-        document.querySelectorAll('.reveal-item').forEach((el) => revealObserver.observe(el));
-      }
-
-      // 9. Waitlist Form Submission (with safe storage)
-
-      // 10. Scroll Progress Bar & Section Reveal
-      const progressFill = document.getElementById('scroll-progress-fill');
-      if (progressFill) {
-        const updateScrollBar = () => {
-          const docH = document.documentElement.scrollHeight - window.innerHeight;
-          const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
-          progressFill.style.width = pct.toFixed(1) + '%';
-        };
-        window.addEventListener('scroll', updateScrollBar, { passive: true });
-        updateScrollBar();
-      }
-
-      const sections = Array.from(document.querySelectorAll('main > section'));
-      if ('IntersectionObserver' in window && !prefersReduced) {
-        sections.slice(1).forEach((sec) => sec.setAttribute('data-reveal', ''));
-        const secObserver = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              secObserver.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
-        sections.slice(1).forEach((sec) => secObserver.observe(sec));
-      }
-
-      document.querySelectorAll('main article, main details').forEach((el) => {
-        el.classList.add('hover-lift');
-      });
     })();
   </script>
 
   <!-- Mico Agent Floating Launcher & Chat -->
   <div id="mico-agent-widget" class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
-    <div id="mico-chat-panel" hidden class="w-80 sm:w-96 rounded-xl bg-light-surface border border-light-outline-variant shadow-lg overflow-hidden flex flex-col">
+    <div id="mico-chat-panel" role="region" aria-label="Conversa com Mico" hidden class="w-80 sm:w-96 rounded-xl bg-light-surface border border-light-outline-variant shadow-lg overflow-hidden flex flex-col">
       <div class="bg-light-secondary-container/70 border-b border-light-outline-variant px-4 py-3 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
           <img src="arte-00.svg" alt="Mico" class="w-8 h-8 object-contain">
@@ -2123,7 +1956,7 @@
           <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
         </button>
       </div>
-      <div id="mico-chat-messages" class="p-4 flex flex-col gap-2.5 max-h-64 overflow-y-auto bg-light-surface-container-low/50">
+      <div id="mico-chat-messages" role="log" aria-live="polite" class="p-4 flex flex-col gap-2.5 max-h-64 overflow-y-auto bg-light-surface-container-low/50">
         <div class="rounded-lg rounded-tl-sm bg-light-surface border border-light-outline-variant p-3 font-body text-body-sm text-light-on-surface">
           Oi! Quer saber como o Prepara estima sua TRI ou organiza seu plano diário? Pergunta aqui!
         </div>
@@ -2136,7 +1969,7 @@
       </form>
     </div>
 
-    <button type="button" id="mico-chat-fab" aria-expanded="false" aria-label="Conversar com o Mico" class="mico-flutua w-14 h-14 rounded-full bg-light-primary text-light-on-primary shadow-lg ring-8 ring-light-secondary-container/75 flex items-center justify-center hover:scale-105 active:scale-95 transition-transform duration-state-change">
+    <button type="button" id="mico-chat-fab" aria-controls="mico-chat-panel" aria-expanded="false" aria-label="Conversar com o Mico" class="mico-flutua w-14 h-14 rounded-full bg-light-primary text-light-on-primary shadow-lg ring-8 ring-light-secondary-container/75 flex items-center justify-center hover:scale-105 active:scale-95 transition-transform duration-state-change">
       <img src="arte-00.svg" alt="Abrir chat com o Mico" class="w-10 h-10 object-contain">
     </button>
   </div>
@@ -2160,6 +1993,7 @@
         u.className = 'self-end rounded-lg rounded-tr-sm bg-light-primary text-light-on-primary px-3 py-2 font-body text-body-sm max-w-[85%]';
         u.textContent = v;
         msgs.appendChild(u);
+        msgs.scrollTop = msgs.scrollHeight;
         input.value = '';
         setTimeout(() => {
           const r = document.createElement('div');

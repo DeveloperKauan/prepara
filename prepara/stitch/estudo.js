@@ -45,7 +45,13 @@ function enviar(form,acao){
     if(form.inert)return;
     const dados=Object.fromEntries(new FormData(form));
     form.inert=true;
-    try {await acao(dados);}catch(e){erro(e);}finally{form.inert=false;}
+    form.setAttribute('aria-busy','true');
+    e.submitter?.classList.add('enviando');
+    try {await acao(dados);}catch(e){erro(e);}finally{
+      form.inert=false;
+      form.removeAttribute('aria-busy');
+      e.submitter?.classList.remove('enviando');
+    }
   };
 }
 function abrir(rota){
@@ -53,9 +59,22 @@ function abrir(rota){
   else location.hash=rota;
 }
 const telas={hoje:'Hoje',questoes:'Questões',aulas:'Aulas',redacao:'Redação',progresso:'Progresso',comunidade:'Comunidade',chatbot:'Chatbot'};
+const nav=$('nav');
+function bordasMenu(){
+  const limite=nav.scrollWidth-nav.clientWidth;
+  nav.classList.toggle('com-rolagem',limite>1);
+  nav.classList.toggle('antes',nav.scrollLeft>1);
+  nav.classList.toggle('depois',nav.scrollLeft<limite-1);
+}
+nav.addEventListener('scroll',bordasMenu,{passive:true});
+if('ResizeObserver' in window)new ResizeObserver(bordasMenu).observe(nav);
 function cabecalho(rota){
-  $('nav').innerHTML=Object.entries(telas).map(([k,v])=>`<a href="#${k}" ${rota===k?'aria-current="page"':''}>${v}</a>`).join('');
+  const links=sessao.usuario?telas:{questoes:'Questões'};
+  nav.innerHTML=Object.entries(links).map(([k,v])=>`<a href="#${k}" ${rota===k?'aria-current="page"':''}>${v}</a>`).join('');
   $('#usuario').innerHTML=sessao.usuario?`<a href="#perfil">${escapar(sessao.usuario)}</a><button class="btn small" id="sair">Sair</button>`:botao('Entrar','entrar');
+  const ativo=nav.querySelector('[aria-current]');
+  if(ativo && nav.scrollWidth>nav.clientWidth)nav.scrollLeft=ativo.offsetLeft-(nav.clientWidth-ativo.offsetWidth)/2;
+  bordasMenu();
   if($('#sair'))$('#sair').onclick=async()=>{
     if(rascunho && !confirm('Sair e descartar alterações não salvas?'))return;
     try {
@@ -87,10 +106,10 @@ function chat(){
   const msg=(texto,classe)=>{const p=document.createElement('p');p.className=classe;p.textContent=texto;log.append(p);log.scrollTop=log.scrollHeight;return p;};
   enviar(form,async d=>{
     msg(d.pergunta,'chat-pergunta');form.reset();
-    const resp=msg('Consultando…','chat-resposta');
+    const resp=msg('Consultando…','chat-resposta pensando');
     try{const r=await api('mico',{pergunta:d.pergunta,usarIA:!!d.ia});resp.textContent=(r.ia?'Tutor externo · ':'Guia local · ')+r.resposta;}
     catch(e){resp.textContent='Não foi possível responder. Tente novamente.';throw e;}
-    finally{log.scrollTop=log.scrollHeight;}
+    finally{resp.classList.remove('pensando');log.scrollTop=log.scrollHeight;}
   });
 }
 function cancelamento(){
@@ -159,13 +178,19 @@ function chamar(contexto={}){
   dialog.showModal();
   enviar(form,async d=>{
     saida.textContent='Consultando…';
+    saida.classList.add('pensando');
     try {
       const r=await api('mico',{...contexto,pergunta:d.pergunta,usarIA:!!d.ia});
       saida.textContent=(r.ia?'IA · ':'Guia local · ')+r.resposta;
     }catch{saida.textContent='Serviço indisponível. Tente novamente.';}
+    finally{saida.classList.remove('pensando');}
   });
 }
 $('#fechar').onclick=()=>$('#mico').close();
+function anel(valor,total,conteudo,classe){
+  const porcentagem=total?Math.min(100,Math.round(100*valor/total)):0;
+  return `<div ${classe==='meta-diaria'?'aria-hidden="true"':''} class="anel ${classe}" style="--concluido:${porcentagem}%">${conteudo}</div>`;
+}
 function hoje(p,r){
   const nome=escapar(p.perfil?.nome||sessao.usuario);
   const meta=[p.perfil?.curso,p.perfil?.universidade].filter(Boolean).map(escapar).join(' · ');
@@ -173,26 +198,52 @@ function hoje(p,r){
     <div class="painel"><div class="pilha"><h1>Olá, ${nome}!</h1>${meta?`<p>${meta}</p>`:''}
       <p>${r.minutos? r.minutos+' minutos planejados · '+r.feitas+' de '+r.alvo+' questões':'Hoje é dia de descanso.'}</p>
       <div class="row">${p.perfil?.onboardingConcluido?botao('Praticar',r.plano.length?destino(r.plano[0]):'questoes'):botao('Montar meu plano','onboarding')}</div>
-    </div><img src="arte-05.svg" alt="Mico"></div>
+    </div>${r.alvo?anel(r.feitas,r.alvo,'<img src="arte-05.svg" alt="">','meta-diaria'):'<img src="arte-05.svg" alt="Mico">'}</div>
     <div class="grade">${painel('Plano de hoje',lista(r.plano,'Nenhuma questão pendente para hoje.'))}
-      <div class="pilha">${painel('Seu ritmo',`<div class="row"><span class="etiqueta">${r.xp} XP</span><span class="etiqueta">${r.ofensiva} dias seguidos</span></div>
-        <p>${r.erros.length} questões para rever.</p>${botao('Ver progresso','progresso','outline')}`)}
+      <div class="pilha">${painel('Seu ritmo',`<div class="row"><span class="etiqueta">${r.xp} XP</span><span class="etiqueta">${r.ofensiva} ${r.ofensiva===1?'dia de estudo':'dias seguidos'}</span></div>
+        <p>${r.erros.length} ${r.erros.length===1?'questão':'questões'} para rever.</p>${botao('Ver progresso','progresso','outline')}`)}
         ${painel('Mico',`<p>${r.materia?'Prioridade de estudo · '+escapar(r.materia):'Resolva uma questão para receber recomendações.'}</p>${micoBotao}`)}</div>
     </div></div>`;
   $('#chamar').onclick=()=>chamar();
 }
 function grafico(grupo){
-  return grupo.map(t=>`<div><div class="between"><span>${escapar(t.nome)}</span><b>${t.acertos}/${t.total} · ${Math.round(100*t.acertos/t.total)}%</b></div>
+  return grupo.map((t,i)=>`<div class="medida" style="--ordem:${Math.min(7,i)}"><div class="between"><span>${escapar(t.nome)}</span><b>${t.acertos}/${t.total} · ${Math.round(100*t.acertos/t.total)}%</b></div>
     <progress aria-label="${escapar(t.nome)}" max="${t.total}" value="${t.acertos}"></progress></div>`).join('')||'<p>Sem respostas ainda.</p>';
+}
+function atividade(dias){
+  if(!dias.length)return '<p>Seus resultados por dia aparecerão aqui depois da primeira resposta.</p>'+botao('Resolver questões','questoes','outline');
+  const maximo=Math.max(...dias.map(t=>t.total),1);
+  return `<div class="atividade">
+    <div class="legenda-atividade"><span>Acertos</span><span>Erros</span></div>
+    <div class="colunas">${dias.map((t,i)=>{
+      const dia=escapar(t.nome.slice(5).split('-').reverse().join('/'));
+      return `<button type="button" data-dia="${i}" aria-label="${dia}, ${t.acertos} de ${t.total} ${t.total===1?'correta':'corretas'}"
+        style="--volume:${100*t.total/maximo}%;--corretas:${100*t.acertos/t.total}%;--ordem:${i}">
+        <span class="volume"></span><small>${dia}</small></button>`;
+    }).join('')}</div>
+    <p role="status" id="dia-ativo"></p>
+  </div>`;
 }
 function progresso(r){
   main.innerHTML=`<div class="pilha"><h1>Progresso</h1>
-    <div class="grade">${painel('Acertos',`<strong class="numero">${r.acertos} / ${r.total}</strong><p>Inclui novas tentativas.</p>`)}
+    <div class="grade destaques">${painel('Acertos',`<div class="between"><strong class="numero">${r.acertos} / ${r.total}</strong>${r.total?anel(r.acertos,r.total,Math.round(100*r.acertos/r.total)+'%','acertos'):''}</div><p>Inclui novas tentativas.</p>`)}
     ${painel('Nível '+r.nivel,`<span class="numero">${r.xp} XP</span><progress aria-label="Próximo nível" max="100" value="${r.xp%100}"></progress><p>10 XP por questão acertada e 20 por aula, uma vez cada.</p>`)}
-    ${painel(r.ofensiva+' dias seguidos',r.conquistas.map(c=>`<span class="etiqueta">${c}</span>`).join('')||'Complete uma aula ou acerte sua primeira questão.')}</div>
-    <div class="grade">${painel('Por matéria',grafico(r.materias))}${painel('Últimos dias de estudo',grafico([...r.evolucao].reverse()))}</div>
+    ${painel(r.ofensiva+(r.ofensiva===1?' dia de estudo':' dias seguidos'),r.conquistas.map(c=>`<span class="etiqueta">${c}</span>`).join('')||'Complete uma aula ou acerte sua primeira questão.')}</div>
+    <div class="grade">${painel('Por matéria',grafico(r.materias))}${painel('Questões por dia',atividade(r.evolucao))}</div>
     <div class="grade">${painel('Caderno de erros',lista(r.erros,'Nenhum erro pendente.'))}${painel('Favoritas',lista(r.favoritas,'Marque uma questão para guardá-la aqui.'))}</div>
     ${painel('Últimas 100 respostas',lista(r.historico,'Você ainda não respondeu.'))}</div>`;
+  const colunas=[...main.querySelectorAll('[data-dia]')];
+  if(colunas.length){
+    const exibir=botao=>{
+      const t=r.evolucao[Number(botao.dataset.dia)];
+      colunas.forEach(b=>b.setAttribute('aria-pressed',String(b===botao)));
+      $('#dia-ativo').textContent=t.nome.split('-').reverse().join('/')+' · '+t.acertos+' de '+t.total+(t.total===1?' correta (':' corretas (')+Math.round(t.acertos/t.total*100)+'%)';
+    };
+    for(const col of colunas)col.onclick=()=>exibir(col);
+    const ultima=colunas.at(-1);
+    exibir(ultima);
+    ultima.parentElement.scrollLeft=ultima.parentElement.scrollWidth;
+  }
 }
 function banco(r,tipo,pos){
   main.innerHTML='<div id="acervo"></div>';
@@ -202,7 +253,7 @@ function banco(r,tipo,pos){
     let ativo=r?.favoritas.some(q=>q.id===m.id);
     if(!r)row.innerHTML=botao('Entrar para salvar respostas','entrar','outline');
     else{
-      row.innerHTML='<button class="btn outline"></button>'+micoBotao;
+      row.innerHTML='<button class="btn outline favorito"></button>'+micoBotao;
       const favorito=row.firstElementChild;
       function atualizar(){
         favorito.textContent=ativo?'★ Favorita':'☆ Favoritar';
@@ -240,8 +291,10 @@ function aulas(catalogo,r,id){
       ${campo('resposta','Resposta numérica','','text','required maxlength="60" inputmode="numeric"')}
       <button class="btn primary">Conferir</button><p role="status"></p></form></div></div>`;
   enviar($('main form'),async d=>{
+    const saida=$('main form [role=status]');
     const v=await api('aula',{id,resposta:d.resposta});
-    $('main [role=status]').textContent=(v.acerto?'Aula concluída! ':'Tente novamente. ')+v.explicacao;
+    saida.className=v.acerto?'resultado-aula acerto':'resultado-aula revisar';
+    saida.textContent=(v.acerto?'Aula concluída! ':'Tente novamente. ')+v.explicacao;
   });
 }
 function redacao(historico,atual){
@@ -250,13 +303,21 @@ function redacao(historico,atual){
     <form class="panel pilha">
       ${campo('tema','Tema',atual?.tema,'text','required maxlength="180"')}
       <label>Texto<textarea name="texto" required rows="14" maxlength="12000" placeholder="Desenvolva sua tese…">${escapar(atual?.texto)}</textarea></label>
-      <span class="fine" id="contador"></span>
+      <div class="medida escrita"><span class="fine" id="contador"></span>
+        <progress max="12000" value="0" aria-label="Caracteres usados"></progress></div>
       <button class="btn primary">Salvar e revisar</button><p role="status"></p>
     </form><div class="pilha">${painel('Revisão estrutural','<p class="fine">Orientação automática, sem nota.</p><div id="retorno" class="pilha"></div>'+micoBotao)}
     ${painel('Minhas redações',botao('Novo texto','redacao','outline')+'<div id="textos"></div>')}</div></div></div>`;
   const form=$('main form'),area=form.elements.texto;
-  const contar=()=>$('#contador').textContent=area.value.length+' / 12000 caracteres';
-  form.oninput=()=>{rascunho=location.hash;contar();};
+  const contar=()=>{
+    const palavras=area.value.match(/\S+/g)?.length||0;
+    $('#contador').textContent=palavras+(palavras===1?' palavra · ':' palavras · ')+area.value.length+' / 12000 caracteres';
+    $('.escrita progress').value=area.value.length;
+  };
+  form.oninput=()=>{
+    rascunho=location.hash;contar();
+    form.querySelector('[role=status]').textContent='Alterações ainda não salvas.';
+  };
   contar();
   const mostrar=r=>$('#retorno').innerHTML=`<b>${r.palavras} palavras · ${r.paragrafos} parágrafos</b>`+r.sugestoes.map(s=>'<p>'+escapar(s)+'</p>').join('');
   const indice=()=>$('#textos').innerHTML=historico.map(h=>`<a class="linha" href="#redacao/${h.id}">${escapar(h.tema)} <small>v${h.versao}</small></a>`).join('');
@@ -339,13 +400,14 @@ async function render(){
   desmontar?.();desmontar=null;
   $('#mico').close();
   $('#alerta').hidden=true;
-  main.innerHTML='<p role="status">Carregando…</p>';
+  main.innerHTML='<p class="carregando" role="status">Carregando…</p>';
   try{
     const [rota,id,pos]=decodeURIComponent(location.hash.slice(1)||'hoje').split('/');
     const usuario=await api('sessao');
     if(ciclo!==geracao)return;
     sessao=usuario;
     cabecalho(rota);
+    main.dataset.tela=!usuario.usuario && rota!=='questoes'?'acesso':rota;
     const dados=async(chave,body)=>{
       const v=await api(chave,body);
       if(ciclo!==geracao)throw Error('cancelado');
