@@ -128,13 +128,20 @@
     </header>
 
     <main class="flex-1 bg-light-surface-container-low py-12 px-page-margin-mobile">
-      <section class="anim-enter max-w-lg mx-auto rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
-        <img src="arte-05.svg" alt="Mico" class="w-16 h-16 object-contain mico-flutua">
-        <h1 id="recibo-titulo" class="font-headline text-headline-md text-light-primary">Lista de espera</h1>
-        <p id="recibo-texto" role="status">Nenhuma inscrição confirmada nesta aba.</p>
-        <a class="rounded-full bg-light-primary text-light-on-primary text-center py-3" href="questoes.html">Resolver questões</a>
-        <a href="lista.html">Voltar à lista de espera</a>
-      </section>
+      <div class="max-w-[1120px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-center">
+        <section class="anim-enter rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
+          <img src="arte-05.svg" alt="Mico" class="w-16 h-16 object-contain mico-flutua">
+          <h1 id="recibo-titulo" class="font-headline text-headline-md-mobile md:text-headline-md text-light-primary">Lista de espera</h1>
+          <p id="recibo-texto" role="status">Nenhuma inscrição confirmada nesta aba.</p>
+          <a class="rounded-full bg-light-primary text-light-on-primary text-center py-3" href="questoes.html">Resolver questões</a>
+          <a href="lista.html">Voltar à lista de espera</a>
+          <a href="login.html">Entrar no Prepara</a>
+        </section>
+        <aside class="anim-enter rounded-xl border border-light-outline-variant bg-light-secondary-container p-gutter-xl shadow-md aspect-[16/10] flex flex-col justify-between" aria-label="Prévia da identidade Founder">
+          <div class="flex items-center justify-between"><img src="arte-01.svg" alt="Prepara" class="w-10 h-10"><span class="font-mono text-label-sm text-light-primary">1ST FOUNDER</span></div>
+          <div class="flex items-end justify-between"><div><p class="font-label text-label-sm text-light-primary">Lista de espera</p><p class="font-headline text-headline-md-mobile text-light-on-surface">Sua próxima etapa.</p><p class="font-body text-body-sm">Design ilustrativo da carteira</p></div><img src="arte-05.svg" class="w-16 h-16" alt=""></div>
+        </aside>
+      </div>
     </main>
 
     <!-- Footer -->

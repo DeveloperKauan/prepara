@@ -65,3 +65,21 @@ dialog::backdrop {background:#00383da6}
   nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;overflow:visible}
   nav a {padding:7px 0;font-size:clamp(12px,3.55vw,15px)}
 }
+.auth-layout,.chat-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,4vw,52px);align-items:center;max-width:1040px;margin:auto}
+.auth-sub {margin-top:8px;color:#546a68}
+.auth-companion {background:#e0f6f3;border:1px solid #c9e7e1;border-radius:24px;padding:clamp(22px,4vw,42px)}
+.auth-companion .etiqueta {align-self:start}
+.auth-agentes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.auth-agentes div {background:white;border-radius:16px;padding:16px;display:grid;justify-items:center;text-align:center;gap:5px}
+.auth-agentes img {width:76px;height:76px;object-fit:contain}
+.auth-agentes small,.agent-card small {display:block;color:#526765;font-size:.8rem}
+.chat-layout {grid-template-columns:minmax(180px,280px) minmax(0,1fr);align-items:start;max-width:none;gap:20px}
+.agent-card {display:flex;align-items:center;gap:12px;min-width:0;padding:10px;border-radius:12px}
+.agent-card.ativo {background:#d7f6f1;border:1px solid #a4dcd5}
+.agent-card img {width:48px;height:48px;object-fit:contain}
+.chat-painel h1 {font-size:1.4rem}
+.chat-mensagens {min-height:200px;max-height:50vh;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:12px 0}
+.chat-mensagens p {max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px 16px;border-radius:16px}
+.chat-resposta {background:#e5f5f2;align-self:start}
+.chat-pergunta {background:#00474c;color:white;align-self:end}
+@media(max-width:760px){.auth-layout,.chat-layout {grid-template-columns:1fr}.chat-layout aside {display:grid;grid-template-columns:1fr 1fr;gap:8px}.chat-layout aside h2,.chat-layout aside p {grid-column:1/-1}.agent-card {padding:6px;gap:6px}.agent-card img {width:34px;height:34px}.chat-mensagens p {max-width:94%}}

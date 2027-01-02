@@ -134,6 +134,7 @@
     </header>
 
     <main class="flex-1">
+      <p class="text-center font-label text-label-md bg-light-secondary-container px-4 py-3 text-light-on-secondary-container">Valores previstos · assinaturas e pagamentos ainda não disponíveis. Entre na lista de espera gratuitamente.</p>
 
       <!-- 1. Pricing Hero & Billing Toggle -->
       <section id="planos" class="py-12 md:py-16 border-b border-light-outline-variant bg-light-surface-container-low">
@@ -153,14 +154,14 @@
               <div class="mt-gutter-sm inline-flex items-center gap-1 rounded-full bg-light-surface border border-light-outline-variant p-1.5" role="group" aria-label="Ciclo de cobrança">
                 <button type="button" id="btn-billing-anual" aria-pressed="true" class="billing-btn inline-flex items-center gap-2 rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change">
                   <span>Anual</span>
-                  <span class="rounded-full bg-ciano text-tinta px-2 py-0.5 font-mono text-label-sm">58% OFF</span>
+                  <span class="rounded-full bg-ciano text-tinta px-2 py-0.5 font-mono text-label-sm">Anual</span>
                 </button>
                 <button type="button" id="btn-billing-mensal" aria-pressed="false" class="billing-btn inline-flex items-center rounded-full px-gutter-md py-2 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
-                  <span>Mensal (sem desconto · +R$ 360/ano)</span>
+                  <span>Mensal</span>
                 </button>
               </div>
               <p id="monthly-loss-warning" hidden class="rounded-full bg-light-error-container text-light-on-error-container px-4 py-1 font-label text-label-sm">
-                Atenção: no mensal você perde 58% de desconto, paga R$ 360,00 a mais até o ENEM e perde o congelamento de preço.
+                Compare os valores previstos de cada ciclo.
               </p>
             </div>
           </div>
@@ -201,11 +202,11 @@
                   </li>
                   <li class="flex items-start gap-2 text-light-on-surface-variant">
                     <span class="material-symbols-outlined text-light-error text-title-md shrink-0" aria-hidden="true">cancel</span>
-                    <span class="line-through">Proteção de ofensiva (zera se falhar 1 dia)</span>
+                    <span class="">Proteção de ofensiva (zera se falhar 1 dia)</span>
                   </li>
                   <li class="flex items-start gap-2 text-light-on-surface-variant">
                     <span class="material-symbols-outlined text-light-error text-title-md shrink-0" aria-hidden="true">cancel</span>
-                    <span class="line-through">4 Agentes de IA e correção de redação</span>
+                    <span class="">4 Agentes de IA e correção de redação</span>
                   </li>
                 </ul>
               </div>
@@ -214,7 +215,7 @@
                 <a href="#lista-espera" class="inline-flex items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant px-gutter-lg py-3 font-label text-label-md hover:border-light-primary transition-colors duration-state-change">
                   Continuar arriscando no gratuito
                 </a>
-                <span class="text-center font-body text-label-sm text-light-on-surface-variant">Prefiro estudar sem IAs e abrir mão do desconto de 58%</span>
+                <span class="text-center font-body text-label-sm text-light-on-surface-variant">Explore o plano gratuito</span>
               </div>
             </article>
 
@@ -237,14 +238,14 @@
 
                 <div class="pt-gutter-sm border-t border-light-outline-variant">
                   <div class="flex items-center gap-2 mb-0.5">
-                    <span id="strike-completo" class="font-mono text-label-md text-light-on-surface-variant line-through">De R$ 89,90</span>
-                    <span id="badge-completo" class="rounded-full bg-light-tertiary-container text-light-on-tertiary-container px-2 py-0.5 font-mono text-label-sm">-56%</span>
+                    <span id="strike-completo" class="font-mono text-label-md text-light-on-surface-variant ">Ciclo escolhido</span>
+                    <span id="badge-completo" class="rounded-full bg-light-tertiary-container text-light-on-tertiary-container px-2 py-0.5 font-mono text-label-sm">Anual</span>
                   </div>
                   <div class="flex items-baseline gap-1.5">
-                    <span id="price-completo" class="font-display text-headline-lg text-light-primary tabular-nums">R$ 39,90</span>
+                    <span id="price-completo" class="font-display text-headline-lg text-light-primary tabular-nums">R$ 89,90</span>
                     <span class="font-body text-body-sm text-light-on-surface-variant">/ mês</span>
                   </div>
-                  <p id="sub-completo" class="font-mono text-label-sm text-light-primary mt-1">R$ 1,33/dia (menos que um café) · economize R$ 600/ano</p>
+                  <p id="sub-completo" class="font-mono text-label-sm text-light-primary mt-1">R$ 3,00/dia · equivalente mensal no anual</p>
                 </div>
 
                 <ul class="flex flex-col gap-2.5 pt-gutter-xs font-body text-body-md text-light-on-surface">
@@ -273,10 +274,10 @@
 
               <div class="flex flex-col gap-1.5">
                 <a href="#lista-espera" data-plan-select="Prepara Completo" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="plan-cta inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg hover:bg-tinta transition-colors duration-state-change">
-                  <span>Garantir Completo com 56% OFF</span>
+                  <span>Tenho interesse no Completo</span>
                   <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
                 </a>
-                <span class="text-center font-mono text-label-sm text-light-on-surface-variant">7 dias de garantia total · cancele em 1 clique</span>
+                <span class="text-center font-mono text-label-sm text-light-on-surface-variant">Pagamentos ainda não disponíveis</span>
               </div>
             </article>
 
@@ -293,20 +294,20 @@
                 <div>
                   <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Founder · 1ª Geração</h2>
                   <p class="font-body text-body-md text-light-on-surface-variant mt-1">
-                    Por apenas +R$ 10/mês você trava preço congelado até a matrícula e leva o passe.
+                    Valor promocional previsto para a primeira geração.
                   </p>
                 </div>
 
                 <div class="pt-gutter-sm border-t border-light-outline-variant">
                   <div class="flex items-center gap-2 mb-0.5">
-                    <span id="strike-founder" class="font-mono text-label-md text-light-on-surface-variant line-through">De R$ 119,90</span>
-                    <span id="badge-founder" class="rounded-full bg-light-error-container text-light-on-error-container px-2 py-0.5 font-mono text-label-sm">-58%</span>
+                    <span id="strike-founder" class="font-mono text-label-md text-light-on-surface-variant ">Ciclo escolhido</span>
+                    <span id="badge-founder" class="rounded-full bg-light-error-container text-light-on-error-container px-2 py-0.5 font-mono text-label-sm">Anual</span>
                   </div>
                   <div class="flex items-baseline gap-1.5">
-                    <span id="price-founder" class="font-display text-headline-lg text-light-primary tabular-nums">R$ 49,90</span>
+                    <span id="price-founder" class="font-display text-headline-lg text-light-primary tabular-nums">R$ 74,90</span>
                     <span class="font-body text-body-sm text-light-on-surface-variant">/ mês</span>
                   </div>
-                  <p id="sub-founder" class="font-mono text-label-sm text-light-primary mt-1">R$ 1,66/dia · preço congelado para sempre · economize R$ 840/ano</p>
+                  <p id="sub-founder" class="font-mono text-label-sm text-light-primary mt-1">R$ 2,50/dia · equivalente mensal no anual</p>
                 </div>
 
                 <ul class="flex flex-col gap-2.5 pt-gutter-xs font-body text-body-md text-light-on-surface">
@@ -407,7 +408,7 @@
                   <td class="py-3.5 px-gutter-md text-light-on-surface font-medium">Proteção contra reajuste até a matrícula</td>
                   <td class="py-3.5 px-gutter-md text-light-error">Sem acesso</td>
                   <td class="py-3.5 px-gutter-md text-light-on-surface-variant">Reajuste na renovação</td>
-                  <td class="py-3.5 px-gutter-md text-light-primary font-medium">Preço congelado para sempre</td>
+                  <td class="py-3.5 px-gutter-md text-light-primary font-medium">Condição prevista para Founder</td>
                 </tr>
                 <tr>
                   <td class="py-3.5 px-gutter-md text-light-on-surface font-medium">Risco de perder a vaga da Turma 1</td>
@@ -626,21 +627,21 @@
             : 'billing-btn inline-flex items-center rounded-full px-gutter-md py-2 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
         }
         if (monthlyLossWarning) monthlyLossWarning.hidden = isAnual;
-        if (priceCompleto) priceCompleto.textContent = isAnual ? 'R$ 39,90' : 'R$ 69,90';
-        if (strikeCompleto) strikeCompleto.textContent = isAnual ? 'De R$ 89,90' : 'De R$ 89,90';
-        if (badgeCompleto) badgeCompleto.textContent = isAnual ? '-56%' : 'SEM DESCONTO ANUAL';
+        if (priceCompleto) priceCompleto.textContent = isAnual ? 'R$ 89,90' : 'R$ 119,90';
+        if (strikeCompleto) strikeCompleto.textContent = isAnual ? 'R$ 1.078,80/ano' : 'Cobrança mensal';
+        if (badgeCompleto) badgeCompleto.textContent = isAnual ? 'Anual' : 'SEM DESCONTO ANUAL';
         if (subCompleto) {
           subCompleto.textContent = isAnual
-            ? 'R$ 1,33/dia (menos que um café) · economize R$ 600/ano'
-            : 'Cobrança mensal · +R$ 360,00 mais caro ao ano';
+            ? 'R$ 3,00/dia · equivalente mensal no anual'
+            : 'Valor previsto para o plano mensal';
         }
-        if (priceFounder) priceFounder.textContent = isAnual ? 'R$ 49,90' : 'R$ 89,90';
-        if (strikeFounder) strikeFounder.textContent = 'De R$ 119,90';
-        if (badgeFounder) badgeFounder.textContent = isAnual ? '-58%' : '-25% · SEM CONGELAMENTO';
+        if (priceFounder) priceFounder.textContent = isAnual ? 'R$ 74,90' : 'R$ 109,90';
+        if (strikeFounder) strikeFounder.textContent = isAnual ? 'R$ 898,80/ano' : 'Cobrança mensal';
+        if (badgeFounder) badgeFounder.textContent = isAnual ? 'Anual' : 'Mensal';
         if (subFounder) {
           subFounder.textContent = isAnual
-            ? 'R$ 1,66/dia · preço congelado para sempre · economize R$ 840/ano'
-            : 'Mensal sem congelamento · pode sofrer reajuste após 15 jan';
+            ? 'R$ 2,50/dia · equivalente mensal no anual'
+            : 'Valor previsto para o plano mensal';
         }
       }
 

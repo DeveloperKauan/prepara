@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar — Prepara</title>
+
+
+
+
+
+
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes flutua {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    .mico-flutua { animation: flutua 4s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .mico-flutua { animation: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="movimento.css">
+  <script defer src="admin-preview.js"></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Mobile Header -->
+    <header class="h-14 shrink-0 border-b border-light-outline-variant bg-light-surface">
+      <div class="px-page-margin-mobile h-full flex items-center justify-between gap-2">
+        <a href="inicio-m.html" class="flex items-center gap-2">
+          <img src="arte-01.svg" alt="Prepara" class="w-7 h-7">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Prepara</span>
+        </a>
+        <a href="planos-m.html" class="rounded-full border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-surface">Planos</a>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin-mobile py-gutter-lg flex flex-col gap-gutter-md">
+
+      <!-- Mascot Welcome Strip -->
+      <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-4 flex items-center justify-between gap-3">
+        <div>
+          <span class="font-mono text-label-sm text-light-primary inline-flex items-center gap-1">
+            <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+            <span>OFENSIVA DE 12 DIAS</span>
+          </span>
+          <h1 id="m-auth-title" class="font-headline text-headline-md-mobile text-light-on-surface mt-0.5">Bem-vindo de volta.</h1>
+        </div>
+        <img id="m-auth-mico" src="arte-10.svg" alt="Mico dando oi" class="w-14 h-14 object-contain shrink-0 mico-flutua">
+      </div>
+
+      <!-- Mode Switcher -->
+      <div class="grid grid-cols-3 gap-1 p-1 rounded-full bg-light-surface-container" role="tablist">
+        <button type="button" data-auth-mode="login" aria-selected="true" class="m-auth-mode-btn rounded-full py-1.5 font-label text-label-sm bg-light-primary text-light-on-primary">Entrar</button>
+        <button type="button" data-auth-mode="signup" aria-selected="false" class="m-auth-mode-btn rounded-full py-1.5 font-label text-label-sm text-light-on-surface-variant">Criar conta</button>
+        <button type="button" data-auth-mode="reset" aria-selected="false" class="m-auth-mode-btn rounded-full py-1.5 font-label text-label-sm text-light-on-surface-variant">Recuperar</button>
+      </div>
+
+      <a href="hoje-m.html" id="m-google-auth-btn" class="w-full inline-flex items-center justify-center gap-2 rounded-full border border-light-outline-variant bg-light-surface-container-low py-2.5 font-label text-label-md text-light-on-surface">
+        <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">account_circle</span>
+        <span>Continuar com Google</span>
+      </a>
+
+      <form id="m-auth-form" class="flex flex-col gap-gutter-sm" novalidate>
+        <label id="m-name-wrap" hidden class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">Seu nome</span>
+          <input type="text" placeholder="Ex: Kauan Yuri" class="w-full rounded-xl border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-body text-body-md">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">E-mail</span>
+          <input type="email" id="m-auth-email" required placeholder="kauanyuri@usp.br" class="w-full rounded-xl border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-body text-body-md">
+        </label>
+
+        <div id="m-pass-wrap" class="flex flex-col gap-1">
+          <div class="flex items-center justify-between gap-2">
+            <label for="m-auth-password" class="font-label text-label-sm text-light-on-surface">Senha</label>
+            <button type="button" id="m-forgot-btn" class="font-label text-label-sm text-light-primary hover:underline">Esqueci minha senha</button>
+          </div>
+          <div class="relative">
+            <input type="password" id="m-auth-password" required placeholder="••••••••" class="w-full rounded-xl border border-light-outline-variant bg-light-surface pl-3.5 pr-11 py-2.5 font-body text-body-md">
+            <button type="button" id="m-toggle-pass" aria-label="Mostrar senha" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant hover:text-light-primary">
+              <span id="m-toggle-pass-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="mt-2 w-full inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary py-3 font-label text-label-lg">
+          <span id="m-auth-submit-label">Entrar no Prepara</span>
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+        </button>
+
+        <p id="m-auth-feedback" hidden class="rounded-xl bg-light-secondary-container/60 px-3.5 py-2.5 font-body text-body-sm text-light-on-surface" role="status"></p>
+      </form>
+
+      <!-- Value Strip: Prepara AI Agents -->
+      <section aria-label="Sua equipe de IAs" class="mt-auto pt-4 flex flex-col gap-2.5">
+        <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-3.5 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-sm text-light-on-surface">Sua equipe no Prepara</span>
+            <span class="font-mono text-label-sm text-light-primary">24/7</span>
+          </div>
+          <div class="grid grid-cols-4 gap-2 text-center">
+            <div class="flex flex-col items-center gap-1">
+              <span class="w-9 h-9 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center">
+                <img src="arte-00.svg" alt="Mico" class="w-6 h-6 object-contain">
+              </span>
+              <span class="font-label text-label-sm text-light-on-surface">Mico</span>
+            </div>
+            <div class="flex flex-col items-center gap-1">
+              <span class="w-9 h-9 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center">
+                <img src="arte-93ae062634d9.svg" alt="Cogui" class="w-6 h-6 object-contain">
+              </span>
+              <span class="font-label text-label-sm text-light-on-surface">Cogui</span>
+            </div>
+            <div class="flex flex-col items-center gap-1">
+              <span class="w-9 h-9 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center">
+                <img src="arte-de82a8adbcd5.svg" alt="Quivo" class="w-6 h-6 object-contain">
+              </span>
+              <span class="font-label text-label-sm text-light-on-surface">Quivo</span>
+            </div>
+            <div class="flex flex-col items-center gap-1">
+              <span class="w-9 h-9 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center">
+                <img src="arte-97b380b10baf.svg" alt="Nuno" class="w-6 h-6 object-contain">
+              </span>
+              <span class="font-label text-label-sm text-light-on-surface">Nuno</span>
+            </div>
+          </div>
+        </div>
+        <p class="text-center font-body text-body-sm text-light-on-surface-variant">
+          Ao continuar, você concorda com os Termos de Uso e Privacidade do Prepara.
+        </p>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      let mode = 'login';
+      const titleEl = document.getElementById('m-auth-title');
+      const nameWrap = document.getElementById('m-name-wrap');
+      const passWrap = document.getElementById('m-pass-wrap');
+      const passInput = document.getElementById('m-auth-password');
+      const togglePassBtn = document.getElementById('m-toggle-pass');
+      const togglePassIcon = document.getElementById('m-toggle-pass-icon');
+      const forgotBtn = document.getElementById('m-forgot-btn');
+      const googleBtn = document.getElementById('m-google-auth-btn');
+      const submitLabel = document.getElementById('m-auth-submit-label');
+      const feedback = document.getElementById('m-auth-feedback');
+
+      const COPY = {
+        login: { title: 'Bem-vindo de volta.', btn: 'Entrar no Prepara' },
+        signup: { title: 'Crie sua conta.', btn: 'Criar conta e começar' },
+        reset: { title: 'Recupere sua senha.', btn: 'Enviar link mágico' }
+      };
+
+      const setMode = (nextMode) => {
+        mode = nextMode;
+        document.querySelectorAll('.m-auth-mode-btn[data-auth-mode]').forEach((b) => {
+          const active = b.dataset.authMode === mode;
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+          b.className = active
+            ? 'm-auth-mode-btn rounded-full py-1.5 font-label text-label-sm bg-light-primary text-light-on-primary'
+            : 'm-auth-mode-btn rounded-full py-1.5 font-label text-label-sm text-light-on-surface-variant';
+        });
+        titleEl.textContent = COPY[mode].title;
+        submitLabel.textContent = COPY[mode].btn;
+        nameWrap.hidden = mode !== 'signup';
+        passWrap.hidden = mode === 'reset';
+        googleBtn.hidden = mode === 'reset';
+        feedback.hidden = true;
+      };
+
+      document.querySelectorAll('.m-auth-mode-btn[data-auth-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => setMode(btn.dataset.authMode));
+      });
+
+      if (forgotBtn) {
+        forgotBtn.addEventListener('click', () => setMode('reset'));
+      }
+
+      if (togglePassBtn && passInput && togglePassIcon) {
+        togglePassBtn.addEventListener('click', () => {
+          const show = passInput.type === 'password';
+          passInput.type = show ? 'text' : 'password';
+          togglePassIcon.textContent = show ? 'visibility_off' : 'visibility';
+          togglePassBtn.setAttribute('aria-label', show ? 'Ocultar senha' : 'Mostrar senha');
+        });
+      }
+
+      document.getElementById('m-auth-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('m-auth-email').value.trim();
+        if (!email || !email.includes('@')) {
+          feedback.textContent = 'Digite um e-mail válido.';
+          feedback.hidden = false;
+          return;
+        }
+        if (mode === 'reset') {
+          feedback.textContent = `Link enviado para ${email}.`;
+          feedback.hidden = false;
+          return;
+        }
+        const destHref = mode === 'signup'
+          ? 'onboarding-m.html'
+          : 'hoje-m.html';
+        const destLabel = mode === 'signup' ? 'Ir para diagnóstico →' : 'Abrir Hoje →';
+        feedback.innerHTML = `Acesso liberado para <strong>${email}</strong>. <a href="${destHref}" class="font-label text-light-primary underline ml-1">${destLabel}</a>`;
+        feedback.hidden = false;
+      });
+    })();
+  </script>
+
+
+</body></html>

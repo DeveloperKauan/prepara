@@ -1,3 +1,4 @@
+import {createHash,timingSafeEqual} from 'node:crypto';
 import {createServer} from 'node:http';
 import {readFile, realpath, lstat} from 'node:fs/promises';
 import {resolve, join, isAbsolute} from 'node:path';
@@ -8,6 +9,7 @@ import {criarApiHandler} from './api.mjs';
 
 const raizPublica = fileURLToPath(new URL('../prepara/', import.meta.url));
 // Lista explícita: novos arquivos não se tornam públicos por acidente.
+const raizAdmin = fileURLToPath(new URL('./stitch-admin/', import.meta.url));
 const tipos = {
   '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8',
   '.css':'text/css; charset=utf-8', '.json':'application/json; charset=utf-8',
@@ -17,6 +19,8 @@ const telas = ['inicio','planos','lista','confirmacao','onboarding','hoje','aula
   'redacao','progresso','comunidade','perfil'];
 const arquivos = [
   ...telas.flatMap(nome=>['stitch/'+nome+'.html','stitch/'+nome+'-m.html']),
+  'stitch/metodologia.html','stitch/login.html','stitch/login-m.html','stitch/chatbot.html','stitch/chatbot-m.html','stitch/cancelamento.html',
+  ...['93ae062634d9','97b380b10baf','de82a8adbcd5'].map(x=>'stitch/arte-'+x+'.svg'),
   ...Array.from({length:15},(_,i)=>'stitch/arte-'+String(i).padStart(2,'0')+'.svg'),
   ...['estudo.html','estudo.js','estudo.css','tela.js','navegacao.js','banco.css','inscricao.js','conta.js','estilos.css','movimento.css','fontes.css','material-LICENSE.txt',
     'instrument-serif-LICENSE.txt','source-code-pro-LICENSE.txt'].map(nome=>'stitch/'+nome),
@@ -48,7 +52,7 @@ function json(req,res,status,valor,extras={}) {
   res.end(req.method==='HEAD' ? undefined : corpo);
 }
 
-export async function criarWeb({apiOptions=null,plataforma=null,publicRoot=raizPublica}={}) {
+export async function criarWeb({apiOptions=null,plataforma=null,publicRoot=raizPublica,adminPassword=null}={}) {
   const raiz = await realpath(publicRoot);
   const publicos = new Map();
   for (const nome of arquivos) {
@@ -58,6 +62,24 @@ export async function criarWeb({apiOptions=null,plataforma=null,publicRoot=raizP
     const corpo = await readFile(caminho);
     const tipo = tipos[nome.slice(nome.lastIndexOf('.'))];
     publicos.set('/'+nome,{tipo,corpo});
+  }
+  const admin = new Map();
+  if(adminPassword!==null && (typeof adminPassword!=='string'||adminPassword.length<16))
+    throw Error('PREPARA_ADMIN_PASSWORD deve ter pelo menos 16 caracteres');
+  const hash=v=>createHash('sha256').update(v).digest();
+  const esperado=adminPassword===null?null:hash('Basic '+Buffer.from('admin:'+adminPassword).toString('base64'));
+  const falhas=new Map();
+  if(esperado){
+    const pasta=await realpath(raizAdmin);
+    const nomes=[...telas.flatMap(n=>[n+'.html',n+'-m.html']),
+      'metodologia.html','cancelamento.html','metricas.html','login.html','login-m.html','chatbot.html','chatbot-m.html','admin-preview.js'];
+    for(const nome of nomes){
+      const arq=join(pasta,nome);
+      if(!(await lstat(arq)).isFile()||await realpath(arq)!==arq)throw Error('Prévia inválida');
+      admin.set('/admin/stitch/'+nome,{tipo:tipos[nome.slice(nome.lastIndexOf('.'))],corpo:await readFile(arq)});
+    }
+    for(const [rota,arq] of publicos)
+      if(rota.startsWith('/assets/')||/\/stitch\/[^/]+\.(?:svg|css|woff2)$/.test(rota))admin.set('/admin'+rota,arq);
   }
   const indice=plataforma?new Map():null;
   const questoes = await carregarQuestoes(indice);
@@ -76,6 +98,32 @@ export async function criarWeb({apiOptions=null,plataforma=null,publicRoot=raizP
         || caminho.split('/').some(p=>p==='.'||p==='..'))
       return json(req,res,400,{erro:'pedido_invalido'});
     const leitura = req.method==='GET'||req.method==='HEAD';
+    if(caminho==='/admin'||caminho.startsWith('/admin/')){
+      const extras={'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow',
+        'Content-Security-Policy':"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"};
+      if(!esperado)return json(req,res,503,{erro:'admin_nao_configurado'},extras);
+      const autorizado=timingSafeEqual(hash(req.headers.authorization||''),esperado);
+      if(!autorizado){
+        const ip=req.socket.remoteAddress, agora=Date.now();
+        if(falhas.size>1000)for(const [k,v] of falhas)if(v.ate<=agora)falhas.delete(k);
+        if(!falhas.has(ip)&&falhas.size>=1000)return json(req,res,429,{erro:'tente_mais_tarde'},extras);
+        let f=falhas.get(ip);
+        if(!f||f.ate<=agora){f={n:0,ate:agora+60000};falhas.set(ip,f);}
+        if(++f.n>20)return json(req,res,429,{erro:'tente_mais_tarde'},{...extras,'Retry-After':'60'});
+        return json(req,res,401,{erro:'autenticacao_necessaria'},{...extras,'WWW-Authenticate':'Basic realm="Prepara Admin", charset="UTF-8"'});
+      }
+      if(!leitura)return json(req,res,405,{erro:'metodo_invalido'},{...extras,Allow:'GET, HEAD'});
+      if(caminho==='/admin'||caminho==='/admin/'){
+        res.writeHead(302,{...cabecalhos,...extras,Location:'/admin/stitch/metricas.html'});
+        return res.end();
+      }
+      if(caminho==='/admin/metricas')return json(req,res,200,app?{disponivel:true,...app.metricas()}:{disponivel:false},extras);
+      const arquivo=admin.get(caminho);
+      if(!arquivo)return json(req,res,404,{erro:'rota_indisponivel'},extras);
+      req.resume();
+      res.writeHead(200,{...cabecalhos,...extras,'Content-Type':arquivo.tipo,'Content-Length':arquivo.corpo.length});
+      return res.end(req.method==='HEAD'?undefined:arquivo.corpo);
+    }
     if (caminho==='/health') {
       if (!leitura) return json(req,res,405,{erro:'metodo_invalido'},{Allow:'GET, HEAD'});
       return json(req,res,200,{status:'ok',modo:app?'estudo':api?'integrado':'previa'});
@@ -88,8 +136,8 @@ export async function criarWeb({apiOptions=null,plataforma=null,publicRoot=raizP
       for (const [nome,valor] of Object.entries(cabecalhos)) res.setHeader(nome,valor);
       return api(req,res);
     }
-    const tela=app && caminho.match(/^\/stitch\/(hoje|perfil|onboarding|aulas|redacao|comunidade|progresso|questoes)(?:-m)?\.html$/);
-    if(tela && leitura){
+    const tela=caminho.match(/^\/stitch\/(hoje|perfil|onboarding|aulas|redacao|comunidade|progresso|questoes)(?:-m)?\.html$/);
+    if(tela && leitura && (app||tela[1]!=='questoes')){
       res.writeHead(302,{...cabecalhos,'Cache-Control':'no-store',Location:'/stitch/estudo.html#'+tela[1]});
       return res.end();
     }
@@ -132,7 +180,7 @@ async function iniciar() {
     if(!r.ok)throw Error('Tutor indisponível');
     return (await r.json()).resposta;
   }:null;
-  const servidor = await criarWeb({apiOptions,plataforma:arquivo?{arquivo,origem,tutor}:null});
+  const servidor = await criarWeb({apiOptions,adminPassword:process.env.PREPARA_ADMIN_PASSWORD??null,plataforma:arquivo?{arquivo,origem,tutor}:null});
   servidor.once('error',()=>{console.error('Falha ao iniciar servidor');process.exitCode=1;});
   servidor.listen(porta,'0.0.0.0',()=>console.log('Prepara HTTP pronto na porta '+porta));
   let fechando=false;

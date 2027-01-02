@@ -195,8 +195,8 @@
         </a>
 
         <div class="flex items-center gap-gutter-xs">
-          <a href="planos-m.html" class="inline-flex items-center justify-center rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface">
-            Planos
+          <a href="login-m.html" class="inline-flex items-center justify-center rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface">
+            Entrar
           </a>
           <a href="#founder" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-1 rounded-full bg-light-primary text-light-on-primary px-3.5 py-1.5 font-label text-label-sm">
             <span>Garantir vaga</span>
@@ -207,6 +207,7 @@
     </header>
 
     <main class="flex-1">
+      <nav aria-label="Mais opções" class="flex justify-center gap-6 py-2 border-b border-light-outline-variant font-label text-label-md"><a href="metodologia.html">Metodologia</a><a href="planos-m.html">Planos</a><a href="questoes-m.html">Questões</a></nav>
 
       <!-- 1. Hero + Waitlist + Compact Interactive Demo -->
       <section id="inicio" class="py-8 border-b border-light-outline-variant overflow-hidden">
@@ -708,11 +709,11 @@
           </div>
 
           <div role="tablist" aria-label="Assuntos dos agentes" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-            <button type="button" role="tab" data-agent-idx="0" aria-selected="true" class="agent-tab shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-label text-label-sm bg-light-primary text-light-on-primary">Questões</button>
-            <button type="button" role="tab" data-agent-idx="1" aria-selected="false" class="agent-tab shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-label text-label-sm bg-light-surface text-light-on-surface-variant border border-light-outline-variant">Vestibulares</button>
-            <button type="button" role="tab" data-agent-idx="2" aria-selected="false" class="agent-tab shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-label text-label-sm bg-light-surface text-light-on-surface-variant border border-light-outline-variant">Curso</button>
-            <button type="button" role="tab" data-agent-idx="3" aria-selected="false" class="agent-tab shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-label text-label-sm bg-light-surface text-light-on-surface-variant border border-light-outline-variant">Redação</button>
-            <button type="button" role="tab" data-agent-idx="4" aria-selected="false" class="agent-tab shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-label text-label-sm bg-light-surface text-light-on-surface-variant border border-light-outline-variant">Rotina</button>
+            <button type="button" role="tab" data-agent-idx="0" aria-selected="true" class="agent-tab shrink-0 inline-flex items-center gap-1.5 rounded-full pl-1.5 pr-3 py-1 font-label text-label-sm bg-light-primary text-light-on-primary"><span class="w-5 h-5 rounded-full bg-light-surface flex items-center justify-center overflow-hidden shrink-0"><img src="arte-93ae062634d9.svg" alt class="w-4 h-4 object-contain"></span>Questões</button>
+            <button type="button" role="tab" data-agent-idx="1" aria-selected="false" class="agent-tab shrink-0 inline-flex items-center gap-1.5 rounded-full pl-1.5 pr-3 py-1 font-label text-label-sm bg-light-surface text-light-on-surface-variant border border-light-outline-variant"><span class="w-5 h-5 rounded-full bg-light-surface flex items-center justify-center overflow-hidden shrink-0"><img src="arte-de82a8adbcd5.svg" alt class="w-4 h-4 object-contain"></span>Vestibulares</button>
+            <button type="button" role="tab" data-agent-idx="2" aria-selected="false" class="agent-tab shrink-0 inline-flex items-center gap-1.5 rounded-full pl-1.5 pr-3 py-1 font-label text-label-sm bg-light-surface text-light-on-surface-variant border border-light-outline-variant"><span class="w-5 h-5 rounded-full bg-light-surface flex items-center justify-center overflow-hidden shrink-0"><img src="arte-97b380b10baf.svg" alt class="w-4 h-4 object-contain"></span>Curso</button>
+            <button type="button" role="tab" data-agent-idx="3" aria-selected="false" class="agent-tab shrink-0 inline-flex items-center gap-1.5 rounded-full pl-1.5 pr-3 py-1 font-label text-label-sm bg-light-surface text-light-on-surface-variant border border-light-outline-variant"><span class="w-5 h-5 rounded-full bg-light-surface flex items-center justify-center overflow-hidden shrink-0"><img src="arte-93ae062634d9.svg" alt class="w-4 h-4 object-contain"></span>Redação</button>
+            <button type="button" role="tab" data-agent-idx="4" aria-selected="false" class="agent-tab shrink-0 inline-flex items-center gap-1.5 rounded-full pl-1.5 pr-3 py-1 font-label text-label-sm bg-light-surface text-light-on-surface-variant border border-light-outline-variant"><span class="w-5 h-5 rounded-full bg-light-surface flex items-center justify-center overflow-hidden shrink-0"><img src="arte-00.svg" alt class="w-4 h-4 object-contain"></span>Rotina</button>
           </div>
 
           <div class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
@@ -722,8 +723,8 @@
             <span id="ag-called" class="font-label text-label-sm text-light-on-surface-variant">Mico chamou o Cogui</span>
             <div class="rounded-lg bg-light-primary-container text-light-on-primary-container p-3 flex flex-col gap-2">
               <div class="flex items-start gap-2.5">
-                <div id="ag-who-avatar" class="w-8 h-8 rounded-full bg-light-surface border border-light-outline-variant shrink-0 flex items-center justify-center overflow-hidden">
-                  <svg viewBox="108 96 372 372" class="w-7 h-7" aria-hidden="true"><path fill="#C7FAFF" stroke="#0A1617" stroke-width="18" d="M118 312 97 277 104 230 136 200 172 193 183 156 220 134 254 141 281 117 331 119 375 145 400 183 440 200 463 240 455 285 431 305 435 340 403 373 361 377 336 363 311 391 262 401 221 388 202 366 168 381 136 364 120 332z"></path><g transform="translate(352 288)"><path class="mascote-olho" stroke="#0A1617" stroke-linecap="round" d="M-29-20v40M29-20v40" stroke-width="24"></path></g></svg>
+                <div id="ag-who-avatar" class="w-9 h-9 rounded-full bg-light-surface border border-light-outline-variant shrink-0 flex items-center justify-center overflow-hidden">
+                  <img src="arte-93ae062634d9.svg" alt="Cogui" class="w-7 h-7 object-contain">
                 </div>
                 <div class="flex-1 text-body-sm">
                   <strong id="ag-who" class="font-label block">Cogui</strong>
@@ -1121,7 +1122,14 @@
         { q: '“É importante mudar isso” serve de proposta?', called: 'Mico chamou o Cogui', who: 'Cogui', ans: 'Falta dizer quem faz e como. Ex: prefeituras abrem bibliotecas com monitores locais.', cite: 'Cartilha Redação Enem · pág. 34', sBody: '<p>Responda sempre: <mark class="bg-light-secondary-container px-1 rounded-sm">Quem executa</mark> e <mark class="bg-light-secondary-container px-1 rounded-sm">como viabilizar</mark>.</p>' },
         { q: 'Perdi dois dias. Por onde eu volto?', called: 'Mico responde direto', who: 'Mico', ans: 'Por genética (12 min), que está mais perto de esquecer. O resto foi para sexta e sábado.', cite: 'Seu histórico de revisão', sBody: '<p><strong>Genética</strong> · 19 dias sem ver · 28% de chance de lembrar.</p>' }
       ];
+      const mobileAgentAvatars = {
+        Cogui: '<img src="arte-93ae062634d9.svg" alt="Cogui" class="w-7 h-7 object-contain">',
+        Quivo: '<img src="arte-de82a8adbcd5.svg" alt="Quivo" class="w-7 h-7 object-contain">',
+        Nuno: '<img src="arte-97b380b10baf.svg" alt="Nuno" class="w-7 h-7 object-contain">',
+        Mico: '<img src="arte-00.svg" alt="Mico" class="w-7 h-7 object-contain">'
+      };
       const agentTabs = document.querySelectorAll('.agent-tab');
+      const mobileAvatarEl = document.getElementById('ag-who-avatar');
       agentTabs.forEach((tab) => {
         tab.addEventListener('click', () => {
           const idx = Number(tab.dataset.agentIdx), d = agentsData[idx];
@@ -1130,12 +1138,13 @@
             const active = i === idx;
             t.setAttribute('aria-selected', active ? 'true' : 'false');
             t.className = active
-              ? 'agent-tab shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-label text-label-sm bg-light-primary text-light-on-primary'
-              : 'agent-tab shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-label text-label-sm bg-light-surface text-light-on-surface-variant border border-light-outline-variant';
+              ? 'agent-tab shrink-0 inline-flex items-center gap-1.5 rounded-full pl-1.5 pr-3 py-1 font-label text-label-sm bg-light-primary text-light-on-primary'
+              : 'agent-tab shrink-0 inline-flex items-center gap-1.5 rounded-full pl-1.5 pr-3 py-1 font-label text-label-sm bg-light-surface text-light-on-surface-variant border border-light-outline-variant';
           });
           document.getElementById('ag-question').textContent = d.q;
           document.getElementById('ag-called').textContent = d.called;
           document.getElementById('ag-who').textContent = d.who;
+          if (mobileAvatarEl && mobileAgentAvatars[d.who]) mobileAvatarEl.innerHTML = mobileAgentAvatars[d.who];
           document.getElementById('ag-answer').textContent = d.ans;
           document.getElementById('ag-cite').innerHTML = `<span class="material-symbols-outlined text-body-sm" aria-hidden="true">menu_book</span> ${d.cite}`;
           document.getElementById('ag-source-body').innerHTML = d.sBody;

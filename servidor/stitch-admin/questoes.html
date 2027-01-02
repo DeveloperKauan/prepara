@@ -1,0 +1,1133 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Questões — Prepara</title>
+
+
+
+
+
+
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.96); }
+      70% { transform: scale(1.02); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .entra-suave { animation: fadeSlideUp 220ms cubic-bezier(.22,.9,.24,1) both; }
+    .anim-pop { animation: popIn 280ms cubic-bezier(.22,.9,.24,1) both; }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .mico-float { animation: gentleFloat 3.6s ease-in-out infinite; }
+    @keyframes panelEnter {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    #mico-chat-panel:not([hidden]) { animation: panelEnter 220ms cubic-bezier(0.22, 0.9, 0.24, 1) both; }
+    .hover-lift { transition: transform 160ms cubic-bezier(.22,.9,.24,1), border-color 150ms ease-out; }
+    .hover-lift:hover { transform: translateY(-1px); }
+    .hover-lift:active { transform: scale(0.985); }
+    @media (prefers-reduced-motion: reduce) {
+      .entra-suave, .anim-pop, .mico-float, #mico-chat-panel:not([hidden]) { animation: none !important; }
+      .hover-lift { transition: none !important; }
+      .hover-lift:hover, .hover-lift:active { transform: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="movimento.css">
+  <script defer src="admin-preview.js"></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Top App Shell Header (verbatim parity with Hoje) -->
+    <header class="h-16 shrink-0 border-b border-light-outline-variant bg-light-surface sticky top-0 z-30">
+      <div class="max-w-[1200px] mx-auto px-page-margin h-full flex items-center justify-between gap-gutter-md">
+        <!-- Brand -->
+        <a href="inicio.html" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azul rounded-sm">
+          <img src="arte-01.svg" alt="Prepara" class="w-8 h-8">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Prepara</span>
+        </a>
+
+        <!-- Centered App Navigation Tabs -->
+        <nav aria-label="Navegação do aplicativo" class="inline-flex items-center gap-gutter-xs p-1 rounded-full bg-light-surface-container">
+          <a href="hoje.html" class="inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">today</span>
+            <span data-design-text-token="label-md">Hoje</span>
+          </a>
+          <a href="questoes.html" aria-current="page" class="inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-1.5 font-label text-label-md bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">quiz</span>
+            <span data-design-text-token="label-md">Questões</span>
+          </a>
+          <a href="#redacao" class="inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit_note</span>
+            <span data-design-text-token="label-md">Redação</span>
+          </a>
+          <a href="#progresso" class="inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">monitoring</span>
+            <span data-design-text-token="label-md">Progresso</span>
+          </a>
+        </nav>
+
+        <!-- Right Status & Founder Avatar -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <div class="inline-flex items-center gap-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-1.5">
+            <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">12 dias</span>
+          </div>
+          <div class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container text-light-on-surface px-gutter-md py-1.5">
+            <span id="q-header-goal" data-design-text-token="label-md" class="font-label text-label-md">Medicina · USP</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs pl-gutter-xs">
+            <div class="w-9 h-9 rounded-full bg-light-primary-container flex items-center justify-center shrink-0">
+              <img src="arte-00.svg" alt="Kauan Yuri" class="w-6 h-6">
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Kauan</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Top Header + Smart Presets + Provas em PDF -->
+      <section aria-label="Cabeçalho e modos de estudo" class="entra-suave flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Treino guiado pela sua TRI</h1>
+            <span id="results-count" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums shrink-0 whitespace-nowrap">6.715 questões</span>
+            <span data-design-text-token="label-sm" class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-label text-label-sm tabular-nums shrink-0 whitespace-nowrap">Combo 3x</span>
+          </div>
+
+          <button type="button" id="btn-pdf-exams" class="hover-lift inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-2 font-label text-label-md text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">picture_as_pdf</span>
+            <span data-design-text-token="label-md">Provas em PDF</span>
+          </button>
+        </div>
+
+        <!-- Trilha Personalizada Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant mr-1">Trilha:</span>
+            <button type="button" data-trilha="saude" class="q-trilha-btn rounded-full border-2 border-light-primary bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-label text-label-sm">Saúde</button>
+            <button type="button" data-trilha="exatas" class="q-trilha-btn rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm hover:border-light-primary">Exatas</button>
+            <button type="button" data-trilha="tech" class="q-trilha-btn rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm hover:border-light-primary">Tech</button>
+            <button type="button" data-trilha="humanas" class="q-trilha-btn rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm hover:border-light-primary">Humanas</button>
+            <button type="button" data-trilha="biologicas" class="q-trilha-btn rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm hover:border-light-primary">Biológicas</button>
+          </div>
+          <span id="q-trilha-focus" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Prioridade: Natureza &amp; Fisiologia · 74% de Saúde acertou</span>
+        </div>
+
+        <!-- Instant Command & Filter Bar (replaces clunky sidebar + Buscar button) -->
+        <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <!-- Row 1: Smart Presets + Instant Search -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Modos rápidos de filtro">
+              <button type="button" data-preset="all" aria-pressed="true" class="preset-btn rounded-full px-gutter-md py-1.5 font-label text-label-md bg-light-primary text-light-on-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Tudo</span>
+              </button>
+              <button type="button" data-preset="recommended" aria-pressed="false" class="preset-btn inline-flex items-center gap-1 rounded-full px-gutter-md py-1.5 font-label text-label-md bg-light-surface border border-light-outline-variant text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-sm text-light-primary" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="label-md">Para você</span>
+              </button>
+              <button type="button" data-preset="errors" aria-pressed="false" class="preset-btn inline-flex items-center gap-1.5 rounded-full px-gutter-md py-1.5 font-label text-label-md bg-light-surface border border-light-outline-variant text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Caderno de erros</span>
+                <span class="rounded-full bg-light-error-container text-light-on-error-container px-1.5 py-0.5 font-mono text-label-sm tabular-nums">14</span>
+              </button>
+              <button type="button" data-preset="unanswered" aria-pressed="false" class="preset-btn rounded-full px-gutter-md py-1.5 font-label text-label-md bg-light-surface border border-light-outline-variant text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Não feitas</span>
+              </button>
+            </div>
+
+            <!-- Instant Search -->
+            <div class="relative w-72">
+              <span class="material-symbols-outlined text-body-md text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input type="search" id="search-input" placeholder="Assunto, palavra-chave ou nº..." aria-label="Buscar questões por assunto, palavra-chave ou número" class="w-full rounded-full border border-light-outline-variant bg-light-surface pl-9 pr-4 py-1.5 font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-0">
+            </div>
+          </div>
+
+          <!-- Row 2: Live Inline Facet Filters -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-1 border-t border-light-outline-variant/60">
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <select id="filter-prova" aria-label="Filtrar por prova" class="rounded-full border border-light-outline-variant bg-light-surface pl-3.5 pr-8 py-1.5 font-label text-label-sm text-light-on-surface focus:border-light-primary focus:ring-0 cursor-pointer">
+                <option value="all">Prova: Todas</option>
+                <option value="Provão Paulista">Provão Paulista</option>
+                <option value="Enem">Enem</option>
+                <option value="Fuvest">Fuvest</option>
+                <option value="Unicamp">Unicamp</option>
+              </select>
+
+              <select id="filter-disciplina" aria-label="Filtrar por disciplina" class="rounded-full border border-light-outline-variant bg-light-surface pl-3.5 pr-8 py-1.5 font-label text-label-sm text-light-on-surface focus:border-light-primary focus:ring-0 cursor-pointer">
+                <option value="all">Disciplina: Todas</option>
+                <option value="Matemática">Matemática</option>
+                <option value="Linguagens">Linguagens</option>
+                <option value="Natureza">Natureza</option>
+                <option value="Humanas">Humanas</option>
+              </select>
+
+              <select id="filter-serie" aria-label="Filtrar por série escolar" class="rounded-full border border-light-outline-variant bg-light-surface pl-3.5 pr-8 py-1.5 font-label text-label-sm text-light-on-surface focus:border-light-primary focus:ring-0 cursor-pointer">
+                <option value="all">Série: Todas</option>
+                <option value="1ª série EM">1ª série EM</option>
+                <option value="2ª série EM">2ª série EM</option>
+                <option value="3ª série EM">3ª série EM</option>
+              </select>
+
+              <select id="filter-ano" aria-label="Filtrar por ano" class="rounded-full border border-light-outline-variant bg-light-surface pl-3.5 pr-8 py-1.5 font-label text-label-sm text-light-on-surface focus:border-light-primary focus:ring-0 cursor-pointer">
+                <option value="all">Ano: Todos</option>
+                <option value="2026">2026</option>
+                <option value="2025">2025</option>
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+              </select>
+
+              <select id="filter-formato" aria-label="Filtrar por formato da questão" class="rounded-full border border-light-outline-variant bg-light-surface pl-3.5 pr-8 py-1.5 font-label text-label-sm text-light-on-surface focus:border-light-primary focus:ring-0 cursor-pointer">
+                <option value="all">Formato: Todos</option>
+                <option value="objetiva">Objetiva</option>
+                <option value="dissertativa">Dissertativa</option>
+              </select>
+
+              <select id="filter-idioma" aria-label="Filtrar por idioma" class="rounded-full border border-light-outline-variant bg-light-surface pl-3.5 pr-8 py-1.5 font-label text-label-sm text-light-on-surface focus:border-light-primary focus:ring-0 cursor-pointer">
+                <option value="all">Idioma: Todos</option>
+                <option value="Português">Português</option>
+                <option value="Inglês">Inglês</option>
+                <option value="Espanhol">Espanhol</option>
+              </select>
+
+              <select id="filter-tri" aria-label="Filtrar por faixa TRI" class="rounded-full border border-light-outline-variant bg-light-surface pl-3.5 pr-8 py-1.5 font-label text-label-sm text-light-on-surface focus:border-light-primary focus:ring-0 cursor-pointer">
+                <option value="all">TRI: Todas</option>
+                <option value="Fácil">Fácil (até 620)</option>
+                <option value="Média">Média (620–720)</option>
+                <option value="Difícil">Difícil (720+)</option>
+              </select>
+
+              <button type="button" id="btn-more-filters" aria-expanded="false" class="inline-flex items-center gap-1 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">tune</span>
+                <span data-design-text-token="label-sm">Mais filtros</span>
+              </button>
+
+              <button type="button" id="btn-clear-filters" hidden class="inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 font-label text-label-sm text-light-primary hover:bg-light-primary/10 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">close</span>
+                <span data-design-text-token="label-sm">Limpar</span>
+              </button>
+            </div>
+
+            <!-- Compact Stepper -->
+            <div class="flex items-center gap-gutter-xs">
+              <span id="stepper-label" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums mr-1">1 de 4</span>
+              <button type="button" id="btn-prev-top" aria-label="Questão anterior" class="w-8 h-8 rounded-full border border-light-outline-variant bg-light-surface flex items-center justify-center text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change disabled:opacity-40">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_left</span>
+              </button>
+              <button type="button" id="btn-next-top" aria-label="Próxima questão" class="w-8 h-8 rounded-full border border-light-outline-variant bg-light-surface flex items-center justify-center text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change disabled:opacity-40">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Expandable More Filters Drawer -->
+          <div id="more-filters-panel" hidden class="pt-2 border-t border-light-outline-variant/60 flex flex-wrap items-center gap-gutter-md">
+            <label class="inline-flex items-center gap-2 font-label text-label-sm text-light-on-surface cursor-pointer">
+              <input type="checkbox" id="chk-video" class="rounded-sm border-light-outline-variant text-light-primary focus:ring-0">
+              <span>Com aula no minuto exato</span>
+            </label>
+            <label class="inline-flex items-center gap-2 font-label text-label-sm text-light-on-surface cursor-pointer">
+              <input type="checkbox" id="chk-inedita" class="rounded-sm border-light-outline-variant text-light-primary focus:ring-0">
+              <span>Apenas inéditas Prepara</span>
+            </label>
+            <label class="inline-flex items-center gap-2 font-label text-label-sm text-light-on-surface cursor-pointer">
+              <input type="checkbox" id="chk-comentario" checked class="rounded-sm border-light-outline-variant text-light-primary focus:ring-0">
+              <span>Com resolução comentada</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main 12-Col Workspace: 8 Cols Question Stage + 4 Cols Companion Rail -->
+      <section class="grid grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left 8 Cols: Active Question Card -->
+        <article id="question-stage" class="col-span-8 rounded-xl bg-light-surface border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg entra-suave">
+
+          <!-- Question Meta Header -->
+          <div class="flex items-start justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant/70">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span id="q-number" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Questão 1</span>
+                <span id="q-source" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Provão Paulista · 2026 · 2º dia · Série 3 · V1</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span id="q-subject" data-design-text-token="label-sm" class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-3 py-0.5 font-label text-label-sm">Matemática</span>
+                <span id="q-topic" data-design-text-token="label-sm" class="rounded-full bg-light-surface-container text-light-on-surface-variant px-3 py-0.5 font-label text-label-sm">Razão e aproximação decimal</span>
+              </div>
+            </div>
+
+            <button type="button" id="btn-bookmark" aria-pressed="false" aria-label="Salvar questão no caderno" class="w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface flex items-center justify-center text-light-on-surface-variant hover:text-light-primary hover:border-light-primary transition-colors duration-state-change shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>
+            </button>
+          </div>
+
+          <!-- Question Stem -->
+          <div id="q-stem" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface text-pretty leading-relaxed">
+            Segundo dados do IBGE, o custo médio da construção civil no Brasil passou de R$ 998,00 por metro quadrado, em maio de 2016, para R$ 1.953,00 por metro quadrado, em maio de 2026. O custo médio registrado em maio de 2026 é, aproximadamente, quantas vezes o registrado em maio de 2016?
+          </div>
+
+          <!-- Clean Option List (A-E) with inline eliminate -->
+          <div id="q-options" class="flex flex-col gap-gutter-sm" role="radiogroup" aria-label="Alternativas da questão"></div>
+
+          <!-- Causal Diagnosis / Feedback Banner (appears after answering) -->
+          <div id="q-feedback" hidden class="rounded-lg border p-gutter-md flex items-start gap-gutter-sm entra-suave">
+            <img id="q-feedback-mico" src="arte-00.svg" alt="Mico" class="w-9 h-9 object-contain shrink-0">
+            <div class="flex-1 flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-2">
+                <strong id="q-feedback-title" data-design-text-token="label-lg" class="font-label text-label-lg"></strong>
+                <span id="q-feedback-tag" data-design-text-token="mono-md" class="font-mono text-mono-md"></span>
+              </div>
+              <p id="q-feedback-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant"></p>
+              <div class="flex items-center gap-gutter-sm pt-1">
+                <a id="q-feedback-lesson" href="hoje.html" class="inline-flex items-center gap-1 font-label text-label-sm text-light-primary hover:underline">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">smart_display</span>
+                  <span id="q-feedback-lesson-text">Abrir aula no trecho exato</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Expandable Commented Resolution -->
+          <div id="q-resolution" hidden class="rounded-xl bg-light-primary-container/50 border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm entra-suave">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-9 h-9 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center overflow-hidden shrink-0">
+                <img src="arte-93ae062634d9.svg" alt="Cogui" class="w-7 h-7 object-contain">
+              </span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Cogui · Resolução comentada</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Com fonte oficial da prova</span>
+              </div>
+            </div>
+            <p id="q-resolution-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface leading-relaxed"></p>
+          </div>
+
+          <!-- Game Theory: Confidence Wager (Risk-Reward) & Cohort Benchmark -->
+          <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-2.5 flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="material-symbols-outlined text-body-md text-light-primary shrink-0" aria-hidden="true">groups</span>
+              <span id="q-cohort-bench" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                <strong class="font-label text-light-on-surface">74% de Medicina · USP</strong> acertou em 1m40s · Vença a média
+              </span>
+            </div>
+            <button type="button" id="btn-wager" aria-pressed="false" class="hover-lift inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1 font-label text-label-sm text-light-on-surface hover:border-light-primary transition-colors">
+              <span class="material-symbols-outlined text-body-sm text-light-primary" aria-hidden="true">casino</span>
+              <span id="wager-label">Apostar Confiança (+50 XP / -15 XP)</span>
+            </button>
+          </div>
+
+          <!-- Bottom Action Bar -->
+          <div class="pt-gutter-md border-t border-light-outline-variant/70 flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" id="btn-submit-answer" disabled class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-tinta disabled:opacity-40 disabled:cursor-not-allowed">
+                <span data-design-text-token="label-lg">Responder</span>
+              </button>
+
+              <button type="button" id="btn-toggle-resolution" class="inline-flex items-center justify-center gap-gutter-xs rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-label text-label-md text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">menu_book</span>
+                <span data-design-text-token="label-md">Resolução comentada</span>
+              </button>
+            </div>
+
+            <button type="button" id="btn-next-question" class="inline-flex items-center justify-center gap-gutter-xs rounded-full border border-light-outline-variant bg-light-surface px-gutter-lg py-2.5 font-label text-label-md text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Próxima questão</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Right 4 Cols: Smart Companion Rail (Cogui + Mico Hints + TRI Telemetry + Quick Jump) -->
+        <aside class="col-span-4 flex flex-col gap-gutter-md sticky top-20">
+
+          <!-- Dicas progressivas do Cogui (coordenado pelo Mico) -->
+          <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-11 h-11 rounded-full bg-light-surface border border-light-outline-variant shrink-0 flex items-center justify-center overflow-hidden">
+                  <img src="arte-93ae062634d9.svg" alt="Cogui" class="w-9 h-9 object-contain">
+                </div>
+                <div>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Dicas do Cogui</h2>
+                  <span id="hint-cost-note" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mico chamou · -8 XP do bônus</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-gutter-xs" role="group" aria-label="Níveis de dica">
+              <button type="button" data-hint-idx="0" class="hint-btn inline-flex items-center gap-1 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-sm text-light-primary" aria-hidden="true">explore</span>
+                <span>Como começar</span>
+              </button>
+              <button type="button" data-hint-idx="1" class="hint-btn inline-flex items-center gap-1 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-sm text-light-primary" aria-hidden="true">lightbulb</span>
+                <span>Dica 1</span>
+              </button>
+              <button type="button" data-hint-idx="2" class="hint-btn inline-flex items-center gap-1 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-sm text-light-primary" aria-hidden="true">auto_awesome</span>
+                <span>Dica 2</span>
+              </button>
+              <button type="button" id="btn-open-mico-chat" class="inline-flex items-center gap-1 rounded-full bg-light-primary text-light-on-primary px-3 py-1.5 font-label text-label-sm hover:bg-tinta transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">chat</span>
+                <span>Abrir chat</span>
+              </button>
+            </div>
+
+            <div id="hint-box" hidden class="rounded-xl bg-light-primary-container/60 text-light-on-primary-container border border-light-outline-variant p-3 text-body-sm entra-suave"></div>
+          </div>
+
+          <!-- Contexto na sua trilha (TRI & Stats) -->
+          <div class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-primary font-semibold">NA SUA TRILHA</span>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="rounded-lg bg-light-surface-container-low p-3">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Faixa TRI</span>
+                <strong id="q-tri-badge" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">640 · Média</strong>
+              </div>
+              <div class="rounded-lg bg-light-surface-container-low p-3">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Taxa de acerto</span>
+                <strong id="q-hit-rate" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">62%</strong>
+              </div>
+            </div>
+            <p id="q-trail-note" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Habilidade cobrada com peso alto na Fuvest e no Enem.
+            </p>
+          </div>
+
+          <!-- Quick Jump Navigator -->
+          <div class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Navegar no bloco</span>
+              <span id="block-progress-label" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">0/4 feitas</span>
+            </div>
+            <div id="quick-jump-grid" class="grid grid-cols-4 gap-gutter-xs"></div>
+          </div>
+
+        </aside>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const questions = [
+        {
+          id: 1,
+          prova: 'Provão Paulista',
+          ano: '2026',
+          serie: '3ª série EM',
+          formato: 'objetiva',
+          idioma: 'Português',
+          source: 'Provão Paulista · 2026 · 2º dia · Série 3; aplicação principal · V1',
+          disciplina: 'Matemática',
+          topic: 'Razão e aproximação decimal',
+          triLabel: '640 · Média',
+          triTier: 'Média',
+          hitRate: '62%',
+          preset: ['all', 'recommended', 'unanswered'],
+          hasVideo: true,
+          inedita: false,
+          stem: 'Segundo dados do IBGE, o custo médio da construção civil no Brasil passou de R$ 998,00 por metro quadrado, em maio de 2016, para R$ 1.953,00 por metro quadrado, em maio de 2026. O custo médio registrado em maio de 2026 é, aproximadamente, quantas vezes o registrado em maio de 2016?',
+          options: ['0,96', '2,04', '1,96', '0,51', '9,51'],
+          correct: 2,
+          distractors: [
+            'Você subtraiu os valores em vez de dividir — 0,96 representa a diferença relativa, não a razão.',
+            'Você arredondou para cima de forma imprecisa (1953 ÷ 998 é menor que 2, nunca maior).',
+            'Exato! 1.953 ÷ 998 ≈ 1,956, que aproxima para 1,96.',
+            'Você inverteu a razão (dividiu 998 por 1.953 em vez de 1.953 por 998).',
+            'Erro de ordem de grandeza na vírgula ao dividir por ~1.000.'
+          ],
+          hints: [
+            'Quando a pergunta pede “quantas vezes um valor é o outro”, a operação é uma divisão entre o valor final e o inicial.',
+            'Monte a razão 1.953 ÷ 998. Repare que 998 é quase 1.000 — isso já te dá o valor aproximado de cabeça!',
+            'Como 1.953 < 2 × 998 (= 1.996), o resultado precisa ser um pouco menor que 2.'
+          ],
+          resolution: 'Para saber quantas vezes o custo de 2026 equivale ao de 2016, dividimos 1.953 por 998: 1.953 ÷ 998 ≈ 1,9569, que arredonda para 1,96 (alternativa C).',
+          lessonTime: '03:42'
+        },
+        {
+          id: 2,
+          prova: 'Fuvest',
+          ano: '2025',
+          serie: '2ª série EM',
+          formato: 'objetiva',
+          idioma: 'Português',
+          source: 'Fuvest · 2025 · 1ª fase · Q.60',
+          disciplina: 'Matemática',
+          topic: 'Geometria espacial · Esfera',
+          triLabel: '710 · Média',
+          triTier: 'Média',
+          hitRate: '48%',
+          preset: ['all', 'recommended', 'errors'],
+          hasVideo: true,
+          inedita: false,
+          stem: 'Uma esfera metálica de raio r tem seu raio triplicado em um processo de fundição. A razão entre o volume da nova esfera e o volume da esfera original é igual a:',
+          options: ['3', '6', '9', '18', '27'],
+          correct: 4,
+          distractors: [
+            'Atenção: 3 é a razão linear dos raios, não dos volumes.',
+            'Você dobrou o fator de escala em vez de elevá-lo ao cubo.',
+            'Você usou r² (razão de áreas) no lugar de r³ (razão de volumes) — esse foi o seu erro na terça.',
+            'Misturou fator de área com dobro.',
+            'Perfeito! Volume cresce com o cubo do raio: 3³ = 27.'
+          ],
+          hints: [
+            'Lembre-se da fórmula do volume da esfera: V = (4/3)πr³.',
+            'Compare V_novo com V_original substituindo r por 3r.',
+            'Ao elevar (3r)³ à terceira potência, o fator 3 também vai ao cubo.'
+          ],
+          resolution: 'Como V = (4/3)πr³, ao triplicar o raio temos V_novo = (4/3)π(3r)³ = 27 · (4/3)πr³. Logo, a razão é 27 (alternativa E).',
+          lessonTime: '04:18'
+        },
+        {
+          id: 3,
+          prova: 'Enem',
+          ano: '2024',
+          serie: '1ª série EM',
+          formato: 'objetiva',
+          idioma: 'Português',
+          source: 'Enem · 2024 · Caderno Azul · Q.153',
+          disciplina: 'Matemática',
+          topic: 'Porcentagem e taxa decimal',
+          triLabel: '580 · Fácil',
+          triTier: 'Fácil',
+          hitRate: '74%',
+          preset: ['all', 'errors', 'unanswered'],
+          hasVideo: true,
+          inedita: false,
+          stem: 'Um instituto de pesquisa constatou que, nos últimos dez anos, o crescimento populacional de uma cidade foi de 135,25%. Qual é a representação decimal da taxa percentual desse crescimento?',
+          options: ['13,525', '0,13525', '135,25', '1,3525', '0,013525'],
+          correct: 3,
+          distractors: [
+            'Você andou apenas uma casa decimal para a esquerda (dividiu por 10, não por 100).',
+            'Você andou três casas para a esquerda (dividiu por 1.000).',
+            'Esse é o valor percentual ainda sem dividir por 100.',
+            'Isso! 135,25% = 135,25 ÷ 100 = 1,3525.',
+            'Você dividiu por 10.000 em vez de 100.'
+          ],
+          hints: [
+            'O símbolo % significa “dividido por 100”.',
+            'Dividir um número por 100 desloca a vírgula duas casas para a esquerda.',
+            '135,25 ÷ 100 fica entre 1 e 2.'
+          ],
+          resolution: 'Taxa percentual é a razão por 100: 135,25% = 135,25 / 100 = 1,3525 (alternativa D).',
+          lessonTime: '02:15'
+        },
+        {
+          id: 4,
+          prova: 'Enem',
+          ano: '2025',
+          serie: '1ª série EM',
+          formato: 'objetiva',
+          idioma: 'Português',
+          source: 'Enem · 2025 · Linguagens · Q.28',
+          disciplina: 'Linguagens',
+          topic: 'Variação linguística',
+          triLabel: '610 · Fácil',
+          triTier: 'Fácil',
+          hitRate: '79%',
+          preset: ['all', 'recommended', 'unanswered'],
+          hasVideo: false,
+          inedita: false,
+          stem: 'Em diferentes regiões do Brasil, o mesmo alimento recebe nomes distintos — como “aipim”, “macaxeira” e “mandioca” — sem prejuízo da compreensão entre os falantes. Esse fenômeno evidencia que a língua portuguesa apresenta:',
+          options: [
+            'desvio da norma-padrão que compromete a comunicação.',
+            'variação diatópica ligada à identidade regional dos falantes.',
+            'empobrecimento lexical provocado pela oralidade informal.',
+            'variação diacrônica restrita a textos literários antigos.',
+            'substituição obrigatória de termos indígenas por estrangeirismos.'
+          ],
+          correct: 1,
+          distractors: [
+            'Variação regional não é erro nem compromete a comunicação.',
+            'Correto! Variação diatópica é justamente a variação geográfica/regional.',
+            'Sinônimos enriquecem o léxico, não empobrecem.',
+            'Diacrônica diz respeito ao tempo histórico, não à região.',
+            'O enunciado trata de termos coexistentes em regiões, não de estrangeirismos.'
+          ],
+          hints: [
+            'Observe que a diferença ocorre “em diferentes regiões do Brasil”.',
+            'Na sociolinguística, “dia-tópica” vem de topos (lugar).',
+            'Elimine qualquer alternativa que trate variação regional como “erro” ou “empobrecimento”.'
+          ],
+          resolution: 'A coexistência de “aipim”, “macaxeira” e “mandioca” em regiões distintas caracteriza a variação geográfica (diatópica), alternativa B.',
+          lessonTime: '05:10'
+        },
+        {
+          id: 5,
+          prova: 'Fuvest',
+          ano: '2025',
+          serie: '3ª série EM',
+          formato: 'dissertativa',
+          idioma: 'Português',
+          source: 'Fuvest · 2025 · 2ª fase · Dissertativa · Q.03',
+          disciplina: 'Humanas',
+          topic: 'Urbanização e ilhas de calor',
+          triLabel: '740 · Difícil',
+          triTier: 'Difícil',
+          hitRate: '41%',
+          preset: ['all', 'recommended', 'unanswered'],
+          hasVideo: true,
+          inedita: false,
+          stem: 'Explique dois fatores físicos da superfície urbana que intensificam o fenômeno das ilhas de calor nas metrópoles brasileiras e proponha uma medida de mitigação ligada ao planejamento urbano.',
+          options: [],
+          correct: null,
+          expectedAnswer: 'Critério esperado: citar (1) baixa refletância/albedo de asfalto e concreto e (2) impermeabilização do solo com redução da evapotranspiração; como mitigação, ampliar áreas verdes, parques lineares ou telhados verdes.',
+          hints: [
+            'Pense no balanço de energia: o que o asfalto escuro absorve mais do que uma área vegetada?',
+            'Considere também a falta de água no solo para evaporação (calor latente).',
+            'Feche com uma intervenção concreta de infraestrutura verde.'
+          ],
+          resolution: 'A resposta completa articula dois mecanismos físicos (alto armazenamento térmico de materiais escuros/baixo albedo e redução da evapotranspiração pela impermeabilização) com uma medida espacial de mitigação (corredores verdes, arborização urbana ou pavimentos permeáveis).',
+          lessonTime: '06:25'
+        },
+        {
+          id: 6,
+          prova: 'Enem',
+          ano: '2024',
+          serie: '2ª série EM',
+          formato: 'objetiva',
+          idioma: 'Inglês',
+          source: 'Enem · 2024 · Linguagens · Inglês · Q.04',
+          disciplina: 'Linguagens',
+          topic: 'Compreensão de texto em inglês',
+          triLabel: '590 · Fácil',
+          triTier: 'Fácil',
+          hitRate: '71%',
+          preset: ['all', 'unanswered'],
+          hasVideo: true,
+          inedita: false,
+          stem: '“The city’s new bike-sharing program cut short car trips by 18% in its first six months, though winter weather still limits daily adoption.” Segundo o trecho, o programa de bicicletas compartilhadas:',
+          options: [
+            'eliminou totalmente as viagens curtas de carro.',
+            'reduziu viagens curtas de carro em 18%, mas enfrenta limitação climática no inverno.',
+            'teve adesão maior no inverno do que no verão.',
+            'foi cancelado após seis meses de operação.',
+            'atende apenas turistas durante os fins de semana.'
+          ],
+          correct: 1,
+          distractors: [
+            '“Cut by 18%” indica redução parcial, não eliminação total.',
+            'Exato! “cut short car trips by 18%” + “though winter weather still limits daily adoption”.',
+            'O texto afirma o oposto: o inverno ainda limita a adesão diária.',
+            '“In its first six months” refere-se ao período inicial medido, não a cancelamento.',
+            'Não há menção a turistas ou fins de semana.'
+          ],
+          hints: [
+            'Atenção ao verbo frasal “cut ... by 18%” (reduziu em 18%).',
+            'A conjunção “though” introduz uma ressalva ligada ao clima (“winter weather”).'
+          ],
+          resolution: 'O trecho destaca a queda de 18% nas viagens curtas de carro nos seis primeiros meses, com a ressalva de que o clima de inverno ainda limita o uso diário (alternativa B).',
+          lessonTime: '02:50'
+        }
+      ];
+
+      let state = {
+        preset: 'all',
+        search: '',
+        prova: 'all',
+        disciplina: 'all',
+        serie: 'all',
+        ano: 'all',
+        formato: 'all',
+        idioma: 'all',
+        tri: 'all',
+        currentIdx: 0,
+        answers: {}, // { [id]: { selected: number, textAnswer: string, submitted: boolean, eliminated: number[] } }
+        bookmarks: {}
+      };
+
+      const filteredQuestions = () => {
+        return questions.filter((q) => {
+          if (state.preset !== 'all' && !q.preset.includes(state.preset)) return false;
+          if (state.prova !== 'all' && q.prova !== state.prova) return false;
+          if (state.disciplina !== 'all' && q.disciplina !== state.disciplina) return false;
+          if (state.serie !== 'all' && q.serie !== state.serie) return false;
+          if (state.ano !== 'all' && q.ano !== state.ano) return false;
+          if (state.formato !== 'all' && q.formato !== state.formato) return false;
+          if (state.idioma !== 'all' && q.idioma !== state.idioma) return false;
+          if (state.tri !== 'all' && q.triTier !== state.tri) return false;
+          if (state.search.trim()) {
+            const term = state.search.toLowerCase();
+            const hay = `${q.id} ${q.prova} ${q.disciplina} ${q.serie} ${q.formato} ${q.idioma} ${q.topic} ${q.stem}`.toLowerCase();
+            if (!hay.includes(term)) return false;
+          }
+          return true;
+        });
+      };
+
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      function getQState(id) {
+        if (!state.answers[id]) state.answers[id] = { selected: null, textAnswer: '', submitted: false, eliminated: [] };
+        return state.answers[id];
+      }
+
+      function render() {
+        const list = filteredQuestions();
+        const total = list.length;
+        if (state.currentIdx >= total) state.currentIdx = Math.max(0, total - 1);
+
+        const hasFilter = state.preset !== 'all' || state.prova !== 'all' || state.disciplina !== 'all' || state.serie !== 'all' || state.ano !== 'all' || state.formato !== 'all' || state.idioma !== 'all' || state.tri !== 'all' || state.search.trim() !== '';
+        document.getElementById('btn-clear-filters').hidden = !hasFilter;
+        document.getElementById('results-count').textContent = total === questions.length && !hasFilter ? '6.715 questões' : `${total} encontrada${total === 1 ? '' : 's'}`;
+        document.getElementById('stepper-label').textContent = total ? `${state.currentIdx + 1} de ${total}` : '0 de 0';
+        document.getElementById('btn-prev-top').disabled = state.currentIdx <= 0;
+        document.getElementById('btn-next-top').disabled = state.currentIdx >= total - 1;
+
+        const doneCount = Object.values(state.answers).filter((a) => a.submitted).length;
+        document.getElementById('block-progress-label').textContent = `${doneCount}/${questions.length} feitas`;
+
+        // Quick jump grid
+        const jumpGrid = document.getElementById('quick-jump-grid');
+        jumpGrid.innerHTML = list.map((item, idx) => {
+          const qs = getQState(item.id);
+          const isCur = idx === state.currentIdx;
+          let cls = 'h-9 rounded-md font-mono text-label-md border transition-colors duration-state-change ';
+          if (isCur) cls += 'border-light-primary bg-light-primary text-light-on-primary';
+          else if (qs.submitted && (item.formato === 'dissertativa' || qs.selected === item.correct)) cls += 'border-light-primary/40 bg-light-secondary-container text-light-on-secondary-container';
+          else if (qs.submitted) cls += 'border-light-error/40 bg-light-error-container text-light-on-error-container';
+          else cls += 'border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:border-light-primary';
+          return `<button type="button" data-jump-idx="${idx}" class="${cls}">${idx + 1}</button>`;
+        }).join('');
+        jumpGrid.querySelectorAll('[data-jump-idx]').forEach((b) => {
+          b.addEventListener('click', () => {
+            state.currentIdx = Number(b.dataset.jumpIdx);
+            render();
+          });
+        });
+
+        if (!total) {
+          document.getElementById('q-number').textContent = 'Nenhuma questão encontrada';
+          document.getElementById('q-source').textContent = 'Tente limpar um filtro ou buscar por outro termo.';
+          document.getElementById('q-stem').textContent = '';
+          document.getElementById('q-options').innerHTML = '';
+          document.getElementById('q-feedback').hidden = true;
+          document.getElementById('q-resolution').hidden = true;
+          return;
+        }
+
+        const q = list[state.currentIdx];
+        const qs = getQState(q.id);
+
+        document.getElementById('q-number').textContent = `Questão ${state.currentIdx + 1}`;
+        document.getElementById('q-source').textContent = `${q.source} · ${q.serie} · ${q.idioma}`;
+        document.getElementById('q-subject').textContent = q.disciplina;
+        document.getElementById('q-topic').textContent = q.formato === 'dissertativa' ? `${q.topic} · Dissertativa` : q.topic;
+        document.getElementById('q-stem').textContent = q.stem;
+        document.getElementById('q-tri-badge').textContent = q.triLabel;
+        document.getElementById('q-hit-rate').textContent = q.hitRate;
+        document.getElementById('q-resolution-text').textContent = q.resolution;
+        document.getElementById('q-resolution').hidden = true;
+        document.getElementById('hint-box').hidden = true;
+
+        // Bookmark
+        const bmBtn = document.getElementById('btn-bookmark');
+        const bmOn = !!state.bookmarks[q.id];
+        bmBtn.setAttribute('aria-pressed', bmOn ? 'true' : 'false');
+        bmBtn.querySelector('.material-symbols-outlined').textContent = bmOn ? 'bookmark' : 'bookmark_border';
+
+        // Options or Dissertativa response box
+        const optsEl = document.getElementById('q-options');
+        const submitBtn = document.getElementById('btn-submit-answer');
+
+        if (q.formato === 'dissertativa') {
+          optsEl.innerHTML = `
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="dissertativa-input" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Sua resposta dissertativa</label>
+              <textarea
+                id="dissertativa-input"
+                rows="5"
+                ${qs.submitted ? 'disabled' : ''}
+                placeholder="Estruture sua resposta em tópicos ou parágrafo objetivo..."
+                class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low p-gutter-md font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-0"
+              >${qs.textAnswer || ''}</textarea>
+            </div>
+          `;
+          const ta = document.getElementById('dissertativa-input');
+          ta.addEventListener('input', (e) => {
+            qs.textAnswer = e.target.value;
+            submitBtn.disabled = !qs.textAnswer.trim() || qs.submitted;
+          });
+          submitBtn.disabled = !qs.textAnswer.trim() || qs.submitted;
+        } else {
+          optsEl.innerHTML = q.options.map((opt, idx) => {
+            const isSel = qs.selected === idx;
+            const isElim = qs.eliminated.includes(idx);
+            const isRight = qs.submitted && idx === q.correct;
+            const isWrongSel = qs.submitted && isSel && idx !== q.correct;
+
+            let rowCls = 'group rounded-lg border p-3.5 flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ';
+            let badgeCls = 'w-8 h-8 rounded-full font-label text-label-md flex items-center justify-center shrink-0 transition-colors duration-state-change ';
+
+            if (isRight) {
+              rowCls += 'border-light-primary bg-light-secondary-container/70 text-light-on-surface';
+              badgeCls += 'bg-light-primary text-light-on-primary';
+            } else if (isWrongSel) {
+              rowCls += 'border-light-error bg-light-error-container/60 text-light-on-surface';
+              badgeCls += 'bg-light-error text-light-on-error';
+            } else if (isSel) {
+              rowCls += 'border-light-primary bg-light-primary/5 text-light-on-surface';
+              badgeCls += 'bg-light-primary text-light-on-primary';
+            } else {
+              rowCls += 'border-light-outline-variant bg-light-surface hover:border-light-primary/60 text-light-on-surface';
+              badgeCls += 'bg-light-surface-container text-light-on-surface';
+            }
+
+            return `
+              <div class="${rowCls}">
+                <button type="button" data-opt-idx="${idx}" ${qs.submitted ? 'disabled' : ''} class="opt-select flex-1 flex items-center gap-gutter-md text-left min-w-0 ${isElim && !qs.submitted ? 'opacity-40 line-through' : ''}">
+                  <span class="${badgeCls}">${letters[idx]}</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md">${opt}</span>
+                </button>
+                <button type="button" data-elim-idx="${idx}" aria-label="Riscar alternativa ${letters[idx]}" title="Riscar alternativa" class="opt-elim w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant opacity-60 group-hover:opacity-100 hover:bg-light-surface-container transition-opacity duration-state-change shrink-0">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">${isElim ? 'undo' : 'strikethrough_s'}</span>
+                </button>
+              </div>
+            `;
+          }).join('');
+
+          optsEl.querySelectorAll('.opt-select').forEach((b) => {
+            b.addEventListener('click', () => {
+              if (qs.submitted) return;
+              qs.selected = Number(b.dataset.optIdx);
+              render();
+            });
+          });
+          optsEl.querySelectorAll('.opt-elim').forEach((b) => {
+            b.addEventListener('click', (e) => {
+              e.stopPropagation();
+              if (qs.submitted) return;
+              const idx = Number(b.dataset.elimIdx);
+              if (qs.eliminated.includes(idx)) qs.eliminated = qs.eliminated.filter((x) => x !== idx);
+              else qs.eliminated.push(idx);
+              render();
+            });
+          });
+
+          submitBtn.disabled = qs.selected === null || qs.submitted;
+        }
+
+        // Feedback banner
+        const fb = document.getElementById('q-feedback');
+        if (qs.submitted && q.formato === 'dissertativa') {
+          fb.hidden = false;
+          fb.className = 'rounded-lg border p-gutter-md flex items-start gap-gutter-sm entra-suave border-light-primary/40 bg-light-secondary-container/60';
+          document.getElementById('q-feedback-mico').src = 'arte-00.svg';
+          document.getElementById('q-feedback-title').textContent = 'Resposta dissertativa registrada · Compare com a banca';
+          document.getElementById('q-feedback-tag').textContent = 'Banca';
+          document.getElementById('q-feedback-desc').textContent = q.expectedAnswer;
+          document.getElementById('q-feedback-lesson-text').textContent = `Abrir aula no trecho exato (${q.lessonTime})`;
+        } else if (qs.submitted && qs.selected !== null) {
+          const ok = qs.selected === q.correct;
+          fb.hidden = false;
+          fb.className = `rounded-lg border p-gutter-md flex items-start gap-gutter-sm entra-suave ${ok ? 'border-light-primary/40 bg-light-secondary-container/60' : 'border-light-error/40 bg-light-error-container/40'}`;
+          document.getElementById('q-feedback-mico').src = ok ? 'arte-00.svg' : 'arte-02.svg';
+          document.getElementById('q-feedback-title').textContent = ok ? 'Acertou! Habilidade consolidada' : `Você marcou ${letters[qs.selected]} · Salva no Caderno de Erros`;
+          document.getElementById('q-feedback-tag').textContent = ok ? '+TRI' : `Correta: ${letters[q.correct]}`;
+          document.getElementById('q-feedback-desc').textContent = q.distractors[qs.selected];
+          document.getElementById('q-feedback-lesson-text').textContent = `Abrir aula no trecho exato (${q.lessonTime})`;
+        } else {
+          fb.hidden = true;
+        }
+      }
+
+      // Event listeners
+      document.querySelectorAll('.preset-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.preset = b.dataset.preset;
+          state.currentIdx = 0;
+          document.querySelectorAll('.preset-btn').forEach((x) => {
+            const active = x === b;
+            x.setAttribute('aria-pressed', active ? 'true' : 'false');
+            x.className = active
+              ? 'preset-btn inline-flex items-center gap-1.5 rounded-full px-gutter-md py-1.5 font-label text-label-md bg-light-primary text-light-on-primary transition-colors duration-state-change'
+              : 'preset-btn inline-flex items-center gap-1.5 rounded-full px-gutter-md py-1.5 font-label text-label-md bg-light-surface border border-light-outline-variant text-light-on-surface hover:border-light-primary transition-colors duration-state-change';
+          });
+          render();
+        });
+      });
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        state.search = e.target.value;
+        state.currentIdx = 0;
+        render();
+      });
+      document.getElementById('filter-prova').addEventListener('change', (e) => { state.prova = e.target.value; state.currentIdx = 0; render(); });
+      document.getElementById('filter-disciplina').addEventListener('change', (e) => { state.disciplina = e.target.value; state.currentIdx = 0; render(); });
+      document.getElementById('filter-serie').addEventListener('change', (e) => { state.serie = e.target.value; state.currentIdx = 0; render(); });
+      document.getElementById('filter-ano').addEventListener('change', (e) => { state.ano = e.target.value; state.currentIdx = 0; render(); });
+      document.getElementById('filter-formato').addEventListener('change', (e) => { state.formato = e.target.value; state.currentIdx = 0; render(); });
+      document.getElementById('filter-idioma').addEventListener('change', (e) => { state.idioma = e.target.value; state.currentIdx = 0; render(); });
+      document.getElementById('filter-tri').addEventListener('change', (e) => { state.tri = e.target.value; state.currentIdx = 0; render(); });
+
+      document.getElementById('btn-more-filters').addEventListener('click', (e) => {
+        const p = document.getElementById('more-filters-panel');
+        const open = p.hidden;
+        p.hidden = !open;
+        e.currentTarget.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+
+      document.getElementById('btn-clear-filters').addEventListener('click', () => {
+        state.preset = 'all';
+        state.search = '';
+        state.prova = 'all';
+        state.disciplina = 'all';
+        state.serie = 'all';
+        state.ano = 'all';
+        state.formato = 'all';
+        state.idioma = 'all';
+        state.tri = 'all';
+        state.currentIdx = 0;
+        document.getElementById('search-input').value = '';
+        document.getElementById('filter-prova').value = 'all';
+        document.getElementById('filter-disciplina').value = 'all';
+        document.getElementById('filter-serie').value = 'all';
+        document.getElementById('filter-ano').value = 'all';
+        document.getElementById('filter-formato').value = 'all';
+        document.getElementById('filter-idioma').value = 'all';
+        document.getElementById('filter-tri').value = 'all';
+        document.querySelectorAll('.preset-btn').forEach((x) => {
+          const active = x.dataset.preset === 'all';
+          x.setAttribute('aria-pressed', active ? 'true' : 'false');
+          x.className = active
+            ? 'preset-btn inline-flex items-center gap-1.5 rounded-full px-gutter-md py-1.5 font-label text-label-md bg-light-primary text-light-on-primary transition-colors duration-state-change'
+            : 'preset-btn inline-flex items-center gap-1.5 rounded-full px-gutter-md py-1.5 font-label text-label-md bg-light-surface border border-light-outline-variant text-light-on-surface hover:border-light-primary transition-colors duration-state-change';
+        });
+        render();
+      });
+
+      document.getElementById('btn-prev-top').addEventListener('click', () => {
+        if (state.currentIdx > 0) { state.currentIdx -= 1; render(); }
+      });
+      const goNext = () => {
+        const total = filteredQuestions().length;
+        if (state.currentIdx < total - 1) { state.currentIdx += 1; render(); }
+      };
+      document.getElementById('btn-next-top').addEventListener('click', goNext);
+      document.getElementById('btn-next-question').addEventListener('click', goNext);
+
+      let qXp = 1240;
+      let combo = 3;
+      let wagerActive = false;
+      let hintUsedOnCurrent = false;
+
+      const xpBadgeEl = document.getElementById('q-header-xp-val');
+      const comboBadgeEl = document.getElementById('combo-badge');
+      const wagerBtn = document.getElementById('btn-wager');
+      const wagerLabel = document.getElementById('wager-label');
+      const hintCostNote = document.getElementById('hint-cost-note');
+
+      const syncGameTheoryHeader = () => {
+        if (xpBadgeEl) xpBadgeEl.textContent = qXp.toLocaleString('pt-BR') + ' XP';
+        if (comboBadgeEl) {
+          const pct = (combo - 1) * 15;
+          comboBadgeEl.textContent = combo > 1 ? `Combo ${combo}x · +${pct}% XP` : 'Combo 1x · Sem bônus';
+        }
+      };
+
+      if (wagerBtn) {
+        wagerBtn.addEventListener('click', () => {
+          wagerActive = !wagerActive;
+          wagerBtn.setAttribute('aria-pressed', wagerActive ? 'true' : 'false');
+          if (wagerActive) {
+            wagerBtn.className = 'hover-lift inline-flex items-center gap-1.5 rounded-full border border-light-primary bg-light-tertiary-container text-light-on-tertiary-container px-3 py-1 font-label text-label-sm transition-colors';
+            if (wagerLabel) wagerLabel.textContent = 'Aposta 2x ativa (+50 XP / -15 XP)';
+          } else {
+            wagerBtn.className = 'hover-lift inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1 font-label text-label-sm text-light-on-surface hover:border-light-primary transition-colors';
+            if (wagerLabel) wagerLabel.textContent = 'Apostar Confiança (+50 XP / -15 XP)';
+          }
+        });
+      }
+
+      document.getElementById('btn-submit-answer').addEventListener('click', () => {
+        const list = filteredQuestions();
+        const q = list[state.currentIdx];
+        if (!q) return;
+        const qs = getQState(q.id);
+        if (q.formato === 'dissertativa' ? qs.textAnswer.trim() : qs.selected !== null) {
+          const wasSubmitted = qs.submitted;
+          qs.submitted = true;
+          render();
+          if (!wasSubmitted) {
+            const isCorrect = q.formato === 'dissertativa' || qs.selected === q.correct;
+            const hintPenalty = hintUsedOnCurrent ? 8 : 0;
+            if (isCorrect) {
+              combo += 1;
+              const gain = (wagerActive ? 50 : 20) - hintPenalty;
+              qXp += Math.max(5, gain);
+              const tagEl = document.getElementById('q-feedback-tag');
+              if (tagEl) tagEl.textContent = `+${Math.max(5, gain)} XP · Combo ${combo}x`;
+            } else {
+              combo = 1;
+              if (wagerActive) qXp = Math.max(0, qXp - 15);
+              const tagEl = document.getElementById('q-feedback-tag');
+              if (tagEl) tagEl.textContent = wagerActive ? '-15 XP · Combo zerado' : `Correta: ${letters[q.correct]} · Combo zerado`;
+            }
+            hintUsedOnCurrent = false;
+            syncGameTheoryHeader();
+          }
+        }
+      });
+
+      document.getElementById('btn-toggle-resolution').addEventListener('click', () => {
+        const el = document.getElementById('q-resolution');
+        el.hidden = !el.hidden;
+      });
+
+      document.getElementById('btn-bookmark').addEventListener('click', () => {
+        const q = filteredQuestions()[state.currentIdx];
+        if (!q) return;
+        state.bookmarks[q.id] = !state.bookmarks[q.id];
+        render();
+      });
+
+      document.querySelectorAll('.hint-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          const q = filteredQuestions()[state.currentIdx];
+          if (!q) return;
+          const idx = Number(b.dataset.hintIdx);
+          const box = document.getElementById('hint-box');
+          box.textContent = q.hints[idx];
+          box.hidden = false;
+          hintUsedOnCurrent = true;
+          if (hintCostNote) hintCostNote.textContent = 'Dica usada: bônus desta questão reduzido em -8 XP';
+        });
+      });
+
+      render();
+    })();
+  </script>
+
+  <!-- Mico Agent Floating Launcher & Chat -->
+  <div id="mico-agent-widget" class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+    <div id="mico-chat-panel" hidden class="w-80 sm:w-96 rounded-xl bg-light-surface border border-light-outline-variant shadow-lg overflow-hidden flex flex-col">
+      <div class="bg-light-secondary-container/70 border-b border-light-outline-variant px-4 py-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <img src="arte-00.svg" alt="Mico" class="w-8 h-8 object-contain">
+          <div class="flex flex-col">
+            <strong class="font-title text-title-md text-light-on-surface leading-tight">Mico · Tutor da Questão</strong>
+            <span class="font-label text-label-sm text-light-primary">Lendo a questão atual com você</span>
+          </div>
+        </div>
+        <button type="button" id="mico-chat-close" aria-label="Fechar chat do Mico" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="mico-chat-messages" class="p-4 flex flex-col gap-2.5 max-h-64 overflow-y-auto bg-light-surface-container-low/50">
+        <div class="rounded-lg rounded-tl-sm bg-light-surface border border-light-outline-variant p-3 font-body text-body-sm text-light-on-surface">
+          Estou vendo a questão atual. Quer que eu destrinche o enunciado ou explique por que uma alternativa está errada?
+        </div>
+      </div>
+      <form id="mico-chat-form" class="p-3 border-t border-light-outline-variant bg-light-surface flex items-center gap-2">
+        <input type="text" id="mico-chat-input" placeholder="Pergunte sobre esta questão..." aria-label="Mensagem para o Mico" class="flex-1 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3.5 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+        <button type="submit" aria-label="Enviar" class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">send</span>
+        </button>
+      </form>
+    </div>
+
+    <button type="button" id="mico-chat-fab" aria-expanded="false" aria-label="Conversar com o Mico" class="mico-float w-14 h-14 rounded-full bg-light-primary text-light-on-primary shadow-lg ring-8 ring-light-secondary-container/75 flex items-center justify-center hover:scale-105 active:scale-95 transition-transform duration-state-change">
+      <img src="arte-00.svg" alt="Abrir chat com o Mico" class="w-10 h-10 object-contain">
+    </button>
+  </div>
+  <script>
+    (function () {
+      const fab = document.getElementById('mico-chat-fab');
+      const inlineBtn = document.getElementById('btn-open-mico-chat');
+      const panel = document.getElementById('mico-chat-panel');
+      const closeBtn = document.getElementById('mico-chat-close');
+      const form = document.getElementById('mico-chat-form');
+      const input = document.getElementById('mico-chat-input');
+      const msgs = document.getElementById('mico-chat-messages');
+      if (!fab || !panel) return;
+      const toggle = (open) => {
+        panel.hidden = !open;
+        fab.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open && input) input.focus();
+      };
+      fab.addEventListener('click', () => toggle(panel.hidden));
+      if (inlineBtn) inlineBtn.addEventListener('click', () => toggle(true));
+      if (closeBtn) closeBtn.addEventListener('click', () => toggle(false));
+      if (form) form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const v = input.value.trim();
+        if (!v) return;
+        const u = document.createElement('div');
+        u.className = 'self-end rounded-lg rounded-tr-sm bg-light-primary text-light-on-primary px-3 py-2 font-body text-body-sm max-w-[85%]';
+        u.textContent = v;
+        msgs.appendChild(u);
+        input.value = '';
+        setTimeout(() => {
+          const r = document.createElement('div');
+          r.className = 'rounded-lg rounded-tl-sm bg-light-surface border border-light-outline-variant p-3 font-body text-body-sm text-light-on-surface max-w-[90%]';
+          r.textContent = 'Boa pergunta! Olhe para a relação entre os dois valores do enunciado — quer que eu abra o trecho da aula?';
+          msgs.appendChild(r);
+          msgs.scrollTop = msgs.scrollHeight;
+        }, 250);
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var TRILHAS = {
+        saude: { goal: 'Medicina · USP', focus: 'Prioridade: Natureza & Fisiologia · 74% de Saúde acertou' },
+        exatas: { goal: 'Eng. Aeronáutica · USP', focus: 'Prioridade: Matemática & Mecânica · 79% de Exatas acertou' },
+        tech: { goal: 'Ciência da Computação · USP', focus: 'Prioridade: Combinatória & Lógica · 81% de Tech acertou' },
+        humanas: { goal: 'Direito · USP', focus: 'Prioridade: História & Interpretação · 76% de Humanas acertou' },
+        biologicas: { goal: 'Biotecnologia · Unicamp', focus: 'Prioridade: Genética & Bioquímica · 73% de Biológicas acertou' }
+      };
+      function applyQTrilha(id) {
+        var data = TRILHAS[id] || TRILHAS.saude;
+        try { sessionStorage.setItem('admin-preview:prepara_trilha', id); } catch (e) {}
+        document.querySelectorAll('.q-trilha-btn').forEach(function (b) {
+          var active = b.dataset.trilha === id;
+          b.className = active
+            ? 'q-trilha-btn rounded-full border-2 border-light-primary bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-label text-label-sm'
+            : 'q-trilha-btn rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm hover:border-light-primary';
+        });
+        var goal = document.getElementById('q-header-goal');
+        var focus = document.getElementById('q-trilha-focus');
+        if (goal) goal.textContent = data.goal;
+        if (focus) focus.textContent = data.focus;
+      }
+      document.querySelectorAll('.q-trilha-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { applyQTrilha(btn.dataset.trilha); });
+      });
+      var saved = 'saude';
+      try { saved = sessionStorage.getItem('admin-preview:prepara_trilha') || 'saude'; } catch (e) {}
+      applyQTrilha(TRILHAS[saved] ? saved : 'saude');
+    })();
+  </script>
+
+
+</body></html>

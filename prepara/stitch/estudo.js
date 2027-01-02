@@ -52,7 +52,7 @@ function abrir(rota){
   if(location.hash==='#'+rota)render();
   else location.hash=rota;
 }
-const telas={hoje:'Hoje',questoes:'Questões',aulas:'Aulas',redacao:'Redação',progresso:'Progresso',comunidade:'Comunidade'};
+const telas={hoje:'Hoje',questoes:'Questões',aulas:'Aulas',redacao:'Redação',progresso:'Progresso',comunidade:'Comunidade',chatbot:'Chatbot'};
 function cabecalho(rota){
   $('nav').innerHTML=Object.entries(telas).map(([k,v])=>`<a href="#${k}" ${rota===k?'aria-current="page"':''}>${v}</a>`).join('');
   $('#usuario').innerHTML=sessao.usuario?`<a href="#perfil">${escapar(sessao.usuario)}</a><button class="btn small" id="sair">Sair</button>`:botao('Entrar','entrar');
@@ -66,19 +66,57 @@ function cabecalho(rota){
     }catch(e){erro(e);}
   };
 }
+const agentes=[
+  {nome:'Mico',area:'Tutor',img:'arte-05.svg'},
+  {nome:'Cogui',area:'Acadêmico',img:'arte-93ae062634d9.svg'},
+  {nome:'Quivo',area:'Vestibulares',img:'arte-de82a8adbcd5.svg'},
+  {nome:'Nuno',area:'Orientação e comunidade',img:'arte-97b380b10baf.svg'}
+];
+function chat(){
+  main.innerHTML=`<div class="chat-layout">
+    <aside class="panel pilha"><h2>Seus agentes</h2><p class="fine">Mico está disponível. Os outros agentes estão em desenvolvimento.</p>
+      ${agentes.map((a,i)=>`<div class="agent-card ${i?'':'ativo'}"><img src="${a.img}" alt=""><div><strong>${a.nome}</strong><small>${a.area} · ${i?'Em desenvolvimento':'Disponível'}</small></div></div>`).join('')}
+    </aside>
+    <section class="panel pilha chat-painel"><div class="between"><div class="agent-card"><img src="arte-05.svg" alt=""><div><h1>Mico · Tutor</h1><small>Guia de estudo</small></div></div></div>
+      <div class="chat-mensagens" role="log" aria-live="polite"><p class="chat-resposta">Olá! Posso ajudar com conteúdos do acervo e sugestões de revisão. O que você está estudando?</p></div>
+      <form class="pilha"><label>Qual é sua dúvida?<textarea name="pergunta" rows="3" maxlength="900" required placeholder="Ex.: Como revisar equações?"></textarea></label>
+      ${sessao.ia?'<label><input type="checkbox" name="ia"> Autorizar envio da pergunta e contexto ao tutor externo</label>':''}
+      <button class="btn primary">Enviar pergunta</button><small>O histórico desta conversa fica apenas nesta tela.</small></form>
+    </section></div>`;
+  const log=$('.chat-mensagens'),form=$('main form');
+  const msg=(texto,classe)=>{const p=document.createElement('p');p.className=classe;p.textContent=texto;log.append(p);log.scrollTop=log.scrollHeight;return p;};
+  enviar(form,async d=>{
+    msg(d.pergunta,'chat-pergunta');form.reset();
+    const resp=msg('Consultando…','chat-resposta');
+    try{const r=await api('mico',{pergunta:d.pergunta,usarIA:!!d.ia});resp.textContent=(r.ia?'Tutor externo · ':'Guia local · ')+r.resposta;}
+    catch(e){resp.textContent='Não foi possível responder. Tente novamente.';throw e;}
+    finally{log.scrollTop=log.scrollHeight;}
+  });
+}
+function cancelamento(){
+  main.innerHTML=`<div class="estreito pilha"><h1>Assinatura e cancelamento</h1>
+    ${painel('Nenhuma assinatura ativa','<p>O Prepara ainda não realiza cobranças nesta plataforma. Não há pagamento ou renovação para cancelar.</p>'+botao('Voltar ao perfil','perfil','outline'))}</div>`;
+}
 function acesso(rota){
   const criar=rota==='cadastrar',recuperar=rota==='recuperar';
   const titulo=criar?'Criar conta':recuperar?'Recuperar conta':'Entrar';
-  main.innerHTML=`<div class="estreito pilha">
-    <div class="painel"><h1>${titulo}</h1><img src="arte-00.svg" alt=""></div>
+  main.innerHTML=`<div class="auth-layout">
+    <div class="pilha"><div><h1>${titulo}</h1><p class="auth-sub">Da primeira dúvida ao primeiro semestre.</p></div>
     <form class="panel pilha">
       ${campo('usuario','Usuário','','text','autocomplete="username" minlength="3" maxlength="32" required')}
       ${criar?'<small>Use um apelido. Ele será visível nos grupos de estudo.</small>':''}
       ${recuperar?campo('codigo','Código de recuperação','','text','required autocomplete="off"'):''}
       ${campo('senha',recuperar?'Nova senha':'Senha','','password',`autocomplete="${criar||recuperar?'new-password':'current-password'}" required minlength="12" maxlength="128"`)}
-      <small>Use pelo menos 12 caracteres.</small><button class="btn primary">${titulo}</button>
+      <div class="between"><small>Use pelo menos 12 caracteres.</small><button type="button" class="btn small" id="mostrar-senha" aria-pressed="false">Mostrar senha</button></div><button class="btn primary">${titulo}</button>
       <div class="between">${criar||recuperar?botao('Já tenho conta','entrar','plain'):botao('Criar conta','cadastrar','outline')}${recuperar?'':botao('Esqueci a senha','recuperar','plain')}</div>
-    </form></div>`;
+    </form></div>
+    <aside class="auth-companion pilha"><span class="etiqueta">PREPARA</span><h2>Seu estudo, com direção.</h2><p>Organize sua rotina, pratique questões e revise seus erros.</p>
+    <div class="auth-agentes">${agentes.map(a=>`<div><img src="${a.img}" alt=""><strong>${a.nome}</strong><small>${a.area}</small></div>`).join('')}</div>
+    <small>Mico é o guia disponível no app. Os demais representam as direções de desenvolvimento da tutoria.</small></aside></div>`;
+  $('#mostrar-senha').onclick=e=>{
+    const campo=$('input[name=senha]'),mostrar=campo.type==='password';campo.type=mostrar?'text':'password';
+    e.currentTarget.setAttribute('aria-pressed',mostrar);e.currentTarget.textContent=mostrar?'Ocultar senha':'Mostrar senha';
+  };
   enviar($('main form'),async d=>{
     const r=await api(criar?'cadastrar':recuperar?'recuperar':'entrar',d);
     if(r.codigo){
@@ -99,7 +137,7 @@ function perfil(snapshot,inicio){
     ${painel('Rotina semanal',`<p>Minutos disponíveis por dia. Use zero nos dias de descanso.</p><div class="dias">${Object.entries(dias).map(([k,v])=>campo(k,v,p.disponibilidade?.[k]??(k==='dom'?0:30),'number','min="0" max="1440" required')).join('')}</div>
       <p class="fine">O plano sugere até 30 questões por dia e prioriza o que você precisa revisar.</p>
       <button class="btn primary">Salvar plano</button>`)}
-  </div></form>`;
+  </div></form>${inicio?'':'<a class="btn outline" href="#cancelamento">Assinatura e cancelamento</a>'}`;
   enviar($('main form'),async d=>{
     const disponibilidade=Object.fromEntries(Object.keys(dias).map(k=>[k,Number(d[k])]));
     await api('perfil',{versao:snapshot.versao,perfil:{...p,nome:d.nome,curso:d.curso,universidade:d.universidade,
@@ -315,6 +353,8 @@ async function render(){
     };
     if(rota==='questoes')banco(sessao.usuario?await dados('progresso'):null,id,pos);
     else if(!sessao.usuario)acesso(rota);
+    else if(rota==='chatbot')chat();
+    else if(rota==='cancelamento')cancelamento();
     else if(rota==='perfil'||rota==='onboarding')perfil(await dados('perfil'),rota==='onboarding');
     else if(rota==='progresso')progresso(await dados('progresso'));
     else if(rota==='aulas')aulas(await dados('aulas'),await dados('progresso'),id);

@@ -1,0 +1,258 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chatbot IA — Prepara</title>
+
+
+
+
+
+
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .msg-enter { animation: fadeSlideUp 220ms cubic-bezier(0.22, 0.9, 0.24, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .msg-enter { animation: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="movimento.css">
+  <script defer src="admin-preview.js"></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Compact Mobile App Header -->
+    <header class="h-14 shrink-0 border-b border-light-outline-variant bg-light-surface sticky top-0 z-30">
+      <div class="px-page-margin-mobile h-full flex items-center justify-between gap-2">
+        <a href="hoje-m.html" class="flex items-center gap-2 shrink-0">
+          <img src="arte-01.svg" alt="Prepara" class="w-7 h-7">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Mico IA</span>
+        </a>
+
+        <div class="flex items-center gap-1.5">
+          <span class="inline-flex items-center gap-1 rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-1 font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">psychology</span>
+            <span>Socrático</span>
+          </span>
+          <button type="button" id="m-btn-new-chat" aria-label="Nova conversa" class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin-mobile py-gutter-md pb-24 flex flex-col gap-gutter-md">
+
+      <!-- 4-Agent Switcher Strip -->
+      <div class="grid grid-cols-4 gap-1.5" role="group" aria-label="Agentes de IA">
+        <button type="button" data-agent="mico" aria-pressed="true" class="m-agent-btn rounded-xl border-2 border-light-primary bg-light-secondary-container/45 py-2 px-1.5 flex flex-col items-center gap-1">
+          <img src="arte-00.svg" alt="Mico" class="w-6 h-6 object-contain">
+          <span class="font-label text-label-sm text-light-on-surface">Mico</span>
+        </button>
+        <button type="button" data-agent="cogui" aria-pressed="false" class="m-agent-btn rounded-xl border border-light-outline-variant bg-light-surface py-2 px-1.5 flex flex-col items-center gap-1">
+          <img src="arte-93ae062634d9.svg" alt="Cogui" class="w-6 h-6 object-contain">
+          <span class="font-label text-label-sm text-light-on-surface">Cogui</span>
+        </button>
+        <button type="button" data-agent="quivo" aria-pressed="false" class="m-agent-btn rounded-xl border border-light-outline-variant bg-light-surface py-2 px-1.5 flex flex-col items-center gap-1">
+          <img src="arte-de82a8adbcd5.svg" alt="Quivo" class="w-6 h-6 object-contain">
+          <span class="font-label text-label-sm text-light-on-surface">Quivo</span>
+        </button>
+        <button type="button" data-agent="nuno" aria-pressed="false" class="m-agent-btn rounded-xl border border-light-outline-variant bg-light-surface py-2 px-1.5 flex flex-col items-center gap-1">
+          <img src="arte-97b380b10baf.svg" alt="Nuno" class="w-6 h-6 object-contain">
+          <span class="font-label text-label-sm text-light-on-surface">Nuno</span>
+        </button>
+      </div>
+
+      <!-- Attached Context Pill -->
+      <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant px-3.5 py-2.5 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <span class="block font-mono text-label-sm text-light-primary">CONTEXTO · ENEM #142</span>
+          <span class="block font-body text-label-sm text-light-on-surface-variant">Logaritmo e crescimento bacteriano</span>
+        </div>
+        <span class="rounded-full bg-light-primary/10 text-light-primary px-2.5 py-0.5 font-mono text-label-sm shrink-0">Ativo</span>
+      </div>
+
+      <!-- Message Stream -->
+      <div id="m-chat-messages" class="flex flex-col gap-3">
+        <article class="msg-enter flex items-start gap-2.5">
+          <img src="arte-00.svg" alt="Mico" class="w-7 h-7 object-contain shrink-0">
+          <div class="rounded-2xl rounded-tl-sm bg-light-surface border border-light-outline-variant p-3.5 flex flex-col gap-2">
+            <span class="font-label text-label-sm text-light-primary">Mico · Tutor Socrático</span>
+            <p class="font-body text-body-sm text-light-on-surface">
+              Vi que você travou na Questão #142. Lembra qual propriedade transforma produto dentro do log em soma?
+            </p>
+            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant px-3 py-2">
+              <span class="font-formula text-title-md text-light-on-surface italic">log<sub>a</sub>(b · c) = log<sub>a</sub>b + log<sub>a</sub>c</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="msg-enter self-end flex flex-col items-end gap-1 max-w-[85%]">
+          <div class="rounded-2xl rounded-tr-sm bg-light-primary text-light-on-primary px-3.5 py-2.5 font-body text-body-sm">
+            Aaaah! Se log(2) = 0,3 e deu 3,3, então t = 3 horas?
+          </div>
+          <span class="font-mono text-label-sm text-light-on-surface-variant">Você · 15:21</span>
+        </article>
+
+        <article class="msg-enter flex items-start gap-2.5">
+          <img src="arte-04.svg" alt="Mico sorrindo" class="w-7 h-7 object-contain shrink-0">
+          <div class="rounded-2xl rounded-tl-sm bg-light-surface border border-light-outline-variant p-3.5 flex flex-col gap-1.5">
+            <span class="font-label text-label-sm text-light-primary">Mico · Acertou!</span>
+            <p class="font-body text-body-sm text-light-on-surface text-balance">
+              Exato! <strong>t = 3 horas</strong>. Quer tentar outra de decaimento exponencial ou revisar sua C5?
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Prompt Chips + Composer -->
+      <div class="mt-auto flex flex-col gap-2 pt-2 border-t border-light-outline-variant">
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-prompt="Me dê só a próxima dica." class="m-quick-chip rounded-full bg-light-surface-container px-3 py-1 font-label text-label-sm text-light-on-surface">
+            Só a dica
+          </button>
+          <button type="button" data-prompt="Crie 2 questões parecidas." class="m-quick-chip rounded-full bg-light-surface-container px-3 py-1 font-label text-label-sm text-light-on-surface">
+            +2 questões
+          </button>
+          <button type="button" data-prompt="Monte um bloco de 45 min hoje." class="m-quick-chip rounded-full bg-light-surface-container px-3 py-1 font-label text-label-sm text-light-on-surface">
+            Bloco 45 min
+          </button>
+        </div>
+
+        <form id="m-chat-composer" class="flex items-center gap-2">
+          <input type="text" id="m-chat-input" placeholder="Pergunte ao Mico..." aria-label="Pergunte ao Mico" class="flex-1 min-w-0 rounded-full border border-light-outline-variant bg-light-surface-container-low px-4 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+          <button type="submit" aria-label="Enviar" class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">send</span>
+          </button>
+        </form>
+      </div>
+
+    </main>
+
+    <!-- Bottom Mobile App Nav -->
+    <nav aria-label="Navegação inferior" class="fixed bottom-0 inset-x-0 h-16 bg-light-surface border-t border-light-outline-variant px-2 flex items-center justify-around z-30">
+      <a href="hoje-m.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">today</span>
+        <span class="font-label text-label-sm">Hoje</span>
+      </a>
+      <a href="questoes-m.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">quiz</span>
+        <span class="font-label text-label-sm">Questões</span>
+      </a>
+      <a href="chatbot-m.html" aria-current="page" class="flex flex-col items-center gap-0.5 text-light-primary">
+        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">forum</span>
+        <span class="font-label text-label-sm">Chat IA</span>
+      </a>
+      <a href="redacao-m.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_note</span>
+        <span class="font-label text-label-sm">Redação</span>
+      </a>
+      <a href="progresso-m.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span>
+        <span class="font-label text-label-sm">Progresso</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const msgs = document.getElementById('m-chat-messages');
+      const form = document.getElementById('m-chat-composer');
+      const input = document.getElementById('m-chat-input');
+      let currentAgent = 'mico';
+      const AGENT_NAMES = { mico: 'Mico', cogui: 'Cogui', quivo: 'Quivo', nuno: 'Nuno' };
+      const AGENT_IMGS = {
+        mico: 'arte-00.svg',
+        cogui: 'arte-93ae062634d9.svg',
+        quivo: 'arte-de82a8adbcd5.svg',
+        nuno: 'arte-97b380b10baf.svg'
+      };
+
+      document.querySelectorAll('.m-agent-btn[data-agent]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentAgent = btn.dataset.agent;
+          document.querySelectorAll('.m-agent-btn[data-agent]').forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'm-agent-btn rounded-xl border-2 border-light-primary bg-light-secondary-container/45 py-2 px-1.5 flex flex-col items-center gap-1'
+              : 'm-agent-btn rounded-xl border border-light-outline-variant bg-light-surface py-2 px-1.5 flex flex-col items-center gap-1';
+          });
+        });
+      });
+
+      function send(text) {
+        const clean = text.trim();
+        if (!clean) return;
+        const u = document.createElement('article');
+        u.className = 'msg-enter self-end flex flex-col items-end gap-1 max-w-[85%]';
+        u.innerHTML = `<div class="rounded-2xl rounded-tr-sm bg-light-primary text-light-on-primary px-3.5 py-2.5 font-body text-body-sm"></div><span class="font-mono text-label-sm text-light-on-surface-variant">Você · agora</span>`;
+        u.querySelector('div').textContent = clean;
+        msgs.appendChild(u);
+
+        setTimeout(() => {
+          const r = document.createElement('article');
+          r.className = 'msg-enter flex items-start gap-2.5';
+          const img = AGENT_IMGS[currentAgent] || 'arte-00.svg';
+          const name = AGENT_NAMES[currentAgent] || 'Mico';
+          r.innerHTML = `
+            <img src="${img}" alt="${name}" class="w-7 h-7 object-contain shrink-0 mt-1">
+            <div class="rounded-2xl rounded-tl-sm bg-light-surface border border-light-outline-variant p-3.5 flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-light-primary">${name}</span>
+              <p class="font-body text-body-sm text-light-on-surface">Boa! Vamos passo a passo: qual variável do enunciado muda com o tempo? A partir dela a gente resolve juntos.</p>
+            </div>
+          `;
+          msgs.appendChild(r);
+          r.scrollIntoView({ behavior: 'smooth', block: 'end' });
+        }, 320);
+      }
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          send(input.value);
+          input.value = '';
+        });
+      }
+
+      document.querySelectorAll('.m-quick-chip[data-prompt]').forEach((chip) => {
+        chip.addEventListener('click', () => send(chip.dataset.prompt));
+      });
+
+      const newBtn = document.getElementById('m-btn-new-chat');
+      if (newBtn) {
+        newBtn.addEventListener('click', () => {
+          msgs.innerHTML = `
+            <article class="msg-enter flex items-start gap-2.5">
+              <img src="arte-00.svg" alt="Mico" class="w-7 h-7 object-contain shrink-0 mt-1">
+              <div class="rounded-2xl rounded-tl-sm bg-light-surface border border-light-outline-variant p-3.5 flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-light-primary">${AGENT_NAMES[currentAgent] || 'Mico'} · Nova conversa</span>
+                <p class="font-body text-body-sm text-light-on-surface">Manda sua dúvida ou trecho de redação que a gente destrava juntos!</p>
+              </div>
+            </article>
+          `;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

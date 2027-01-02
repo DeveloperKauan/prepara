@@ -1,0 +1,499 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cancelar Assinatura — Prepara</title>
+
+
+
+
+
+
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .anim-enter { animation: fadeSlideUp 400ms cubic-bezier(0.22, 0.9, 0.24, 1) both; }
+    .anim-delay-1 { animation-delay: 80ms; }
+    .anim-delay-2 { animation-delay: 160ms; }
+    .cta-pulse { animation: pulseSoft 2.4s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-enter, .cta-pulse { animation: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="movimento.css">
+  <script defer src="admin-preview.js"></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Top App Shell Header -->
+    <header class="h-16 shrink-0 border-b border-light-outline-variant bg-light-surface sticky top-0 z-30">
+      <div class="max-w-[1200px] mx-auto px-page-margin h-full flex items-center justify-between gap-gutter-md">
+        <a href="inicio.html" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azul rounded-sm">
+          <img src="arte-01.svg" alt="Prepara" class="w-8 h-8">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Prepara</span>
+        </a>
+
+        <nav aria-label="Navegação do aplicativo" class="inline-flex items-center gap-gutter-xs p-1 rounded-full bg-light-surface-container">
+          <a href="hoje.html" class="inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">today</span>
+            <span data-design-text-token="label-md">Hoje</span>
+          </a>
+          <a href="questoes.html" class="inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">quiz</span>
+            <span data-design-text-token="label-md">Questões</span>
+          </a>
+          <a href="redacao.html" class="inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit_note</span>
+            <span data-design-text-token="label-md">Redação</span>
+          </a>
+          <a href="progresso.html" class="inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">monitoring</span>
+            <span data-design-text-token="label-md">Progresso</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <div class="inline-flex items-center gap-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-1.5">
+            <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">12 dias</span>
+          </div>
+          <div class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container text-light-on-surface px-gutter-md py-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Medicina · USP</span>
+          </div>
+          <a href="perfil.html" class="flex items-center gap-gutter-xs pl-gutter-xs hover:opacity-80 transition-opacity">
+            <div class="w-9 h-9 rounded-full bg-light-primary-container flex items-center justify-center shrink-0">
+              <img src="arte-00.svg" alt="Kauan Yuri" class="w-6 h-6">
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Kauan</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Retention & Friction Flow -->
+    <main class="flex-1 max-w-[1040px] w-full mx-auto px-page-margin py-gutter-xl pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Urgency Top Strip -->
+      <div class="anim-enter rounded-lg bg-light-error-container/70 border border-light-error/30 px-gutter-md py-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-title-md text-light-error" aria-hidden="true">warning</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-error-container">
+            Atenção: ao cancelar hoje, seu acesso Founder (R$ 29,90/mês) expira e o valor padrão passa para R$ 59,90/mês.
+          </span>
+        </div>
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-error tabular-nums">Founder Nº 042</span>
+      </div>
+
+      <!-- Emotional Mico Hero + Journey Recap -->
+      <section class="anim-enter anim-delay-1 rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-16 h-16 rounded-full bg-light-surface border-2 border-light-outline-variant flex items-center justify-center shrink-0">
+              <img src="arte-09.svg" alt="Mico preocupado" class="w-12 h-12 object-contain">
+            </div>
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-error">SUA JORNADA ATÉ MEDICINA · USP ESTÁ EM RISCO</span>
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface text-balance">
+                Kauan, você já construiu tudo isso. Vai jogar fora?
+              </h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose">
+                Em 4 semanas, seu ritmo colocou você no <strong>Top 8%</strong> dos candidatos da trilha Saúde. Recomeçar do zero em outro lugar custa semanas de revisão.
+              </p>
+            </div>
+          </div>
+
+          <a href="hoje.html" class="cta-pulse shrink-0 inline-flex items-center gap-2 rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg hover:bg-tinta transition-colors shadow-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shield</span>
+            <span>Manter minha assinatura</span>
+          </a>
+        </div>
+
+        <!-- 4-Stat Proof of Value Grid -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-sm">
+          <div class="rounded-lg bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Questões resolvidas</span>
+            <span data-design-text-token="headline-md" class="font-mono text-headline-md text-light-primary tabular-nums">342</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">78% de acerto recente</span>
+          </div>
+
+          <div class="rounded-lg bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Redações corrigidas</span>
+            <span data-design-text-token="headline-md" class="font-mono text-headline-md text-light-primary tabular-nums">8</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Evolução: 680 → 880 pts</span>
+          </div>
+
+          <div class="rounded-lg bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Ofensiva ativa</span>
+            <span data-design-text-token="headline-md" class="font-mono text-headline-md text-light-primary tabular-nums">12 dias</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Será zerada se cancelar</span>
+          </div>
+
+          <div class="rounded-lg bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Ganho na TRI estimada</span>
+            <span data-design-text-token="headline-md" class="font-mono text-headline-md text-light-primary tabular-nums">+48 pts</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">642 → 690 pts projetados</span>
+          </div>
+        </div>
+
+        <!-- Journey Milestones Strip -->
+        <div class="rounded-lg bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Linha do tempo do seu progresso</span>
+            <span data-design-text-token="label-sm" class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-label text-label-sm">Tudo salvo na sua conta</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+            <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-3 flex flex-col gap-1">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary">Semana 1</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Diagnóstico inicial</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mapeou 14 lacunas em Bio e Quím.</span>
+            </div>
+            <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-3 flex flex-col gap-1">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary">Semana 2</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Motor FSRS calibrado</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">100+ questões ajustadas ao seu tempo.</span>
+            </div>
+            <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-3 flex flex-col gap-1">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary">Semana 3</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Salto na Redação</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Subiu +200 pts com foco na C5.</span>
+            </div>
+            <div class="rounded-md bg-light-primary-container/50 border-2 border-light-primary p-3 flex flex-col gap-1">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary">Hoje</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Ritmo de aprovação</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">26h estudadas na sala Medicina USP.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Multi-step Friction & Retention Maze -->
+      <section class="anim-enter anim-delay-2 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left 7 Cols: Interactive 3-Step Obstacle Course -->
+        <div class="lg:col-span-7 rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-light-outline-variant">
+            <span id="cancel-step-label" data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Etapa 1 de 3 · Antes de sair</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Protocolo de retenção</span>
+          </div>
+
+          <!-- STEP 1: Reason + Tailored Counter-Offer -->
+          <div id="cancel-step-1" class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Por que você pensou em parar agora?</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Escolha um motivo para liberarmos uma alternativa sem perda do seu histórico.</p>
+            </div>
+
+            <div class="flex flex-col gap-2" role="radiogroup" aria-label="Motivo do cancelamento">
+              <label class="reason-option rounded-lg border-2 border-light-primary bg-light-surface-container-low p-3.5 flex items-center gap-3 cursor-pointer">
+                <input type="radio" name="cancel-reason" value="price" checked class="w-4 h-4 text-light-primary focus:ring-light-primary">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">O valor pesou no orçamento este mês</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Temos uma condição especial de retenção disponível</span>
+                </div>
+              </label>
+
+              <label class="reason-option rounded-lg border border-light-outline-variant bg-light-surface p-3.5 flex items-center gap-3 cursor-pointer hover:border-light-primary">
+                <input type="radio" name="cancel-reason" value="time" class="w-4 h-4 text-light-primary focus:ring-light-primary">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Estou sem tempo para estudar agora</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Você pode congelar a assinatura sem perder sua ofensiva</span>
+                </div>
+              </label>
+
+              <label class="reason-option rounded-lg border border-light-outline-variant bg-light-surface p-3.5 flex items-center gap-3 cursor-pointer hover:border-light-primary">
+                <input type="radio" name="cancel-reason" value="other" class="w-4 h-4 text-light-primary focus:ring-light-primary">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Quero tentar estudar por conta própria</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Avalie quanto tempo leva para montar revisões manualmente</span>
+                </div>
+              </label>
+            </div>
+
+            <!-- Dynamic Retention Offer Box -->
+            <div id="retention-offer-box" class="rounded-xl bg-light-secondary-container/60 border-2 border-light-primary p-gutter-md flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span id="offer-badge" data-design-text-token="label-sm" class="rounded-full bg-light-primary/10 text-light-primary border border-light-primary/20 px-3 py-0.5 font-label text-label-sm">OFERTA EXCLUSIVA FOUNDER</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary">Válida só nesta tela</span>
+              </div>
+              <h3 id="offer-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Fique por R$ 14,95/mês (50% OFF nos próximos 2 meses)</h3>
+              <p id="offer-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Você mantém suas 342 questões calibradas, correções de redação ilimitadas e seu selo Founder Nº 042 sem pagar o reajuste.
+              </p>
+              <a href="hoje.html" id="accept-offer-btn" class="w-full text-center rounded-full bg-light-primary text-light-on-primary py-3 font-label text-label-lg hover:bg-tinta transition-colors">
+                Aceitar 50% OFF e manter minha vaga
+              </a>
+            </div>
+
+            <!-- Deliberately de-emphasized skip link -->
+            <div class="flex justify-center pt-1">
+              <button type="button" id="to-step-2-btn" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant/75 hover:text-light-on-surface underline">
+                Não quero o desconto, continuar para perda de benefícios
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 2: Mandatory Loss Confirmation Checkboxes (Friction) -->
+          <div id="cancel-step-2" hidden class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Confirme o que será perdido hoje</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Para evitar cancelamentos acidentais, marque os 3 termos abaixo antes de prosseguir.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+              <label class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-3.5 flex items-center gap-3 cursor-pointer">
+                <input type="checkbox" class="loss-check w-5 h-5 rounded text-light-error focus:ring-light-error shrink-0">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Entendo que meu preço Founder de <strong>R$ 29,90/mês</strong> será cancelado permanentemente (novo valor: R$ 59,90/mês).</span>
+              </label>
+
+              <label class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-3.5 flex items-center gap-3 cursor-pointer">
+                <input type="checkbox" class="loss-check w-5 h-5 rounded text-light-error focus:ring-light-error shrink-0">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Entendo que minha curva FSRS de <strong>342 questões</strong> e meu histórico de <strong>8 redações</strong> serão desconectados.</span>
+              </label>
+
+              <label class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-3.5 flex items-center gap-3 cursor-pointer">
+                <input type="checkbox" class="loss-check w-5 h-5 rounded text-light-error focus:ring-light-error shrink-0">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Entendo que minha ofensiva de <strong>12 dias</strong> será zerada e sairei do grupo Medicina USP 2027.</span>
+              </label>
+            </div>
+
+            <a href="hoje.html" class="w-full text-center rounded-full bg-light-primary text-light-on-primary py-3 font-label text-label-lg hover:bg-tinta transition-colors">
+              Mudei de ideia, quero proteger meu progresso
+            </a>
+
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <button type="button" id="back-to-step-1-btn" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary hover:underline">
+                Voltar para ofertas
+              </button>
+              <button type="button" id="to-step-3-btn" disabled data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant/50 cursor-not-allowed underline">
+                Marque os 3 itens para continuar
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 3: Final Barrier (Countdown + Type Confirmation + Pause Option) -->
+          <div id="cancel-step-3" hidden class="flex flex-col gap-gutter-md">
+            <div class="rounded-lg bg-light-secondary-container/70 border border-light-primary p-gutter-md flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">ÚLTIMA CHANCE · PAUSA GRATUITA</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Congele por 30 dias pagando R$ 0</span>
+              </div>
+              <span id="final-countdown" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary bg-light-surface px-3 py-1 rounded-full border border-light-outline-variant tabular-nums">14:59</span>
+            </div>
+
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Em vez de perder tudo, pause sua cobrança por 30 dias e volte exatamente de onde parou, com seus 12 dias de ofensiva e preço Founder intactos.
+            </p>
+
+            <a href="hoje.html" class="w-full text-center rounded-full bg-light-primary text-light-on-primary py-3 font-label text-label-lg hover:bg-tinta transition-colors">
+              Pausar por 30 dias grátis (Recomendado)
+            </a>
+
+            <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-2 mt-2">
+              <label for="confirm-cancel-input" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">
+                Se ainda quiser cancelar tudo, digite exatamente <strong class="font-mono text-light-on-surface">CANCELAR MINHA VAGA</strong> abaixo:
+              </label>
+              <input type="text" id="confirm-cancel-input" placeholder="CANCELAR MINHA VAGA" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-3.5 py-2 font-mono text-mono-md text-light-on-surface focus:border-light-error focus:ring-0">
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <button type="button" id="back-to-step-2-btn" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary hover:underline">
+                  Voltar
+                </button>
+                <button type="button" id="final-cancel-btn" disabled data-design-text-token="label-sm" class="rounded-full border border-light-outline-variant px-4 py-1.5 font-label text-label-sm text-light-on-surface-variant/50 cursor-not-allowed">
+                  Encerrar assinatura definitivamente
+                </button>
+              </div>
+              <p id="final-cancel-feedback" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-light-error pt-1">
+                Cancelamento registrado no final do ciclo. Você ainda pode reverter em 1 clique no Perfil até 15/01.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Sunk-Cost Comparison & Guilt Anchor -->
+        <aside class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">O que muda hoje se você sair</h3>
+            <div class="flex flex-col gap-2.5">
+              <div class="rounded-md bg-light-surface border border-light-outline-variant p-3 flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-body-md text-light-error shrink-0 mt-0.5" aria-hidden="true">close</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Sem revisões FSRS automáticas</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Você volta a montar planilhas manuais e perde o timing antes da Fuvest.</span>
+                </div>
+              </div>
+
+              <div class="rounded-md bg-light-surface border border-light-outline-variant p-3 flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-body-md text-light-error shrink-0 mt-0.5" aria-hidden="true">close</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Sem correção C1–C5 em segundos</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Sua média de 880 pts perde o feedback imediato por competência.</span>
+                </div>
+              </div>
+
+              <div class="rounded-md bg-light-surface border border-light-outline-variant p-3 flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-body-md text-light-error shrink-0 mt-0.5" aria-hidden="true">close</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Sem salas silenciosas de Medicina</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Marina S. e Lucas T. continuam no pacto diário da sala sem você.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-light-primary text-light-on-primary p-gutter-lg flex flex-col gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm opacity-85">CUSTO POR DIA DO SEU PLANO ATUAL</span>
+            <span data-design-text-token="headline-md" class="font-mono text-headline-md tabular-nums">R$ 0,99/dia</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm opacity-90">
+              Menos que um cafezinho por dia para manter todo o seu motor de aprovação ativo até a matrícula.
+            </p>
+          </div>
+        </aside>
+
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const stepLabel = document.getElementById('cancel-step-label');
+      const step1 = document.getElementById('cancel-step-1');
+      const step2 = document.getElementById('cancel-step-2');
+      const step3 = document.getElementById('cancel-step-3');
+
+      const offerBadge = document.getElementById('offer-badge');
+      const offerTitle = document.getElementById('offer-title');
+      const offerDesc = document.getElementById('offer-desc');
+      const acceptOfferBtn = document.getElementById('accept-offer-btn');
+
+      const offersByReason = {
+        price: {
+          badge: 'OFERTA EXCLUSIVA FOUNDER',
+          title: 'Fique por R$ 14,95/mês (50% OFF nos próximos 2 meses)',
+          desc: 'Você mantém suas 342 questões calibradas, correções de redação ilimitadas e seu selo Founder Nº 042 sem pagar o reajuste.',
+          cta: 'Aceitar 50% OFF e manter minha vaga'
+        },
+        time: {
+          badge: 'CONGELAMENTO GRATUITO',
+          title: 'Pause sua assinatura por 30 dias sem perder sua ofensiva',
+          desc: 'Não cobramos nada durante a pausa e seguramos seus 12 dias seguidos, suas notas e seu preço Founder.',
+          cta: 'Pausar 30 dias e proteger meu progresso'
+        },
+        other: {
+          badge: 'GARANTIA DE VALOR',
+          title: 'Teste o plano adaptado de 20 min/dia por 14 dias grátis',
+          desc: 'Se você continuar achando que não economiza horas de estudo, cancelamos na hora sem burocracia.',
+          cta: 'Ativar 14 dias grátis e continuar'
+        }
+      };
+
+      document.querySelectorAll('input[name="cancel-reason"]').forEach((radio) => {
+        radio.addEventListener('change', () => {
+          document.querySelectorAll('.reason-option').forEach((lbl) => {
+            const checked = lbl.querySelector('input').checked;
+            lbl.classList.toggle('border-2', checked);
+            lbl.classList.toggle('border-light-primary', checked);
+            lbl.classList.toggle('bg-light-surface-container-low', checked);
+            lbl.classList.toggle('border', !checked);
+            lbl.classList.toggle('border-light-outline-variant', !checked);
+            lbl.classList.toggle('bg-light-surface', !checked);
+          });
+          const data = offersByReason[radio.value] || offersByReason.price;
+          if (offerBadge) offerBadge.textContent = data.badge;
+          if (offerTitle) offerTitle.textContent = data.title;
+          if (offerDesc) offerDesc.textContent = data.desc;
+          if (acceptOfferBtn) acceptOfferBtn.textContent = data.cta;
+        });
+      });
+
+      const showStep = (num) => {
+        if (step1) step1.hidden = num !== 1;
+        if (step2) step2.hidden = num !== 2;
+        if (step3) step3.hidden = num !== 3;
+        if (stepLabel) {
+          const titles = {
+            1: 'Etapa 1 de 3 · Antes de sair',
+            2: 'Etapa 2 de 3 · Confirmação de perdas',
+            3: 'Etapa 3 de 3 · Barreira final'
+          };
+          stepLabel.textContent = titles[num] || titles[1];
+        }
+      };
+
+      const toStep2Btn = document.getElementById('to-step-2-btn');
+      const backToStep1Btn = document.getElementById('back-to-step-1-btn');
+      const toStep3Btn = document.getElementById('to-step-3-btn');
+      const backToStep2Btn = document.getElementById('back-to-step-2-btn');
+
+      if (toStep2Btn) toStep2Btn.addEventListener('click', () => showStep(2));
+      if (backToStep1Btn) backToStep1Btn.addEventListener('click', () => showStep(1));
+      if (toStep3Btn) toStep3Btn.addEventListener('click', () => showStep(3));
+      if (backToStep2Btn) backToStep2Btn.addEventListener('click', () => showStep(2));
+
+      // Step 2: Require all 3 loss checkboxes
+      const lossChecks = document.querySelectorAll('.loss-check');
+      const updateLossChecks = () => {
+        const allChecked = Array.from(lossChecks).every((c) => c.checked);
+        if (!toStep3Btn) return;
+        toStep3Btn.disabled = !allChecked;
+        toStep3Btn.textContent = allChecked ? 'Continuar para etapa final' : 'Marque os 3 itens para continuar';
+        toStep3Btn.classList.toggle('cursor-not-allowed', !allChecked);
+        toStep3Btn.classList.toggle('text-light-on-surface-variant/50', !allChecked);
+        toStep3Btn.classList.toggle('text-light-error', allChecked);
+      };
+      lossChecks.forEach((c) => c.addEventListener('change', updateLossChecks));
+
+      // Step 3: Require typing CANCELAR MINHA VAGA + countdown timer
+      const confirmInput = document.getElementById('confirm-cancel-input');
+      const finalCancelBtn = document.getElementById('final-cancel-btn');
+      const finalFeedback = document.getElementById('final-cancel-feedback');
+      if (confirmInput && finalCancelBtn) {
+        confirmInput.addEventListener('input', () => {
+          const valid = confirmInput.value.trim().toUpperCase() === 'CANCELAR MINHA VAGA';
+          finalCancelBtn.disabled = !valid;
+          finalCancelBtn.classList.toggle('cursor-not-allowed', !valid);
+          finalCancelBtn.classList.toggle('text-light-on-surface-variant/50', !valid);
+          finalCancelBtn.classList.toggle('bg-light-error', valid);
+          finalCancelBtn.classList.toggle('text-light-on-error', valid);
+          finalCancelBtn.classList.toggle('border-light-error', valid);
+        });
+        finalCancelBtn.addEventListener('click', () => {
+          if (finalFeedback) finalFeedback.hidden = false;
+        });
+      }
+
+      const countdownEl = document.getElementById('final-countdown');
+      let secLeft = 899;
+      if (countdownEl) {
+        setInterval(() => {
+          secLeft = Math.max(0, secLeft - 1);
+          const m = String(Math.floor(secLeft / 60)).padStart(2, '0');
+          const s = String(secLeft % 60).padStart(2, '0');
+          countdownEl.textContent = m + ':' + s;
+        }, 1000);
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -13,7 +13,7 @@ Use o processo Node 24 com um disco persistente privado, gravável e fora da pas
 | `PREPARA_TUTOR_URL` | Opcional. Endpoint HTTPS do serviço do Mico descrito abaixo. |
 | `PREPARA_TUTOR_CHAVE` | Opcional. Chave Bearer do serviço, restrita ao servidor. |
 
-Com as duas primeiras variáveis, execute `npm start`. Confira `/health` com modo `estudo` e abra “Minha conta” na página inicial. A área responsiva usa `/stitch/estudo.html`. Sem `PREPARA_DB`, as telas de demonstração permanecem disponíveis. O modo SQLite e o adaptador de contas anterior `PREPARA_API_ADAPTER` são mutuamente exclusivos.
+Com as duas primeiras variáveis, execute `npm start`. Confira `/health` com modo `estudo` e abra “Minha conta” na página inicial. A área responsiva usa `/stitch/estudo.html`. Sem `PREPARA_DB`, o site e o banco público de questões continuam disponíveis, mas a área de contas não funciona. O modo SQLite e o adaptador de contas anterior `PREPARA_API_ADAPTER` são mutuamente exclusivos.
 
 Para testar o modo com contas em ambiente local Unix:
 
@@ -121,3 +121,11 @@ A rota inicial usa as telas de `prepara/stitch`. O banco de questões público u
 No modo anterior, Perfil e Hoje usam `/v1/perfil` e `/v1/hoje`. Sem sessão, as preferências básicas ficam no navegador. Para contas, o adaptador privado `PREPARA_API_ADAPTER` precisa fornecer `perfis` e pode incluir `autenticarSessao(cookie)`. Essa função deve validar a sessão no provedor e devolver o mesmo UUID opaco de `autenticar`, ou null. O adaptador é responsável pela emissão, expiração e revogação do cookie de sessão HttpOnly, Secure e SameSite. O servidor só aceita escrita com cookie na origem configurada. A API Bearer continua disponível.
 
 As inscrições usam a configuração existente de `prepara/landing/lista.js`. Com endereço nulo, os formulários ficam fechados. Uma inscrição só é confirmada com posição inteira positiva e campo booleano `confirmou` retornados pelo serviço. O recibo na aba não contém o e-mail.
+
+## Painel administrativo e telas Stitch
+
+O site público usa a navegação normal. As 31 telas do Stitch (incluindo as versões desktop/mobile) ficam fora da pasta pública, em `servidor/stitch-admin`. Acesse `/admin` na mesma origem HTTPS do processo Node. Configure **`PREPARA_ADMIN_PASSWORD`** no ambiente do servidor, com uma senha forte de pelo menos 16 caracteres; utilize o usuário `admin` no prompt de autenticação. Sem essa variável, a área administrativa fica desabilitada. Não coloque a senha no Git nem no frontend.
+
+O seletor administrativo permite navegar pelos protótipos do Stitch. Todos são ilustrativos; não realizam pagamentos, não criam contas e não alteram o banco de produção. O quadro “Indicadores reais” consulta somente contagens do SQLite, quando configurado. O acesso exige o serviço Node (não funciona no deploy estático do Netlify). Use HTTPS em produção. O navegador pode manter a autenticação Basic até fechar a sessão do navegador.
+
+Os planos exibem valores previstos, sem checkout real. A conta usa usuário/senha e código de recuperação; autenticação Google e pagamentos ainda não estão integrados. O chatbot público utiliza o tutor real já disponível, com consentimento explícito para IA externa.

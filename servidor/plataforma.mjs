@@ -159,7 +159,10 @@ export function criarPlataforma({arquivo,origem,tutor},raiz,indice,json){
     }
     return comunidade(db,aluno,rota,d);
   }
-  return {fechar:()=>db.close(),async atender(req,res){
+  return {metricas:()=>({
+    ...Object.fromEntries(['alunos','respostas','redacoes','grupos','aulas'].map(t=>[t,db.prepare('SELECT COUNT(*) n FROM '+t).get().n])),
+    sessoesAtivas:db.prepare('SELECT COUNT(*) n FROM sessoes WHERE expira>?').get(Date.now()).n
+  }),fechar:()=>db.close(),async atender(req,res){
     try {json(req,res,200,await executar(req,res));}
     catch(e){json(req,res,e.status||500,{erro:e.status?e.message:'servico_indisponivel'});}
   }};

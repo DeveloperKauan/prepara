@@ -1,33 +1,6 @@
 (() => {
-  const telas = {
-    inicio: 'Início', planos: 'Planos', lista: 'Lista de espera', confirmacao: 'Confirmação',
-    onboarding: 'Primeiros passos', hoje: 'Hoje', aulas: 'Aulas', questoes: 'Questões',
-    redacao: 'Redação', progresso: 'Progresso', comunidade: 'Comunidade', perfil: 'Perfil'
-  };
-  const sufixo = location.pathname.endsWith('-m.html') ? '-m.html' : '.html';
-  const atual = location.pathname.split('/').pop().slice(0, -sufixo.length);
-  const barra = document.createElement('div');
-  barra.className = 'prepara-previa';
-  const menu = document.createElement('select');
-  menu.setAttribute('aria-label', 'Navegar pelas telas do Prepara');
-  for (const [rota, nome] of Object.entries(telas)) {
-    menu.add(new Option(nome, rota, false, rota === atual));
-  }
-  menu.onchange = () => location.assign(menu.value + sufixo);
-  const atalho = document.createElement('a');
-  const publico = ['inicio', 'planos', 'lista', 'confirmacao'].includes(atual);
-  atalho.href = (publico ? 'questoes' : 'inicio') + sufixo;
-  atalho.textContent = publico ? 'Questões →' : 'Voltar ao site';
-  barra.append(atual === 'questoes' ? 'Banco de questões' : 'Demonstração', menu, atalho);
-  document.body.prepend(barra);
-  if (publico) fetch('/health').then(r=>r.json()).then(({modo})=>{
-    if(modo!=='estudo')return;
-    const conta=document.createElement('a');
-    conta.href='estudo.html#hoje';
-    conta.textContent='Minha conta →';
-    barra.replaceChildren('Prepara', atalho, conta);
-  }).catch(()=>{});
-
+  const sufixo=location.pathname.endsWith('-m.html')?'-m.html':'.html';
+  const atual=location.pathname.split('/').pop().replace(/(-m)?\.html$/,'');
   for (const [id, rota] of Object.entries({
     'btn-open-lesson': 'aulas', 'btn-focus-block': 'questoes', 'btn-mobile-start': 'questoes'
   })) {

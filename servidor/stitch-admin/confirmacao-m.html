@@ -1,0 +1,271 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prepara — Reserva Founder e Confirmação</title>
+
+
+
+
+
+
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+
+    @keyframes flutua {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .mico-flutua { animation: flutua 4.2s ease-in-out infinite; }
+
+    @keyframes pulso-vivo {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.45; }
+    }
+    .pulso-vivo { animation: pulso-vivo 2s ease-in-out infinite; }
+
+    .carteira-3d {
+      transition: transform 180ms ease-out, box-shadow 260ms ease, background 360ms ease;
+    }
+    .carteira-tema-ciano { background: linear-gradient(135deg, #FFFFFF 0%, #E2FAF9 55%, #B8F5F2 100%); color: #0A1617; }
+    .carteira-tema-azul { background: linear-gradient(135deg, #FFFFFF 0%, #E8EEFF 55%, #C9D8FF 100%); color: #0A1617; }
+    .carteira-tema-prata { background: linear-gradient(135deg, #FFFFFF 0%, #EAF2F3 55%, #D5E0E2 100%); color: #0A1617; }
+    .carteira-tema-ouro { background: linear-gradient(135deg, #FFFDF5 0%, #FFF3C4 55%, #FFE382 100%); color: #0A1617; }
+    .carteira-tema-mare {
+      background: linear-gradient(120deg, #F6FDFC, #C7FAFF, #D6E4FF, #F6FDFC);
+      background-size: 240% 240%;
+      animation: tema-onda 7s ease infinite;
+      color: #0A1617;
+    }
+    .carteira-tema-aurora {
+      background: linear-gradient(120deg, #F6FDFC, #B8F5F2, #D8E6FF, #F6FDFC);
+      background-size: 260% 260%;
+      animation: tema-onda 8s ease infinite;
+      color: #0A1617;
+    }
+    .carteira-tema-brilho {
+      background: linear-gradient(120deg, #FFF8E6, #FFE3E6, #D6FAF8, #FFF8E6);
+      background-size: 280% 280%;
+      animation: tema-onda 6s ease infinite;
+      color: #0A1617;
+    }
+    @keyframes tema-onda {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-enter { animation: fadeSlideUp 340ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .tactile-press {
+      transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease, border-color 150ms ease;
+    }
+    .tactile-press:active { transform: scale(0.98); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mico-flutua,
+      .pulso-vivo,
+      .anim-enter,
+      .carteira-tema-mare,
+      .carteira-tema-aurora,
+      .carteira-tema-brilho {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="movimento.css">
+  <script defer src="admin-preview.js"></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Compact Mobile Task-Flow Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="px-page-margin-mobile h-14 flex items-center justify-between gap-gutter-sm">
+        <a href="inicio-m.html#inicio" class="inline-flex items-center gap-2 text-light-on-surface rounded-sm" aria-label="Prepara, início">
+          <img src="arte-01.svg" alt="Símbolo Prepara" class="w-7 h-7 object-contain">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Prepara</span>
+        </a>
+
+        <a href="inicio-m.html#inicio" class="inline-flex items-center gap-1 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_back</span>
+          <span>Voltar</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 bg-light-surface-container-low py-6">
+      <div class="px-page-margin-mobile flex flex-col gap-gutter-md">
+
+        <!-- Confirmed Founder Spot -->
+        <section id="step-confirmed" class="anim-enter flex flex-col gap-gutter-md">
+          <div class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md shadow-sm">
+            <div class="flex items-center gap-3">
+              <img src="arte-05.svg" alt="Mico comemorando" class="w-12 h-12 object-contain shrink-0 mico-flutua">
+              <div>
+                <span class="inline-flex items-center gap-1 rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-mono text-label-sm font-semibold">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified</span>
+                  <span>VAGA #043 RESERVADA</span>
+                </span>
+                <h1 data-design-text-token="headline-lg" class="font-headline text-headline-md-mobile text-light-on-surface mt-1">
+                  Lugar travado, <span id="confirmed-name">Kauan</span>.
+                </h1>
+              </div>
+            </div>
+
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Pré-inscrição confirmada para <strong id="confirmed-email" class="text-light-on-surface">kauanyuri@usp.br</strong>. Abertura antecipada em 15 de janeiro.
+            </p>
+
+            <!-- Confirmed Card -->
+            <div id="founder-card-2" class="carteira-3d carteira-tema-ciano rounded-xl p-gutter-md border border-light-outline-variant shadow-sm relative overflow-hidden aspect-[16/10] flex flex-col justify-between">
+              <svg class="founder-curves-svg absolute inset-0 w-full h-full pointer-events-none opacity-25 text-light-primary" viewBox="0 0 360 220" aria-hidden="true"></svg>
+              <div class="relative z-10 flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                  <img src="arte-01.svg" alt="Prepara" class="w-5 h-5 object-contain">
+                  <span class="font-title text-title-md text-light-on-surface">Prepara</span>
+                </div>
+                <span class="rounded-full bg-light-primary/10 text-light-primary px-2.5 py-0.5 font-mono text-label-sm font-semibold">1ST · #043</span>
+              </div>
+              <div class="relative z-10 flex items-end justify-between gap-2">
+                <div>
+                  <p id="confirmed-card-exam" class="font-mono text-label-sm text-light-on-surface-variant">TURMA FOUNDER · 1ª GERAÇÃO</p>
+                  <p id="confirmed-card-name" class="font-title text-title-lg text-light-on-surface">Kauan Yuri</p>
+                </div>
+                <img src="arte-05.svg" alt="Mico comemorando" class="w-12 h-12 object-contain shrink-0 mico-flutua">
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Temas da carteira confirmada">
+              <button type="button" data-card-theme="carteira-tema-ciano" class="theme-dot tactile-press w-6 h-6 rounded-full border-2 border-light-on-surface bg-light-secondary-container" aria-label="Tema Ciano"></button>
+              <button type="button" data-card-theme="carteira-tema-azul" class="theme-dot tactile-press w-6 h-6 rounded-full border border-light-outline-variant bg-gota" aria-label="Tema Azul"></button>
+              <button type="button" data-card-theme="carteira-tema-prata" class="theme-dot tactile-press w-6 h-6 rounded-full border border-light-outline-variant bg-light-surface-container-high" aria-label="Tema Prata"></button>
+              <button type="button" data-card-theme="carteira-tema-ouro" class="theme-dot tactile-press w-6 h-6 rounded-full border border-light-outline-variant bg-amarelo" aria-label="Tema Ouro"></button>
+              <button type="button" data-card-theme="carteira-tema-mare" class="theme-dot tactile-press w-6 h-6 rounded-full border border-light-outline-variant bg-ciano" aria-label="Tema Maré"></button>
+              <button type="button" data-card-theme="carteira-tema-aurora" class="theme-dot tactile-press w-6 h-6 rounded-full border border-light-outline-variant bg-light-primary-container" aria-label="Tema Aurora"></button>
+              <button type="button" data-card-theme="carteira-tema-brilho" class="theme-dot tactile-press w-6 h-6 rounded-full border border-light-outline-variant bg-lingua" aria-label="Tema Brilho"></button>
+            </div>
+
+            <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant px-3 py-2 flex items-center gap-2">
+              <span class="material-symbols-outlined text-body-md text-light-primary shrink-0" aria-hidden="true">edit</span>
+              <input id="card-name-input" type="text" maxlength="28" placeholder="Personalize seu nome na carteira..." aria-label="Personalize seu nome na carteira" class="flex-1 bg-transparent border-0 p-0 font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0 focus:outline-none">
+            </div>
+
+            <!-- Referral Link -->
+            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-2.5 flex items-center justify-between gap-2">
+              <span class="font-mono text-label-sm text-light-on-surface truncate">prepara.edu.br/f/043</span>
+              <button type="button" id="copy-referral-btn" class="tactile-press inline-flex items-center gap-1 rounded-full bg-light-surface border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-surface shrink-0">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">content_copy</span>
+                <span id="copy-referral-label">Copiar</span>
+              </button>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <a href="planos-m.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="tactile-press w-full inline-flex items-center justify-center gap-1.5 rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-md">
+                <span>Explorar planos</span>
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="lista-m.html" class="tactile-press w-full inline-flex items-center justify-center rounded-full border border-light-outline-variant bg-light-surface px-gutter-lg py-2.5 font-label text-label-md text-light-on-surface">
+                Alterar e-mail
+              </a>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Compact Mobile Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-surface py-gutter-lg">
+      <div class="px-page-margin-mobile flex flex-col gap-1.5">
+        <div class="flex items-center gap-2">
+          <img src="arte-01.svg" alt="Prepara" class="w-6 h-6 object-contain">
+          <strong class="font-title text-title-md text-light-primary">Prepara</strong>
+          <span class="font-body text-body-sm text-light-on-surface-variant">· Da primeira dúvida ao primeiro semestre.</span>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant">
+          Independente, sem ligação com Inep ou universidades.
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.founder-curves-svg').forEach((svgEl) => {
+        const paths = [];
+        for (let i = 0; i < 6; i++) {
+          const y0 = 28 + i * 30, y1 = 18 + ((i * 37) % 160), y2 = 40 + ((i * 53) % 150);
+          paths.push(`<path d="M-20 ${y0} C 90 ${y1}, 240 ${y2}, 380 ${y0 + 18}" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="${0.28 + (i % 3) * 0.14}"/>`);
+        }
+        svgEl.innerHTML = paths.join('');
+      });
+
+      try {
+        const savedEmail = sessionStorage.getItem('admin-preview:prepara_waitlist_email') || sessionStorage.getItem('admin-preview:prepara:waitlist');
+        const emailEl = document.getElementById('confirmed-email');
+        if (savedEmail && emailEl) emailEl.textContent = savedEmail;
+        const savedExam = sessionStorage.getItem('admin-preview:prepara_waitlist_exam');
+        const examEl = document.getElementById('confirmed-card-exam');
+        if (savedExam && examEl) examEl.textContent = `TURMA FOUNDER · ${savedExam.toUpperCase()}`;
+      } catch (_) {}
+
+      const nameInput = document.getElementById('card-name-input');
+      const cardNameEl = document.getElementById('confirmed-card-name');
+      const heroNameEl = document.getElementById('confirmed-name');
+      if (nameInput && cardNameEl) {
+        nameInput.addEventListener('input', () => {
+          const val = nameInput.value.trim();
+          cardNameEl.textContent = val || 'Kauan Yuri';
+          if (heroNameEl) heroNameEl.textContent = (val.split(' ')[0]) || 'Kauan';
+        });
+      }
+
+      document.getElementById('copy-referral-btn').addEventListener('click', () => {
+        try { navigator.clipboard.writeText('https://prepara.edu.br/f/043'); } catch (_) {}
+        const lbl = document.getElementById('copy-referral-label');
+        lbl.textContent = 'Copiado!';
+        setTimeout(() => { lbl.textContent = 'Copiar'; }, 2000);
+      });
+
+      const card = document.getElementById('founder-card-2');
+      const themeDots = document.querySelectorAll('.theme-dot[data-card-theme]');
+      const allThemes = Array.from(new Set(Array.from(themeDots).map((d) => d.dataset.cardTheme)));
+      themeDots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const theme = dot.dataset.cardTheme;
+          if (card) {
+            allThemes.forEach((t) => card.classList.remove(t));
+            card.classList.add(theme);
+          }
+          themeDots.forEach((d) => {
+            const active = d.dataset.cardTheme === theme;
+            d.classList.toggle('border-2', active);
+            d.classList.toggle('border-light-on-surface', active);
+            d.classList.toggle('border', !active);
+            d.classList.toggle('border-light-outline-variant', !active);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
