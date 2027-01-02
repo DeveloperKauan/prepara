@@ -1,5 +1,5 @@
-import { monta } from '../landing/landing.js';
-import { arte, icone } from '../landing/icones.js';
+import { monta } from './landing/landing.js';
+import { arte, icone } from './landing/icones.js';
 
 const main = document.querySelector('#conteudo');
 const modo = document.documentElement.dataset.contas;
@@ -7,7 +7,7 @@ await monta(main);
 const topo = main.querySelector('.topo-linha');
 if (modo !== 'off') {
   const login = document.createElement('a');
-  login.href = '../stitch/login.html';
+  login.href = 'login.html';
   login.className = 'acesso';
   login.textContent = 'Login';
   topo.querySelector('.bt').before(login);
@@ -19,6 +19,10 @@ if (destino?.matches('main > section')) destino.scrollIntoView();
 
 // A conta e a inscrição por e-mail são independentes. Só o servidor estabelece a sessão.
 function ligaConta(login) {
+  if (!document.getElementById('conta')) {
+    document.body.insertAdjacentHTML('beforeend',
+      '<div class="lp"><dialog id="conta" aria-labelledby="titulo-conta"><button type="button" class="fechar" aria-label="Fechar">×</button><div id="acesso"></div></dialog></div>');
+  }
   const janela = document.getElementById('conta');
   const area = document.getElementById('acesso');
   const titulos = { entrar: 'Entrar', cadastrar: 'Criar conta', recuperar: 'Recuperar conta' };
@@ -152,7 +156,7 @@ function ligaGuia() {
   const fala = guia.querySelector('p');
   const opcoes = guia.querySelector('.guia-opcoes');
   function mostra(tema) {
-    guia.querySelector('img').src = `../stitch/arte-${tema?.pose || '10'}.svg`;
+    guia.querySelector('img').src = `arte-${tema?.pose || '10'}.svg`;
     fala.textContent = tema?.dica || 'Oi, eu sou o Mico! Qual dessas dúvidas é a sua?';
     opcoes.replaceChildren();
     const opcao = (rotulo, aoClicar) => {

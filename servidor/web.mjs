@@ -18,12 +18,12 @@ const tipos = {
 const telas = ['inicio','planos','lista','confirmacao','onboarding','hoje','aulas','questoes',
   'redacao','progresso','comunidade','perfil'];
 const arquivos = [
-  ...telas.flatMap(nome=>['stitch/'+nome+'.html','stitch/'+nome+'-m.html']),
-  'stitch/metodologia.html','stitch/login.html','stitch/login-m.html','stitch/chatbot.html','stitch/chatbot-m.html','stitch/cancelamento.html',
-  ...['93ae062634d9','97b380b10baf','de82a8adbcd5'].map(x=>'stitch/arte-'+x+'.svg'),
-  ...Array.from({length:15},(_,i)=>'stitch/arte-'+String(i).padStart(2,'0')+'.svg'),
+  ...telas.flatMap(nome=>[nome+'.html',nome+'-m.html']),
+  'metodologia.html','login.html','login-m.html','chatbot.html','chatbot-m.html','cancelamento.html',
+  ...['93ae062634d9','97b380b10baf','de82a8adbcd5'].map(x=>'arte-'+x+'.svg'),
+  ...Array.from({length:15},(_,i)=>'arte-'+String(i).padStart(2,'0')+'.svg'),
   ...['inicio.js','inicio.css','estudo.html','estudo.js','estudo.css','tela.js','navegacao.js','banco.css','inscricao.js','conta.js','estilos.css','movimento.css','fontes.css','material-LICENSE.txt',
-    'instrument-serif-LICENSE.txt','source-code-pro-LICENSE.txt'].map(nome=>'stitch/'+nome),
+    'instrument-serif-LICENSE.txt','source-code-pro-LICENSE.txt'],
   'index.html','app.js','demo.js','state.js','ui.js','workspace.js','practice.js','report.js',
   'plano-semanal.js','plano-ui.js','acervo.js','acervo-indice.js','acervo-provao-indice.js',
   'banco.js',
@@ -76,20 +76,24 @@ export async function criarWeb({apiOptions=null,plataforma=null,publicRoot=raizP
     for(const nome of nomes){
       const arq=join(pasta,nome);
       if(!(await lstat(arq)).isFile()||await realpath(arq)!==arq)throw Error('Prévia inválida');
-      admin.set('/admin/stitch/'+nome,{tipo:tipos[nome.slice(nome.lastIndexOf('.'))],corpo:await readFile(arq)});
+      admin.set('/admin/'+nome,{tipo:tipos[nome.slice(nome.lastIndexOf('.'))],corpo:await readFile(arq)});
     }
     for(const [rota,arq] of publicos)
-      if(rota.startsWith('/assets/')||/\/stitch\/[^/]+\.(?:svg|css|woff2)$/.test(rota))admin.set('/admin'+rota,arq);
+      if(rota.startsWith('/assets/')||/^\/[^/]+\.(?:svg|css|woff2)$/.test(rota))admin.set('/admin'+rota,arq);
   }
   const indice=plataforma?new Map():null;
   const questoes = somenteLista ? null : await carregarQuestoes(indice);
   if(plataforma && apiOptions)throw Error('Selecione apenas um provedor de contas');
   const app=plataforma?criarPlataforma(plataforma,raiz,indice,json):null;
   // O mesmo documento responsivo atende links antigos e novos. Só ofereça contas com SQLite.
-  const capa = publicos.get('/stitch/inicio.html');
-  if (app) capa.corpo = Buffer.from(capa.corpo.toString().replace('data-contas="off"',
-    somenteLista ? 'data-contas="lista"' : 'data-contas="estudo"'));
-  publicos.set('/stitch/inicio-m.html',capa);
+  const modoContas = somenteLista ? 'lista' : 'estudo';
+  const capa = publicos.get('/inicio.html');
+  if (app) {
+    capa.corpo = Buffer.from(capa.corpo.toString().replace('data-contas="off"', `data-contas="${modoContas}"`));
+    const idx = publicos.get('/index.html');
+    publicos.set('/index.html', {...idx, corpo: Buffer.from(idx.corpo.toString().replace('data-contas="off"', `data-contas="${modoContas}"`))});
+  }
+  publicos.set('/inicio-m.html',capa);
   if (somenteLista) publicos.set('/index.html',capa);
   publicos.set('/',publicos.get('/index.html'));
   // Nunca habilitar endpoints de laboratório neste servidor.
@@ -100,6 +104,7 @@ export async function criarWeb({apiOptions=null,plataforma=null,publicRoot=raizP
     if (url.length>2048) return json(req,res,414,{erro:'consulta_grande'});
     // Não normalizar nem decodificar caminhos; somente caminhos públicos literais.
     const caminho = url.split('?')[0];
+    const consulta = url.includes('?') ? url.slice(url.indexOf('?')) : '';
     if (!caminho.startsWith('/') || caminho.startsWith('//') || /[%\\\\]/.test(caminho)
         || caminho.split('/').some(p=>p==='.'||p==='..'))
       return json(req,res,400,{erro:'pedido_invalido'});
@@ -120,8 +125,16 @@ export async function criarWeb({apiOptions=null,plataforma=null,publicRoot=raizP
       }
       if(!leitura)return json(req,res,405,{erro:'metodo_invalido'},{...extras,Allow:'GET, HEAD'});
       if(caminho==='/admin'||caminho==='/admin/'){
-        res.writeHead(302,{...cabecalhos,...extras,Location:'/admin/stitch/metricas.html'});
+        res.writeHead(302,{...cabecalhos,...extras,Location:'/admin/metricas.html'});
         return res.end();
+      }
+      if(caminho.startsWith('/admin/stitch/')){
+        const destino='/admin/'+caminho.slice('/admin/stitch/'.length);
+        if(admin.has(destino)){
+          res.writeHead(302,{...cabecalhos,...extras,Location:destino});
+          return res.end();
+        }
+        return json(req,res,404,{erro:'rota_indisponivel'},extras);
       }
       if(caminho==='/admin/metricas')return json(req,res,200,app?{disponivel:true,...app.metricas()}:{disponivel:false},extras);
       const arquivo=admin.get(caminho);
@@ -137,13 +150,21 @@ export async function criarWeb({apiOptions=null,plataforma=null,publicRoot=raizP
     if (somenteLista) {
       if (app && /^\/v1\/app\/(sessao|entrar|cadastrar|recuperar|sair)$/.test(caminho))
         return app.atender(req,res);
-      if (leitura && /^\/stitch\/login(-m)?\.html$/.test(caminho)) {
+      if (leitura && /^\/(?:stitch\/)?login(-m)?\.html$/.test(caminho)) {
         res.writeHead(302,{...cabecalhos,'Cache-Control':'no-store',Location:app?'/#entrar':'/'});
+        return res.end();
+      }
+      if (leitura && /^\/stitch\/inicio(-m)?\.html$/.test(caminho)) {
+        res.writeHead(302,{...cabecalhos,'Cache-Control':'no-store',Location:'/'+consulta});
+        return res.end();
+      }
+      if (leitura && (/^\/stitch\/arte-\d{2}\.svg$/.test(caminho) || /^\/stitch\/inicio\.(js|css)$/.test(caminho))) {
+        res.writeHead(302,{...cabecalhos,'Cache-Control':'no-store',Location:caminho.slice(7)+consulta});
         return res.end();
       }
       // Sem atalhos para o app, mesmo com sessão ou um link direto para o banco de questões.
       const permitido = caminho==='/' || caminho==='/index.html' || caminho.startsWith('/landing/')
-        || caminho.startsWith('/assets/') || /^\/stitch\/arte-\d{2}\.svg$/.test(caminho) || /^\/stitch\/inicio(-m)?\.(html|js|css)$/.test(caminho);
+        || caminho.startsWith('/assets/') || /^\/arte-\d{2}\.svg$/.test(caminho) || /^\/inicio(-m)?\.(html|js|css)$/.test(caminho);
       if (!permitido) return json(req,res,404,{erro:'rota_indisponivel'});
     }
     if (caminho==='/v1/questoes'||caminho.startsWith('/v1/questoes/')) return questoes(req,res,url,json);
@@ -154,9 +175,17 @@ export async function criarWeb({apiOptions=null,plataforma=null,publicRoot=raizP
       for (const [nome,valor] of Object.entries(cabecalhos)) res.setHeader(nome,valor);
       return api(req,res);
     }
-    const tela=caminho.match(/^\/stitch\/(hoje|perfil|onboarding|aulas|redacao|comunidade|progresso|questoes)(?:-m)?\.html$/);
+    if (leitura && /^\/stitch\/inicio(-m)?\.html$/.test(caminho)) {
+      res.writeHead(302,{...cabecalhos,'Cache-Control':'no-store',Location:'/'+consulta});
+      return res.end();
+    }
+    const tela=caminho.match(/^\/(?:stitch\/)?(hoje|perfil|onboarding|aulas|redacao|comunidade|progresso|questoes)(?:-m)?\.html$/);
     if(tela && leitura && (app||tela[1]!=='questoes')){
-      res.writeHead(302,{...cabecalhos,'Cache-Control':'no-store',Location:'/stitch/estudo.html#'+tela[1]});
+      res.writeHead(302,{...cabecalhos,'Cache-Control':'no-store',Location:'/estudo.html#'+tela[1]});
+      return res.end();
+    }
+    if (leitura && caminho.startsWith('/stitch/') && publicos.has(caminho.slice(7))) {
+      res.writeHead(302,{...cabecalhos,'Cache-Control':'no-store',Location:caminho.slice(7)+consulta});
       return res.end();
     }
     const arquivo = publicos.get(caminho);

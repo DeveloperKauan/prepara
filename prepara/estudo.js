@@ -1,4 +1,4 @@
-import {montarBanco} from '../banco.js';
+import {montarBanco} from './banco.js';
 
 const $=s=>document.querySelector(s);
 const main=$('main');
@@ -276,7 +276,7 @@ function banco(r,tipo,pos){
   desmontar=montarBanco($('#acervo'),'',{tipo,pos:Number(pos),opcoes,
     responder:r?(id,escolha,operacao)=>api('responder',{id,escolha,operacao}):null});
   main.append($('#provas').content.cloneNode(true));
-  $('.bq-titulo a').href='../index.html#questoes/fontes';
+  $('.bq-titulo a').href='index.html#questoes/fontes';
 }
 function aulas(catalogo,r,id){
   const a=catalogo.find(x=>x.id===id);

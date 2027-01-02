@@ -192,7 +192,7 @@ export function ligaDemonstracao(main, sinal, aoTrocar) {
     demo.dataset.tem = tem;
     const mico = demo.querySelector('[data-quem="aluno"] img');
     const pose = lista.includes('marcou') ? '07' : '10';
-    if (!mico.src.endsWith(`arte-${pose}.svg`)) mico.src = `../stitch/arte-${pose}.svg`;
+    if (!mico.src.endsWith(`arte-${pose}.svg`)) mico.src = `arte-${pose}.svg`;
     botoes.forEach((b, i) => {
       b.classList.toggle('esta', i === parte);
       if (i === parte) b.setAttribute('aria-current', 'step');

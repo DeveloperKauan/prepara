@@ -13,7 +13,7 @@ Use o processo Node 24 com um disco persistente privado, gravável e fora da pas
 | `PREPARA_TUTOR_URL` | Opcional. Endpoint HTTPS do serviço do Mico descrito abaixo. |
 | `PREPARA_TUTOR_CHAVE` | Opcional. Chave Bearer do serviço, restrita ao servidor. |
 
-Com as duas primeiras variáveis, execute `npm start`. No modo padrão de pré-lançamento, `/health` informa `lista`. A landing oferece login, criação e recuperação de conta. A lista de espera é independente da conta. Para testar a área de estudos completa em outra instância, defina `PREPARA_LIBERAR_APP=1` e abra `/stitch/estudo.html`. Mantenha essa variável ausente no pré-lançamento. O fim da oferta Founder não libera o produto.
+Com as duas primeiras variáveis, execute `npm start`. No modo padrão de pré-lançamento, `/health` informa `lista`. A landing oferece login, criação e recuperação de conta. A lista de espera é independente da conta. Para testar a área de estudos completa em outra instância, defina `PREPARA_LIBERAR_APP=1` e abra `/estudo.html`. Mantenha essa variável ausente no pré-lançamento. O fim da oferta Founder não libera o produto.
 
 Para testar o modo com contas em ambiente local Unix:
 
@@ -116,7 +116,7 @@ A To-Do List original está preservada na branch [`reserva-todo-list`](https://g
 
 ## Integração das telas do Stitch
 
-A landing responsiva em `prepara/stitch/inicio.html` carrega os componentes de `prepara/landing/`. O banco de questões só fica disponível com o app liberado no servidor Node.
+A landing responsiva em `prepara/inicio.html` carrega os componentes de `prepara/landing/`. O banco de questões só fica disponível com o app liberado no servidor Node.
 
 No modo anterior, Perfil e Hoje usam `/v1/perfil` e `/v1/hoje`. Sem sessão, as preferências básicas ficam no navegador. Para contas, o adaptador privado `PREPARA_API_ADAPTER` precisa fornecer `perfis` e pode incluir `autenticarSessao(cookie)`. Essa função deve validar a sessão no provedor e devolver o mesmo UUID opaco de `autenticar`, ou null. O adaptador é responsável pela emissão, expiração e revogação do cookie de sessão HttpOnly, Secure e SameSite. O servidor só aceita escrita com cookie na origem configurada. A API Bearer continua disponível.
 

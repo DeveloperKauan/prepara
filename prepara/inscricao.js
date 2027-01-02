@@ -1,4 +1,4 @@
-import {gravar, lerEmail, lista} from '../landing/lista.js';
+import {gravar, lerEmail, lista} from './landing/lista.js';
 
 const chave = 'prepara:recibo:v1';
 const valido = r => Number.isSafeInteger(r?.lugar) && r.lugar > 0 && typeof r.confirmou === 'boolean';
