@@ -15,7 +15,7 @@ from playwright.sync_api import expect, sync_playwright
 
 
 @contextmanager
-def servidor():
+def servidor(liberado=False):
     with tempfile.TemporaryDirectory() as pasta:
         with socket.socket() as sock:
             sock.bind(("127.0.0.1", 0))
@@ -23,6 +23,8 @@ def servidor():
         origem = f"http://127.0.0.1:{porta}"
         env = {k: v for k, v in os.environ.items() if not k.startswith("PREPARA_")}
         env.update(PORT=str(porta), PREPARA_DB=str(Path(pasta) / "teste.sqlite"), PREPARA_ORIGEM=origem)
+        if liberado:
+            env['PREPARA_LIBERAR_APP'] = '1'
         processo = subprocess.Popen(
             ["node", "servidor/web.mjs"], cwd=Path(__file__).resolve().parents[1], env=env
         )
@@ -55,44 +57,66 @@ def layout(page):
 def publico(page, origem, reduzido):
     page.goto(origem)
     el = page.locator
-    controle = el(".demo-controle")
+    controle = el(".de-pausa")
     expect(controle).to_have_count(1)
     layout(page)
+    expect(el("main a[href*='.html']:not(.acesso)")).to_have_count(0)
     if reduzido:
         expect(controle).to_be_hidden()
         assert page.evaluate("""document.getAnimations().every(a =>
             a.playState !== 'running' || a.effect.getTiming().duration <= 1)""")
     else:
         expect(controle).to_be_visible()
-        page.evaluate("document.getAnimations().find(a=>a.animationName==='tempo-etapa').finish()")
-        expect(el("#etapa-1")).to_have_attribute("aria-selected", "true")
+        expect(el(".de-partes [data-parte='1']")).to_have_attribute("aria-current", "step")
         controle.click()
-        expect(el(".demo-prepara.pausada")).to_have_count(1)
-    el("#demo-next-btn").click()
-    expect(el("#etapa-1" if reduzido else "#etapa-2")).to_have_attribute("aria-selected", "true")
-    el(".demo-tab[aria-selected=true]").press("End")
-    expect(el("#painel-5")).to_be_visible()
-    expect(el(".demo-panel:visible")).to_have_count(1)
-    el("#tri-slider").press("End")
-    expect(el("#tri-score")).to_have_text("641")
-    expect(el("#tri-marker-text")).to_have_text("641")
-    expect(el("#tri-marker-dot")).to_have_attribute("cx", "271.5")
-    semana = el("#plan-week").inner_text()
-    el("[data-plan-idx='0']").click()
-    expect(el("[data-plan-idx='0']")).to_have_attribute("aria-pressed", "true")
-    assert semana != el("#plan-week").inner_text()
-    agente = el("#ag-who").inner_text()
-    el(".agent-tab").first.press("ArrowRight")
-    expect(el("#ag-who")).not_to_have_text(agente)
-    el(".theme-dot").nth(2).click()
-    expect(el(".theme-dot").nth(2)).to_have_attribute("aria-pressed", "true")
+        expect(el(".demo.parada")).to_have_count(1)
+    el(".de-partes button").first.press("End")
+    expect(el(".de-partes button").last).to_have_attribute("aria-current", "step")
+    el(".de-partes button").last.press("Home")
+    expect(el(".de-partes button").first).to_have_attribute("aria-current", "step")
+    el("#no-arrasta").press("Home")
+    expect(el(".no-valor b")).to_have_text("421")
+    el("#no-arrasta").press("End")
+    expect(el(".no-valor b")).to_have_text("743")
+    expect(el(".di-barra")).to_have_count(12)
+    el(".di-radar").scroll_into_view_if_needed()
+    expect(el(".di-radar .Bruno")).to_be_visible()
+    el("[data-opcao='2']").click()
+    expect(el(".mo-leitura")).to_contain_text("Acertou")
+    semana = el(".pl-semana").inner_text()
+    el(".pl-terca label").nth(2).click()
+    expect(el(".pl-terca input").nth(2)).to_be_checked()
+    assert semana != el(".pl-semana").inner_text()
+    agente = el("#ag-painel").inner_text()
+    el(".ag-abas button").first.press("ArrowRight")
+    expect(el("#ag-painel")).not_to_have_text(agente)
+    el(".fo-temas label").nth(2).click()
+    expect(el(".fo-carta .carteira")).to_have_attribute("data-tema", "prata")
     el("#duvidas details:not([open]) summary").first.click()
     expect(el("#duvidas details[open]")).not_to_have_count(0)
-    el("#mico-chat-fab").click()
-    expect(el("#mico-chat-input")).to_be_focused()
+    el(".ab-inscreve input").fill("teste@example.com")
+    el(".ab-inscreve button").click()
+    expect(el(".ab-inscreve .aviso")).to_contain_text("não foi salvo")
+    el(".acesso").click()
+    el("#acesso [data-acao=cadastrar]").click()
+    el("#acesso [name=usuario]").fill("teste_" + str(reduzido))
+    el("#acesso [name=senha]").fill("teste-conta-senha")
+    el("#acesso button[type=submit]").click()
+    expect(el("#acesso code")).to_be_visible()
+    el("#acesso [data-acao=sessao]").click()
+    expect(el("#acesso")).to_contain_text("Sua conta está pronta")
+    el("#acesso [data-acao=sair]").click()
+    el("#acesso [name=usuario]").fill("teste_" + str(reduzido))
+    el("#acesso [name=senha]").fill("teste-conta-senha")
+    el("#acesso button[type=submit]").click()
+    expect(el("#acesso")).to_contain_text("Sua conta está pronta")
     page.keyboard.press("Escape")
-    expect(el("#mico-chat-panel")).to_be_hidden()
+    expect(el("#conta")).to_be_hidden()
     layout(page)
+
+
+def outras_telas(page, origem):
+    el = page.locator
     page.goto(origem + "/stitch/metodologia.html")
     artigos = el(".paper-card:visible").count()
     el(".paper-filter-btn").nth(1).click()
@@ -155,7 +179,7 @@ def estudo(page, origem):
 
 
 if __name__ == "__main__":
-    with servidor() as base, sync_playwright() as p:
+    with servidor() as base, servidor(True) as app, sync_playwright() as p:
         browser = p.chromium.launch(executable_path=os.getenv("PREPARA_CHROMIUM"))
         for largura, reduzido in [(1440, False), (390, True)]:
             pagina = browser.new_page(
@@ -167,7 +191,8 @@ if __name__ == "__main__":
             erros = []
             pagina.on("pageerror", lambda e: erros.append((pagina.url,str(e))))
             publico(pagina, base, reduzido)
-            estudo(pagina, base)
+            outras_telas(pagina, app)
+            estudo(pagina, app)
             assert not erros, erros
             pagina.close()
             print(f"Stitch {largura}px OK")

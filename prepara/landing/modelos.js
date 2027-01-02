@@ -53,10 +53,11 @@ const traco = (revisoes) => {
 const cento = (v) => `${Math.round(v * 100)}%`;
 const memoria = `<article class="quadro mo-memoria"><h3>Quando você vai esquecer</h3><p>A IA estima a chance de você ainda lembrar de cada assunto e chama a revisão antes de ele sumir.</p>
   <figure><figcaption class="so-leitor">Depois de ${DIAS} dias, quem não revisa tem ${cento(lembra(DIAS))} de chance de lembrar, e quem fez três revisões tem ${cento(lembra(DIAS, REVISOES))}</figcaption>
-  <div class="mo-curvas" aria-hidden="true"><svg viewBox="0 0 300 100" preserveAspectRatio="none"><path class="mo-sem" d="${traco([])}"/><path class="mo-com" d="${traco(REVISOES)}"/></svg>
+  <p class="mo-titulo"><b>Genética</b><span>Chance de lembrar</span></p>
+  <div class="mo-curvas" aria-hidden="true"><svg viewBox="0 0 300 100" preserveAspectRatio="none"><path class="mo-sem" d="${traco([])}"/><path class="mo-halo" d="${traco(REVISOES)}"/><path class="mo-com" d="${traco(REVISOES)}"/></svg>
     ${REVISOES.map((r, i) => `<i style="left:${(r / DIAS) * 100}%;--i:${i}"></i>`).join('')}
     <b class="mo-fim-com" style="top:${(100 - 100 * lembra(DIAS, REVISOES)).toFixed(1)}%">${cento(lembra(DIAS, REVISOES))}</b><b class="mo-fim-sem" style="top:${(100 - 100 * lembra(DIAS)).toFixed(1)}%">${cento(lembra(DIAS))}</b></div>
-  <p class="mo-eixo" aria-hidden="true"><span>Aula de genética</span><span>${DIAS} dias depois</span></p>
+  <p class="mo-eixo" style="position:relative;height:32px;margin-right:56px" aria-hidden="true">${[0,...REVISOES,DIAS].map(d => `<span style="position:absolute;left:${d / DIAS * 100}%">${d}</span>`).join('')}</p>
   <p class="mo-chave" aria-hidden="true"><span><i class="com"></i>com 3 revisões de 12 min</span><span><i></i>sem revisar</span></p></figure></article>`;
 
 export const htmlModelos = () => `<section class="secao modelos" id="como-funciona"><div class="miolo">

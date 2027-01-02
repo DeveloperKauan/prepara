@@ -417,39 +417,51 @@
 .di-lado {
   padding: 0;
 }
-/* O quadradinho é a undécima parte da coluna, que é o maior grupo, e a fila tem a largura das questões dela. */
-.di-quadrados {
-  --g: 2px;
-  position: relative;
+/* Comparação espelhada, com uma escala de 0 a 100% em cada eixo. */
+.di-perfis {
   display: grid;
-  grid-template-columns: repeat(var(--n), 1fr);
-  gap: var(--g);
-  width: calc((min(100%, 424px) + var(--g)) * var(--n) / 11 - var(--g));
+  gap: var(--vao);
 }
-.di-lado:first-child .di-quadrados {
-  margin-left: auto;
-  direction: rtl;
+.di-radar, .di-painel {
+  min-width: 0;
+  padding: clamp(12px, 2vw, 32px);
+  border-radius: var(--raio);
+  background: var(--gelo);
+  border: 1px solid var(--linha);
 }
-.di-aqui .di-quadrados::before {
-  content: '';
-  position: absolute;
-  inset: -7px;
-  background: #a5f1fa;
-  border-radius: 9px;
+.di-radar {
+  display: grid;
+  align-items: center;
+  color: var(--marinho);
 }
-.di-quadrados i {
-  position: relative;
-  aspect-ratio: 1;
-  background: #fff;
-  border: 1.5px solid #8fa3cc;
-  border-radius: 28%;
+.di-radar svg { width: 100%; max-width: 460px; margin: auto; font-size: 15px; }
+.di-radar .Ana { fill: #00d9f02b; stroke: var(--marinho); stroke-width: 2.5; }
+.di-radar .Bruno { fill: #576bea24; stroke: #5060cf; stroke-width: 2.5; stroke-dasharray: 5 4; }
+.di-radar figcaption { display: flex; justify-content: center; gap: 22px; font: var(--mini); }
+.di-radar span::before { content: ''; display: inline-block; width: 18px; border-top: 3px solid; margin-right: 6px; vertical-align: middle; }
+.di-radar span + span::before { border-top: 3px dashed #5060cf; }
+.di-mapa :is(th,td):first-child { text-align: left; }
+.di-mapa :is(th,td):last-child { text-align: right; }
+.di-painel .di-nota b { font-size: clamp(2.4rem, 4vw, 3.4rem); }
+.di-painel .di-nota { width: 37%; }
+.di-painel tbody th { height: 46px; font: var(--mini); line-height: 1.15; }
+.di-painel .di-aula b { font: var(--corpo); font-weight: 600; }
+.di-barra { display: flex; align-items: center; gap: 6px; font: var(--mini); font-variant-numeric: tabular-nums; }
+.di-barra i { flex: 1; height: 9px; background: var(--linha); border-radius: 12px; }
+.di-barra i::after { content: ''; display: block; height: 100%; background: var(--marinho); border-radius: inherit; transform-origin: left; transform: scaleX(var(--acertos)); }
+.di-aqui i::after { background: #cc414c; }
+.di-lado:last-child .di-barra { flex-direction: row-reverse; }
+.di-lado:last-child i::after { transform-origin: right; }
+.anima .di-barra i::after, .anima .di-radar :is(.Ana,.Bruno) { transition: transform .85s var(--sai); }
+.di-radar polygon { transform-origin: center; }
+.espera .di-barra i::after, .espera .di-radar :is(.Ana,.Bruno) { transform: scale(0); }
+@media (min-width: 960px) {
+  .di-perfis { grid-template-columns: 1fr 1.8fr; }
 }
-.di-quadrados .certa {
-  background: var(--marinho);
-  border-color: var(--marinho);
-}
-.di-aqui .di-quadrados i:not(.certa) {
-  border-color: var(--marinho);
+@media (max-width: 480px) {
+  .di-painel tbody th, .di-barra, .di-painel .di-aula b { font-size: .78rem; }
+  .di-painel .di-nota { width: 40%; }
+  .di-painel .di-aula b { hyphens: auto; }
 }
 .di-aula {
   padding: 18px 0 0;
@@ -483,19 +495,6 @@
   font: var(--mini);
   color: var(--suave);
 }
-.anima .di-aqui .di-quadrados::before {
-  transition: clip-path 0.7s 0.2s var(--sai);
-  clip-path: inset(0);
-}
-.anima .di-aqui:last-child .di-quadrados::before {
-  transition-delay: 0.5s;
-}
-.anima .espera .di-aqui:first-child .di-quadrados::before {
-  clip-path: inset(0 0 0 100%);
-}
-.anima .espera .di-aqui:last-child .di-quadrados::before {
-  clip-path: inset(0 100% 0 0);
-}
 @media (min-width: 734px) {
   .di-nota {
     width: 260px;
@@ -517,13 +516,6 @@
     height: 60px;
     font: var(--corpo);
     line-height: 1.2;
-  }
-  .di-quadrados {
-    --g: 5px;
-  }
-  .di-aqui .di-quadrados::before {
-    inset: -8px -9px;
-    border-radius: 16px;
   }
   .di-aula {
     padding-top: 30px;
@@ -695,6 +687,7 @@
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
+.mo-halo { stroke: var(--ciano); opacity: .23; }
 .mo-com {
   stroke: var(--marinho);
 }

@@ -8,7 +8,7 @@ import { estado, guarda, origem, aberto, provas, esc } from './dados.js';
 import { lista, LUGARES, lerEmail, lerZap, gravar, marcaPasso } from './lista.js';
 
 export const ENTRAR = 'Entrar na lista de espera',
-  ENTRAR_CURTO = 'Entrar na lista';
+  ENTRAR_CURTO = 'Entrar já';
 export const CUSTO = 'Lista de espera gratuita. Sem cartão.';
 // A seta fica só nos botões que levam para a frente.
 export const botao = (texto, classe = '', attrs = 'type="button"', seta = true) =>
@@ -18,7 +18,7 @@ let quantos = 0;
 export const htmlLista = (acao = ENTRAR, custo = CUSTO) => {
   const id = `lista-${++quantos}`;
   return `<form class="lista" data-custo="${esc(custo)}" novalidate>
-  <div class="campo"><input id="${id}" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder=" " aria-describedby="${id}-aviso"><label for="${id}">Seu e-mail</label></div>
+  <div class="campo"><input id="${id}" name="email" type="email" maxlength="120" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder=" " aria-describedby="${id}-aviso"><label for="${id}">Seu e-mail</label></div>
   ${botao(acao, '', 'type="submit"')}
   <p class="aviso" id="${id}-aviso" role="status">${custo}</p></form>`;
 };
@@ -177,7 +177,7 @@ export function ligaListas(main, janela, sinal, aoEntrar = () => {}) {
         aviso(form),
         lista.endereco
           ? 'Não consegui guardar agora. Tenta de novo em um minuto'
-          : 'A lista ainda não está ligada, então o seu e-mail não foi guardado',
+          : 'As inscrições ainda não abriram. Seu e-mail não foi salvo.',
         true,
       );
       return;
