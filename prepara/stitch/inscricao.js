@@ -11,8 +11,26 @@ const recibo = document.getElementById('recibo-texto');
 if (recibo) {
   try {
     const dados = JSON.parse(sessionStorage.getItem(chave));
-    if (valido(dados)) recibo.textContent = exibir(dados);
+    if (valido(dados)) {
+      recibo.textContent = exibir(dados);
+      document.getElementById('recibo-titulo').textContent = 'Inscrição registrada';
+      recibo.closest('section').classList.add('confirmada');
+    }
   } catch { /* Sem recibo verificável, mantenha o estado neutro. */ }
+}
+
+const chamada = document.querySelector('header a[href="#lista-espera"]');
+if (!lista.endereco && chamada && document.getElementById('founder-pass')) {
+  chamada.href = '#founder-pass';
+  chamada.querySelector('span').textContent = 'Ver Founder';
+  for (const link of document.querySelectorAll('a[data-plan-select]')) {
+    const founder = link.dataset.planSelect.startsWith('Founder');
+    link.href = founder ? '#founder-pass' : '#comparar';
+    link.querySelector('span').textContent = founder ? 'Explorar carteira' : 'Comparar recursos';
+    if (!founder) link.addEventListener('click', () => document.querySelector('[data-cmp-idx="1"]')?.click());
+  }
+  const legenda = document.querySelector('[id$="founder-lock-timer"]');
+  if (legenda) legenda.textContent = 'Experimente os 7 temas';
 }
 
 for (const form of document.querySelectorAll('.waitlist-form, #popup-waitlist-form')) {
@@ -24,7 +42,16 @@ for (const form of document.querySelectorAll('.waitlist-form, #popup-waitlist-fo
   form.after(aviso);
   if (!lista.endereco) {
     form.hidden = true;
-    aviso.textContent = 'Inscrições ainda fechadas. O banco de questões já está disponível.';
+    const praticar = document.createElement('a');
+    praticar.className = 'acesso-questoes';
+    praticar.href = location.pathname.endsWith('-m.html') ? 'questoes-m.html' : 'questoes.html';
+    praticar.textContent = 'Resolver questões';
+    const seta = document.createElement('span');
+    seta.setAttribute('aria-hidden', 'true');
+    seta.textContent = '→';
+    praticar.append(seta);
+    aviso.classList.add('inscricoes-fechadas');
+    aviso.append(praticar, 'Inscrições ainda fechadas.');
     continue;
   }
   form.hidden = false;
@@ -39,10 +66,12 @@ for (const form of document.querySelectorAll('.waitlist-form, #popup-waitlist-fo
       return;
     }
     botao.disabled = true;
+    form.setAttribute('aria-busy','true');
     aviso.textContent = 'Enviando…';
     const prova = document.querySelector('.exam-pill[aria-pressed=true]')?.dataset.exam;
     const resultado = await gravar({email, prova, origem:'site', quando:new Date().toISOString()});
     botao.disabled = false;
+    form.removeAttribute('aria-busy');
     if (!valido(resultado)) {
       aviso.textContent = 'Não foi possível confirmar a inscrição. Tente novamente.';
       return;

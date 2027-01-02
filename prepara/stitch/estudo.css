@@ -58,12 +58,11 @@ dialog::backdrop {background:#00383da6}
   .panel.pilha {padding:18px}
 }
 @media(prefers-reduced-motion:no-preference){
-  main>*,dialog[open]{animation:surgir .3s cubic-bezier(.2,.8,.3,1) both}
+  main>h1,main>.pilha>h1,dialog[open]{animation:surgir .3s cubic-bezier(.2,.8,.3,1) backwards}
   @keyframes surgir {from{opacity:0;translate:0 9px}}
 }
 @media(max-width:880px){
-  nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;overflow:visible}
-  nav a {padding:7px 0;font-size:clamp(12px,3.55vw,15px)}
+  nav a {padding:8px 13px;font-size:14px}
 }
 .auth-layout,.chat-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,4vw,52px);align-items:center;max-width:1040px;margin:auto}
 .auth-sub {margin-top:8px;color:#546a68}
@@ -83,3 +82,132 @@ dialog::backdrop {background:#00383da6}
 .chat-resposta {background:#e5f5f2;align-self:start}
 .chat-pergunta {background:#00474c;color:white;align-self:end}
 @media(max-width:760px){.auth-layout,.chat-layout {grid-template-columns:1fr}.chat-layout aside {display:grid;grid-template-columns:1fr 1fr;gap:8px}.chat-layout aside h2,.chat-layout aside p {grid-column:1/-1}.agent-card {padding:6px;gap:6px}.agent-card img {width:34px;height:34px}.chat-mensagens p {max-width:94%}}
+
+/* Área de estudos. As animações complementam os valores textuais e o progress nativo. */
+body {background:linear-gradient(180deg,#f0f9f7,transparent 420px),#f8fbfa;min-height:100vh}
+header {box-shadow:0 3px 18px #00383d04}
+nav {position:relative}
+nav a {white-space:nowrap;transition:background-color .2s,color .2s}
+nav a[aria-current] {background:#00474c;color:#fff}
+.barra #usuario a {overflow:hidden;max-width:160px;text-overflow:ellipsis;white-space:nowrap}
+.panel {border-color:#cddfdb;box-shadow:0 3px 12px -6px #00474c0c}
+.btn.outline {outline:none;border-color:#9cbcb8}
+.btn.outline:focus-visible {outline:3px solid #2b4bff;outline-offset:3px}
+.btn.primary:hover {background:#00646a;color:white}
+.painel .btn.primary:hover {background:#7cfaf3;color:#00383d}
+.painel {position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 89% 0%,#09686a,transparent 62%),#00474c}
+.painel::before {content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:repeating-radial-gradient(ellipse 47% 91% at 82% 132%,transparent 0 16px,#6dffed29 17px,transparent 18px);mask-image:linear-gradient(100deg,transparent 24%,black)}
+@property --avance {syntax:"<percentage>";inherits:false;initial-value:0%}
+.anel {--cor:#00e5e0;--trilha:#cbfff825;--espessura:6px;position:relative;display:grid;place-items:center;width:clamp(105px,14vw,173px);aspect-ratio:1;flex:none;border-radius:50%;background:#ffffff0b}
+.anel::before {content:"";position:absolute;inset:0;border-radius:50%;--avance:var(--concluido);background:conic-gradient(var(--cor) var(--avance),var(--trilha) 0);mask:radial-gradient(closest-side,transparent calc(100% - var(--espessura)),#000 calc(101% - var(--espessura)))}
+.anel img {width:73%;object-fit:contain}
+.anel.acertos {width:78px;--cor:#008589;--trilha:#e4efee;font-size:1.1rem;font-weight:700;color:var(--green)}
+.destaques {align-items:stretch}
+.destaques .panel {justify-content:space-between}
+.destaques .panel:nth-child(2) {background:linear-gradient(130deg,#edfcfa,#fff);border-color:#aadfda}
+.medida b,.numero,.escrita,.atividade {font-variant-numeric:tabular-nums}
+.atividade {display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.legenda-atividade {display:flex;gap:16px;font-size:.875rem}
+.legenda-atividade span::before {content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:#006a6c;margin-right:6px}
+.legenda-atividade span+span::before {background:#8be1da}
+.colunas {display:flex;gap:4px;overflow:auto;scrollbar-width:thin;align-items:end;border-bottom:1px solid #d2e6e4;min-height:158px;background:repeating-linear-gradient(0deg,transparent 0 34px,#eaf3f1 34px 35px)}
+.colunas button {display:grid;grid-template-rows:112px auto;justify-items:center;align-items:end;gap:7px;min-width:46px;flex:1;max-width:80px;padding:8px 0;border-radius:10px;outline-offset:-3px}
+.volume {display:block;width:56%;border-radius:7px 7px 3px 3px;height:var(--volume);min-height:4px;transform-origin:bottom;background:linear-gradient(to top,#006a6c var(--corretas),#8be1da var(--corretas));transition:filter .23s,scale .24s}
+.colunas button[aria-pressed=true] {background:#ddf6f1;color:#00474c;font-weight:700}
+#dia-ativo {font-size:.93rem;color:#00474c;font-weight:600}
+.escrita {display:grid;gap:7px;font-size:.9rem}
+.escrita progress {height:5px}
+.escrita progress::-webkit-progress-value {transition:width .26s var(--ease-prepara)}
+main[data-tela=redacao] textarea {line-height:1.8}
+#retorno p {padding:12px 15px;background:#f1f8f7;border-radius:12px}
+#retorno:empty {display:none}
+#retorno b,.panel [role=status]:not(:empty) {color:var(--green)}
+.panel [role=status]:empty {display:none}
+.panel .resultado-aula {border-radius:14px;padding:14px 16px;background:#ddf7e9}
+.panel .resultado-aula.revisar {color:#753712;background:#fff2e5}
+.chat-resposta {border-bottom-left-radius:4px}
+.chat-pergunta {border-bottom-right-radius:4px}
+.chat-mensagens {overscroll-behavior:contain}
+.chat-painel form {border-top:1px solid #dae8e6;padding-top:16px}
+.chat-painel textarea {min-height:92px}
+.agent-card {overflow-wrap:anywhere}
+.agent-card:not(.ativo) small {line-height:1.4}
+.auth-companion {background:radial-gradient(circle at 90% 0%,#b2faf1,transparent 64%),#e5f6f3}
+.auth-agentes div {border:1px solid #d0ebe7}
+.auth-agentes img {transition:scale .25s var(--ease-prepara),rotate .32s var(--ease-prepara)}
+.auth-sub {font-size:1.05rem}
+.linha {gap:6px}
+a.linha {text-decoration:none;transition:color .22s,background-color .22s}
+a.linha span:last-child {transition:translate .25s var(--ease-prepara);font-size:.91rem}
+:where(.pilha,dialog) :is(input,textarea,select) {transition:box-shadow .2s,border-color .2s}
+:where(.pilha,dialog) :is(input,textarea,select):focus {border-color:#008684;box-shadow:0 0 0 4px #00bcb51a}
+:where(.carregando,.enviando,.pensando)::after {content:"";display:inline-block;vertical-align:middle;margin-inline-start:8px;width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-inline-end-color:transparent}
+.pensando::after {width:5px;height:5px;margin-left:16px;background:currentColor;border:0;box-shadow:-8px 0,8px 0}
+@media(prefers-reduced-motion:no-preference) {
+  @keyframes progresso-meta {from{--avance:0%}}
+  @keyframes subir-coluna {from{transform:scaleY(0)}}
+  @keyframes revelar-medida {from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+  @keyframes saudar {0%{scale:.84;rotate:-10deg}65%{scale:1.045;rotate:3deg}100%{scale:1;rotate:0deg}}
+  @keyframes carregando {to{rotate:1turn}}
+  @keyframes pensando {to{translate:0 -3px;opacity:.5}}
+  @keyframes fundo-modal {from{opacity:0}}
+  .anel::before {animation:progresso-meta .88s var(--ease-prepara) .17s backwards}
+  .painel img,.auth-agentes img {animation:saudar .64s var(--ease-prepara) .12s backwards}
+  .auth-agentes div:nth-child(2) img {animation-delay:.19s}
+  .auth-agentes div:nth-child(3) img {animation-delay:.26s}
+  .auth-agentes div:nth-child(4) img {animation-delay:.33s}
+  .volume {animation:subir-coluna .54s var(--ease-prepara) calc(.16s + var(--ordem)*32ms) backwards}
+  main[data-tela=progresso] progress {animation:revelar-medida .74s var(--ease-prepara) calc(.17s + var(--ordem,0)*43ms) backwards}
+  .grade > .panel,.painel,.auth-layout > *,.chat-layout > *,.grade > .pilha > .panel {animation:surgir .36s var(--ease-prepara) backwards}
+  .grade > :nth-child(2),.grade > .pilha > :nth-child(2),.auth-layout > :nth-child(2),.chat-layout > :nth-child(2) {animation-delay:55ms}
+  .grade > :nth-child(3) {animation-delay:105ms}
+  .chat-mensagens > p,.resultado-aula,#retorno > *,#alerta:not([hidden]),.respostas > article {animation:surgir .28s var(--ease-prepara) backwards}
+  .chat-mensagens .pensando {animation:none}
+  :where(.carregando,.enviando)::after {animation:carregando .75s linear infinite}
+  .pensando::after {animation:pensando .5s ease-in-out infinite alternate}
+  dialog[open]::backdrop {animation:fundo-modal .2s ease-out}
+  .carregando {animation:surgir .18s ease .16s backwards}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .auth-agentes div:hover img {rotate:-5deg;scale:1.12}
+  .colunas button:hover .volume {scale:1.12 1;filter:brightness(1.1)}
+  a.linha:hover {text-decoration:none;color:#007975}
+  a.linha:hover span:last-child {translate:-4px 0}
+  .btn:not(:disabled):hover {translate:0 -1px;box-shadow:0 5px 14px -8px #00474c70}
+  .btn:not(:disabled) {transition:translate .22s var(--ease-prepara),box-shadow .2s,background-color .18s,color .18s,scale .15s}
+}
+@media(max-width:1100px) {
+  nav:not(:has(> :only-child)) {order:3;flex:1 0 100%;width:100%;white-space:nowrap;flex-wrap:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:none;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;padding-block:4px}
+  nav > a {scroll-snap-align:center;outline-offset:-2px}
+  nav.com-rolagem {mask-image:linear-gradient(to right,transparent,#000 var(--esquerda,0px),#000 calc(100% - var(--direita,0px)),transparent)}
+  nav.antes {--esquerda:20px}
+  nav.depois {--direita:20px}
+  nav:has(> :only-child) {order:0;flex:1;width:auto;justify-content:end}
+  .barra {gap:5px;padding-block:8px;min-height:60px}
+  .barra #usuario a {max-width:120px}
+}
+@media(max-width:760px) {
+  .chat-layout aside {order:2}
+  .chat-painel {order:1}
+  .chat-mensagens {min-height:150px;max-height:38vh}
+  .chat-painel form {gap:12px}
+  .painel {padding:22px 18px;gap:10px}
+  .meta-diaria {width:clamp(74px,23vw,116px);--espessura:4px}
+  .painel .pilha {gap:12px}
+  .painel .row .btn {font-size:.94rem;padding-inline:14px}
+  .auth-layout {gap:24px}
+  .auth-companion h2 {font-size:1.45rem}
+  #usuario {gap:2px}
+  .barra #usuario a {max-width:104px}
+  .marca {font-size:1.2rem;gap:6px}
+  .marca img {width:28px}
+  .dias {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .dias label input {padding-inline:6px!important}
+  .grade {gap:14px}
+  .linha {font-size:.94rem}
+}
+@media(max-width:360px) {
+  .barra #usuario a {max-width:85px}
+  .barra .btn.small {padding-inline:7px}
+  .auth-agentes div {padding:12px}
+}

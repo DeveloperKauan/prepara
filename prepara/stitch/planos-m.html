@@ -114,7 +114,6 @@
     </header>
 
     <main class="flex-1">
-      <p class="text-center font-label text-label-md bg-light-secondary-container px-4 py-3 text-light-on-secondary-container">Valores previstos · assinaturas e pagamentos ainda não disponíveis. Entre na lista de espera gratuitamente.</p>
 
       <!-- 1. Pricing Hero & Billing Toggle + 3 Lean Plan Cards -->
       <section id="planos" class="py-8 border-b border-light-outline-variant bg-light-surface-container-low">
@@ -126,22 +125,18 @@
             </h1>
 
             <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
-              Valores ilustrativos. Nenhuma compra ou reserva será feita nesta página.
+              Valores previstos. As assinaturas ainda não estão abertas.
             </p>
 
             <!-- Billing Switcher -->
             <div class="mt-1 inline-flex items-center gap-1 rounded-full bg-light-surface border border-light-outline-variant p-1" role="group" aria-label="Ciclo de cobrança">
               <button type="button" id="btn-billing-anual" aria-pressed="true" class="billing-btn inline-flex items-center gap-1.5 rounded-full bg-light-primary text-light-on-primary px-3 py-1.5 font-label text-label-sm">
                 <span>Anual</span>
-                <span class="rounded-full bg-ciano text-tinta px-1.5 py-0.5 font-mono text-label-sm">Anual</span>
               </button>
               <button type="button" id="btn-billing-mensal" aria-pressed="false" class="billing-btn inline-flex items-center rounded-full px-3 py-1.5 font-label text-label-sm text-light-on-surface-variant">
                 <span>Mensal</span>
               </button>
             </div>
-            <p id="m-monthly-loss-warning" hidden class="rounded-lg bg-light-error-container text-light-on-error-container px-3 py-1.5 font-label text-label-sm">
-              Compare os valores previstos de cada ciclo.
-            </p>
           </div>
 
           <!-- Stacked Plan Cards (Lean & Scannable) -->
@@ -160,7 +155,7 @@
               <div class="flex items-baseline justify-between gap-2 border-b border-light-outline-variant pb-3">
                 <div>
                   <h2 class="font-headline text-headline-md-mobile text-light-on-surface">Founder · 1ª Geração</h2>
-                  <p id="strike-founder" class="font-mono text-label-sm text-light-on-surface-variant  mt-0.5">Ciclo escolhido</p>
+                  <p id="strike-founder" class="font-mono text-label-sm text-light-on-surface-variant  mt-0.5">R$ 898,80/ano</p>
                   <p id="sub-founder" class="font-mono text-label-sm text-light-primary mt-0.5">R$ 2,50/dia · no anual</p>
                 </div>
                 <div class="text-right shrink-0">
@@ -172,7 +167,7 @@
               <ul class="flex flex-col gap-1.5 font-body text-body-sm text-light-on-surface">
                 <li class="flex items-center gap-2"><span class="material-symbols-outlined text-light-primary text-title-md shrink-0" aria-hidden="true">verified</span><span>Tudo do Completo + prioridade nas 4 IAs</span></li>
                 <li class="flex items-center gap-2"><span class="material-symbols-outlined text-light-primary text-title-md shrink-0" aria-hidden="true">verified</span><span>Carteira Founder + 7 temas</span></li>
-                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-light-primary text-title-md shrink-0" aria-hidden="true">verified</span><span>2 escudos de ofensiva/mês + acesso 15 jan</span></li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-light-primary text-title-md shrink-0" aria-hidden="true">verified</span><span>2 escudos de ofensiva por mês</span></li>
               </ul>
 
               <div class="mt-1 flex flex-col gap-1">
@@ -189,7 +184,7 @@
               <div class="flex items-center justify-between gap-2">
                 <span class="inline-flex items-center gap-1 rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-label text-label-sm">
                   <span class="material-symbols-outlined text-body-sm" aria-hidden="true">star</span>
-                  <span>Mais escolhido (62%)</span>
+                  <span>Plano completo</span>
                 </span>
                 <img src="arte-00.svg" alt="Mico feliz" class="mico-flutua w-8 h-8 object-contain">
               </div>
@@ -197,7 +192,7 @@
               <div class="flex items-baseline justify-between gap-2 border-b border-light-outline-variant pb-3">
                 <div>
                   <h2 class="font-headline text-headline-md-mobile text-light-on-surface">Prepara Completo</h2>
-                  <p id="strike-completo" class="font-mono text-label-sm text-light-on-surface-variant  mt-0.5">Ciclo escolhido</p>
+                  <p id="strike-completo" class="font-mono text-label-sm text-light-on-surface-variant  mt-0.5">R$ 1.078,80/ano</p>
                   <p id="sub-completo" class="font-mono text-label-sm text-light-primary mt-0.5">R$ 3,00/dia · no anual</p>
                 </div>
                 <div class="text-right shrink-0">
@@ -218,10 +213,10 @@
               </a>
             </article>
 
-            <!-- Diagnóstico (Gratuito com Confirmshaming) -->
+            <!-- Diagnóstico (Gratuito) -->
             <article class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm opacity-95">
               <div class="flex items-center justify-between gap-2">
-                <span class="rounded-full bg-light-surface-container text-light-on-surface-variant px-2.5 py-0.5 font-label text-label-sm">Acesso restrito</span>
+                <span class="rounded-full bg-light-surface-container text-light-on-surface-variant px-2.5 py-0.5 font-label text-label-sm">Plano gratuito</span>
                 <img src="arte-09.svg" alt="Mico preocupado" class="mico-flutua w-8 h-8 object-contain">
               </div>
 
@@ -241,10 +236,9 @@
               </ul>
 
               <div class="mt-1 flex flex-col gap-1">
-                <a href="#lista-espera" class="inline-flex items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant px-gutter-md py-2.5 font-label text-label-md">
-                  Continuar arriscando no gratuito
+                <a href="questoes-m.html" class="inline-flex items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant px-gutter-md py-2.5 font-label text-label-md">
+                  Resolver questões grátis
                 </a>
-                <span class="text-center font-body text-label-sm text-light-on-surface-variant">Explorar o plano gratuito</span>
               </div>
             </article>
 
@@ -253,7 +247,7 @@
       </section>
 
       <!-- 2. Mobile-Native Plan Comparison (Interactive 3-Plan Switcher, Zero Horizontal Scroll) -->
-      <section class="py-8 border-b border-light-outline-variant">
+      <section id="comparar" class="py-8 border-b border-light-outline-variant">
         <div class="px-page-margin-mobile flex flex-col gap-gutter-md">
           <div>
             <p class="font-label text-label-sm text-light-primary">Comparativo transparente</p>
@@ -423,7 +417,7 @@
 
   <script>
     (function () {
-      // 1. Billing Toggle + Loss Aversion
+      // 1. Billing Toggle
       const btnAnual = document.getElementById('btn-billing-anual');
       const btnMensal = document.getElementById('btn-billing-mensal');
       const priceCompleto = document.getElementById('price-completo');
@@ -432,7 +426,6 @@
       const priceFounder = document.getElementById('price-founder');
       const subFounder = document.getElementById('sub-founder');
       const strikeFounder = document.getElementById('strike-founder');
-      const mLossWarning = document.getElementById('m-monthly-loss-warning');
       const mSelectedPlanLabel = document.getElementById('m-selected-plan-label');
 
       function setBilling(mode) {
@@ -445,7 +438,6 @@
         btnMensal.className = !isAnual
           ? 'billing-btn inline-flex items-center rounded-full bg-light-primary text-light-on-primary px-3 py-1.5 font-label text-label-sm'
           : 'billing-btn inline-flex items-center rounded-full px-3 py-1.5 font-label text-label-sm text-light-on-surface-variant';
-        if (mLossWarning) mLossWarning.hidden = isAnual;
         priceCompleto.textContent = isAnual ? 'R$ 89,90' : 'R$ 119,90';
         if (strikeCompleto) strikeCompleto.textContent = isAnual ? 'R$ 1.078,80/ano' : 'Cobrança mensal';
         subCompleto.textContent = isAnual ? 'R$ 3,00/dia · no anual' : 'Valor previsto · mensal';
@@ -453,6 +445,7 @@
         if (strikeFounder) strikeFounder.textContent = isAnual ? 'R$ 898,80/ano' : 'Cobrança mensal';
         subFounder.textContent = isAnual ? 'R$ 2,50/dia · no anual' : 'Valor previsto · mensal';
       }
+      setBilling('anual');
       btnAnual.addEventListener('click', () => setBilling('anual'));
       btnMensal.addEventListener('click', () => setBilling('mensal'));
 
@@ -520,31 +513,12 @@
         }
         curvesEl.innerHTML = paths.join('');
       }
-      const founderCard = document.getElementById('founder-card');
-      const themeBtns = document.querySelectorAll('.theme-dot[data-card-theme]');
-      const allThemeClasses = Array.from(themeBtns).map((b) => b.dataset.cardTheme);
-      themeBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          allThemeClasses.forEach((cls) => founderCard.classList.remove(cls));
-          founderCard.classList.add(btn.dataset.cardTheme);
-          themeBtns.forEach((b) => {
-            const active = b === btn;
-            b.classList.toggle('border-2', active);
-            b.classList.toggle('border-light-on-surface', active);
-            b.classList.toggle('border', !active);
-            b.classList.toggle('border-light-outline-variant', !active);
-          });
-        });
-      });
-
-      // 4. Waitlist Form
-
     })();
   </script>
 
   <!-- Mico Agent Floating Launcher & Chat -->
   <div id="mico-agent-widget" class="fixed bottom-5 right-4 z-50 flex flex-col items-end gap-2.5">
-    <div id="mico-chat-panel" hidden class="w-[calc(100vw-2rem)] max-w-sm rounded-xl bg-light-surface border border-light-outline-variant shadow-lg overflow-hidden flex flex-col">
+    <div id="mico-chat-panel" role="region" aria-label="Conversa com Mico" hidden class="w-[calc(100vw-2rem)] max-w-sm rounded-xl bg-light-surface border border-light-outline-variant shadow-lg overflow-hidden flex flex-col">
       <div class="bg-light-secondary-container/70 border-b border-light-outline-variant px-3.5 py-2.5 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <img src="arte-00.svg" alt="Mico" class="w-7 h-7 object-contain">
@@ -554,7 +528,7 @@
           <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
         </button>
       </div>
-      <div id="mico-chat-messages" class="p-3.5 flex flex-col gap-2 max-h-52 overflow-y-auto bg-light-surface-container-low/50">
+      <div id="mico-chat-messages" role="log" aria-live="polite" class="p-3.5 flex flex-col gap-2 max-h-52 overflow-y-auto bg-light-surface-container-low/50">
         <div class="rounded-lg rounded-tl-sm bg-light-surface border border-light-outline-variant p-2.5 font-body text-body-sm text-light-on-surface">
           Dúvidas sobre o passe Founder? Pergunta aqui!
         </div>
@@ -567,7 +541,7 @@
       </form>
     </div>
 
-    <button type="button" id="mico-chat-fab" aria-expanded="false" aria-label="Conversar com o Mico" class="w-12 h-12 rounded-full bg-light-primary text-light-on-primary shadow-lg ring-[6px] ring-light-secondary-container/75 flex items-center justify-center">
+    <button type="button" id="mico-chat-fab" aria-controls="mico-chat-panel" aria-expanded="false" aria-label="Conversar com o Mico" class="w-12 h-12 rounded-full bg-light-primary text-light-on-primary shadow-lg ring-[6px] ring-light-secondary-container/75 flex items-center justify-center">
       <img src="arte-00.svg" alt="Abrir chat com o Mico" class="w-8 h-8 object-contain">
     </button>
   </div>
@@ -591,6 +565,7 @@
         u.className = 'self-end rounded-lg rounded-tr-sm bg-light-primary text-light-on-primary px-3 py-1.5 font-body text-body-sm max-w-[85%]';
         u.textContent = v;
         msgs.appendChild(u);
+        msgs.scrollTop = msgs.scrollHeight;
         input.value = '';
         setTimeout(() => {
           const r = document.createElement('div');
