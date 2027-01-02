@@ -1,7 +1,6 @@
 // O plano da semana, que muda conforme o que aconteceu na terça. Cada dia é uma linha, e a largura do bloco é o tempo dele.
 // Os quatro jeitos de a terça acabar estão prontos aqui embaixo. Trocar de um para o outro move os mesmos blocos de lugar.
-import { icone } from './icones.js';
-import { mico } from './mico.js';
+import { arte, icone } from './icones.js';
 import { aoVer, calmo } from './movimento.js';
 
 const BLOCOS = {
@@ -71,7 +70,7 @@ export const htmlPlano = () => `<section class="secao junta plano" id="plano"><d
   <div class="pl-texto"><h2>O que você aprende hoje muda o que você estuda amanhã.</h2><p class="lead">Perdeu a terça? A quarta já está resolvida.</p>
     <fieldset class="escolha pl-terca"><legend>Como foi a sua terça?</legend>${TERCAS.map(({ nome }, i) => `<label><input type="radio" name="pl-terca" value="${i}"${i === PERDIDA ? ' checked' : ''}><span>${nome}</span></label>`).join('')}</fieldset></div>
   <ol class="pl-semana" aria-label="Exemplo de semana, uma hora por dia">${semana(PERDIDA).map(linha(PERDIDA)).join('')}<li class="pl-chave"><i></i>mudou por causa da terça</li></ol>
-  <div class="pl-mico">${mico('escreve')}<p aria-live="polite"><b>Mico</b><span>${TERCAS[PERDIDA].diz}</span></p></div></div></section>`;
+  <div class="pl-mico">${arte('06')}<p aria-live="polite"><b>Mico</b><span>${TERCAS[PERDIDA].diz}</span></p></div></div></section>`;
 
 export function ligaPlano(main, sinal) {
   const secao = main.querySelector('.plano'),
@@ -101,6 +100,7 @@ export function ligaPlano(main, sinal) {
       ),
     );
     fala.innerHTML = TERCAS[qual].diz;
+    secao.querySelector('.pl-mico img').src = `../stitch/arte-${['08', '07', '13', '06'][qual]}.svg`;
     if (!anda) return;
     // Cada bloco sai de onde estava e anda até o lugar novo. Quem não estava na semana aparece no lugar.
     for (const [id, b] of blocos()) {

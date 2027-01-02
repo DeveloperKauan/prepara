@@ -101,7 +101,7 @@ const conversa = ({ quem, pergunta, resposta, fonte, origem, corpo, depois }) =>
   <div class="ag-fonte"><p class="ag-nome"><b>${fonte}</b>${origem}</p><div class="ag-corpo">${corpo}</div></div>`;
 
 export const htmlAgentes = () => `<section class="secao agentes" id="ia"><div class="miolo">
-  <header class="cabeca par"><h2>Tem uma dúvida? A&nbsp;gente sabe quem chamar.</h2><p class="lead">E a resposta mostra de onde saiu. A aula, a prova ou o edital abre do lado, no ponto exato, para você conferir.</p></header>
+  <header class="cabeca par"><h2>O Mico sabe a quem perguntar.</h2><p class="lead">Escolha uma dúvida e veja como o Mico e a turma encontram a resposta na aula, na prova ou no edital.</p></header>
   <div class="ag-abas" role="tablist" aria-label="Assuntos">${CONVERSAS.map(({ id, nome, quem }, k) => `<button type="button" role="tab" id="aba-${id}" aria-controls="ag-painel" aria-selected="${!k}" tabindex="${k ? -1 : 0}">${foto(quem)}${nome}</button>`).join('')}</div>
   <div class="ag-painel" id="ag-painel" role="tabpanel" aria-labelledby="aba-${CONVERSAS[0].id}">${conversa(CONVERSAS[0])}</div></div></section>`;
 

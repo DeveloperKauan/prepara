@@ -65,6 +65,12 @@ test('pré-lançamento permite contas e preserva admin sem liberar estudos',asyn
   for(const url of ['/','/index.html?legado','/stitch/inicio-m.html']){
     assert.match(await (await get(url)).text(),/data-contas="lista"/);
   }
+  for(const url of ['/stitch/arte-01.svg','/stitch/arte-10.svg','/stitch/arte-12.svg']){
+    const imagem=await get(url);
+    assert.equal(imagem.status,200,url);
+    assert.match(imagem.headers.get('content-type'),/image\/svg/);
+  }
+  assert.equal((await get('/stitch/arte-93ae062634d9.svg')).status,404);
   assert.equal((await get('/stitch/login.html')).headers.get('location'),'/#entrar');
   const r=await get('/v1/app/cadastrar',{method:'POST',headers:{Origin:origem,'Content-Type':'application/json'},body:JSON.stringify({usuario:'aluno_lista',senha:'senha-forte-de-teste'})});
   assert.equal(r.status,200);

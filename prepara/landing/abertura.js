@@ -1,9 +1,9 @@
-// A primeira dobra: a oferta, a frase que troca, a demonstração e o e-mail. No celular é nessa ordem.
-// No computador a demonstração fica do lado, e a carteira de Founder aparece pela metade embaixo do e-mail.
+// A primeira dobra: a oferta, a frase que troca, o e-mail e a demonstração. No celular é nessa ordem.
+// O convite compacto leva à carteira interativa e compartilha o tema escolhido.
 import { marca } from './icones.js';
 import { ENTRAR_CURTO, htmlLista } from './formulario.js';
 import { htmlDemonstracao, ligaDemonstracao } from './demonstracao.js';
-import { carteira } from './carteira.js';
+import { convite, ondas } from './carteira.js';
 import { calmo } from './movimento.js';
 import { LUGARES } from './lista.js';
 import { aberto, esc, provas } from './dados.js';
@@ -41,13 +41,13 @@ const titulo = () =>
   `<h1><span class="so-leitor">${frases[0].join(' ')}</span><span class="frases" aria-hidden="true">${frases.map(frase).join('')}</span></h1>`;
 
 export const htmlAbertura = () => `<section class="abertura" id="inicio">
-  <div class="ab-grade">
+  ${ondas('ab-ondas')}<div class="ab-grade">
     <div class="ab-texto miolo">${aberto() ? `<a class="ab-oferta" href="#founder"><i aria-hidden="true"></i>Turma Founder · ${LUGARES} vagas com acesso antecipado</a>` : ''}
       ${titulo()}
-      <p class="lead">O cursinho com IA que descobre onde você perde pontos, monta seu plano de estudos e evolui com você a cada resposta.</p></div>
-    ${htmlDemonstracao()}
+      <p class="lead">O cursinho com IA que aprende com seus erros. A cada questão, o Mico mostra onde você perdeu pontos e o que estudar amanhã.</p></div>
     <div class="ab-inscreve miolo">${htmlLista(aberto() ? 'Garantir meu desconto' : undefined)}
-      ${aberto() ? `<a class="ab-carteira" href="#founder"><span class="so-leitor">Ver a carteira de </span>${carteira()}</a>` : ''}</div></div>
+      ${aberto() ? convite() : ''}</div>
+    ${htmlDemonstracao()}</div>
   <ul class="ab-provas miolo">${provas.map((p) => `<li>${p}</li>`).join('')}<li class="ab-gente"><b>200 aprovados</b> já são da nossa comunidade</li></ul></section>`;
 
 // O menu do celular. No computador os mesmos links ficam na linha do cabeçalho.

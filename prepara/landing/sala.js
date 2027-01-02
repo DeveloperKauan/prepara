@@ -36,7 +36,7 @@ const RANKING = [
 ];
 const INICIO = SONHOS[0];
 export const htmlSala = () => `<section class="secao comunidade" id="comunidade"><div class="miolo">
-  <header class="cabeca par"><h2>Tem mais gente sonhando com a mesma coisa que você.</h2><p class="lead">Aqui ninguém estuda sozinho. Tem sala de estudo, grupo e Ranking da semana. Dá até vergonha de pegar o celular.</p></header>
+  <header class="cabeca par"><h2>Tem mais gente sonhando com a mesma coisa que você.</h2><p class="lead">Escolha o curso que você quer fazer e conheça uma sala de estudo. No ranking da semana, cada minuto de estudo conta.</p></header>
   <div class="co-grade">
     <div class="sala"><fieldset class="escolha sa-sonhos"><legend>Com o que você sonha?</legend>${SONHOS.map((s) => `<label><input type="radio" name="sa-sonho" value="${s}"${s === INICIO ? ' checked' : ''}><span>${s}</span></label>`).join('')}</fieldset>
       <ul class="sa-cadeiras" aria-label="Exemplo de uma sala de estudo">${eu}${SALAS[INICIO].map((p, i) => cadeira(p, i, 2)).join('')}</ul>
