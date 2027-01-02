@@ -114,9 +114,18 @@ def publico(page, origem, reduzido):
     expect(el(".ab-carteira")).to_have_attribute("data-tema", "prata")
     el("#duvidas details:not([open]) summary").first.click()
     expect(el("#duvidas details[open]")).not_to_have_count(0)
+    # Nunca grave contatos de teste na planilha de produção.
+    script = "https://script.google.com/macros/s/*/exec"
+    page.route(script, lambda route: route.fulfill(status=503, headers={"Access-Control-Allow-Origin": "*"}))
     el(".ab-inscreve input").fill("teste@example.com")
     el(".ab-inscreve button").click()
-    expect(el(".ab-inscreve .aviso")).to_contain_text("não foi salvo")
+    expect(el(".ab-inscreve .aviso")).to_contain_text("Não consegui guardar agora")
+    page.route(script, lambda route: route.fulfill(
+        json={"lugar": 37, "confirmou": True}, headers={"Access-Control-Allow-Origin": "*"}
+    ))
+    el(".ab-inscreve button").click()
+    expect(el(".ja-palco .carteira")).to_contain_text("037")
+    page.keyboard.press("Escape")
     el(".acesso").click()
     el("#acesso [data-acao=cadastrar]").click()
     el("#acesso [name=usuario]").fill("teste_" + str(reduzido))
@@ -142,7 +151,14 @@ def outras_telas(page, origem):
     el(".paper-filter-btn").nth(1).click()
     assert 0 < el(".paper-card:visible").count() < artigos
     layout(page)
+    # Os atalhos de comparação e prática são exclusivos do modo sem planilha.
+    modulo = origem + "/landing/lista.js"
+    def sem_planilha(route):
+        resposta = route.fetch()
+        route.fulfill(response=resposta, body=resposta.text() + "\nlista.endereco = null;")
+    page.route(modulo, sem_planilha)
     page.goto(origem + "/stitch/planos.html")
+    page.unroute(modulo, sem_planilha)
     anual = el("#price-completo").inner_text()
     el("#btn-billing-mensal").click()
     expect(el("#price-completo")).not_to_have_text(anual)
