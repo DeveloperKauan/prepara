@@ -26,21 +26,41 @@ export const certasDe = (quem) => {
 };
 const NOTA = Math.round(nota(certasDe(0)));
 
-const quadrados = (qs, certas) => qs.map((_, i) => `<i${i < certas ? ' class="certa"' : ''}></i>`).join('');
+// O radar e as barras usam os mesmos acertos que alimentam a TRI.
+const eixos = ['Geometria', 'Proporção', 'Gráficos', 'Funções', 'Números', 'Contagem'];
+const ponto = (i, raio) => {
+  const t = 2 * Math.PI * i / GRUPOS.length;
+  return [(180 + Math.sin(t) * raio).toFixed(1), (140 - Math.cos(t) * raio).toFixed(1)];
+};
+const poligono = (raio, classe = '') =>
+  `<polygon class="${classe}" points="${GRUPOS.map((g, i) => ponto(i, raio(g))).join(' ')}"/>`;
+const radar = `<figure class="di-radar" aria-hidden="true">
+  <b>Perfil por habilidade</b>
+  <svg viewBox="0 0 360 280" fill="none" stroke="var(--linha)">
+    ${[24,48,72,96].map(r => poligono(() => r)).join('')}
+    ${eixos.map((nome, i) => {
+      const [x,y] = ponto(i, 117);
+      return `<path d="M180 140 L${ponto(i,96)}"/><text x="${x}" y="${y}" dy=".35em" text-anchor="middle" stroke="none" fill="var(--texto)">${nome}</text>`;
+    }).join('')}
+    ${PESSOAS.map(([nome], i) => poligono(([,qs,...n]) => 96 * n[i] / qs.length, nome)).join('')}
+  </svg>
+  <figcaption><span>Ana</span><span>Bruno</span></figcaption>
+</figure>`;
 const lado = (g, quem) => {
   const [, qs, ...quantas] = GRUPOS[g];
-  return `<td class="di-lado${PESSOAS[quem][1] === g ? ' di-aqui' : ''}"><span class="so-leitor">acertou ${quantas[quem]} de ${qs.length}</span><span class="di-quadrados" style="--n:${qs.length}" aria-hidden="true">${quadrados(qs, quantas[quem])}</span></td>`;
+  return `<td class="di-lado${PESSOAS[quem][1] === g ? ' di-aqui' : ''}"><div class="di-barra">
+    <i style="--acertos:${quantas[quem] / qs.length}"></i><span>${quantas[quem]}/${qs.length}</span></div></td>`;
 };
 const aula = ([, , nome, min]) => `<td class="di-aula"><span>Próxima aula</span><b>${nome}</b><span>${min} min</span></td>`;
 
 export const htmlDiagnostico = () => `<section class="secao junta diagnostico"><div class="miolo">
   <header class="cabeca"><h2><span>Duas pessoas podem tirar a mesma nota</span> <span>e precisar de aulas completamente diferentes.</span></h2></header>
-  <table class="di-mapa"><caption class="so-leitor">Exemplo com a prova de Matemática do Enem 2024: as duas pessoas acertam 25 questões e tiram ${NOTA}</caption>
+  <div class="di-perfis">${radar}<div class="di-painel"><table class="di-mapa"><caption class="so-leitor">Exemplo com a prova de Matemática do Enem 2024: as duas pessoas acertam 25 questões e tiram ${NOTA}</caption>
     <thead><tr><th scope="col">${PESSOAS[0][0]}</th><td class="di-nota"><b>${NOTA}</b><span>25 acertos cada</span></td><th scope="col">${PESSOAS[1][0]}</th></tr></thead>
     <tbody>${GRUPOS.map(([nome], g) => `<tr>${lado(g, 0)}<th scope="row">${nome}</th>${lado(g, 1)}</tr>`).join('')}</tbody>
-    <tfoot><tr>${aula(PESSOAS[0])}<td></td>${aula(PESSOAS[1])}</tr></tfoot></table>
-  <div class="di-fim"><p class="lead">O Prepara faz essa conta com as suas respostas enquanto você estuda, e abre a aula que é sua.</p>${botao('Quero ver a minha nota', 'grande', 'type="button" data-entrar')}<p class="di-nota-pe">Ana e Bruno são exemplos. As questões são as de Matemática do Enem 2024.</p></div></div></section>`;
+    <tfoot><tr>${aula(PESSOAS[0])}<td></td>${aula(PESSOAS[1])}</tr></tfoot></table></div></div>
+  <div class="di-fim"><p class="lead">O Prepara faz essa conta com as suas respostas enquanto você estuda, e abre a aula que é sua.</p>${botao('Entrar na lista', 'grande', 'type="button" data-entrar')}<p class="di-nota-pe">Ana e Bruno são exemplos. As questões são as de Matemática do Enem 2024.</p></div></div></section>`;
 
 export function ligaDiagnostico(main, sinal) {
-  chega(main.querySelector('.di-mapa'), sinal, undefined, '0px 0px -30%');
+  chega(main.querySelector('.di-perfis'), sinal, undefined, '0px 0px -30%');
 }

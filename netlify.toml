@@ -1,3 +1,10 @@
+# A publicação estática contém só a landing. Contas e /admin dependem do servidor Node.
 [build]
-  publish = "prepara"
-  command = ""
+  publish = "dist"
+  command = """
+    mkdir -p dist/stitch dist/assets dist/landing &&
+    cp prepara/stitch/inicio.html dist/index.html &&
+    cp prepara/stitch/inicio.* prepara/stitch/inicio-m.html dist/stitch/ &&
+    cp prepara/landing/*.js prepara/landing/*.css dist/landing/ &&
+    cp prepara/assets/icone.svg prepara/assets/instrument-sans.woff2 prepara/assets/stix-*.woff2 prepara/assets/OFL-*.txt dist/assets/
+  """

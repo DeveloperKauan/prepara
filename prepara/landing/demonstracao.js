@@ -234,6 +234,16 @@ export function ligaDemonstracao(main, sinal, aoTrocar) {
     },
     { signal: sinal },
   );
+  demo.addEventListener('keydown', (e) => {
+    const i = botoes.indexOf(e.target);
+    if (i < 0) return;
+    const n = botoes.length;
+    const destino = { ArrowLeft: (i + n - 1) % n, ArrowRight: (i + 1) % n, Home: 0, End: n - 1 }[e.key];
+    if (destino === undefined) return;
+    e.preventDefault();
+    botoes[destino].focus({ preventScroll: true });
+    botoes[destino].click();
+  }, { signal: sinal });
   addEventListener('resize', () => PASSOS[passo][2].includes('cogui') && poeMao(PASSOS[passo][2].split(' '), true), { signal: sinal });
   aoVer(palco, (ve) => ((naTela = ve), acerta()), sinal, '-20% 0px');
   sinal.addEventListener('abort', () => para?.());

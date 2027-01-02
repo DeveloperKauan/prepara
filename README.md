@@ -13,7 +13,7 @@ Use o processo Node 24 com um disco persistente privado, gravável e fora da pas
 | `PREPARA_TUTOR_URL` | Opcional. Endpoint HTTPS do serviço do Mico descrito abaixo. |
 | `PREPARA_TUTOR_CHAVE` | Opcional. Chave Bearer do serviço, restrita ao servidor. |
 
-Com as duas primeiras variáveis, execute `npm start`. Confira `/health` com modo `estudo` e abra “Minha conta” na página inicial. A área responsiva usa `/stitch/estudo.html`. Sem `PREPARA_DB`, o site e o banco público de questões continuam disponíveis, mas a área de contas não funciona. O modo SQLite e o adaptador de contas anterior `PREPARA_API_ADAPTER` são mutuamente exclusivos.
+Com as duas primeiras variáveis, execute `npm start`. No modo padrão de pré-lançamento, `/health` informa `lista`. A landing oferece login, criação e recuperação de conta. A lista de espera é independente da conta. Para testar a área de estudos completa em outra instância, defina `PREPARA_LIBERAR_APP=1` e abra `/stitch/estudo.html`. Mantenha essa variável ausente no pré-lançamento. O fim da oferta Founder não libera o produto.
 
 Para testar o modo com contas em ambiente local Unix:
 
@@ -55,7 +55,7 @@ Conecte este repositório na branch `main` e configure:
 
 A versão de Node é selecionada por `.node-version` (24.24.0); não sobrescreva com NODE_VERSION de outra versão. O servidor usa PORT automaticamente e escuta em 0.0.0.0. Não é preciso cadastrar variáveis de ambiente para a prévia.
 
-O mesmo processo entrega a interface e reserva as rotas /v1 para a API. Por padrão a API devolve 503 porque ainda não há dependências privadas de produção configuradas. O health check indica `modo: previa`. A interface continua usando o acervo público e o estado demonstrativo local; não há login, IA ou sincronização ativados por este deploy. O plano Free pode suspender por inatividade e não oferece disco persistente. Não grave dados reais de alunos no filesystem efêmero.
+A configuração padrão publica a landing e bloqueia as rotas de estudo, inclusive para quem já entrou. Sem SQLite configurado, a página exibe apenas a lista de espera. Use armazenamento persistente para contas. A publicação estática do Netlify inclui só a landing, sem contas ou painel administrativo.
 
 Veja [a integração segura da API](servidor/README.md#deploy-web-service) antes de habilitar qualquer armazenamento ou autenticação.
 
@@ -116,15 +116,15 @@ A To-Do List original está preservada na branch [`reserva-todo-list`](https://g
 
 ## Integração das telas do Stitch
 
-A rota inicial usa as telas de `prepara/stitch`. O banco de questões público usa o servidor Node deste projeto, incluindo imagens e correções sob demanda. Hospedar somente a pasta estática não serve `/v1/questoes`. O treino público não registra tentativas nas contas. As outras áreas com dados ilustrativos continuam identificadas como demonstração.
+A landing responsiva em `prepara/stitch/inicio.html` carrega os componentes de `prepara/landing/`. O banco de questões só fica disponível com o app liberado no servidor Node.
 
 No modo anterior, Perfil e Hoje usam `/v1/perfil` e `/v1/hoje`. Sem sessão, as preferências básicas ficam no navegador. Para contas, o adaptador privado `PREPARA_API_ADAPTER` precisa fornecer `perfis` e pode incluir `autenticarSessao(cookie)`. Essa função deve validar a sessão no provedor e devolver o mesmo UUID opaco de `autenticar`, ou null. O adaptador é responsável pela emissão, expiração e revogação do cookie de sessão HttpOnly, Secure e SameSite. O servidor só aceita escrita com cookie na origem configurada. A API Bearer continua disponível.
 
-As inscrições usam a configuração existente de `prepara/landing/lista.js`. Com endereço nulo, os formulários ficam fechados. Uma inscrição só é confirmada com posição inteira positiva e campo booleano `confirmou` retornados pelo serviço. O recibo na aba não contém o e-mail.
+As inscrições usam a configuração existente de `prepara/landing/lista.js`. Com endereço nulo, o formulário informa que o e-mail não foi salvo. Uma inscrição só é confirmada com posição inteira positiva e campo booleano `confirmou` retornados pelo serviço. O recibo na aba não contém o e-mail.
 
 ## Painel administrativo e telas Stitch
 
-O site público usa a navegação normal. As 31 telas do Stitch (incluindo as versões desktop/mobile) ficam fora da pasta pública, em `servidor/stitch-admin`. Acesse `/admin` na mesma origem HTTPS do processo Node. Configure **`PREPARA_ADMIN_PASSWORD`** no ambiente do servidor, com uma senha forte de pelo menos 16 caracteres; utilize o usuário `admin` no prompt de autenticação. Sem essa variável, a área administrativa fica desabilitada. Não coloque a senha no Git nem no frontend.
+As 31 telas do Stitch (incluindo as versões desktop/mobile) ficam fora da pasta pública, em `servidor/stitch-admin`. Acesse `/admin` na mesma origem HTTPS do processo Node. Configure **`PREPARA_ADMIN_PASSWORD`** no ambiente do servidor, com uma senha forte de pelo menos 16 caracteres; utilize o usuário `admin` no prompt de autenticação. Sem essa variável, a área administrativa fica desabilitada. Não coloque a senha no Git nem no frontend. Para uso local, `npm start` lê `.env.local` na raiz do repositório. Esse arquivo fica fora do Git.
 
 O seletor administrativo permite navegar pelos protótipos do Stitch. Todos são ilustrativos; não realizam pagamentos, não criam contas e não alteram o banco de produção. O quadro “Indicadores reais” consulta somente contagens do SQLite, quando configurado. O acesso exige o serviço Node (não funciona no deploy estático do Netlify). Use HTTPS em produção. O navegador pode manter a autenticação Basic até fechar a sessão do navegador.
 

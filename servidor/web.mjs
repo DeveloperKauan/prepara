@@ -22,7 +22,7 @@ const arquivos = [
   'stitch/metodologia.html','stitch/login.html','stitch/login-m.html','stitch/chatbot.html','stitch/chatbot-m.html','stitch/cancelamento.html',
   ...['93ae062634d9','97b380b10baf','de82a8adbcd5'].map(x=>'stitch/arte-'+x+'.svg'),
   ...Array.from({length:15},(_,i)=>'stitch/arte-'+String(i).padStart(2,'0')+'.svg'),
-  ...['estudo.html','estudo.js','estudo.css','tela.js','navegacao.js','banco.css','inscricao.js','conta.js','estilos.css','movimento.css','fontes.css','material-LICENSE.txt',
+  ...['inicio.js','inicio.css','estudo.html','estudo.js','estudo.css','tela.js','navegacao.js','banco.css','inscricao.js','conta.js','estilos.css','movimento.css','fontes.css','material-LICENSE.txt',
     'instrument-serif-LICENSE.txt','source-code-pro-LICENSE.txt'].map(nome=>'stitch/'+nome),
   'index.html','app.js','demo.js','state.js','ui.js','workspace.js','practice.js','report.js',
   'plano-semanal.js','plano-ui.js','acervo.js','acervo-indice.js','acervo-provao-indice.js',
@@ -52,7 +52,7 @@ function json(req,res,status,valor,extras={}) {
   res.end(req.method==='HEAD' ? undefined : corpo);
 }
 
-export async function criarWeb({apiOptions=null,plataforma=null,publicRoot=raizPublica,adminPassword=null}={}) {
+export async function criarWeb({apiOptions=null,plataforma=null,publicRoot=raizPublica,adminPassword=null,somenteLista=false}={}) {
   const raiz = await realpath(publicRoot);
   const publicos = new Map();
   for (const nome of arquivos) {
@@ -82,9 +82,15 @@ export async function criarWeb({apiOptions=null,plataforma=null,publicRoot=raizP
       if(rota.startsWith('/assets/')||/\/stitch\/[^/]+\.(?:svg|css|woff2)$/.test(rota))admin.set('/admin'+rota,arq);
   }
   const indice=plataforma?new Map():null;
-  const questoes = await carregarQuestoes(indice);
+  const questoes = somenteLista ? null : await carregarQuestoes(indice);
   if(plataforma && apiOptions)throw Error('Selecione apenas um provedor de contas');
   const app=plataforma?criarPlataforma(plataforma,raiz,indice,json):null;
+  // O mesmo documento responsivo atende links antigos e novos. Só ofereça contas com SQLite.
+  const capa = publicos.get('/stitch/inicio.html');
+  if (app) capa.corpo = Buffer.from(capa.corpo.toString().replace('data-contas="off"',
+    somenteLista ? 'data-contas="lista"' : 'data-contas="estudo"'));
+  publicos.set('/stitch/inicio-m.html',capa);
+  if (somenteLista) publicos.set('/index.html',capa);
   publicos.set('/',publicos.get('/index.html'));
   // Nunca habilitar endpoints de laboratório neste servidor.
   const api = apiOptions===null ? null : criarApiHandler({...apiOptions,laboratorio:null});
@@ -126,7 +132,19 @@ export async function criarWeb({apiOptions=null,plataforma=null,publicRoot=raizP
     }
     if (caminho==='/health') {
       if (!leitura) return json(req,res,405,{erro:'metodo_invalido'},{Allow:'GET, HEAD'});
-      return json(req,res,200,{status:'ok',modo:app?'estudo':api?'integrado':'previa'});
+      return json(req,res,200,{status:'ok',modo:somenteLista?'lista':app?'estudo':api?'integrado':'previa'});
+    }
+    if (somenteLista) {
+      if (app && /^\/v1\/app\/(sessao|entrar|cadastrar|recuperar|sair)$/.test(caminho))
+        return app.atender(req,res);
+      if (leitura && /^\/stitch\/login(-m)?\.html$/.test(caminho)) {
+        res.writeHead(302,{...cabecalhos,'Cache-Control':'no-store',Location:app?'/#entrar':'/'});
+        return res.end();
+      }
+      // Sem atalhos para o app, mesmo com sessão ou um link direto para o banco de questões.
+      const permitido = caminho==='/' || caminho==='/index.html' || caminho.startsWith('/landing/')
+        || caminho.startsWith('/assets/') || /^\/stitch\/inicio(-m)?\.(html|js|css)$/.test(caminho);
+      if (!permitido) return json(req,res,404,{erro:'rota_indisponivel'});
     }
     if (caminho==='/v1/questoes'||caminho.startsWith('/v1/questoes/')) return questoes(req,res,url,json);
     if(app && (caminho.startsWith('/v1/app/')||caminho==='/v1/perfil'||caminho==='/v1/hoje'))
@@ -180,7 +198,8 @@ async function iniciar() {
     if(!r.ok)throw Error('Tutor indisponível');
     return (await r.json()).resposta;
   }:null;
-  const servidor = await criarWeb({apiOptions,adminPassword:process.env.PREPARA_ADMIN_PASSWORD??null,plataforma:arquivo?{arquivo,origem,tutor}:null});
+  const somenteLista = process.env.PREPARA_LIBERAR_APP !== '1';
+  const servidor = await criarWeb({somenteLista,apiOptions,adminPassword:process.env.PREPARA_ADMIN_PASSWORD??null,plataforma:arquivo?{arquivo,origem,tutor}:null});
   servidor.once('error',()=>{console.error('Falha ao iniciar servidor');process.exitCode=1;});
   servidor.listen(porta,'0.0.0.0',()=>console.log('Prepara HTTP pronto na porta '+porta));
   let fechando=false;

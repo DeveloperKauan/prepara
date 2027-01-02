@@ -1,6 +1,6 @@
 // A primeira dobra: a oferta, a frase que troca, a demonstração e o e-mail. No celular é nessa ordem.
 // No computador a demonstração fica do lado, e a carteira de Founder aparece pela metade embaixo do e-mail.
-import { icone, marca } from './icones.js';
+import { marca } from './icones.js';
 import { ENTRAR_CURTO, htmlLista } from './formulario.js';
 import { htmlDemonstracao, ligaDemonstracao } from './demonstracao.js';
 import { carteira } from './carteira.js';
@@ -42,7 +42,7 @@ const titulo = () =>
 
 export const htmlAbertura = () => `<section class="abertura" id="inicio">
   <div class="ab-grade">
-    <div class="ab-texto miolo">${aberto() ? `<a class="ab-oferta" href="#founder">${icone('estrela')}Desconto exclusivo para os ${LUGARES} primeiros</a>` : ''}
+    <div class="ab-texto miolo">${aberto() ? `<a class="ab-oferta" href="#founder"><i aria-hidden="true"></i>Turma Founder · ${LUGARES} vagas com acesso antecipado</a>` : ''}
       ${titulo()}
       <p class="lead">O cursinho com IA que descobre onde você perde pontos, monta seu plano de estudos e evolui com você a cada resposta.</p></div>
     ${htmlDemonstracao()}

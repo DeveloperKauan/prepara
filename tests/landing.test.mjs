@@ -289,6 +289,8 @@ test('o WhatsApp é opcional, mas precisa de DDD', () => {
 });
 
 test('a lista só confirma quando a planilha confirma', async () => {
+  for (const resposta of [{}, {lugar:0,confirmou:true}, {lugar:1}, {lugar:1,confirmou:'sim'}])
+    assert.equal(await gravar({}, 'https://exemplo.test', async () => ({ok:true,json:async()=>resposta})),false);
   const dados = { email: 'ana@exemplo.com' },
     url = 'https://exemplo.test';
   assert.equal(

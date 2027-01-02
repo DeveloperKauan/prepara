@@ -59,7 +59,8 @@ export async function gravar(dados, endereco = lista.endereco, buscar = globalTh
     });
     // Quando a planilha falha, o Google responde uma página de erro com cara de sucesso. Só vale o que vier em JSON.
     const volta = r.ok && (await r.json());
-    return volta && !volta.erro ? volta : false;
+    return volta && !volta.erro && Number.isSafeInteger(volta.lugar) && volta.lugar > 0
+      && typeof volta.confirmou === 'boolean' ? volta : false;
   } catch {
     return false;
   }
