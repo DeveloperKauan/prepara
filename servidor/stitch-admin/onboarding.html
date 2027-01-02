@@ -1,0 +1,914 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prepara App — Onboarding</title>
+
+
+
+
+
+
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95); }
+      70% { transform: scale(1.02); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-140%) skewX(-18deg); }
+      55%, 100% { transform: translateX(240%) skewX(-18deg); }
+    }
+    @keyframes confettiFall {
+      0% { opacity: 1; transform: translateY(-8px) rotate(0deg) scale(1); }
+      100% { opacity: 0; transform: translateY(72px) rotate(220deg) scale(0.7); }
+    }
+    @keyframes micoBounce {
+      0% { transform: scale(1) translateY(0); }
+      30% { transform: scale(1.12) translateY(-6px) rotate(-4deg); }
+      65% { transform: scale(0.96) translateY(1px) rotate(3deg); }
+      100% { transform: scale(1) translateY(0) rotate(0deg); }
+    }
+    @keyframes speechReveal {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-step { animation: fadeSlideUp 340ms cubic-bezier(0.22, 0.9, 0.24, 1) both; }
+    .anim-pop { animation: popIn 360ms cubic-bezier(0.22, 0.9, 0.24, 1) both; }
+    .mico-float { animation: gentleFloat 3.4s ease-in-out infinite; }
+    .mico-react { animation: micoBounce 480ms cubic-bezier(0.22, 0.9, 0.24, 1) both; }
+    .speech-pop { animation: speechReveal 260ms ease-out both; }
+    .shimmer-bar { animation: shimmerSweep 5s ease-in-out infinite; }
+    .hover-lift {
+      transition: transform 180ms cubic-bezier(0.22, 0.9, 0.24, 1), border-color 150ms ease-out, background-color 150ms ease-out, box-shadow 200ms ease;
+    }
+    .hover-lift:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -10px rgba(0, 71, 76, 0.14);
+    }
+    .hover-lift:active { transform: scale(0.985); }
+
+    /* 3D Live Plan Card */
+    .plan-stage { perspective: 900px; }
+    .plan-card-3d {
+      position: relative;
+      overflow: hidden;
+      transition: transform 180ms ease-out, box-shadow 240ms ease;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .plan-card-3d::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at var(--gx, 50%) var(--gy, 25%), rgba(255,255,255,0.65) 0%, rgba(255,255,255,0) 60%);
+      opacity: 0;
+      transition: opacity 220ms ease;
+    }
+    .plan-card-3d:hover::after { opacity: 1; }
+    .weight-bar-fill { transition: width 420ms cubic-bezier(0.22, 0.9, 0.24, 1); }
+    .confetti-dot { position: absolute; width: 7px; height: 7px; border-radius: 2px; pointer-events: none; animation: confettiFall 950ms cubic-bezier(0.22, 0.9, 0.24, 1) forwards; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-step, .anim-pop, .mico-float, .mico-react, .speech-pop, .shimmer-bar, .confetti-dot { animation: none !important; }
+      .hover-lift, .plan-card-3d, .weight-bar-fill { transition: none !important; }
+      .hover-lift:hover { transform: none !important; box-shadow: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="movimento.css">
+  <script defer src="admin-preview.js"></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Minimal Onboarding Header -->
+    <header class="h-16 shrink-0 border-b border-light-outline-variant bg-light-surface sticky top-0 z-30">
+      <div class="max-w-[1200px] mx-auto px-page-margin h-full flex items-center justify-between gap-gutter-md">
+        <a href="inicio.html" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azul rounded-sm">
+          <img src="arte-01.svg" alt="Prepara" class="w-8 h-8">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Prepara</span>
+        </a>
+
+        <!-- Interactive Step Progress Bar -->
+        <div class="flex items-center gap-gutter-md flex-1 max-w-lg justify-center">
+          <div class="flex items-center gap-2 w-full">
+            <button type="button" data-step-dot="1" class="step-dot h-2 flex-1 rounded-full bg-light-primary transition-all duration-state-change" aria-label="Etapa 1: Alvo"></button>
+            <button type="button" data-step-dot="2" class="step-dot h-2 flex-1 rounded-full bg-light-surface-container-high transition-all duration-state-change" aria-label="Etapa 2: Rotina"></button>
+            <button type="button" data-step-dot="3" class="step-dot h-2 flex-1 rounded-full bg-light-surface-container-high transition-all duration-state-change" aria-label="Etapa 3: Foco"></button>
+            <button type="button" data-step-dot="4" class="step-dot h-2 flex-1 rounded-full bg-light-surface-container-high transition-all duration-state-change" aria-label="Etapa 4: Plano pronto"></button>
+          </div>
+          <span id="header-step-counter" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums shrink-0">1 / 4</span>
+        </div>
+
+        <a href="hoje.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface hover:border-light-primary transition-colors">
+          <span data-design-text-token="label-md">Pular por enquanto</span>
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Two-Column Onboarding Workspace -->
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-page-margin py-gutter-xl pb-24 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Left Column: Dynamic Wizard (7 cols) -->
+      <section class="lg:col-span-7 flex flex-col gap-gutter-lg">
+
+        <!-- Live Interactive Mico Guide Stage -->
+        <div class="relative overflow-hidden rounded-xl bg-gradient-to-r from-light-secondary-container/60 via-light-secondary-container/35 to-light-surface-container-low border border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <button type="button" id="guide-mico-btn" aria-label="Conversar com o Mico" title="Clique no Mico!" class="hover-lift relative w-16 h-16 rounded-full bg-light-surface border-2 border-light-primary/30 ring-4 ring-light-secondary-container/70 flex items-center justify-center shrink-0 cursor-pointer">
+              <img id="guide-mico-img" src="arte-10.svg" alt="Mico" class="w-12 h-12 object-contain mico-float">
+            </button>
+            <div class="flex flex-col gap-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Mico · Seu guia no Prepara</span>
+                <span data-design-text-token="label-sm" class="rounded-full bg-light-surface border border-light-outline-variant px-2 py-0.5 font-mono text-label-sm text-light-primary tabular-nums">+50 XP ao concluir</span>
+              </div>
+              <p id="guide-mico-speech" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface speech-pop">
+                Oi, Kauan! Me conta qual prova e curso você mira — eu já ajusto os pesos na hora.
+              </p>
+            </div>
+          </div>
+          <img src="arte-01.svg" alt aria-hidden="true" class="hidden sm:block w-10 h-10 opacity-15 shrink-0">
+        </div>
+
+        <!-- STEP 1: Objetivo & Provas -->
+        <div id="step-1" class="step-panel anim-step flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface text-balance">Qual prova e curso você quer conquistar?</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Em vez de um plano genérico, ajustamos pesos de edital, dificuldade TRI e redação para o seu alvo.</p>
+          </div>
+
+          <!-- Name & Moment -->
+          <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Como prefere ser chamado?</span>
+              <input type="text" id="ob-nome" value="Kauan Yuri" placeholder="Seu nome" class="rounded-md border border-light-outline-variant bg-light-surface px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+            </label>
+            <div class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Seu momento atual</span>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" data-serie="3º ano EM" class="serie-btn rounded-md border-2 border-light-primary bg-light-primary-container/35 py-2 px-2.5 font-label text-label-sm text-light-primary">3º ano EM</button>
+                <button type="button" data-serie="Cursinho" class="serie-btn rounded-md border border-light-outline-variant bg-light-surface py-2 px-2.5 font-label text-label-sm text-light-on-surface-variant">Cursinho</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Area / Track + Course & University Visual Chips -->
+          <div class="rounded-lg bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Área de conhecimento (personaliza todo o app)</span>
+                <span id="trilha-badge" data-design-text-token="label-sm" class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-label text-label-sm">Saúde</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-trilha="saude" data-label="Saúde" data-curso="Medicina" data-uni="USP" data-tri="812" data-w="85,78,74,52" data-subj="Biologia · Fisiologia &amp; Genética (12 questões)" data-rep="Saúde Pública" class="trilha-btn hover-lift inline-flex items-center gap-1.5 rounded-full border-2 border-light-primary bg-light-secondary-container px-3.5 py-1.5 font-label text-label-sm text-light-on-secondary-container">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">stethoscope</span>
+                  <span>Saúde</span>
+                </button>
+                <button type="button" data-trilha="exatas" data-label="Exatas" data-curso="Eng. Aeronáutica" data-uni="USP" data-tri="796" data-w="80,68,94,44" data-subj="Física · Mecânica &amp; Eletrodinâmica (12 questões)" data-rep="Infraestrutura &amp; Energia" class="trilha-btn hover-lift inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3.5 py-1.5 font-label text-label-sm text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">calculate</span>
+                  <span>Exatas</span>
+                </button>
+                <button type="button" data-trilha="tech" data-label="Tech" data-curso="Ciência da Computação" data-uni="USP" data-tri="784" data-w="76,65,92,48" data-subj="Matemática · Combinatória &amp; Lógica (12 questões)" data-rep="Tecnologia &amp; IA" class="trilha-btn hover-lift inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3.5 py-1.5 font-label text-label-sm text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">terminal</span>
+                  <span>Tech</span>
+                </button>
+                <button type="button" data-trilha="humanas" data-label="Humanas" data-curso="Direito" data-uni="USP" data-tri="768" data-w="48,90,56,88" data-subj="História &amp; Sociologia · Brasil República (12 questões)" data-rep="Direitos &amp; Cidadania" class="trilha-btn hover-lift inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3.5 py-1.5 font-label text-label-sm text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">balance</span>
+                  <span>Humanas</span>
+                </button>
+                <button type="button" data-trilha="biologicas" data-label="Biológicas" data-curso="Biotecnologia" data-uni="Unicamp" data-tri="754" data-w="88,72,62,54" data-subj="Biologia · Bioquímica &amp; Ecologia (12 questões)" data-rep="Meio Ambiente &amp; Bioética" class="trilha-btn hover-lift inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3.5 py-1.5 font-label text-label-sm text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">biotech</span>
+                  <span>Biológicas</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2 pt-2 border-t border-light-outline-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Curso desejado</span>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-curso="Medicina" data-trilha="saude" data-tri="812" data-w="85,78,74,52" class="curso-btn hover-lift inline-flex items-center gap-1.5 rounded-full border-2 border-light-primary bg-light-secondary-container px-3.5 py-1.5 font-label text-label-sm text-light-on-secondary-container">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">medical_services</span>
+                  <span>Medicina</span>
+                </button>
+                <button type="button" data-curso="Direito" data-trilha="humanas" data-tri="768" data-w="48,90,56,88" class="curso-btn hover-lift inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3.5 py-1.5 font-label text-label-sm text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">balance</span>
+                  <span>Direito</span>
+                </button>
+                <button type="button" data-curso="Ciência da Computação" data-trilha="tech" data-tri="784" data-w="76,65,92,48" class="curso-btn hover-lift inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3.5 py-1.5 font-label text-label-sm text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">terminal</span>
+                  <span>Computação</span>
+                </button>
+                <button type="button" data-curso="Eng. Aeronáutica" data-trilha="exatas" data-tri="796" data-w="80,68,94,44" class="curso-btn hover-lift inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3.5 py-1.5 font-label text-label-sm text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">rocket</span>
+                  <span>Engenharia</span>
+                </button>
+                <button type="button" data-curso="Biotecnologia" data-trilha="biologicas" data-tri="754" data-w="88,72,62,54" class="curso-btn hover-lift inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3.5 py-1.5 font-label text-label-sm text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">biotech</span>
+                  <span>Biotecnologia</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2 pt-2 border-t border-light-outline-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Universidade alvo</span>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-uni="USP" class="uni-btn hover-lift rounded-full border-2 border-light-primary bg-light-primary-container/35 px-3.5 py-1 font-label text-label-sm text-light-primary">USP</button>
+                <button type="button" data-uni="Unicamp" class="uni-btn hover-lift rounded-full border border-light-outline-variant bg-light-surface-container-low px-3.5 py-1 font-label text-label-sm text-light-on-surface-variant">Unicamp</button>
+                <button type="button" data-uni="Unesp" class="uni-btn hover-lift rounded-full border border-light-outline-variant bg-light-surface-container-low px-3.5 py-1 font-label text-label-sm text-light-on-surface-variant">Unesp</button>
+                <button type="button" data-uni="UFRJ" class="uni-btn hover-lift rounded-full border border-light-outline-variant bg-light-surface-container-low px-3.5 py-1 font-label text-label-sm text-light-on-surface-variant">UFRJ</button>
+                <button type="button" data-uni="UFMG" class="uni-btn hover-lift rounded-full border border-light-outline-variant bg-light-surface-container-low px-3.5 py-1 font-label text-label-sm text-light-on-surface-variant">UFMG</button>
+              </div>
+            </div>
+
+            <!-- Exams multi-select -->
+            <div class="flex flex-col gap-2 pt-2 border-t border-light-outline-variant">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Provas que você vai prestar</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Pode marcar mais de uma</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+                <button type="button" data-exam="Fuvest" data-days="300" class="ob-exam-btn hover-lift rounded-md border-2 border-light-primary bg-light-primary-container/35 p-gutter-sm text-left">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Fuvest</span>
+                    <span class="exam-check material-symbols-outlined text-body-md text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                  </div>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">300d</span>
+                </button>
+                <button type="button" data-exam="Enem" data-days="321" class="ob-exam-btn hover-lift rounded-md border-2 border-light-primary bg-light-primary-container/35 p-gutter-sm text-left">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Enem</span>
+                    <span class="exam-check material-symbols-outlined text-body-md text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                  </div>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">321d</span>
+                </button>
+                <button type="button" data-exam="Unicamp" data-days="288" class="ob-exam-btn hover-lift rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-sm text-left">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Unicamp</span>
+                    <span class="exam-check material-symbols-outlined text-body-md text-light-outline" aria-hidden="true">radio_button_unchecked</span>
+                  </div>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">288d</span>
+                </button>
+                <button type="button" data-exam="Unesp" data-days="307" class="ob-exam-btn hover-lift rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-sm text-left">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Unesp</span>
+                    <span class="exam-check material-symbols-outlined text-body-md text-light-outline" aria-hidden="true">radio_button_unchecked</span>
+                  </div>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">307d</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: Metas & Slider Interativo -->
+        <div id="step-2" hidden class="step-panel anim-step flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface text-balance">Quanto tempo você sustenta toda semana?</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Metas honestas mantêm sua ofensiva viva sem acumular atraso.</p>
+          </div>
+
+          <!-- Weekly Goal Presets -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <button type="button" data-pace="Consistente" data-hours="14" class="pace-btn hover-lift rounded-lg border border-light-outline-variant bg-light-surface-container-low p-gutter-md text-left flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Consistente</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">14h/sem</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">2h/dia · ideal com escola ou estágio.</span>
+            </button>
+            <button type="button" data-pace="Equilibrado" data-hours="26" class="pace-btn hover-lift rounded-lg border-2 border-light-primary bg-light-primary-container/35 p-gutter-md text-left flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Equilibrado</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">26h/sem</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">~3h40/dia · fecha edital com folga.</span>
+            </button>
+            <button type="button" data-pace="Intensivo" data-hours="38" class="pace-btn hover-lift rounded-lg border border-light-outline-variant bg-light-surface-container-low p-gutter-md text-left flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Intensivo</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">38h/sem</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">5h+/dia · ritmo integral.</span>
+            </button>
+          </div>
+
+          <!-- Fine-tune Slider -->
+          <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Ajuste fino da sua semana</span>
+              <span id="slider-hours-readout" data-design-text-token="mono-md" class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-3 py-0.5 font-mono text-mono-md tabular-nums">26h / semana</span>
+            </div>
+            <input type="range" id="ob-hours-slider" min="10" max="45" value="26" aria-label="Horas de estudo por semana" class="w-full accent-mata cursor-pointer">
+            <div class="flex items-center justify-between font-body text-body-sm text-light-on-surface-variant">
+              <span>10h (leve)</span>
+              <span id="ob-forecast-line" class="font-label text-light-primary">Fecha o edital em 14 de set · 44d antes</span>
+              <span>45h (intenso)</span>
+            </div>
+          </div>
+
+          <!-- Shift & Language -->
+          <div class="rounded-lg bg-light-surface border border-light-outline-variant p-gutter-lg grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Turno de melhor concentração</span>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-turno="Manhã" class="turno-btn rounded-md border-2 border-light-primary bg-light-primary-container/35 py-2 font-label text-label-md text-light-primary">Manhã</button>
+                <button type="button" data-turno="Tarde" class="turno-btn rounded-md border border-light-outline-variant bg-light-surface-container-low py-2 font-label text-label-md text-light-on-surface-variant">Tarde</button>
+                <button type="button" data-turno="Noite" class="turno-btn rounded-md border border-light-outline-variant bg-light-surface-container-low py-2 font-label text-label-md text-light-on-surface-variant">Noite</button>
+              </div>
+            </div>
+            <div class="flex flex-col gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Idioma estrangeiro na prova</span>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" data-idioma="Inglês" class="idioma-btn rounded-md border-2 border-light-primary bg-light-primary-container/35 py-2 font-label text-label-md text-light-primary">Inglês</button>
+                <button type="button" data-idioma="Espanhol" class="idioma-btn rounded-md border border-light-outline-variant bg-light-surface-container-low py-2 font-label text-label-md text-light-on-surface-variant">Espanhol</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: Foco, Interesses & Tom do Mico -->
+        <div id="step-3" hidden class="step-panel anim-step flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface text-balance">Onde você quer destravar primeiro?</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">O plano de Hoje já nasce priorizando essas matérias e o estilo de feedback do Mico.</p>
+          </div>
+
+          <div class="rounded-lg bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Matérias prioritárias</span>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-subj="Física · Eletrodinâmica (12 questões)" class="ob-subj-chip hover-lift rounded-full bg-light-secondary-container text-light-on-secondary-container px-3.5 py-1.5 font-label text-label-sm">Física · Eletrodinâmica</button>
+                <button type="button" data-subj="Matemática · Geometria (10 questões)" class="ob-subj-chip hover-lift rounded-full bg-light-secondary-container text-light-on-secondary-container px-3.5 py-1.5 font-label text-label-sm">Matemática · Geometria</button>
+                <button type="button" data-subj="Química Orgânica (10 questões)" class="ob-subj-chip hover-lift rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant px-3.5 py-1.5 font-label text-label-sm">Química Orgânica</button>
+                <button type="button" data-subj="Biologia · Genética (12 questões)" class="ob-subj-chip hover-lift rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant px-3.5 py-1.5 font-label text-label-sm">Biologia · Genética</button>
+                <button type="button" data-subj="História do Brasil (10 questões)" class="ob-subj-chip hover-lift rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant px-3.5 py-1.5 font-label text-label-sm">História do Brasil</button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2 pt-2 border-t border-light-outline-variant">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Interesses para repertório de redação</span>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-rep="Saúde Pública" class="ob-rep-chip hover-lift rounded-full bg-light-secondary-container text-light-on-secondary-container px-3.5 py-1.5 font-label text-label-sm">Saúde Pública</button>
+                <button type="button" data-rep="Tecnologia &amp; IA" class="ob-rep-chip hover-lift rounded-full bg-light-secondary-container text-light-on-secondary-container px-3.5 py-1.5 font-label text-label-sm">Tecnologia &amp; IA</button>
+                <button type="button" data-rep="Meio Ambiente" class="ob-rep-chip hover-lift rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant px-3.5 py-1.5 font-label text-label-sm">Meio Ambiente</button>
+                <button type="button" data-rep="Cinema &amp; Literatura" class="ob-rep-chip hover-lift rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant px-3.5 py-1.5 font-label text-label-sm">Cinema &amp; Literatura</button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2 pt-2 border-t border-light-outline-variant">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Como o Mico deve falar com você</span>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <button type="button" data-tone="Direto ao ponto" data-mico="../../images/mico-aberto.svg" data-sample="Você trocou r² por r³ na Q.60. Abre 04:18 da aula e refaz 3 iguais." class="tone-btn hover-lift rounded-md border-2 border-light-primary bg-light-primary-container/35 px-3 py-2 text-left">
+                  <span data-design-text-token="label-md" class="block font-label text-label-md text-light-primary">Direto ao ponto</span>
+                  <span data-design-text-token="body-sm" class="block font-body text-body-sm text-light-on-surface-variant">Curto e objetivo</span>
+                </button>
+                <button type="button" data-tone="Incentivador" data-mico="../../images/mico-feliz.svg" data-sample="Boa tentativa na Q.60! Só faltou o expoente r³. Vamos destravar em 2 min!" class="tone-btn hover-lift rounded-md border border-light-outline-variant bg-light-surface-container-low px-3 py-2 text-left">
+                  <span data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface">Incentivador</span>
+                  <span data-design-text-token="body-sm" class="block font-body text-body-sm text-light-on-surface-variant">Celebra cada passo</span>
+                </button>
+                <button type="button" data-tone="Modo Banca" data-mico="../../images/mico-nervoso.svg" data-sample="Atenção ao rigor da Fuvest: volume exige dimensão cúbica (r³). Justifique na 2ª fase." class="tone-btn hover-lift rounded-md border border-light-outline-variant bg-light-surface-container-low px-3 py-2 text-left">
+                  <span data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface">Modo Banca</span>
+                  <span data-design-text-token="body-sm" class="block font-body text-body-sm text-light-on-surface-variant">Rigor de 2ª fase</span>
+                </button>
+              </div>
+              <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-3.5 py-2.5 flex items-center gap-2.5">
+                <img id="tone-mico-img" src="arte-11.svg" alt="Mico" class="w-8 h-8 shrink-0">
+                <span id="tone-live-sample" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface speech-pop">“Você trocou r² por r³ na Q.60. Abre 04:18 da aula e refaz 3 iguais.”</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4: Plano Pronto + Celebração -->
+        <div id="step-4" hidden class="step-panel anim-pop relative flex flex-col gap-gutter-lg">
+          <div id="confetti-layer" aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-28 overflow-hidden"></div>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="inline-flex items-center gap-2 self-start">
+              <span data-design-text-token="label-sm" class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-0.5 font-label text-label-sm">TUDO CALIBRADO · +50 XP DE BOAS-VINDAS</span>
+            </div>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface text-balance">Seu Prepara já está moldado para você.</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Deixamos sua trilha inicial pronta. Complete os 2 primeiros passos abaixo para calibrar sua TRI real.</p>
+          </div>
+
+          <div class="rounded-lg bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between pb-2 border-b border-light-outline-variant">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Checklist de ativação rápida</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">1 / 3 concluído</span>
+            </div>
+
+            <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-lg text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface line-through opacity-75">Objetivo, provas e ritmo semanal definidos</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pesos e cronograma ajustados automaticamente</span>
+                </div>
+              </div>
+              <span data-design-text-token="label-sm" class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-label text-label-sm shrink-0">Feito</span>
+            </div>
+
+            <a href="questoes.html" class="hover-lift rounded-md bg-light-surface border border-light-outline-variant hover:border-light-primary px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-lg text-light-primary" aria-hidden="true">radio_button_unchecked</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Resolver 5 questões diagnósticas</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Leva 6 min e estima sua TRI inicial por matéria</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-body-md text-light-primary shrink-0" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <a href="redacao.html" class="hover-lift rounded-md bg-light-surface border border-light-outline-variant hover:border-light-primary px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-lg text-light-primary" aria-hidden="true">radio_button_unchecked</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Enviar 1ª redação (texto ou foto da folha)</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Feedback imediato por competência ou corretor humano</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-body-md text-light-primary shrink-0" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Wizard Navigation Footer -->
+        <div class="flex items-center justify-between gap-gutter-md pt-2">
+          <button type="button" id="btn-ob-back" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-gutter-lg py-2.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface hover:border-light-primary transition-colors invisible">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md">Voltar</span>
+          </button>
+
+          <button type="button" id="btn-ob-next" class="hover-lift inline-flex items-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-3 font-label text-label-lg hover:bg-tinta transition-colors">
+            <span id="btn-ob-next-label" data-design-text-token="label-lg">Continuar para rotina</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+          </button>
+
+          <a id="btn-ob-finish" hidden href="hoje.html" class="hover-lift inline-flex items-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-3 font-label text-label-lg hover:bg-tinta transition-colors">
+            <span data-design-text-token="label-lg">Entrar no meu plano de Hoje</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">rocket_launch</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Right Column: 3D Live Plan Card + Sample Today (5 cols) -->
+      <aside class="lg:col-span-5 flex flex-col gap-gutter-md sticky top-24">
+
+        <!-- 3D Tactile Light Plan Preview Card -->
+        <div class="plan-stage">
+          <div id="plan-card-3d" class="plan-card-3d rounded-xl bg-gradient-to-br from-light-surface via-light-surface-container-low to-light-secondary-container/60 border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+            <div class="shimmer-bar pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent"></div>
+
+            <div class="flex items-center justify-between relative z-10">
+              <div class="flex items-center gap-2">
+                <img src="arte-01.svg" alt="Prepara" class="w-6 h-6">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">SEU PREPARA AO VIVO</span>
+              </div>
+              <span id="preview-pace-badge" data-design-text-token="mono-md" class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-mono text-mono-md tabular-nums">26h / sem</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-sm relative z-10">
+              <div class="flex flex-col gap-0.5 min-w-0">
+                <span id="preview-name" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface truncate">Kauan Yuri</span>
+                <span id="preview-goal" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Medicina · USP (Fuvest + Enem)</span>
+              </div>
+              <div class="w-12 h-12 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center shrink-0">
+                <img id="preview-mico" src="arte-10.svg" alt="Mico" class="w-10 h-10 mico-float">
+              </div>
+            </div>
+
+            <!-- Target TRI Meter -->
+            <div class="rounded-lg bg-light-surface/90 border border-light-outline-variant p-3 flex flex-col gap-1.5 relative z-10">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Meta TRI estimada para aprovação</span>
+                <span id="preview-tri-target" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">812 TRI</span>
+              </div>
+              <div class="h-2 rounded-full bg-light-surface-container overflow-hidden">
+                <div id="preview-tri-bar" class="weight-bar-fill h-full rounded-full bg-light-primary" style="width: 82%;"></div>
+              </div>
+            </div>
+
+            <!-- Dynamic Animated Weights -->
+            <div class="rounded-lg bg-light-surface/90 border border-light-outline-variant p-3 flex flex-col gap-2 relative z-10">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Pesos aplicados automaticamente</span>
+              <div class="grid grid-cols-4 gap-2">
+                <div class="flex flex-col gap-1">
+                  <div class="flex items-center justify-between text-label-sm font-label"><span class="text-light-on-surface">Nat</span><span id="w-nat-lbl" class="font-mono text-light-primary">85%</span></div>
+                  <div class="h-1.5 rounded-full bg-light-surface-container overflow-hidden"><div id="w-nat-bar" class="weight-bar-fill h-full bg-light-primary rounded-full" style="width: 85%;"></div></div>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <div class="flex items-center justify-between text-label-sm font-label"><span class="text-light-on-surface">Red</span><span id="w-red-lbl" class="font-mono text-light-primary">78%</span></div>
+                  <div class="h-1.5 rounded-full bg-light-surface-container overflow-hidden"><div id="w-red-bar" class="weight-bar-fill h-full bg-light-primary rounded-full" style="width: 78%;"></div></div>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <div class="flex items-center justify-between text-label-sm font-label"><span class="text-light-on-surface">Mat</span><span id="w-mat-lbl" class="font-mono text-light-primary">74%</span></div>
+                  <div class="h-1.5 rounded-full bg-light-surface-container overflow-hidden"><div id="w-mat-bar" class="weight-bar-fill h-full bg-light-primary rounded-full" style="width: 74%;"></div></div>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <div class="flex items-center justify-between text-label-sm font-label"><span class="text-light-on-surface">Hum</span><span id="w-hum-lbl" class="font-mono text-light-on-surface-variant">52%</span></div>
+                  <div class="h-1.5 rounded-full bg-light-surface-container overflow-hidden"><div id="w-hum-bar" class="weight-bar-fill h-full bg-ciano rounded-full" style="width: 52%;"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sample Today Preview -->
+        <div class="rounded-lg bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">AMOSTRA DO SEU PLANO DE HOJE</span>
+            <span id="sample-shift-pill" data-design-text-token="label-sm" class="rounded-full bg-light-surface-container text-light-on-surface px-2.5 py-0.5 font-label text-label-sm">Manhã · Inglês</span>
+          </div>
+          <div class="flex flex-col gap-2">
+            <div class="rounded-md bg-light-surface-container-low px-3 py-2 flex items-center justify-between">
+              <span id="sample-task-1" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Física · Eletrodinâmica (12 questões)</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary">25 min</span>
+            </div>
+            <div class="rounded-md bg-light-surface-container-low px-3 py-2 flex items-center justify-between">
+              <span id="sample-task-2" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Redação · Repertório Saúde Pública</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary">30 min</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var currentStep = 1;
+      var totalSteps = 4;
+      var state = {
+        trilha: 'saude',
+        nome: 'Kauan Yuri',
+        curso: 'Medicina',
+        uni: 'USP',
+        tri: 812,
+        weights: [85, 78, 74, 52],
+        exams: ['Fuvest', 'Enem'],
+        hours: 26,
+        turno: 'Manhã',
+        idioma: 'Inglês',
+        subj: 'Biologia · Fisiologia & Genética (12 questões)',
+        rep: 'Saúde Pública'
+      };
+      try { sessionStorage.setItem('admin-preview:prepara_trilha', state.trilha); } catch (e) {}
+
+      var stepPanels = [1, 2, 3, 4].map(function (n) { return document.getElementById('step-' + n); });
+      var stepDots = document.querySelectorAll('.step-dot');
+      var stepCounter = document.getElementById('header-step-counter');
+      var btnBack = document.getElementById('btn-ob-back');
+      var btnNext = document.getElementById('btn-ob-next');
+      var btnNextLabel = document.getElementById('btn-ob-next-label');
+      var btnFinish = document.getElementById('btn-ob-finish');
+      var guideSpeech = document.getElementById('guide-mico-speech');
+      var guideMico = document.getElementById('guide-mico-img');
+      var previewMico = document.getElementById('preview-mico');
+
+      var micoImgs = {
+        1: 'arte-10.svg',
+        2: 'arte-07.svg',
+        3: 'arte-08.svg',
+        4: 'arte-05.svg'
+      };
+      var nextLabels = {
+        1: 'Continuar para rotina',
+        2: 'Escolher foco e Mico',
+        3: 'Finalizar calibração'
+      };
+
+      function reactMico(el) {
+        if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        el.classList.remove('mico-react');
+        void el.offsetWidth;
+        el.classList.add('mico-react');
+      }
+
+      function animateSpeech() {
+        if (!guideSpeech) return;
+        guideSpeech.classList.remove('speech-pop');
+        void guideSpeech.offsetWidth;
+        guideSpeech.classList.add('speech-pop');
+      }
+
+      function getSpeech(step) {
+        var first = (state.nome || 'Estudante').split(' ')[0];
+        if (step === 1) return 'Oi, ' + first + '! ' + state.curso + ' na ' + state.uni + ' pede ' + state.tri + ' TRI. Já calibrei os pesos das matérias.';
+        if (step === 2) return first + ', com ' + state.hours + 'h/sem no turno da ' + state.turno.toLowerCase() + ', você fecha o edital sem correr.';
+        if (step === 3) return 'Boa! Agora me diz o que destravar primeiro e como quer que eu fale com você, ' + first + '.';
+        return 'Pronto, ' + first + '! Sua trilha de ' + state.curso + ' já está no ar com +50 XP de boas-vindas.';
+      }
+
+      function updatePreview() {
+        document.getElementById('preview-name').textContent = state.nome || 'Estudante';
+        document.getElementById('preview-goal').textContent = state.curso + ' · ' + state.uni + ' (' + state.exams.join(' + ') + ')';
+        document.getElementById('preview-pace-badge').textContent = state.hours + 'h / sem';
+        document.getElementById('preview-tri-target').textContent = state.tri + ' TRI';
+        document.getElementById('preview-tri-bar').style.width = Math.min(96, Math.round((state.tri - 500) / 3.8)) + '%';
+
+        var ids = ['nat', 'red', 'mat', 'hum'];
+        ids.forEach(function (id, i) {
+          document.getElementById('w-' + id + '-lbl').textContent = state.weights[i] + '%';
+          document.getElementById('w-' + id + '-bar').style.width = state.weights[i] + '%';
+        });
+
+        document.getElementById('sample-shift-pill').textContent = state.turno + ' · ' + state.idioma;
+        document.getElementById('sample-task-1').textContent = state.subj;
+        document.getElementById('sample-task-2').textContent = 'Redação · Repertório ' + state.rep;
+        if (guideSpeech) {
+          guideSpeech.textContent = getSpeech(currentStep);
+          animateSpeech();
+        }
+        reactMico(previewMico);
+      }
+
+      function spawnConfetti() {
+        var layer = document.getElementById('confetti-layer');
+        if (!layer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        layer.innerHTML = '';
+        var colors = ['bg-ciano', 'bg-mata', 'bg-amarelo', 'bg-azul', 'bg-lingua'];
+        for (var i = 0; i < 24; i++) {
+          var d = document.createElement('span');
+          d.className = 'confetti-dot ' + colors[i % colors.length];
+          d.style.left = (4 + Math.random() * 92) + '%';
+          d.style.animationDelay = (Math.random() * 280) + 'ms';
+          layer.appendChild(d);
+        }
+      }
+
+      function goTo(n) {
+        currentStep = Math.max(1, Math.min(totalSteps, n));
+        stepPanels.forEach(function (p, i) { p.hidden = (i + 1 !== currentStep); });
+        stepDots.forEach(function (d, i) {
+          d.classList.toggle('bg-light-primary', i + 1 <= currentStep);
+          d.classList.toggle('bg-light-surface-container-high', i + 1 > currentStep);
+        });
+        stepCounter.textContent = currentStep + ' / ' + totalSteps;
+        btnBack.classList.toggle('invisible', currentStep === 1);
+        btnNext.hidden = (currentStep === totalSteps);
+        btnFinish.hidden = (currentStep !== totalSteps);
+        if (nextLabels[currentStep]) btnNextLabel.textContent = nextLabels[currentStep];
+        if (guideMico) { guideMico.src = micoImgs[currentStep]; reactMico(guideMico); }
+        if (previewMico) { previewMico.src = micoImgs[currentStep]; reactMico(previewMico); }
+        if (guideSpeech) { guideSpeech.textContent = getSpeech(currentStep); animateSpeech(); }
+        if (currentStep === 4) spawnConfetti();
+      }
+
+      document.getElementById('ob-nome').addEventListener('input', function (e) {
+        state.nome = e.target.value.trim() || 'Estudante';
+        updatePreview();
+      });
+
+      document.querySelectorAll('.serie-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.serie-btn').forEach(function (b) {
+            b.className = 'serie-btn rounded-md border border-light-outline-variant bg-light-surface py-2 px-2.5 font-label text-label-sm text-light-on-surface-variant';
+          });
+          btn.className = 'serie-btn rounded-md border-2 border-light-primary bg-light-primary-container/35 py-2 px-2.5 font-label text-label-sm text-light-primary';
+        });
+      });
+
+      function setTrilha(trilhaId) {
+        state.trilha = trilhaId || 'saude';
+        try { sessionStorage.setItem('admin-preview:prepara_trilha', state.trilha); } catch (e) {}
+        var badge = document.getElementById('trilha-badge');
+        document.querySelectorAll('.trilha-btn').forEach(function (b) {
+          var active = b.dataset.trilha === state.trilha;
+          b.className = active
+            ? 'trilha-btn hover-lift inline-flex items-center gap-1.5 rounded-full border-2 border-light-primary bg-light-secondary-container px-3.5 py-1.5 font-label text-label-sm text-light-on-secondary-container'
+            : 'trilha-btn hover-lift inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3.5 py-1.5 font-label text-label-sm text-light-on-surface-variant';
+          if (active && badge) badge.textContent = b.dataset.label;
+        });
+      }
+
+      document.querySelectorAll('.trilha-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setTrilha(btn.dataset.trilha);
+          state.curso = btn.dataset.curso;
+          state.uni = btn.dataset.uni;
+          state.tri = parseInt(btn.dataset.tri, 10);
+          state.weights = btn.dataset.w.split(',').map(Number);
+          state.subj = btn.dataset.subj;
+          state.rep = btn.dataset.rep;
+          document.querySelectorAll('.curso-btn').forEach(function (b) {
+            var active = b.dataset.trilha === state.trilha;
+            b.className = active
+              ? 'curso-btn hover-lift inline-flex items-center gap-1.5 rounded-full border-2 border-light-primary bg-light-secondary-container px-3.5 py-1.5 font-label text-label-sm text-light-on-secondary-container'
+              : 'curso-btn hover-lift inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3.5 py-1.5 font-label text-label-sm text-light-on-surface-variant';
+          });
+          document.querySelectorAll('.uni-btn').forEach(function (b) {
+            var active = b.dataset.uni === state.uni;
+            b.className = active
+              ? 'uni-btn hover-lift rounded-full border-2 border-light-primary bg-light-primary-container/35 px-3.5 py-1 font-label text-label-sm text-light-primary'
+              : 'uni-btn hover-lift rounded-full border border-light-outline-variant bg-light-surface-container-low px-3.5 py-1 font-label text-label-sm text-light-on-surface-variant';
+          });
+          updatePreview();
+        });
+      });
+
+      document.querySelectorAll('.curso-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.curso-btn').forEach(function (b) {
+            b.className = 'curso-btn hover-lift inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3.5 py-1.5 font-label text-label-sm text-light-on-surface-variant';
+          });
+          btn.className = 'curso-btn hover-lift inline-flex items-center gap-1.5 rounded-full border-2 border-light-primary bg-light-secondary-container px-3.5 py-1.5 font-label text-label-sm text-light-on-secondary-container';
+          state.curso = btn.dataset.curso;
+          state.tri = parseInt(btn.dataset.tri, 10);
+          state.weights = btn.dataset.w.split(',').map(Number);
+          if (btn.dataset.trilha) setTrilha(btn.dataset.trilha);
+          updatePreview();
+        });
+      });
+
+      document.querySelectorAll('.uni-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.uni-btn').forEach(function (b) {
+            b.className = 'uni-btn hover-lift rounded-full border border-light-outline-variant bg-light-surface-container-low px-3.5 py-1 font-label text-label-sm text-light-on-surface-variant';
+          });
+          btn.className = 'uni-btn hover-lift rounded-full border-2 border-light-primary bg-light-primary-container/35 px-3.5 py-1 font-label text-label-sm text-light-primary';
+          state.uni = btn.dataset.uni;
+          updatePreview();
+        });
+      });
+
+      document.querySelectorAll('.ob-exam-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var ex = btn.dataset.exam;
+          var icon = btn.querySelector('.exam-check');
+          var has = state.exams.indexOf(ex) !== -1;
+          if (has && state.exams.length > 1) {
+            state.exams = state.exams.filter(function (x) { return x !== ex; });
+            btn.className = 'ob-exam-btn hover-lift rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-sm text-left';
+            icon.textContent = 'radio_button_unchecked';
+            icon.className = 'exam-check material-symbols-outlined text-body-md text-light-outline';
+            icon.style.fontVariationSettings = '';
+          } else if (!has) {
+            state.exams.push(ex);
+            btn.className = 'ob-exam-btn hover-lift rounded-md border-2 border-light-primary bg-light-primary-container/35 p-gutter-sm text-left';
+            icon.textContent = 'check_circle';
+            icon.className = 'exam-check material-symbols-outlined text-body-md text-light-primary';
+            icon.style.fontVariationSettings = "'FILL' 1";
+          }
+          updatePreview();
+        });
+      });
+
+      var slider = document.getElementById('ob-hours-slider');
+      var sliderReadout = document.getElementById('slider-hours-readout');
+      var forecastLine = document.getElementById('ob-forecast-line');
+      function setHours(h) {
+        state.hours = h;
+        if (slider) slider.value = h;
+        if (sliderReadout) sliderReadout.textContent = h + 'h / semana';
+        var daysBefore = Math.min(75, Math.max(12, Math.round(h * 1.7)));
+        if (forecastLine) forecastLine.textContent = 'Fecha o edital com ' + daysBefore + 'd de folga antes da prova';
+        updatePreview();
+      }
+      if (slider) slider.addEventListener('input', function () { setHours(parseInt(slider.value, 10)); });
+
+      document.querySelectorAll('.pace-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.pace-btn').forEach(function (b) {
+            b.className = 'pace-btn hover-lift rounded-lg border border-light-outline-variant bg-light-surface-container-low p-gutter-md text-left flex flex-col gap-1.5';
+          });
+          btn.className = 'pace-btn hover-lift rounded-lg border-2 border-light-primary bg-light-primary-container/35 p-gutter-md text-left flex flex-col gap-1.5';
+          setHours(parseInt(btn.dataset.hours, 10));
+        });
+      });
+
+      document.querySelectorAll('.turno-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.turno-btn').forEach(function (b) {
+            b.className = 'turno-btn rounded-md border border-light-outline-variant bg-light-surface-container-low py-2 font-label text-label-md text-light-on-surface-variant';
+          });
+          btn.className = 'turno-btn rounded-md border-2 border-light-primary bg-light-primary-container/35 py-2 font-label text-label-md text-light-primary';
+          state.turno = btn.dataset.turno;
+          updatePreview();
+        });
+      });
+
+      document.querySelectorAll('.idioma-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.idioma-btn').forEach(function (b) {
+            b.className = 'idioma-btn rounded-md border border-light-outline-variant bg-light-surface-container-low py-2 font-label text-label-md text-light-on-surface-variant';
+          });
+          btn.className = 'idioma-btn rounded-md border-2 border-light-primary bg-light-primary-container/35 py-2 font-label text-label-md text-light-primary';
+          state.idioma = btn.dataset.idioma;
+          updatePreview();
+        });
+      });
+
+      document.querySelectorAll('.ob-subj-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var active = chip.classList.contains('bg-light-secondary-container');
+          chip.className = active
+            ? 'ob-subj-chip hover-lift rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant px-3.5 py-1.5 font-label text-label-sm'
+            : 'ob-subj-chip hover-lift rounded-full bg-light-secondary-container text-light-on-secondary-container px-3.5 py-1.5 font-label text-label-sm';
+          state.subj = chip.dataset.subj;
+          updatePreview();
+        });
+      });
+
+      document.querySelectorAll('.ob-rep-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var active = chip.classList.contains('bg-light-secondary-container');
+          chip.className = active
+            ? 'ob-rep-chip hover-lift rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant px-3.5 py-1.5 font-label text-label-sm'
+            : 'ob-rep-chip hover-lift rounded-full bg-light-secondary-container text-light-on-secondary-container px-3.5 py-1.5 font-label text-label-sm';
+          state.rep = chip.dataset.rep;
+          updatePreview();
+        });
+      });
+
+      var toneMicoImg = document.getElementById('tone-mico-img');
+      document.querySelectorAll('.tone-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.tone-btn').forEach(function (b) {
+            b.className = 'tone-btn hover-lift rounded-md border border-light-outline-variant bg-light-surface-container-low px-3 py-2 text-left';
+            b.querySelector('span').className = 'block font-label text-label-md text-light-on-surface';
+          });
+          btn.className = 'tone-btn hover-lift rounded-md border-2 border-light-primary bg-light-primary-container/35 px-3 py-2 text-left';
+          btn.querySelector('span').className = 'block font-label text-label-md text-light-primary';
+          document.getElementById('tone-live-sample').textContent = '“' + btn.dataset.sample + '”';
+          if (toneMicoImg && btn.dataset.mico) {
+            toneMicoImg.src = btn.dataset.mico;
+            reactMico(toneMicoImg);
+          }
+          reactMico(guideMico);
+        });
+      });
+
+      var micoBtn = document.getElementById('guide-mico-btn');
+      var micoTips = [
+        'Piscadinha do Mico! Já deixo suas questões no ponto certo da TRI.',
+        'Dica: 25 min focado vale mais que 2h olhando pro teto. Bora!',
+        'Cada acerto aqui calibra seu simulado igualzinho à prova oficial.'
+      ];
+      var tipIdx = 0;
+      if (micoBtn && guideMico) {
+        micoBtn.addEventListener('click', function () {
+          var prevSrc = micoImgs[currentStep];
+          guideMico.src = 'arte-03.svg';
+          reactMico(guideMico);
+          if (guideSpeech) {
+            guideSpeech.textContent = micoTips[tipIdx % micoTips.length];
+            tipIdx += 1;
+            animateSpeech();
+          }
+          setTimeout(function () {
+            if (guideMico.src.indexOf('mico-pisca.svg') !== -1) {
+              guideMico.src = prevSrc;
+            }
+          }, 1400);
+        });
+      }
+
+      // 3D Card Tilt
+      var card3d = document.getElementById('plan-card-3d');
+      if (card3d && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        card3d.addEventListener('pointermove', function (e) {
+          var r = card3d.getBoundingClientRect();
+          var px = ((e.clientX - r.left) / r.width) * 100;
+          var py = ((e.clientY - r.top) / r.height) * 100;
+          var rx = ((e.clientY - r.top) / r.height - 0.5) * -8;
+          var ry = ((e.clientX - r.left) / r.width - 0.5) * 10;
+          card3d.style.setProperty('--gx', px + '%');
+          card3d.style.setProperty('--gy', py + '%');
+          card3d.style.transform = 'rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
+        });
+        card3d.addEventListener('pointerleave', function () { card3d.style.transform = ''; });
+      }
+
+      stepDots.forEach(function (d) { d.addEventListener('click', function () { goTo(parseInt(d.dataset.stepDot, 10)); }); });
+      btnNext.addEventListener('click', function () { goTo(currentStep + 1); });
+      btnBack.addEventListener('click', function () { goTo(currentStep - 1); });
+      updatePreview();
+      goTo(1);
+    })();
+  </script>
+
+
+</body></html>

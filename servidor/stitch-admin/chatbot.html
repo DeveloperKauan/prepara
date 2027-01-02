@@ -1,0 +1,508 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chatbot IA — Prepara</title>
+
+
+
+
+
+
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    @keyframes pulseDot {
+      0%, 80%, 100% { transform: scale(0.65); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+    .msg-enter { animation: fadeSlideUp 220ms cubic-bezier(0.22, 0.9, 0.24, 1) both; }
+    .mico-float { animation: gentleFloat 3.6s ease-in-out infinite; }
+    .typing-dot-1 { animation: pulseDot 1.2s infinite ease-in-out; }
+    .typing-dot-2 { animation: pulseDot 1.2s 0.15s infinite ease-in-out; }
+    .typing-dot-3 { animation: pulseDot 1.2s 0.3s infinite ease-in-out; }
+    @media (prefers-reduced-motion: reduce) {
+      .msg-enter, .mico-float, .typing-dot-1, .typing-dot-2, .typing-dot-3 { animation: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="movimento.css">
+  <script defer src="admin-preview.js"></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Top App Shell Header -->
+    <header class="h-16 shrink-0 border-b border-light-outline-variant bg-light-surface sticky top-0 z-30">
+      <div class="max-w-[1200px] mx-auto px-page-margin h-full flex items-center justify-between gap-gutter-md">
+        <a href="inicio.html" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azul rounded-sm">
+          <img src="arte-01.svg" alt="Prepara" class="w-8 h-8">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Prepara</span>
+        </a>
+
+        <nav aria-label="Navegação do aplicativo" class="inline-flex items-center gap-gutter-xs p-1 rounded-full bg-light-surface-container">
+          <a href="hoje.html" class="inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">today</span>
+            <span data-design-text-token="label-md">Hoje</span>
+          </a>
+          <a href="questoes.html" class="inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">quiz</span>
+            <span data-design-text-token="label-md">Questões</span>
+          </a>
+          <a href="redacao.html" class="inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit_note</span>
+            <span data-design-text-token="label-md">Redação</span>
+          </a>
+          <a href="progresso.html" class="inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">monitoring</span>
+            <span data-design-text-token="label-md">Progresso</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <div class="inline-flex items-center gap-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-1.5">
+            <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">12 dias</span>
+          </div>
+          <div class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container text-light-on-surface px-gutter-md py-1.5">
+            <span id="header-goal-label" data-design-text-token="label-md" class="font-label text-label-md">Medicina · USP</span>
+          </div>
+          <a href="perfil.html" class="inline-flex items-center gap-2 rounded-full border border-light-outline-variant bg-light-surface pl-1.5 pr-3 py-1 hover:border-light-primary transition-colors">
+            <img src="arte-00.svg" alt="Kauan" class="w-6 h-6 object-contain">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Kauan</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Chat Workspace -->
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-page-margin py-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Left Sidebar: Agents, Threads & Active Context -->
+      <aside class="lg:col-span-4 flex flex-col gap-gutter-md">
+
+        <!-- New Conversation CTA + Thread List -->
+        <section class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-primary">CONVERSAS DE ESTUDO</span>
+            <button type="button" id="btn-new-chat" class="inline-flex items-center gap-1 rounded-full bg-light-primary text-light-on-primary px-3 py-1.5 font-label text-label-sm hover:bg-tinta transition-colors">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">add</span>
+              <span>Nova conversa</span>
+            </button>
+          </div>
+
+          <div id="thread-list" class="flex flex-col gap-1.5">
+            <button type="button" data-thread="log" class="thread-btn text-left rounded-xl border-2 border-light-primary bg-light-surface p-3 flex items-start justify-between gap-2 transition-colors">
+              <div class="min-w-0">
+                <span class="block font-title text-title-sm text-light-on-surface">Logaritmos e Função Exponencial</span>
+                <span class="block font-body text-body-sm text-light-on-surface-variant mt-0.5">Mico · Matemática · Hoje</span>
+              </div>
+              <span class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2 py-0.5 font-mono text-label-sm shrink-0">Ativa</span>
+            </button>
+
+            <button type="button" data-thread="redacao" class="thread-btn text-left rounded-xl border border-light-outline-variant bg-light-surface p-3 hover:border-light-primary transition-colors">
+              <span class="block font-title text-title-md text-light-on-surface">Proposta de Intervenção na C5</span>
+              <span class="block font-body text-body-sm text-light-on-surface-variant mt-0.5">Cogui · Redação #08 · Ontem</span>
+            </button>
+
+            <button type="button" data-thread="biologia" class="thread-btn text-left rounded-xl border border-light-outline-variant bg-light-surface p-3 hover:border-light-primary transition-colors">
+              <span class="block font-title text-title-md text-light-on-surface">Prazos &amp; Pesos da Fuvest</span>
+              <span class="block font-body text-body-sm text-light-on-surface-variant mt-0.5">Quivo · Edital 2026 · 2 dias</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 4 AI Agents Selector -->
+        <section class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant">ESCOLHA O AGENTE</span>
+            <span class="font-mono text-label-sm text-light-primary">4 especialistas</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2" role="group" aria-label="Agentes de IA">
+            <button type="button" data-agent="mico" aria-pressed="true" class="agent-btn rounded-xl border-2 border-light-primary bg-light-secondary-container/45 p-2.5 text-left flex flex-col gap-1 transition-colors">
+              <div class="flex items-center gap-2">
+                <img src="arte-00.svg" alt="Mico" class="w-7 h-7 object-contain">
+                <span class="font-title text-title-md text-light-on-surface">Mico</span>
+              </div>
+              <span class="font-body text-label-sm text-light-on-surface-variant">Pessoal &amp; estratégia</span>
+            </button>
+
+            <button type="button" data-agent="cogui" aria-pressed="false" class="agent-btn rounded-xl border border-light-outline-variant bg-light-surface p-2.5 text-left flex flex-col gap-1 hover:border-light-primary transition-colors">
+              <div class="flex items-center gap-2">
+                <img src="arte-93ae062634d9.svg" alt="Cogui" class="w-7 h-7 object-contain">
+                <span class="font-title text-title-md text-light-on-surface">Cogui</span>
+              </div>
+              <span class="font-body text-label-sm text-light-on-surface-variant">Acadêmico &amp; redação</span>
+            </button>
+
+            <button type="button" data-agent="quivo" aria-pressed="false" class="agent-btn rounded-xl border border-light-outline-variant bg-light-surface p-2.5 text-left flex flex-col gap-1 hover:border-light-primary transition-colors">
+              <div class="flex items-center gap-2">
+                <img src="arte-de82a8adbcd5.svg" alt="Quivo" class="w-7 h-7 object-contain">
+                <span class="font-title text-title-md text-light-on-surface">Quivo</span>
+              </div>
+              <span class="font-body text-label-sm text-light-on-surface-variant">Editais &amp; prazos</span>
+            </button>
+
+            <button type="button" data-agent="nuno" aria-pressed="false" class="agent-btn rounded-xl border border-light-outline-variant bg-light-surface p-2.5 text-left flex flex-col gap-1 hover:border-light-primary transition-colors">
+              <div class="flex items-center gap-2">
+                <img src="arte-97b380b10baf.svg" alt="Nuno" class="w-7 h-7 object-contain">
+                <span class="font-title text-title-md text-light-on-surface">Nuno</span>
+              </div>
+              <span class="font-body text-label-sm text-light-on-surface-variant">Curso &amp; comunidade</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Attached Study Context -->
+        <section class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-label-sm text-light-on-surface-variant">CONTEXTO ANEXADO</span>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer font-label text-label-sm text-light-primary">
+              <input type="checkbox" id="toggle-context" checked class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+              <span>Ativo</span>
+            </label>
+          </div>
+          <div id="context-card" class="rounded-lg bg-light-surface border border-light-outline-variant p-3 flex flex-col gap-1">
+            <span class="font-mono text-label-sm text-light-primary">ENEM 2023 · QUESTÃO #142</span>
+            <p class="font-body text-body-sm text-light-on-surface">Crescimento bacteriano com escala logarítmica na base 10. Seu último erro: trocou produto por quociente.</p>
+          </div>
+        </section>
+
+      </aside>
+
+      <!-- Main Chat Column -->
+      <section class="lg:col-span-8 rounded-xl bg-light-surface border border-light-outline-variant flex flex-col overflow-hidden shadow-sm">
+
+        <!-- Chat Header -->
+        <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant bg-light-surface-container-low flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full bg-light-secondary-container border border-light-outline-variant flex items-center justify-center shrink-0">
+              <img id="active-agent-img" src="arte-00.svg" alt="Mico" class="w-8 h-8 object-contain mico-float">
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 id="active-agent-name" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Mico · Tutor Socrático</h1>
+                <span class="inline-flex items-center gap-1 rounded-full bg-light-primary/10 text-light-primary px-2.5 py-0.5 font-mono text-label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-mata" aria-hidden="true"></span>
+                  <span>Online</span>
+                </span>
+              </div>
+              <p id="active-agent-sub" class="font-body text-body-sm text-light-on-surface-variant">Guia seu raciocínio passo a passo sem entregar a resposta pronta.</p>
+            </div>
+          </div>
+
+          <label class="inline-flex items-center gap-2 rounded-full bg-light-surface border border-light-outline-variant px-3 py-1.5 cursor-pointer">
+            <input type="checkbox" id="toggle-socratic" checked class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+            <span class="font-label text-label-sm text-light-on-surface">Modo Socrático</span>
+          </label>
+        </div>
+
+        <!-- Quick Mode Bar -->
+        <div class="px-gutter-lg py-2.5 border-b border-light-outline-variant bg-light-surface flex flex-wrap items-center gap-2">
+          <span class="font-mono text-label-sm text-light-on-surface-variant mr-1">Atalhos:</span>
+          <button type="button" data-prompt="Me explique esse conceito como se eu tivesse 12 anos, com uma analogia simples." class="quick-chip rounded-full bg-light-surface-container hover:bg-light-secondary-container text-light-on-surface px-3 py-1 font-label text-label-sm transition-colors">
+            Explicar simples
+          </button>
+          <button type="button" data-prompt="Me dê só a próxima dica sem revelar a conta final." class="quick-chip rounded-full bg-light-surface-container hover:bg-light-secondary-container text-light-on-surface px-3 py-1 font-label text-label-sm transition-colors">
+            Só a próxima dica
+          </button>
+          <button type="button" data-prompt="Crie 2 questões rápidas no estilo ENEM para eu testar se entendi." class="quick-chip rounded-full bg-light-surface-container hover:bg-light-secondary-container text-light-on-surface px-3 py-1 font-label text-label-sm transition-colors">
+            Gerar 2 questões
+          </button>
+          <button type="button" data-prompt="Resuma os pontos que mais caem na Fuvest e no ENEM em 3 bullets." class="quick-chip rounded-full bg-light-surface-container hover:bg-light-secondary-container text-light-on-surface px-3 py-1 font-label text-label-sm transition-colors">
+            Resumir em 3 bullets
+          </button>
+        </div>
+
+        <!-- Messages Stream -->
+        <div id="chat-messages" class="p-gutter-lg flex flex-col gap-gutter-md bg-light-surface-container-low/40 min-h-[460px] max-h-[540px] overflow-y-auto">
+
+          <!-- AI Welcome / Diagnostic Message -->
+          <article class="msg-enter flex items-start gap-3 max-w-[88%]">
+            <img src="arte-00.svg" alt="Mico" class="w-8 h-8 object-contain shrink-0 mt-1">
+            <div class="rounded-2xl rounded-tl-sm bg-light-surface border border-light-outline-variant p-4 flex flex-col gap-2.5 shadow-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-light-primary">Mico · Conectado à Questão #142</span>
+                <span class="font-mono text-label-sm text-light-on-surface-variant">15:20</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface">
+                Vi que você travou na passagem de <strong class="font-label">logaritmo do produto</strong> na Questão #142. Antes de abrir a conta, lembra qual é a propriedade que transforma multiplicação dentro do log em soma?
+              </p>
+              <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant px-4 py-2.5 flex items-center justify-between gap-3">
+                <span class="font-formula text-title-lg text-light-on-surface italic">log<sub>a</sub>(b · c) = log<sub>a</sub>b + log<sub>a</sub>c</span>
+                <span class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-mono text-label-sm">Propriedade-chave</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <button type="button" class="reveal-hint-btn rounded-full border border-light-primary bg-light-surface text-light-primary px-3 py-1 font-label text-label-sm hover:bg-light-primary hover:text-light-on-primary transition-colors">
+                  Ver passo 2 da questão
+                </button>
+                <button type="button" class="save-notebook-btn rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm hover:border-light-primary transition-colors">
+                  Salvar no Caderno de Erros
+                </button>
+              </div>
+              <p class="hint-box hidden rounded-lg bg-light-secondary-container/55 p-3 font-body text-body-sm text-light-on-surface">
+                <strong>Passo 2:</strong> Substitua 2 · 10<sup>t</sup> aplicando a soma: log(2) + log(10<sup>t</sup>). Como log(10<sup>t</sup>) = t, você isola o tempo direto!
+              </p>
+            </div>
+          </article>
+
+          <!-- User Message -->
+          <article class="msg-enter self-end flex flex-col items-end gap-1 max-w-[80%]">
+            <div class="rounded-2xl rounded-tr-sm bg-light-primary text-light-on-primary px-4 py-3 font-body text-body-md">
+              Aaaah, verdade! Eu tinha multiplicado log(2) por t em vez de somar. Se log(2) = 0,3 e o total deu 3,3, então t = 3 horas?
+            </div>
+            <span class="font-mono text-label-sm text-light-on-surface-variant">Você · 15:21</span>
+          </article>
+
+          <!-- AI Praise & Next Step -->
+          <article class="msg-enter flex items-start gap-3 max-w-[88%]">
+            <img src="arte-04.svg" alt="Mico sorrindo" class="w-8 h-8 object-contain shrink-0 mt-1">
+            <div class="rounded-2xl rounded-tl-sm bg-light-surface border border-light-outline-variant p-4 flex flex-col gap-2 shadow-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-light-primary">Mico · Acertou na mosca</span>
+                <span class="font-mono text-label-sm text-light-on-surface-variant">15:21</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface">
+                Exato! <strong>t = 3 horas</strong>. Você acabou de eliminar uma pegadinha clássica que derruba 64% da prova de Matemática no ENEM. Quer tentar mais uma com decaimento exponencial agora ou prefere revisar Redação?
+              </p>
+            </div>
+          </article>
+
+          <!-- Typing Indicator (hidden by default) -->
+          <div id="typing-indicator" hidden class="flex items-center gap-3">
+            <img src="arte-02.svg" alt="Mico pensando" class="w-8 h-8 object-contain shrink-0">
+            <div class="rounded-2xl rounded-tl-sm bg-light-surface border border-light-outline-variant px-4 py-3 flex items-center gap-2">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Pensando</span>
+              <span class="flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-light-primary typing-dot-1"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-light-primary typing-dot-2"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-light-primary typing-dot-3"></span>
+              </span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Prompt Composer Dock -->
+        <form id="chat-composer" class="p-gutter-md border-t border-light-outline-variant bg-light-surface flex flex-col gap-2.5">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-prompt="Me manda outra questão parecida de decaimento exponencial." class="quick-chip rounded-full border border-light-outline-variant bg-light-surface-container-low px-3 py-1 font-body text-label-sm text-light-on-surface-variant hover:border-light-primary hover:text-light-on-surface transition-colors">
+              + Outra questão parecida
+            </button>
+            <button type="button" data-prompt="Por que minha nota na C5 ficou em 160?" class="quick-chip rounded-full border border-light-outline-variant bg-light-surface-container-low px-3 py-1 font-body text-label-sm text-light-on-surface-variant hover:border-light-primary hover:text-light-on-surface transition-colors">
+              Por que perdi ponto na C5?
+            </button>
+            <button type="button" data-prompt="Monta um bloco de 45 min para eu fechar hoje." class="quick-chip rounded-full border border-light-outline-variant bg-light-surface-container-low px-3 py-1 font-body text-label-sm text-light-on-surface-variant hover:border-light-primary hover:text-light-on-surface transition-colors">
+              Bloco de 45 min hoje
+            </button>
+          </div>
+
+          <div class="flex items-end gap-2">
+            <label for="chat-input" class="sr-only">Pergunte qualquer coisa para o Mico</label>
+            <textarea id="chat-input" rows="2" placeholder="Pergunte sobre uma questão, peça revisão de redação ou ajuste seu cronograma..." class="flex-1 rounded-2xl border border-light-outline-variant bg-light-surface-container-low px-4 py-3 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none resize-none"></textarea>
+            <button type="submit" id="chat-send-btn" class="inline-flex items-center justify-center gap-1.5 rounded-full bg-light-primary text-light-on-primary px-5 py-3 font-label text-label-md hover:bg-tinta transition-colors shrink-0">
+              <span>Enviar</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">send</span>
+            </button>
+          </div>
+        </form>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const chatMessages = document.getElementById('chat-messages');
+      const chatForm = document.getElementById('chat-composer');
+      const chatInput = document.getElementById('chat-input');
+      const typingEl = document.getElementById('typing-indicator');
+      const activeAgentName = document.getElementById('active-agent-name');
+      const activeAgentSub = document.getElementById('active-agent-sub');
+      const activeAgentImg = document.getElementById('active-agent-img');
+      const toggleContext = document.getElementById('toggle-context');
+      const contextCard = document.getElementById('context-card');
+      const toggleSocratic = document.getElementById('toggle-socratic');
+
+      const AGENTS = {
+        mico: {
+          name: 'Mico · Assistente Pessoal',
+          sub: 'Organiza seus estudos, analisa seu desempenho e coordena os demais agentes.',
+          img: 'arte-00.svg'
+        },
+        cogui: {
+          name: 'Cogui · Especialista Acadêmico',
+          sub: 'Ensina conteúdos, explica questões, identifica dificuldades e corrige redações.',
+          img: 'arte-93ae062634d9.svg'
+        },
+        quivo: {
+          name: 'Quivo · Especialista em Vestibulares',
+          sub: 'Interpreta editais, esclarece concorrência e orienta sobre inscrições e prazos.',
+          img: 'arte-de82a8adbcd5.svg'
+        },
+        nuno: {
+          name: 'Nuno · Orientação & Comunidade',
+          sub: 'Orienta sobre cursos e carreiras, apoia responsáveis e promove conexões.',
+          img: 'arte-97b380b10baf.svg'
+        }
+      };
+
+      let currentAgent = 'mico';
+
+      document.querySelectorAll('.agent-btn[data-agent]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentAgent = btn.dataset.agent;
+          const info = AGENTS[currentAgent] || AGENTS.mico;
+          document.querySelectorAll('.agent-btn[data-agent]').forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'agent-btn rounded-xl border-2 border-light-primary bg-light-secondary-container/45 p-2.5 text-left flex flex-col gap-1 transition-colors'
+              : 'agent-btn rounded-xl border border-light-outline-variant bg-light-surface p-2.5 text-left flex flex-col gap-1 hover:border-light-primary transition-colors';
+          });
+          if (activeAgentName) activeAgentName.textContent = info.name;
+          if (activeAgentSub) activeAgentSub.textContent = info.sub;
+          if (activeAgentImg) activeAgentImg.src = info.img;
+        });
+      });
+
+      if (toggleContext && contextCard) {
+        toggleContext.addEventListener('change', () => {
+          contextCard.hidden = !toggleContext.checked;
+        });
+      }
+
+      document.querySelectorAll('.reveal-hint-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const hint = btn.closest('div').parentElement.querySelector('.hint-box');
+          if (hint) hint.classList.toggle('hidden');
+        });
+      });
+
+      document.querySelectorAll('.save-notebook-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          btn.textContent = 'Salvo no Caderno ✓';
+          btn.classList.add('border-light-primary', 'text-light-primary');
+        });
+      });
+
+      function appendUserMessage(text) {
+        const art = document.createElement('article');
+        art.className = 'msg-enter self-end flex flex-col items-end gap-1 max-w-[80%]';
+        art.innerHTML = `<div class="rounded-2xl rounded-tr-sm bg-light-primary text-light-on-primary px-4 py-3 font-body text-body-md"></div><span class="font-mono text-label-sm text-light-on-surface-variant">Você · agora</span>`;
+        art.querySelector('div').textContent = text;
+        chatMessages.insertBefore(art, typingEl);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      function buildReply(userText) {
+        const t = userText.toLowerCase();
+        const socratic = toggleSocratic && toggleSocratic.checked;
+        if (t.includes('c5') || t.includes('redação') || currentAgent === 'traco') {
+          return 'Na sua C5 faltou explicitar o <strong>meio/modo</strong> com clareza. Você já tem agente (Ministério da Saúde) e ação — tente conectar com <em>"por meio de..."</em>. Quer reescrever essa frase aqui para eu validar os 200 pts?';
+        }
+        if (t.includes('bloco') || t.includes('crono') || t.includes('45 min') || currentAgent === 'crono') {
+          return 'Monte seu bloco de 45 min assim: <strong>15 min</strong> de revisão FSRS em Biologia Celular + <strong>20 min</strong> com 6 questões de Logaritmo + <strong>10 min</strong> fechando o Caderno de Erros. Quer que eu ative o timer?';
+        }
+        if (t.includes('quest') || t.includes('decaimento') || currentAgent === 'lupa') {
+          return 'Boa! Imagine um fármaco que cai pela metade a cada 4h: <strong>M(t) = M₀ · (1/2)<sup>t/4</sup></strong>. Se começamos com 160 mg, quanto sobra após 12h? Me manda só o expoente primeiro!';
+        }
+        if (socratic) {
+          return 'Boa pergunta! Em vez de pular direto para a fórmula, me conta: qual dado do enunciado você já identificou como constante e qual está variando? A partir disso a gente monta juntos.';
+        }
+        return 'Aqui vai o resumo direto: isole a variável no expoente usando logaritmo na mesma base, confira a unidade de tempo no enunciado e valide se a resposta faz sentido físico antes de marcar.';
+      }
+
+      function sendPrompt(text) {
+        const clean = text.trim();
+        if (!clean) return;
+        appendUserMessage(clean);
+        if (typingEl) {
+          typingEl.hidden = false;
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        setTimeout(() => {
+          if (typingEl) typingEl.hidden = true;
+          const info = AGENTS[currentAgent] || AGENTS.mico;
+          const art = document.createElement('article');
+          art.className = 'msg-enter flex items-start gap-3 max-w-[88%]';
+          art.innerHTML = `
+            <img src="${info.img}" alt="${info.name}" class="w-8 h-8 object-contain shrink-0 mt-1">
+            <div class="rounded-2xl rounded-tl-sm bg-light-surface border border-light-outline-variant p-4 flex flex-col gap-2 shadow-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-light-primary">${info.name}</span>
+                <span class="font-mono text-label-sm text-light-on-surface-variant">agora</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface">${buildReply(clean)}</p>
+            </div>
+          `;
+          chatMessages.insertBefore(art, typingEl);
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        }, 420);
+      }
+
+      if (chatForm) {
+        chatForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          sendPrompt(chatInput.value);
+          chatInput.value = '';
+        });
+      }
+
+      if (chatInput) {
+        chatInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            sendPrompt(chatInput.value);
+            chatInput.value = '';
+          }
+        });
+      }
+
+      document.querySelectorAll('.quick-chip[data-prompt]').forEach((chip) => {
+        chip.addEventListener('click', () => sendPrompt(chip.dataset.prompt));
+      });
+
+      const btnNewChat = document.getElementById('btn-new-chat');
+      if (btnNewChat) {
+        btnNewChat.addEventListener('click', () => {
+          Array.from(chatMessages.querySelectorAll('article')).forEach((el) => el.remove());
+          const info = AGENTS[currentAgent] || AGENTS.mico;
+          const welcome = document.createElement('article');
+          welcome.className = 'msg-enter flex items-start gap-3 max-w-[88%]';
+          welcome.innerHTML = `
+            <img src="${info.img}" alt="${info.name}" class="w-8 h-8 object-contain shrink-0 mt-1">
+            <div class="rounded-2xl rounded-tl-sm bg-light-surface border border-light-outline-variant p-4 flex flex-col gap-1.5 shadow-sm">
+              <span class="font-label text-label-sm text-light-primary">${info.name} · Nova conversa</span>
+              <p class="font-body text-body-md text-light-on-surface">Pronto para começar! Pode mandar uma dúvida de matéria, foto de questão ou trecho da sua redação.</p>
+            </div>
+          `;
+          chatMessages.insertBefore(welcome, typingEl);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar — Prepara</title>
+
+
+
+
+
+
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes flutua {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .mico-flutua { animation: flutua 4s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .mico-flutua { animation: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="movimento.css">
+  <script defer src="admin-preview.js"></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Minimal Brand Header -->
+    <header class="h-16 shrink-0 border-b border-light-outline-variant bg-light-surface">
+      <div class="max-w-[1200px] mx-auto px-page-margin h-full flex items-center justify-between gap-gutter-md">
+        <a href="inicio.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azul rounded-sm">
+          <img src="arte-01.svg" alt="Prepara" class="w-8 h-8">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Prepara</span>
+        </a>
+        <div class="flex items-center gap-3">
+          <a href="metodologia.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors">Metodologia</a>
+          <a href="planos.html" class="rounded-full border border-light-outline-variant bg-light-surface px-4 py-1.5 font-label text-label-md text-light-on-surface hover:border-light-primary transition-colors">Ver planos</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-page-margin py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+      <!-- Left Column: Auth Card -->
+      <section class="lg:col-span-6 rounded-2xl bg-light-surface border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg shadow-sm">
+
+        <!-- Mode Switcher -->
+        <div class="inline-flex items-center gap-1 p-1 rounded-full bg-light-surface-container self-start" role="tablist" aria-label="Modo de acesso">
+          <button type="button" data-auth-mode="login" aria-selected="true" class="auth-mode-btn rounded-full px-4 py-1.5 font-label text-label-md bg-light-primary text-light-on-primary transition-colors">
+            Entrar
+          </button>
+          <button type="button" data-auth-mode="signup" aria-selected="false" class="auth-mode-btn rounded-full px-4 py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+            Criar conta
+          </button>
+          <button type="button" data-auth-mode="reset" aria-selected="false" class="auth-mode-btn rounded-full px-4 py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+            Recuperar senha
+          </button>
+        </div>
+
+        <div>
+          <h1 id="auth-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+            Bem-vindo de volta.
+          </h1>
+          <p id="auth-subtitle" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-1">
+            Entre para continuar sua ofensiva, revisar erros com o Mico e acompanhar sua TRI.
+          </p>
+        </div>
+
+        <!-- Google OAuth -->
+        <a href="hoje.html" id="google-auth-btn" class="w-full inline-flex items-center justify-center gap-2.5 rounded-full border border-light-outline-variant bg-light-surface-container-low hover:border-light-primary px-5 py-3 font-label text-label-md text-light-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">account_circle</span>
+          <span>Continuar com Google</span>
+        </a>
+
+        <div class="flex items-center gap-3">
+          <span class="h-px flex-1 bg-light-outline-variant"></span>
+          <span class="font-mono text-label-sm text-light-on-surface-variant">ou com e-mail</span>
+          <span class="h-px flex-1 bg-light-outline-variant"></span>
+        </div>
+
+        <!-- Auth Form -->
+        <form id="auth-form" class="flex flex-col gap-gutter-md" novalidate>
+          <label id="name-field-wrap" hidden class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface">Seu nome</span>
+            <input type="text" id="auth-name" placeholder="Ex: Kauan Yuri" class="w-full rounded-xl border border-light-outline-variant bg-light-surface px-4 py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface">E-mail</span>
+            <input type="email" id="auth-email" required placeholder="kauanyuri@usp.br" class="w-full rounded-xl border border-light-outline-variant bg-light-surface px-4 py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+          </label>
+
+          <label id="pass-field-wrap" class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-light-on-surface">Senha</span>
+              <button type="button" id="forgot-inline-btn" class="font-label text-label-sm text-light-primary hover:underline">Esqueci minha senha</button>
+            </div>
+            <div class="relative">
+              <input type="password" id="auth-password" required placeholder="••••••••" class="w-full rounded-xl border border-light-outline-variant bg-light-surface px-4 py-3 pr-11 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+              <button type="button" id="toggle-pass-btn" aria-label="Mostrar senha" class="absolute right-3 top-1/2 -translate-y-1/2 text-light-on-surface-variant hover:text-light-on-surface">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <button type="submit" id="auth-submit-btn" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary px-6 py-3.5 font-label text-label-lg hover:bg-tinta transition-colors">
+            <span id="auth-submit-label">Entrar no Prepara</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+          </button>
+
+          <p id="auth-feedback" hidden class="rounded-xl bg-light-secondary-container/60 border border-light-primary/20 px-4 py-3 font-body text-body-sm text-light-on-surface" role="status"></p>
+        </form>
+      </section>
+
+      <!-- Right Column: Editorial Mascot & Status Preview -->
+      <aside class="lg:col-span-6 rounded-2xl bg-light-surface-container-low border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <span class="font-mono text-label-sm text-light-primary">SEU MOTOR DE APROVAÇÃO</span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+              O Mico já deixou seu bloco de hoje pronto.
+            </h2>
+          </div>
+          <img src="arte-10.svg" alt="Mico acenando" class="w-24 h-24 object-contain shrink-0 mico-flutua">
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="rounded-xl bg-light-surface border border-light-outline-variant p-4 flex flex-col gap-1">
+            <span class="font-mono text-label-sm text-light-on-surface-variant">REVISÕES FSRS</span>
+            <strong class="font-display text-headline-md text-light-primary tabular-nums">14 cards</strong>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Prontos para hoje</span>
+          </div>
+          <div class="rounded-xl bg-light-surface border border-light-outline-variant p-4 flex flex-col gap-1">
+            <span class="font-mono text-label-sm text-light-on-surface-variant">OFENSIVA ATUAL</span>
+            <strong class="font-display text-headline-md text-light-on-surface tabular-nums">12 dias</strong>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Escudo ativo</span>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-light-surface border border-light-outline-variant p-4 flex items-center justify-between gap-3">
+          <div>
+            <span class="block font-label text-label-md text-light-on-surface">Acesso administrativo</span>
+            <span class="block font-body text-body-sm text-light-on-surface-variant">Quer abrir o painel de métricas do fundador?</span>
+          </div>
+          <a href="metricas.html" class="rounded-full border border-light-primary text-light-primary px-4 py-1.5 font-label text-label-sm hover:bg-light-primary hover:text-light-on-primary transition-colors whitespace-nowrap">
+            Ir para Admin
+          </a>
+        </div>
+      </aside>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      let mode = 'login';
+      const titleEl = document.getElementById('auth-title');
+      const subEl = document.getElementById('auth-subtitle');
+      const nameWrap = document.getElementById('name-field-wrap');
+      const passWrap = document.getElementById('pass-field-wrap');
+      const submitLabel = document.getElementById('auth-submit-label');
+      const feedback = document.getElementById('auth-feedback');
+      const googleBtn = document.getElementById('google-auth-btn');
+
+      const COPY = {
+        login: {
+          title: 'Bem-vindo de volta.',
+          sub: 'Entre para continuar sua ofensiva, revisar erros com o Mico e acompanhar sua TRI.',
+          btn: 'Entrar no Prepara',
+          mico: 'arte-10.svg'
+        },
+        signup: {
+          title: 'Crie sua conta no Prepara.',
+          sub: 'Em 2 minutos o Mico monta seu diagnóstico inicial e calibra sua trilha.',
+          btn: 'Criar conta e iniciar diagnóstico',
+          mico: 'arte-05.svg'
+        },
+        reset: {
+          title: 'Recupere seu acesso.',
+          sub: 'Enviaremos um link mágico para seu e-mail entrar sem perder sua ofensiva.',
+          btn: 'Enviar link de recuperação',
+          mico: 'arte-02.svg'
+        }
+      };
+
+      const micoImg = document.querySelector('aside img[alt*="Mico"]');
+
+      function setMode(next) {
+        mode = next;
+        const c = COPY[mode] || COPY.login;
+        document.querySelectorAll('.auth-mode-btn[data-auth-mode]').forEach((b) => {
+          const active = b.dataset.authMode === mode;
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+          b.className = active
+            ? 'auth-mode-btn rounded-full px-4 py-1.5 font-label text-label-md bg-light-primary text-light-on-primary transition-colors'
+            : 'auth-mode-btn rounded-full px-4 py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors';
+        });
+        if (titleEl) titleEl.textContent = c.title;
+        if (subEl) subEl.textContent = c.sub;
+        if (submitLabel) submitLabel.textContent = c.btn;
+        if (micoImg) micoImg.src = c.mico;
+        if (nameWrap) nameWrap.hidden = mode !== 'signup';
+        if (passWrap) passWrap.hidden = mode === 'reset';
+        if (googleBtn) googleBtn.hidden = mode === 'reset';
+        if (feedback) feedback.hidden = true;
+      }
+
+      document.querySelectorAll('.auth-mode-btn[data-auth-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => setMode(btn.dataset.authMode));
+      });
+
+      const forgotInline = document.getElementById('forgot-inline-btn');
+      if (forgotInline) forgotInline.addEventListener('click', () => setMode('reset'));
+
+      const togglePassBtn = document.getElementById('toggle-pass-btn');
+      const passInput = document.getElementById('auth-password');
+      if (togglePassBtn && passInput) {
+        togglePassBtn.addEventListener('click', () => {
+          const isPwd = passInput.type === 'password';
+          passInput.type = isPwd ? 'text' : 'password';
+          togglePassBtn.querySelector('span').textContent = isPwd ? 'visibility_off' : 'visibility';
+        });
+      }
+
+      const authForm = document.getElementById('auth-form');
+      if (authForm) {
+        authForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const email = document.getElementById('auth-email').value.trim();
+          if (!email || !email.includes('@')) {
+            feedback.textContent = 'Digite um e-mail válido para continuar.';
+            feedback.hidden = false;
+            return;
+          }
+          if (mode === 'reset') {
+            feedback.textContent = `Link de acesso enviado para ${email}. Confira sua caixa de entrada.`;
+            feedback.hidden = false;
+            return;
+          }
+          const destHref = mode === 'signup'
+            ? 'onboarding.html'
+            : 'hoje.html';
+          const destLabel = mode === 'signup' ? 'Ir para o diagnóstico inicial →' : 'Abrir meu painel de Hoje →';
+          feedback.innerHTML = `Acesso liberado para <strong>${email}</strong>. <a href="${destHref}" class="font-label text-light-primary underline ml-1">${destLabel}</a>`;
+          feedback.hidden = false;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Metodologia &amp; Ciência — Prepara</title>
+<style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulsoVivo {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.45; }
+    }
+    .anim-enter { animation: fadeSlideUp 420ms cubic-bezier(0.22, 0.9, 0.24, 1) both; }
+    .anim-delay-1 { animation-delay: 80ms; }
+    .anim-delay-2 { animation-delay: 160ms; }
+    .pulso-vivo { animation: pulsoVivo 2s ease-in-out infinite; }
+    .hover-lift { transition: transform 180ms cubic-bezier(0.22, 0.9, 0.24, 1), border-color 180ms ease, box-shadow 180ms ease; }
+    .hover-lift:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px rgba(0, 71, 76, 0.12); }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-enter, .pulso-vivo { animation: none !important; }
+      .hover-lift:hover { transform: none !important; }
+    }
+  </style>
+<link href="estilos.css" rel="stylesheet"/>
+<link href="movimento.css" rel="stylesheet"/>
+<script defer="" src="navegacao.js"></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+<div class="min-h-screen flex flex-col bg-light-surface">
+<!-- Top Site Navigation (Editorial Shell) -->
+<header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+<div class="px-page-margin-mobile md:px-page-margin max-w-[1200px] mx-auto h-16 flex items-center justify-between gap-gutter-md">
+<div class="flex items-center gap-gutter-sm">
+<a aria-label="Prepara, início" class="inline-flex items-center gap-gutter-sm text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azul rounded-sm" href="inicio.html">
+<img alt="Símbolo Prepara" class="w-8 h-8 object-contain" src="arte-01.svg"/>
+<span class="font-title text-title-md text-light-primary" data-design-text-token="title-md">Prepara</span>
+</a>
+<span class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant px-2.5 py-0.5 font-mono text-label-sm text-light-on-surface-variant">
+<span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-mata pulso-vivo"></span>
+<span>Metodologia aberta</span>
+</span>
+</div>
+<nav aria-label="Nesta página" class="hidden lg:flex items-center gap-gutter-lg">
+<a class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors" data-design-text-token="label-md" href="#visao-geral">Visão geral</a>
+<a class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors" data-design-text-token="label-md" href="#artigos">Artigos referência</a>
+<a class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors" data-design-text-token="label-md" href="#modelos">Modelos &amp; IA</a>
+<a class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors" data-design-text-token="label-md" href="#dados">Dados &amp; Privacidade</a>
+<a class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors" data-design-text-token="label-md" href="planos.html">Planos</a>
+</nav>
+<div class="flex items-center gap-gutter-sm">
+<a class="hidden md:inline-flex items-center justify-center rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-2 font-label text-label-md text-light-on-surface hover:border-light-primary transition-colors" href="hoje.html">
+<span data-design-text-token="label-md">Abrir app</span>
+</a>
+<a class="inline-flex items-center justify-center gap-1.5 rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-md transition-colors hover:bg-tinta" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" href="planos.html">
+<span data-design-text-token="label-md">Garantir vaga</span>
+<span aria-hidden="true" class="material-symbols-outlined text-body-md">arrow_forward</span>
+</a>
+</div>
+</div>
+</header>
+<main class="flex-1">
+<!-- 1. Hero Section -->
+<section class="py-12 md:py-16 border-b border-light-outline-variant bg-light-surface-container-low/50" id="visao-geral">
+<div class="px-page-margin-mobile md:px-page-margin max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+<div class="lg:col-span-7 anim-enter flex flex-col gap-gutter-md">
+<span class="self-start rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-1 font-label text-label-sm" data-design-text-token="label-sm">
+              METODOLOGIA &amp; TRANSPARÊNCIA CIENTÍFICA
+            </span>
+<h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+              Ciência cognitiva e psicometria sem caixa-preta.
+            </h1>
+<p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">Conheça as referências científicas, os recursos já conectados ao motor de estudo e as próximas etapas de pesquisa.</p>
+<div class="flex flex-wrap items-center gap-gutter-sm pt-2">
+<a class="inline-flex items-center gap-1.5 rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-2.5 font-label text-label-md hover:bg-tinta transition-colors" href="#artigos">
+<span aria-hidden="true" class="material-symbols-outlined text-body-md">menu_book</span>
+<span data-design-text-token="label-md">Ver 6 artigos base</span>
+</a>
+<a class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-gutter-lg py-2.5 font-label text-label-md text-light-on-surface hover:border-light-primary transition-colors" href="#modelos">
+<span aria-hidden="true" class="material-symbols-outlined text-body-md text-light-primary">hub</span>
+<span data-design-text-token="label-md">Explorar arquitetura</span>
+</a>
+</div>
+</div>
+<!-- Right Summary Proof Card -->
+<div class="lg:col-span-5 anim-enter anim-delay-1">
+<div class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+<div class="flex items-center gap-gutter-sm">
+<div class="w-12 h-12 rounded-full bg-light-secondary-container flex items-center justify-center shrink-0">
+<img alt="Mico analisando evidências" class="w-8 h-8 object-contain" src="arte-02.svg"/>
+</div>
+<div class="flex flex-col">
+<span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Resumo técnico do motor</span>
+<span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Recursos e pesquisa</span>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-2.5">
+<div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-3 flex items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-primary">science</span>
+<span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Evidência pedagógica</span>
+</div>
+<span class="font-mono text-mono-md text-light-primary" data-design-text-token="mono-md">6 estudos</span>
+</div>
+<div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-3 flex items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-primary">calculate</span>
+<span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Motor de decisão</span>
+</div>
+<span class="font-mono text-mono-md text-light-primary" data-design-text-token="mono-md">Plano por atividade</span>
+</div>
+<div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-3 flex items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-primary">verified_user</span>
+<span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Privacidade (LGPD)</span>
+</div>
+<span class="font-mono text-mono-md text-light-primary" data-design-text-token="mono-md">Contexto sob consentimento</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. Artigos de Referência -->
+<section class="py-16 border-b border-light-outline-variant" id="artigos">
+<div class="px-page-margin-mobile md:px-page-margin max-w-[1200px] mx-auto flex flex-col gap-gutter-lg">
+<div class="flex flex-wrap items-end justify-between gap-gutter-md">
+<div class="flex flex-col gap-1">
+<span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">BASE CIENTÍFICA</span>
+<h2 class="font-headline md:text-headline-md text-light-on-surface text-headline-md-mobile" data-design-text-token="headline-md">Artigos que fundamentam o Prepara</h2>
+<p class="font-body text-body-md text-light-on-surface-variant max-w-prose" data-design-text-token="body-md">
+                Cada decisão de interface — da pausa antes da resposta ao intervalo de revisão — nasce de literatura revisada por pares.
+              </p>
+</div>
+<div aria-label="Filtrar artigos por área" class="flex flex-wrap items-center gap-1.5" role="tablist">
+<button class="paper-filter-btn rounded-full px-3.5 py-1.5 font-label text-label-sm bg-light-primary text-light-on-primary transition-colors" data-paper-cat="all" type="button">Todos (6)</button>
+<button class="paper-filter-btn rounded-full px-3.5 py-1.5 font-label text-label-sm bg-light-surface-container text-light-on-surface-variant hover:text-light-on-surface transition-colors" data-paper-cat="memoria" type="button">Memória &amp; Revisão</button>
+<button class="paper-filter-btn rounded-full px-3.5 py-1.5 font-label text-label-sm bg-light-surface-container text-light-on-surface-variant hover:text-light-on-surface transition-colors" data-paper-cat="psicometria" type="button">Psicometria &amp; TRI</button>
+<button class="paper-filter-btn rounded-full px-3.5 py-1.5 font-label text-label-sm bg-light-surface-container text-light-on-surface-variant hover:text-light-on-surface transition-colors" data-paper-cat="feedback" type="button">Escrita &amp; Feedback</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch" id="papers-grid">
+<!-- Paper 1 -->
+<article class="paper-card hover-lift rounded-lg bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md" data-cat="memoria">
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between gap-2">
+<span class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Memória &amp; Revisão</span>
+<span class="font-mono text-mono-md text-light-on-surface-variant" data-design-text-token="mono-md">2013</span>
+</div>
+<h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Improving Students' Learning With Effective Learning Techniques</h3>
+<p class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Dunlosky, Rawson, Marsh, Nathan &amp; Willingham · Psychological Science in the Public Interest</p>
+<p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Meta-análise de 10 técnicas de estudo que comprova a superioridade de <strong>Practice Testing</strong> e <strong>Distributed Practice</strong> sobre releitura e grifos passivos.
+                </p>
+</div>
+<div class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-3 py-2">
+<span class="font-label text-label-sm text-light-on-surface block" data-design-text-token="label-sm">Direção pedagógica</span>
+<span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Estudo ativo e exercícios: referências para a organização do acervo.</span>
+</div>
+</article>
+<!-- Paper 2 -->
+<article class="paper-card hover-lift rounded-lg bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md" data-cat="memoria">
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between gap-2">
+<span class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Memória &amp; Revisão</span>
+<span class="font-mono text-mono-md text-light-on-surface-variant" data-design-text-token="mono-md">2006</span>
+</div>
+<h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention</h3>
+<p class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Roediger &amp; Karpicke · Psychological Science</p>
+<p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Demonstra o efeito de recuperação ativa (<em>testing effect</em>): recordar uma informação sob esforço gera retenção muito maior após 7 dias do que reestudar o resumo.
+                </p>
+</div>
+<div class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-3 py-2">
+<span class="font-label text-label-sm text-light-on-surface block" data-design-text-token="label-sm">Direção pedagógica</span>
+<span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Prática de recuperação: priorização de questões para revisão.</span>
+</div>
+</article>
+<!-- Paper 3 -->
+<article class="paper-card hover-lift rounded-lg bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md" data-cat="memoria">
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between gap-2">
+<span class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Memória &amp; Revisão</span>
+<span class="font-mono text-mono-md text-light-on-surface-variant" data-design-text-token="mono-md">2022</span>
+</div>
+<h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">FSRS: A Stochastic Shortest Path Algorithm for Optimizing Spaced Repetition</h3>
+<p class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Ye et al. · ACM KDD / Open-Source DSR Memory Model</p>
+<p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Substitui intervalos fixos por três variáveis dinâmicas por tópico: Dificuldade (D), Estabilidade (S) e Recuperabilidade (R) até o dia do vestibular.
+                </p>
+</div>
+<div class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-3 py-2">
+<span class="font-label text-label-sm text-light-on-surface block" data-design-text-token="label-sm">Direção pedagógica</span>
+<span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Modelos de memória e retenção: tema de pesquisa para uma evolução futura.</span>
+</div>
+</article>
+<!-- Paper 4 -->
+<article class="paper-card hover-lift rounded-lg bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md" data-cat="psicometria">
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between gap-2">
+<span class="rounded-full bg-light-tertiary-container text-light-on-tertiary-container px-2.5 py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Psicometria &amp; TRI</span>
+<span class="font-mono text-mono-md text-light-on-surface-variant" data-design-text-token="mono-md">1968 / INEP</span>
+</div>
+<h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Statistical Theories of Mental Test Scores (Modelo Logístico 3P)</h3>
+<p class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Lord &amp; Novick · Nota Técnica da TRI do ENEM (INEP)</p>
+<p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Fundamenta a Teoria de Resposta ao Item com discriminação (a), dificuldade (b) e acerto casual (c), separando domínio real de chute em provas de múltipla escolha.
+                </p>
+</div>
+<div class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-3 py-2">
+<span class="font-label text-label-sm text-light-on-surface block" data-design-text-token="label-sm">Direção pedagógica</span>
+<span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Psicometria e TRI: tema de pesquisa; a área de estudos não estima nota oficial.</span>
+</div>
+</article>
+<!-- Paper 5 -->
+<article class="paper-card hover-lift rounded-lg bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md" data-cat="psicometria">
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between gap-2">
+<span class="rounded-full bg-light-tertiary-container text-light-on-tertiary-container px-2.5 py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Psicometria &amp; TRI</span>
+<span class="font-mono text-mono-md text-light-on-surface-variant" data-design-text-token="mono-md">2006</span>
+</div>
+<h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Distributed Practice in Verbal Recall Tasks: A Quantitative Synthesis</h3>
+<p class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Cepeda, Pashler, Vul, Wixted &amp; Rohrer · Psychological Bulletin</p>
+<p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Mostra que o espaçamento ótimo entre sessões cresce proporcionalmente ao prazo até a prova final, evitando revisões tardias ou repetitivas demais.
+                </p>
+</div>
+<div class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-3 py-2">
+<span class="font-label text-label-sm text-light-on-surface block" data-design-text-token="label-sm">Direção pedagógica</span>
+<span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Prática distribuída: referência para o planejamento da rotina semanal.</span>
+</div>
+</article>
+<!-- Paper 6 -->
+<article class="paper-card hover-lift rounded-lg bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md" data-cat="feedback">
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between gap-2">
+<span class="rounded-full bg-light-primary-container text-light-on-primary-container px-2.5 py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Escrita &amp; Feedback</span>
+<span class="font-mono text-mono-md text-light-on-surface-variant" data-design-text-token="mono-md">2007</span>
+</div>
+<h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">The Power of Feedback</h3>
+<p class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">John Hattie &amp; Helen Timperley · Review of Educational Research</p>
+<p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Define que correções só geram ganho de nota quando respondem a três perguntas: qual o alvo, onde o texto falhou agora e qual o ajuste acionável na próxima linha.
+                </p>
+</div>
+<div class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-3 py-2">
+<span class="font-label text-label-sm text-light-on-surface block" data-design-text-token="label-sm">Direção pedagógica</span>
+<span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Feedback: referência para sugestões de revisão de redações.</span>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- 3. Quais Modelos Usamos -->
+<section class="py-16 border-b border-light-outline-variant bg-light-surface-container-low/40" id="modelos"><div class="max-w-[1200px] mx-auto px-page-margin-mobile md:px-page-margin"><h2 class="font-headline text-headline-md-mobile md:text-headline-md text-light-on-surface">Como o motor de estudos funciona</h2><p class="font-body text-body-md text-light-on-surface-variant mt-3 mb-6">O aplicativo atual organiza suas atividades com base nos dados disponíveis. Os módulos científicos avançados continuam em evolução.</p><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md"><article class="rounded-xl border border-light-outline-variant bg-light-surface p-gutter-lg flex flex-col gap-gutter-sm"><span aria-hidden="true" class="material-symbols-outlined text-title-lg text-light-primary">calculate</span><h3 class="font-title text-title-md">Planejamento adaptado</h3><p class="font-body text-body-sm text-light-on-surface-variant">A rotina semanal usa a disponibilidade informada e o histórico de questões respondidas.</p></article><article class="rounded-xl border border-light-outline-variant bg-light-surface p-gutter-lg flex flex-col gap-gutter-sm"><span aria-hidden="true" class="material-symbols-outlined text-title-lg text-light-primary">school</span><h3 class="font-title text-title-md">Prática e revisão</h3><p class="font-body text-body-sm text-light-on-surface-variant">Questões objetivas e somatórias têm correção conforme o acervo. Os erros orientam a revisão.</p></article><article class="rounded-xl border border-light-outline-variant bg-light-surface p-gutter-lg flex flex-col gap-gutter-sm"><span aria-hidden="true" class="material-symbols-outlined text-title-lg text-light-primary">psychology</span><h3 class="font-title text-title-md">Tutoria</h3><p class="font-body text-body-sm text-light-on-surface-variant">O guia local consulta dicas e conteúdos disponíveis. Um serviço de IA externo só é usado se configurado e autorizado.</p></article><article class="rounded-xl border border-light-outline-variant bg-light-surface p-gutter-lg flex flex-col gap-gutter-sm"><span aria-hidden="true" class="material-symbols-outlined text-title-lg text-light-primary">edit_note</span><h3 class="font-title text-title-md">Redação</h3><p class="font-body text-body-sm text-light-on-surface-variant">Salvamento de versões e sugestões estruturais. Não equivale a uma nota de banca.</p></article><article class="rounded-xl border border-light-outline-variant bg-light-surface p-gutter-lg flex flex-col gap-gutter-sm"><span aria-hidden="true" class="material-symbols-outlined text-title-lg text-light-primary">science</span><h3 class="font-title text-title-md">Em pesquisa</h3><p class="font-body text-body-sm text-light-on-surface-variant">TRI, modelos de memória como FSRS e calibração das estimativas integram a direção científica do produto.</p></article></div></div></section>
+<!-- 4. Quais Dados Coletamos & Controle LGPD -->
+<section class="py-16" id="dados"><div class="max-w-[1200px] mx-auto px-page-margin-mobile md:px-page-margin"><h2 class="font-headline text-headline-md-mobile md:text-headline-md text-light-on-surface">Dados e privacidade</h2><p class="font-body text-body-md text-light-on-surface-variant mt-3 mb-6">A área de estudos utiliza os dados necessários para manter sua conta e suas atividades.</p><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md"><article class="rounded-xl border border-light-outline-variant bg-light-surface p-gutter-lg flex flex-col gap-gutter-sm"><span aria-hidden="true" class="material-symbols-outlined text-title-lg text-light-primary">person</span><h3 class="font-title text-title-md">Conta e perfil</h3><p class="font-body text-body-sm text-light-on-surface-variant">Nome de usuário, objetivo de estudo e disponibilidade. Senhas são armazenadas em formato de hash.</p></article><article class="rounded-xl border border-light-outline-variant bg-light-surface p-gutter-lg flex flex-col gap-gutter-sm"><span aria-hidden="true" class="material-symbols-outlined text-title-lg text-light-primary">history</span><h3 class="font-title text-title-md">Histórico de atividade</h3><p class="font-body text-body-sm text-light-on-surface-variant">Respostas, aulas, redações e grupos são associados à sua conta.</p></article><article class="rounded-xl border border-light-outline-variant bg-light-surface p-gutter-lg flex flex-col gap-gutter-sm"><span aria-hidden="true" class="material-symbols-outlined text-title-lg text-light-primary">verified_user</span><h3 class="font-title text-title-md">Tutoria externa opcional</h3><p class="font-body text-body-sm text-light-on-surface-variant">Se houver tutor externo configurado, o envio de pergunta e contexto exige autorização na interface.</p></article></div></div></section>
+</main>
+<!-- Editorial Footer -->
+<footer class="border-t border-light-outline-variant bg-light-surface py-gutter-lg">
+<div class="px-page-margin-mobile md:px-page-margin max-w-[1200px] mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+<div class="flex items-center gap-gutter-sm">
+<img alt="Prepara" class="w-6 h-6" src="arte-01.svg"/>
+<span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Prepara · Metodologia baseada em evidências (2027)</span>
+</div>
+<div class="flex flex-wrap items-center gap-gutter-md">
+<a class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-sm" href="inicio.html">Início</a>
+<a class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-sm" href="planos.html">Planos</a>
+<a class="font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm" href="hoje.html">Ir para o App</a>
+</div>
+</div>
+</footer>
+</div>
+<script>
+    (function () {
+      // Paper Category Filter
+      const filterBtns = document.querySelectorAll('.paper-filter-btn');
+      const paperCards = document.querySelectorAll('.paper-card');
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.dataset.paperCat;
+          filterBtns.forEach((b) => {
+            const active = b.dataset.paperCat === cat;
+            b.classList.toggle('bg-light-primary', active);
+            b.classList.toggle('text-light-on-primary', active);
+            b.classList.toggle('bg-light-surface-container', !active);
+            b.classList.toggle('text-light-on-surface-variant', !active);
+          });
+          paperCards.forEach((card) => {
+            card.hidden = cat !== 'all' && card.dataset.cat !== cat;
+          });
+        });
+      });
+
+      // Data Signals Precision Simulator
+      const toggles = document.querySelectorAll('.data-signal-toggle');
+      const badge = document.getElementById('privacy-precision-badge');
+      const updatePrecision = () => {
+        let total = 0;
+        toggles.forEach((t) => {
+          if (t.checked) total += parseInt(t.dataset.weight || '0', 10);
+        });
+        if (badge) badge.textContent = 'Precisão do plano: ' + total + '%';
+      };
+      toggles.forEach((t) => t.addEventListener('change', updatePrecision));
+    })();
+  </script>
+</body></html>

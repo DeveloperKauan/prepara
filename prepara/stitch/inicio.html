@@ -223,12 +223,13 @@
           <a href="#ia" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Agentes</a>
           <a href="#comunidade" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Comunidade</a>
           <a href="planos.html" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Planos</a>
-          <a href="#duvidas" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Dúvidas</a>
+          <a href="metodologia.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary">Metodologia</a>
+          <a href="questoes.html" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Questões</a>
         </nav>
 
         <div class="flex items-center gap-gutter-sm">
-          <a href="planos.html" class="hidden md:inline-flex items-center justify-center rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-2 font-label text-label-md text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
-            <span data-design-text-token="label-md">Ver planos</span>
+          <a href="login.html" class="hidden md:inline-flex items-center justify-center rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-2 font-label text-label-md text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Entrar</span>
           </a>
           <!-- COMPONENT: button-primary -->
           <a href="#founder" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-1.5 rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-tinta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azul">
@@ -1064,11 +1065,11 @@
       <!-- 6. AI Tutors (Agentes: Cogui, Quivo, Nuno, Mico) -->
       <section id="ia" class="py-12 md:py-16 bg-light-surface-container-low border-b border-light-outline-variant">
         <div class="max-w-[1200px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col gap-gutter-xl">
-          <header class="max-w-2xl flex flex-col gap-gutter-md reveal-item">
-            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+          <header class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-end reveal-item">
+            <h2 data-design-text-token="headline-lg" class="lg:col-span-7 font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
               Tem uma dúvida? A gente sabe quem chamar.
             </h2>
-            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+            <p data-design-text-token="body-lg" class="lg:col-span-5 font-body text-body-lg text-light-on-surface-variant text-pretty">
               E a resposta mostra de onde saiu. A aula, a prova ou o edital abre do lado, no ponto exato, para você conferir.
             </p>
           </header>
@@ -1076,45 +1077,45 @@
           <!-- COMPONENT: tabs-horizontal -->
           <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-gutter-lg reveal-item">
             <div role="tablist" aria-label="Assuntos dos agentes" class="flex flex-wrap gap-gutter-xs p-1.5 rounded-full bg-light-surface-container self-start">
-              <button type="button" role="tab" data-agent-idx="0" aria-selected="true" class="agent-tab inline-flex items-center gap-2 rounded-full px-gutter-md py-1.5 font-label text-label-md bg-light-primary text-light-on-primary transition-colors duration-state-change">
-                <svg viewBox="108 96 372 372" class="w-5 h-5 rounded-full bg-light-surface shrink-0" aria-hidden="true"><path fill="#C7FAFF" stroke="#0A1617" stroke-width="24" d="M118 312 97 277 104 230 136 200 172 193 183 156 220 134 254 141 281 117 331 119 375 145 400 183 440 200 463 240 455 285 431 305 435 340 403 373 361 377 336 363 311 391 262 401 221 388 202 366 168 381 136 364 120 332z"></path><g transform="translate(352 288)"><path stroke="#0A1617" stroke-linecap="round" d="M-29-20v40M29-20v40" stroke-width="28"></path></g></svg>
+              <button type="button" role="tab" data-agent-idx="0" aria-selected="true" class="agent-tab inline-flex items-center gap-2 rounded-full pl-1.5 pr-gutter-md py-1 font-label text-label-md bg-light-primary text-light-on-primary transition-colors duration-state-change">
+                <span class="w-7 h-7 rounded-full bg-light-surface flex items-center justify-center overflow-hidden shrink-0"><img src="arte-93ae062634d9.svg" alt class="w-6 h-6 object-contain"></span>
                 Questões
               </button>
-              <button type="button" role="tab" data-agent-idx="1" aria-selected="false" class="agent-tab inline-flex items-center gap-2 rounded-full px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
-                <svg viewBox="118 92 372 372" class="w-5 h-5 rounded-full bg-light-surface shrink-0" aria-hidden="true"><path fill="#FFD53D" stroke="#0A1617" stroke-width="24" d="M190 388 230 222 256 201 418 171 446 181 456 208 420 372 396 392 212 416z"></path><g transform="translate(352 322)"><path stroke="#0A1617" stroke-linecap="round" d="M-29-20v40M29-20v40" stroke-width="28"></path></g></svg>
+              <button type="button" role="tab" data-agent-idx="1" aria-selected="false" class="agent-tab inline-flex items-center gap-2 rounded-full pl-1.5 pr-gutter-md py-1 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                <span class="w-7 h-7 rounded-full bg-light-surface flex items-center justify-center overflow-hidden shrink-0"><img src="arte-de82a8adbcd5.svg" alt class="w-6 h-6 object-contain"></span>
                 Vestibulares
               </button>
-              <button type="button" role="tab" data-agent-idx="2" aria-selected="false" class="agent-tab inline-flex items-center gap-2 rounded-full px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
-                <svg viewBox="92 78 420 420" class="w-5 h-5 rounded-full bg-light-surface shrink-0" aria-hidden="true"><path fill="#6FA8FF" stroke="#0A1617" stroke-width="24" d="M66 267 81 210 123 171 180 151 231 174 273 123 318 111 372 135 402 171 456 210 476 240 486 306 429 387 300 423 255 391 168 402 126 330z"></path><g transform="translate(389 298)"><path stroke="#0A1617" stroke-linecap="round" d="M-29-20v40M29-20v40" stroke-width="28"></path></g></svg>
+              <button type="button" role="tab" data-agent-idx="2" aria-selected="false" class="agent-tab inline-flex items-center gap-2 rounded-full pl-1.5 pr-gutter-md py-1 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                <span class="w-7 h-7 rounded-full bg-light-surface flex items-center justify-center overflow-hidden shrink-0"><img src="arte-97b380b10baf.svg" alt class="w-6 h-6 object-contain"></span>
                 Curso
               </button>
-              <button type="button" role="tab" data-agent-idx="3" aria-selected="false" class="agent-tab inline-flex items-center gap-2 rounded-full px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
-                <svg viewBox="108 96 372 372" class="w-5 h-5 rounded-full bg-light-surface shrink-0" aria-hidden="true"><path fill="#C7FAFF" stroke="#0A1617" stroke-width="24" d="M118 312 97 277 104 230 136 200 172 193 183 156 220 134 254 141 281 117 331 119 375 145 400 183 440 200 463 240 455 285 431 305 435 340 403 373 361 377 336 363 311 391 262 401 221 388 202 366 168 381 136 364 120 332z"></path><g transform="translate(352 288)"><path stroke="#0A1617" stroke-linecap="round" d="M-29-20v40M29-20v40" stroke-width="28"></path></g></svg>
+              <button type="button" role="tab" data-agent-idx="3" aria-selected="false" class="agent-tab inline-flex items-center gap-2 rounded-full pl-1.5 pr-gutter-md py-1 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                <span class="w-7 h-7 rounded-full bg-light-surface flex items-center justify-center overflow-hidden shrink-0"><img src="arte-93ae062634d9.svg" alt class="w-6 h-6 object-contain"></span>
                 Redação
               </button>
-              <button type="button" role="tab" data-agent-idx="4" aria-selected="false" class="agent-tab inline-flex items-center gap-2 rounded-full px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
-                <img src="arte-00.svg" alt class="w-5 h-5 rounded-full bg-light-surface object-contain shrink-0">
+              <button type="button" role="tab" data-agent-idx="4" aria-selected="false" class="agent-tab inline-flex items-center gap-2 rounded-full pl-1.5 pr-gutter-md py-1 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                <span class="w-7 h-7 rounded-full bg-light-surface flex items-center justify-center overflow-hidden shrink-0"><img src="arte-00.svg" alt class="w-6 h-6 object-contain"></span>
                 Rotina
               </button>
-              <button type="button" role="tab" data-agent-idx="5" aria-selected="false" class="agent-tab inline-flex items-center gap-2 rounded-full px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
-                <svg viewBox="108 96 372 372" class="w-5 h-5 rounded-full bg-light-surface shrink-0" aria-hidden="true"><path fill="#C7FAFF" stroke="#0A1617" stroke-width="24" d="M118 312 97 277 104 230 136 200 172 193 183 156 220 134 254 141 281 117 331 119 375 145 400 183 440 200 463 240 455 285 431 305 435 340 403 373 361 377 336 363 311 391 262 401 221 388 202 366 168 381 136 364 120 332z"></path><g transform="translate(352 288)"><path stroke="#0A1617" stroke-linecap="round" d="M-29-20v40M29-20v40" stroke-width="28"></path></g></svg>
+              <button type="button" role="tab" data-agent-idx="5" aria-selected="false" class="agent-tab inline-flex items-center gap-2 rounded-full pl-1.5 pr-gutter-md py-1 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                <span class="w-7 h-7 rounded-full bg-light-surface flex items-center justify-center overflow-hidden shrink-0"><img src="arte-93ae062634d9.svg" alt class="w-6 h-6 object-contain"></span>
                 Matérias
               </button>
             </div>
 
-            <div id="agent-panel" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+            <div id="agent-panel" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
               <!-- Left: Conversation -->
               <div class="lg:col-span-6 rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
-                <div class="rounded-lg bg-light-surface-container-low p-gutter-md self-end max-w-md">
+                <div class="rounded-2xl rounded-tr-sm bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-3 self-end max-w-md">
                   <p id="ag-question" class="font-body text-body-md text-light-on-surface">Marquei A na 153 do Enem 2024 e não vi o erro.</p>
                 </div>
-                <span id="ag-called" class="font-label text-label-sm text-light-on-surface-variant">Mico chamou o Cogui</span>
-                <div class="rounded-lg bg-light-primary-container text-light-on-primary-container p-gutter-md flex items-start gap-gutter-sm">
-                  <div id="ag-who-avatar" class="w-10 h-10 rounded-full bg-light-surface border border-light-outline-variant shrink-0 flex items-center justify-center overflow-hidden">
-                    <svg viewBox="108 96 372 372" class="w-9 h-9" aria-hidden="true"><path fill="#C7FAFF" stroke="#0A1617" stroke-width="18" d="M118 312 97 277 104 230 136 200 172 193 183 156 220 134 254 141 281 117 331 119 375 145 400 183 440 200 463 240 455 285 431 305 435 340 403 373 361 377 336 363 311 391 262 401 221 388 202 366 168 381 136 364 120 332z"></path><g transform="translate(352 288)"><path class="mascote-olho" stroke="#0A1617" stroke-linecap="round" d="M-29-20v40M29-20v40" stroke-width="24"></path></g></svg>
+                <span id="ag-called" class="self-center font-label text-label-sm text-light-on-surface-variant">Mico chamou o Cogui</span>
+                <div class="rounded-xl bg-light-primary-container text-light-on-primary-container p-gutter-md flex items-start gap-gutter-sm">
+                  <div id="ag-who-avatar" class="w-11 h-11 rounded-full bg-light-surface border border-light-outline-variant shrink-0 flex items-center justify-center overflow-hidden">
+                    <img src="arte-93ae062634d9.svg" alt="Cogui" class="w-9 h-9 object-contain">
                   </div>
                   <div class="flex flex-col gap-gutter-sm flex-1">
-                    <strong id="ag-who" class="font-label text-label-md">Cogui</strong>
+                    <strong id="ag-who" class="font-label text-label-md text-light-primary">Cogui</strong>
                     <p id="ag-answer" class="font-body text-body-md">Porcentagem vira decimal quando você divide por 100, e você multiplicou. 135,25 dividido por 100 dá 1,3525, a alternativa D.</p>
                     <span id="ag-cite" class="inline-flex items-center gap-1.5 font-label text-label-sm pt-gutter-xs border-t border-light-outline-variant">
                       <span class="material-symbols-outlined text-body-md" aria-hidden="true">menu_book</span>
@@ -1122,10 +1123,12 @@
                     </span>
                   </div>
                 </div>
-                <div class="rounded-lg bg-light-surface-container p-gutter-md flex items-start gap-gutter-sm">
-                  <img src="arte-00.svg" alt="Mico" class="w-8 h-8 object-contain">
+                <div class="rounded-xl bg-light-surface-container p-gutter-md flex items-start gap-gutter-sm">
+                  <div id="ag-followup-avatar" class="w-9 h-9 rounded-full bg-light-surface border border-light-outline-variant shrink-0 flex items-center justify-center overflow-hidden">
+                    <img src="arte-00.svg" alt="Mico" class="w-7 h-7 object-contain">
+                  </div>
                   <div>
-                    <strong id="ag-followup-who" class="font-label text-label-md text-light-on-surface block">Mico</strong>
+                    <strong id="ag-followup-who" class="font-label text-label-md text-light-primary block">Mico</strong>
                     <p id="ag-followup-text" class="font-body text-body-sm text-light-on-surface-variant">Já deixei duas parecidas no seu plano de amanhã.</p>
                   </div>
                 </div>
@@ -1134,17 +1137,21 @@
               <!-- Right: Open Source Document -->
               <div class="lg:col-span-6 rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
                 <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
-                  <span id="ag-source-title" class="font-label text-label-md text-light-on-surface">Enem 2024 · Questão 153</span>
-                  <span class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-label text-label-sm">Fonte aberta</span>
+                  <span id="ag-source-title" class="font-label text-label-md text-light-on-surface">Enem 2024, caderno azul, página 20</span>
+                  <span class="inline-flex items-center gap-1 rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-label text-label-sm">
+                    Fonte aberta
+                    <span class="material-symbols-outlined text-label-sm" aria-hidden="true">north_east</span>
+                  </span>
                 </div>
                 <div id="ag-source-body" class="font-body text-body-sm text-light-on-surface flex flex-col gap-gutter-sm">
+                  <p class="font-title text-title-md text-light-primary">QUESTÃO 153</p>
                   <p>Um instituto de pesquisa constatou que, nos últimos dez anos, o crescimento populacional de uma cidade foi de 135,25%.</p>
                   <p>Qual é a <mark class="bg-light-secondary-container text-light-on-secondary-container px-1 rounded-sm">representação decimal da taxa percentual</mark> desse crescimento populacional?</p>
                   <ol class="grid grid-cols-1 gap-gutter-xs pt-gutter-xs">
-                    <li class="rounded-sm bg-light-error-container text-light-on-error-container px-3 py-1.5 flex justify-between"><span><strong>A</strong> 13 525,0</span><span>você marcou</span></li>
+                    <li class="rounded-sm bg-light-error-container text-light-on-error-container px-3 py-1.5 flex justify-between"><span><strong>A</strong> <span class="line-through">13 525,0</span></span><span>você marcou</span></li>
                     <li class="rounded-sm bg-light-surface-container-low px-3 py-1.5"><strong>B</strong> 135,25</li>
                     <li class="rounded-sm bg-light-surface-container-low px-3 py-1.5"><strong>C</strong> 13,525</li>
-                    <li class="rounded-sm bg-light-primary-container text-light-on-primary-container px-3 py-1.5 flex justify-between"><span><strong>D</strong> 1,3525</span><span>gabarito</span></li>
+                    <li class="rounded-sm bg-light-secondary-container text-light-on-secondary-container px-3 py-1.5 flex justify-between font-semibold"><span><strong>D</strong> 1,3525</span><span>gabarito</span></li>
                     <li class="rounded-sm bg-light-surface-container-low px-3 py-1.5"><strong>E</strong> 0,13525</li>
                   </ol>
                 </div>
@@ -1833,9 +1840,9 @@
 
       // 5. AI Agents Tabs (6 tabs with dynamic mascot avatars)
       const agentAvatars = {
-        Cogui: '<svg viewBox="108 96 372 372" class="w-9 h-9" aria-hidden="true"><path fill="#C7FAFF" stroke="#0A1617" stroke-width="18" d="M118 312 97 277 104 230 136 200 172 193 183 156 220 134 254 141 281 117 331 119 375 145 400 183 440 200 463 240 455 285 431 305 435 340 403 373 361 377 336 363 311 391 262 401 221 388 202 366 168 381 136 364 120 332z"/><g transform="translate(352 288)"><path class="mascote-olho" stroke="#0A1617" stroke-linecap="round" d="M-29-20v40M29-20v40" stroke-width="24"/></g></svg>',
-        Quivo: '<svg viewBox="118 92 372 372" class="w-9 h-9" aria-hidden="true"><path fill="#FFD53D" stroke="#0A1617" stroke-width="18" d="M190 388 230 222 256 201 418 171 446 181 456 208 420 372 396 392 212 416z"/><g transform="translate(352 322)"><path class="mascote-olho" stroke="#0A1617" stroke-linecap="round" d="M-29-20v40M29-20v40" stroke-width="24"/></g></svg>',
-        Nuno: '<svg viewBox="92 78 420 420" class="w-9 h-9" aria-hidden="true"><path fill="#6FA8FF" stroke="#0A1617" stroke-width="18" d="M66 267 81 210 123 171 180 151 231 174 273 123 318 111 372 135 402 171 456 210 476 240 486 306 429 387 300 423 255 391 168 402 126 330z"/><g transform="translate(389 298)"><path class="mascote-olho" stroke="#0A1617" stroke-linecap="round" d="M-29-20v40M29-20v40" stroke-width="24"/></g></svg>',
+        Cogui: '<img src="arte-93ae062634d9.svg" alt="Cogui" class="w-9 h-9 object-contain">',
+        Quivo: '<img src="arte-de82a8adbcd5.svg" alt="Quivo" class="w-9 h-9 object-contain">',
+        Nuno: '<img src="arte-97b380b10baf.svg" alt="Nuno" class="w-9 h-9 object-contain">',
         Mico: '<img src="arte-00.svg" alt="Mico" class="w-8 h-8 object-contain">'
       };
 
@@ -1910,6 +1917,7 @@
 
       const agentTabs = document.querySelectorAll('.agent-tab');
       const agentAvatarEl = document.getElementById('ag-who-avatar');
+      const followupAvatarEl = document.getElementById('ag-followup-avatar');
       agentTabs.forEach((tab) => {
         tab.addEventListener('click', () => {
           const idx = Number(tab.dataset.agentIdx);
@@ -1919,8 +1927,8 @@
             const active = i === idx;
             t.setAttribute('aria-selected', active ? 'true' : 'false');
             t.className = active
-              ? 'agent-tab inline-flex items-center gap-2 rounded-full px-gutter-md py-1.5 font-label text-label-md bg-light-primary text-light-on-primary transition-colors duration-state-change'
-              : 'agent-tab inline-flex items-center gap-2 rounded-full px-gutter-md py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
+              ? 'agent-tab inline-flex items-center gap-2 rounded-full pl-1.5 pr-gutter-md py-1 font-label text-label-md bg-light-primary text-light-on-primary transition-colors duration-state-change'
+              : 'agent-tab inline-flex items-center gap-2 rounded-full pl-1.5 pr-gutter-md py-1 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
           });
           document.getElementById('ag-question').textContent = d.q;
           document.getElementById('ag-called').textContent = d.called;
@@ -1929,6 +1937,7 @@
           document.getElementById('ag-answer').textContent = d.ans;
           document.getElementById('ag-cite').innerHTML = `<span class="material-symbols-outlined text-body-md" aria-hidden="true">menu_book</span>${d.cite}`;
           document.getElementById('ag-followup-who').textContent = d.fWho;
+          if (followupAvatarEl && agentAvatars[d.fWho]) followupAvatarEl.innerHTML = agentAvatars[d.fWho];
           document.getElementById('ag-followup-text').textContent = d.fText;
           document.getElementById('ag-source-title').textContent = d.sTitle;
           document.getElementById('ag-source-body').innerHTML = d.sBody;

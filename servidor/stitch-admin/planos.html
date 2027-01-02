@@ -1,0 +1,1107 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prepara — Planos e Turma Founder</title>
+
+
+
+
+
+
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    details summary::-webkit-details-marker { display: none; }
+    details[open] .faq-icon { transform: rotate(45deg); }
+
+    @keyframes flutua {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .mico-flutua { animation: flutua 4.2s ease-in-out infinite; }
+
+    @keyframes pulso-vivo {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.45; }
+    }
+    .pulso-vivo { animation: pulso-vivo 2s ease-in-out infinite; }
+
+    /* Founder card 3D & 7 light high-contrast themes */
+    .founder-stage { perspective: 900px; }
+    .carteira-3d {
+      transition: transform 180ms ease-out, box-shadow 260ms ease, background 360ms ease;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .carteira-tema-ciano { background: linear-gradient(135deg, #FFFFFF 0%, #E2FAF9 55%, #B8F5F2 100%); color: #0A1617; }
+    .carteira-tema-azul { background: linear-gradient(135deg, #FFFFFF 0%, #E8EEFF 55%, #C9D8FF 100%); color: #0A1617; }
+    .carteira-tema-prata { background: linear-gradient(135deg, #FFFFFF 0%, #EAF2F3 55%, #D5E0E2 100%); color: #0A1617; }
+    .carteira-tema-ouro { background: linear-gradient(135deg, #FFFDF5 0%, #FFF3C4 55%, #FFE382 100%); color: #0A1617; }
+    .carteira-tema-mare {
+      background: linear-gradient(120deg, #F6FDFC, #C7FAFF, #D6E4FF, #F6FDFC);
+      background-size: 240% 240%;
+      animation: tema-onda 7s ease infinite;
+      color: #0A1617;
+    }
+    .carteira-tema-aurora {
+      background: linear-gradient(120deg, #F6FDFC, #B8F5F2, #D8E6FF, #F6FDFC);
+      background-size: 260% 260%;
+      animation: tema-onda 8s ease infinite;
+      color: #0A1617;
+    }
+    .carteira-tema-brilho {
+      background: linear-gradient(120deg, #FFF8E6, #FFE3E6, #D6FAF8, #FFF8E6);
+      background-size: 280% 280%;
+      animation: tema-onda 6s ease infinite;
+      color: #0A1617;
+    }
+    @keyframes tema-onda {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .hover-lift { transition: transform 220ms cubic-bezier(0.22, 0.9, 0.24, 1), box-shadow 220ms ease, border-color 220ms ease; }
+    .hover-lift:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(10, 22, 23, 0.07); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mico-flutua,
+      .pulso-vivo,
+      .hover-lift,
+      .carteira-tema-mare,
+      .carteira-tema-aurora,
+      .carteira-tema-brilho {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="movimento.css">
+  <script defer src="admin-preview.js"></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin-mobile md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="inicio.html#inicio" class="inline-flex items-center gap-gutter-sm text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azul rounded-sm" aria-label="Prepara, início">
+            <img src="arte-01.svg" alt="Símbolo Prepara" class="w-8 h-8 object-contain">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Prepara</span>
+          </a>
+          <a href="#founder-pass" class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant px-2.5 py-0.5 font-mono text-label-sm text-light-on-surface-variant hover:border-light-primary transition-colors duration-state-change">
+            <span class="w-1.5 h-1.5 rounded-full bg-mata pulso-vivo" aria-hidden="true"></span>
+            <span>1ª geração · 15 jan</span>
+          </a>
+        </div>
+
+        <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="inicio.html#nota" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Sua nota</a>
+          <a href="inicio.html#como-funciona" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Como funciona</a>
+          <a href="inicio.html#ia" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Agentes</a>
+          <a href="inicio.html#comunidade" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Comunidade</a>
+          <a href="#planos" aria-current="page" data-design-text-token="label-md" class="font-label text-label-md text-light-primary border-b-2 border-light-primary pb-0.5">Planos</a>
+          <a href="inicio.html#duvidas" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Dúvidas</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="inicio.html#inicio" class="hidden md:inline-flex items-center justify-center rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-2 font-label text-label-md text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Ver página inicial</span>
+          </a>
+          <!-- COMPONENT: button-primary -->
+          <a href="#lista-espera" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-1.5 rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-tinta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azul">
+            <span data-design-text-token="label-md">Garantir vaga</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 1. Pricing Hero & Billing Toggle -->
+      <section id="planos" class="py-12 md:py-16 border-b border-light-outline-variant bg-light-surface-container-low">
+        <div class="max-w-[1200px] mx-auto px-page-margin-mobile md:px-page-margin">
+          <div class="max-w-3xl mx-auto text-center flex flex-col items-center gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-center gap-2">
+              <span class="inline-flex items-center gap-gutter-sm rounded-full bg-light-error-container text-light-on-error-container px-gutter-md py-1.5 font-label text-label-md">
+                <span class="w-2 h-2 rounded-full bg-light-error pulso-vivo" aria-hidden="true"></span>
+                <span data-design-text-token="label-md">Lote Founder 86% esgotado · Restam 14 vagas · Expira em <strong id="pricing-countdown" class="font-mono tabular-nums">01:58:42</strong></span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-light-surface border border-light-outline-variant px-3 py-1.5 font-mono text-label-sm text-light-on-surface-variant">
+                <span class="w-1.5 h-1.5 rounded-full bg-mata pulso-vivo" aria-hidden="true"></span>
+                <span id="live-viewers">37 vestibulandos vendo agora</span>
+              </span>
+            </div>
+
+            <!-- Scarcity Progress Bar -->
+            <div class="w-full max-w-md flex flex-col gap-1">
+              <div class="w-full h-2 rounded-full bg-light-surface-container-high overflow-hidden">
+                <div class="h-full w-[86%] rounded-full bg-light-primary"></div>
+              </div>
+              <div class="flex items-center justify-between font-mono text-label-sm text-light-on-surface-variant">
+                <span>86 de 100 vagas travadas</span>
+                <span class="text-light-primary font-semibold">Vaga #087 pré-reservada para você</span>
+              </div>
+            </div>
+
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+              Trave sua vaga antes do reajuste de 15 de janeiro.
+            </h1>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-2xl text-pretty">
+              Quem entra hoje congela o menor valor do ano até a matrícula. Quem deixa para depois paga o preço cheio de lançamento sem passe Founder.
+            </p>
+
+            <!-- Billing Switcher + Anchoring Nudge -->
+            <div class="flex flex-col items-center gap-2">
+              <div class="mt-gutter-sm inline-flex items-center gap-1 rounded-full bg-light-surface border border-light-outline-variant p-1.5" role="group" aria-label="Ciclo de cobrança">
+                <button type="button" id="btn-billing-anual" aria-pressed="true" class="billing-btn inline-flex items-center gap-2 rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change">
+                  <span>Anual (86% escolhem)</span>
+                  <span class="rounded-full bg-ciano text-tinta px-2 py-0.5 font-mono text-label-sm">50% OFF</span>
+                </button>
+                <button type="button" id="btn-billing-mensal" aria-pressed="false" class="billing-btn inline-flex items-center rounded-full px-gutter-md py-2 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                  <span>Mensal (sem desconto · +R$ 360/ano)</span>
+                </button>
+              </div>
+              <p id="monthly-loss-warning" hidden class="rounded-full bg-light-error-container text-light-on-error-container px-4 py-1 font-label text-label-sm">
+                Atenção: no mensal você perde 50% de desconto, paga R$ 360,00 a mais até o ENEM e perde o congelamento de preço.
+              </p>
+              <p id="pricing-social-ticker" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                <strong class="font-label text-light-primary">Marina S. (Medicina · USP)</strong> travou a vaga #086 há 3 min
+              </p>
+            </div>
+          </div>
+
+          <!-- 2. 3 Plan Cards -->
+          <div class="mt-gutter-xl grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+            <!-- Plan 1: Diagnóstico (Gratuito com Confirmshaming & Fricção) -->
+            <article class="hover-lift rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg opacity-95">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="rounded-full bg-light-surface-container text-light-on-surface-variant px-3 py-1 font-label text-label-sm">Acesso restrito</span>
+                  <img src="arte-09.svg" alt="Mico preocupado" class="mico-flutua w-9 h-9 object-contain">
+                </div>
+                <div>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Diagnóstico</h2>
+                  <p class="font-body text-body-md text-light-on-surface-variant mt-1">
+                    Apenas uma amostra limitada antes de perder o ritmo da semana.
+                  </p>
+                </div>
+
+                <div class="pt-gutter-sm border-t border-light-outline-variant">
+                  <div class="flex items-baseline gap-1.5">
+                    <span class="font-display text-headline-lg text-light-on-surface tabular-nums">R$ 0</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">/ limitado a 15 questões/dia</span>
+                  </div>
+                  <p class="font-mono text-label-sm text-light-error mt-1">Sem vaga Founder · entra na fila geral</p>
+                </div>
+
+                <ul class="flex flex-col gap-2.5 pt-gutter-xs font-body text-body-md text-light-on-surface">
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-light-primary text-title-md shrink-0" aria-hidden="true">check_circle</span>
+                    <span>1 simulado diagnóstico inicial</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-light-primary text-title-md shrink-0" aria-hidden="true">check_circle</span>
+                    <span>Limite rígido de 15 questões/dia</span>
+                  </li>
+                  <li class="flex items-start gap-2 text-light-on-surface-variant">
+                    <span class="material-symbols-outlined text-light-error text-title-md shrink-0" aria-hidden="true">cancel</span>
+                    <span class="line-through">Proteção de ofensiva (zera se falhar 1 dia)</span>
+                  </li>
+                  <li class="flex items-start gap-2 text-light-on-surface-variant">
+                    <span class="material-symbols-outlined text-light-error text-title-md shrink-0" aria-hidden="true">cancel</span>
+                    <span class="line-through">4 Agentes de IA e correção de redação</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <a href="#lista-espera" class="inline-flex items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant px-gutter-lg py-3 font-label text-label-md hover:border-light-primary transition-colors duration-state-change">
+                  Continuar arriscando no gratuito
+                </a>
+                <span class="text-center font-body text-label-sm text-light-on-surface-variant">Prefiro estudar sem IAs e abrir mão do desconto de 50%</span>
+              </div>
+            </article>
+
+            <!-- Plan 2: Prepara Completo (Anchor & Popular) -->
+            <article class="hover-lift rounded-xl bg-light-surface border-2 border-light-primary p-gutter-lg flex flex-col justify-between gap-gutter-lg shadow-sm">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-label text-label-sm">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">star</span>
+                    <span>Anual padrão · a partir de R$ 3/dia</span>
+                  </span>
+                  <img src="arte-00.svg" alt="Mico feliz" class="mico-flutua w-9 h-9 object-contain">
+                </div>
+                <div>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Prepara Completo</h2>
+                  <p class="font-body text-body-md text-light-on-surface-variant mt-1">
+                    Tudo o que você precisa para subir sua nota semana a semana.
+                  </p>
+                </div>
+
+                <div class="pt-gutter-sm border-t border-light-outline-variant">
+                  <div class="flex items-center gap-2 mb-0.5">
+                    <span id="strike-completo" class="font-mono text-label-md text-light-on-surface-variant line-through">De R$ 1.558,80/ano</span>
+                    <span id="badge-completo" class="rounded-full bg-light-tertiary-container text-light-on-tertiary-container px-2 py-0.5 font-mono text-label-sm">-31%</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span id="price-completo" class="font-display text-headline-lg text-light-primary tabular-nums">R$ 89,90</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">/ mês</span>
+                  </div>
+                  <p id="sub-completo" class="font-mono text-label-sm text-light-primary mt-1">A partir de R$ 3,00/dia · economize R$ 480/ano</p>
+                </div>
+
+                <ul class="flex flex-col gap-2.5 pt-gutter-xs font-body text-body-md text-light-on-surface">
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-light-primary text-title-md shrink-0" aria-hidden="true">check_circle</span>
+                    <span>Questões ilimitadas ENEM, Fuvest e Unicamp</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-light-primary text-title-md shrink-0" aria-hidden="true">check_circle</span>
+                    <span>Simulador de TRI em tempo real</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-light-primary text-title-md shrink-0" aria-hidden="true">check_circle</span>
+                    <span>4 Agentes de IA com foco no seu erro</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-light-primary text-title-md shrink-0" aria-hidden="true">check_circle</span>
+                    <span>Caderno de erros e revisão espaçada</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-light-primary text-title-md shrink-0" aria-hidden="true">check_circle</span>
+                    <span>Redações ilimitadas com nota por competência</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <a href="#lista-espera" data-plan-select="Prepara Completo" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="plan-cta inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg hover:bg-tinta transition-colors duration-state-change">
+                  <span>Garantir por R$ 3/dia</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                </a>
+                <span class="text-center font-mono text-label-sm text-light-on-surface-variant">7 dias de garantia total · cancele em 1 clique</span>
+              </div>
+            </article>
+
+            <!-- Plan 3: Founder · 1ª Geração (Decoy + Endowment + Maximum Scarcity) -->
+            <article class="hover-lift rounded-xl bg-light-surface border-2 border-ciano p-gutter-lg flex flex-col justify-between gap-gutter-lg relative overflow-hidden shadow-md">
+              <div class="flex flex-col gap-gutter-md relative z-10">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-mono text-label-sm font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-mata pulso-vivo" aria-hidden="true"></span>
+                    <span>VAGA #087 RESERVADA · 14 RESTANTES</span>
+                  </span>
+                  <img src="arte-08.svg" alt="Mico fazendo joia" class="mico-flutua w-10 h-10 object-contain">
+                </div>
+                <div>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Founder · 1ª Geração</h2>
+                  <p class="font-body text-body-md text-light-on-surface-variant mt-1">
+                    Para os 100 primeiros: R$ 2,50/dia com preço congelado até a matrícula e passe #087.
+                  </p>
+                </div>
+
+                <div class="pt-gutter-sm border-t border-light-outline-variant">
+                  <div class="flex items-center gap-2 mb-0.5">
+                    <span id="strike-founder" class="font-mono text-label-md text-light-on-surface-variant line-through">De R$ 1.798,80/ano</span>
+                    <span id="badge-founder" class="rounded-full bg-light-error-container text-light-on-error-container px-2 py-0.5 font-mono text-label-sm">-50% · ÚLTIMAS 14</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span id="price-founder" class="font-display text-headline-lg text-light-primary tabular-nums">R$ 74,90</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">/ mês</span>
+                  </div>
+                  <p id="sub-founder" class="font-mono text-label-sm text-light-primary mt-1">R$ 2,50/dia · preço congelado para sempre · economize R$ 900/ano</p>
+                </div>
+
+                <ul class="flex flex-col gap-2.5 pt-gutter-xs font-body text-body-md text-light-on-surface">
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-light-primary text-title-md shrink-0" aria-hidden="true">verified</span>
+                    <span>Tudo do Prepara Completo + prioridade nas 4 IAs</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-light-primary text-title-md shrink-0" aria-hidden="true">verified</span>
+                    <span>Carteira Founder #087 já pré-emitida para você</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-light-primary text-title-md shrink-0" aria-hidden="true">verified</span>
+                    <span>7 temas exclusivos + 2 escudos de ofensiva/mês</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-light-primary text-title-md shrink-0" aria-hidden="true">verified</span>
+                    <span>Acesso antecipado no dia 15 de janeiro</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-light-primary text-title-md shrink-0" aria-hidden="true">verified</span>
+                    <span>Grupo fechado com fundadores e professores</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="flex flex-col gap-1.5 relative z-10">
+                <a href="#lista-espera" data-plan-select="Founder · 1ª Geração (#087)" class="plan-cta inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg hover:bg-tinta transition-colors duration-state-change">
+                  <span>Travar minha vaga #087 agora</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">bolt</span>
+                </a>
+                <span id="founder-lock-timer" class="text-center font-mono text-label-sm text-light-primary">Reserva #087 expira em 09:59 se você sair</span>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Detailed Comparison Table -->
+      <section class="py-12 md:py-16 border-b border-light-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-page-margin-mobile md:px-page-margin">
+          <div class="max-w-2xl mb-gutter-xl">
+            <p class="font-label text-label-md text-light-primary mb-gutter-xs">Comparativo transparente</p>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              Veja exatamente o que muda em cada plano.
+            </h2>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-light-outline-variant bg-light-surface">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                  <th class="py-4 px-gutter-md font-title text-title-sm text-light-on-surface">Recurso</th>
+                  <th class="py-4 px-gutter-md font-title text-title-sm text-light-on-surface">Diagnóstico</th>
+                  <th class="py-4 px-gutter-md font-title text-title-sm text-light-primary">Prepara Completo</th>
+                  <th class="py-4 px-gutter-md font-title text-title-sm text-light-on-surface">Founder · 1ª Geração</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant font-body text-body-md">
+                <tr>
+                  <td class="py-3.5 px-gutter-md text-light-on-surface font-medium">Banco de questões e provas</td>
+                  <td class="py-3.5 px-gutter-md text-light-on-surface-variant">15 / dia</td>
+                  <td class="py-3.5 px-gutter-md text-light-on-surface">Ilimitado</td>
+                  <td class="py-3.5 px-gutter-md text-light-primary font-medium">Ilimitado + filtros antecipados</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-gutter-md text-light-on-surface font-medium">Simulador e diagnóstico TRI</td>
+                  <td class="py-3.5 px-gutter-md text-light-on-surface-variant">1 simulado inicial</td>
+                  <td class="py-3.5 px-gutter-md text-light-on-surface">Contínuo por questão</td>
+                  <td class="py-3.5 px-gutter-md text-light-primary font-medium">Contínuo + histórico completo</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-gutter-md text-light-on-surface font-medium">Caderno de erros &amp; revisão espaçada</td>
+                  <td class="py-3.5 px-gutter-md text-light-on-surface-variant">—</td>
+                  <td class="py-3.5 px-gutter-md text-light-on-surface">Automático</td>
+                  <td class="py-3.5 px-gutter-md text-light-primary font-medium">Automático</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-gutter-md text-light-on-surface font-medium">4 Agentes de IA (Mico, Cogui, Quivo, Nuno)</td>
+                  <td class="py-3.5 px-gutter-md text-light-on-surface-variant">Prévia</td>
+                  <td class="py-3.5 px-gutter-md text-light-on-surface">24h sem limite</td>
+                  <td class="py-3.5 px-gutter-md text-light-primary font-medium">24h + prioridade de fila</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-gutter-md text-light-on-surface font-medium">Correção de redação por competência</td>
+                  <td class="py-3.5 px-gutter-md text-light-on-surface-variant">—</td>
+                  <td class="py-3.5 px-gutter-md text-light-on-surface">Ilimitada</td>
+                  <td class="py-3.5 px-gutter-md text-light-primary font-medium">Ilimitada</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-gutter-md text-light-on-surface font-medium">Carteira Founder &amp; 7 temas</td>
+                  <td class="py-3.5 px-gutter-md text-light-on-surface-variant">—</td>
+                  <td class="py-3.5 px-gutter-md text-light-on-surface-variant">—</td>
+                  <td class="py-3.5 px-gutter-md text-light-primary font-medium">Numerada #087 garantida</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-gutter-md text-light-on-surface font-medium">Proteção contra reajuste até a matrícula</td>
+                  <td class="py-3.5 px-gutter-md text-light-error">Sem acesso</td>
+                  <td class="py-3.5 px-gutter-md text-light-on-surface-variant">Reajuste na renovação</td>
+                  <td class="py-3.5 px-gutter-md text-light-primary font-medium">Preço congelado para sempre</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-gutter-md text-light-on-surface font-medium">Risco de perder a vaga da Turma 1</td>
+                  <td class="py-3.5 px-gutter-md text-light-error">Alto · entra na fila geral</td>
+                  <td class="py-3.5 px-gutter-md text-light-on-surface-variant">Médio</td>
+                  <td class="py-3.5 px-gutter-md text-light-primary font-medium">Zero · vaga #087 travada</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 3D Founder Pass Preview -->
+      <section id="founder-pass" class="py-12 md:py-16 border-b border-light-outline-variant bg-light-surface-container-low">
+        <div class="max-w-[1200px] mx-auto px-page-margin-mobile md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <span class="inline-flex items-center gap-1.5 self-start rounded-full bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-label text-label-sm">
+              <span>Passe exclusivo da Turma 1</span>
+            </span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              Sua carteira 1st Founder com 7 temas desbloqueados.
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Quem entra entre os 100 primeiros congela a menor mensalidade da história do Prepara até o dia da matrícula e leva o passe numerado no perfil.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs" role="group" aria-label="Temas da carteira Founder">
+              <button type="button" data-card-theme="carteira-tema-ciano" class="theme-dot w-7 h-7 rounded-full border-2 border-light-on-surface bg-light-secondary-container" aria-label="Tema Ciano"></button>
+              <button type="button" data-card-theme="carteira-tema-azul" class="theme-dot w-7 h-7 rounded-full border border-light-outline-variant bg-gota" aria-label="Tema Azul"></button>
+              <button type="button" data-card-theme="carteira-tema-prata" class="theme-dot w-7 h-7 rounded-full border border-light-outline-variant bg-light-surface-container-high" aria-label="Tema Prata"></button>
+              <button type="button" data-card-theme="carteira-tema-ouro" class="theme-dot w-7 h-7 rounded-full border border-light-outline-variant bg-amarelo" aria-label="Tema Ouro"></button>
+              <button type="button" data-card-theme="carteira-tema-mare" class="theme-dot w-7 h-7 rounded-full border border-light-outline-variant bg-ciano" aria-label="Tema Maré"></button>
+              <button type="button" data-card-theme="carteira-tema-aurora" class="theme-dot w-7 h-7 rounded-full border border-light-outline-variant bg-light-primary-container" aria-label="Tema Aurora"></button>
+              <button type="button" data-card-theme="carteira-tema-brilho" class="theme-dot w-7 h-7 rounded-full border border-light-outline-variant bg-lingua" aria-label="Tema Brilho"></button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 flex justify-center">
+            <div id="founder-stage" class="founder-stage w-full max-w-md">
+              <div id="founder-card" class="carteira-3d carteira-tema-ciano rounded-xl p-gutter-lg border border-light-outline-variant shadow-md relative overflow-hidden aspect-[16/10] flex flex-col justify-between">
+                <svg id="founder-curves" viewBox="0 0 360 220" class="absolute inset-0 w-full h-full pointer-events-none opacity-25 text-light-primary" aria-hidden="true"><path d="M-20 28 C 90 18, 240 40, 380 46" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.28"></path><path d="M-20 58 C 90 55, 240 93, 380 76" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.42000000000000004"></path><path d="M-20 88 C 90 92, 240 146, 380 106" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.56"></path><path d="M-20 118 C 90 129, 240 49, 380 136" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.28"></path><path d="M-20 148 C 90 166, 240 102, 380 166" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.42000000000000004"></path><path d="M-20 178 C 90 43, 240 155, 380 196" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.56"></path></svg>
+                <div class="relative z-10 flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <img src="arte-01.svg" alt="Prepara" class="w-6 h-6 object-contain">
+                    <span class="font-title text-title-sm text-light-on-surface">Prepara</span>
+                  </div>
+                  <span class="rounded-full bg-light-primary text-light-on-primary px-2.5 py-0.5 font-mono text-label-sm">1ST FOUNDER</span>
+                </div>
+                <div class="relative z-10 flex items-end justify-between gap-gutter-md">
+                  <div>
+                    <p class="font-mono text-label-sm text-light-on-surface-variant">MEMBRO FUNDADOR · #042</p>
+                    <p class="font-headline text-headline-sm text-light-on-surface mt-0.5">Seu nome aqui</p>
+                    <p class="font-mono text-label-sm text-light-primary mt-1">Abertura em 15 de janeiro</p>
+                  </div>
+                  <img src="arte-05.svg" alt="Mico comemorando" class="w-16 h-16 object-contain shrink-0 mico-flutua">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Pricing FAQ -->
+      <section class="py-12 md:py-16 border-b border-light-outline-variant">
+        <div class="max-w-[900px] mx-auto px-page-margin-mobile md:px-page-margin">
+          <div class="mb-gutter-xl">
+            <p class="font-label text-label-md text-light-primary mb-gutter-xs">Dúvidas sobre planos</p>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+              Perguntas frequentes sobre assinatura
+            </h2>
+          </div>
+
+          <div class="divide-y divide-light-outline-variant border-y border-light-outline-variant">
+            <details class="py-gutter-md group" open>
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer font-title text-title-md text-light-on-surface list-none">
+                <span>Como funciona a garantia de 7 dias?</span>
+                <span class="material-symbols-outlined faq-icon transition-transform duration-state-change" aria-hidden="true">add</span>
+              </summary>
+              <p class="font-body text-body-md text-light-on-surface-variant pt-gutter-sm text-pretty">
+                Você assina, testa o simulador de TRI, os agentes e a correção de redação por 7 dias corridos. Se não sentir diferença na clareza do seu estudo, devolvemos 100% do valor sem perguntas.
+              </p>
+            </details>
+
+            <details class="py-gutter-md group">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer font-title text-title-md text-light-on-surface list-none">
+                <span>O que significa preço congelado no plano Founder?</span>
+                <span class="material-symbols-outlined faq-icon transition-transform duration-state-change" aria-hidden="true">add</span>
+              </summary>
+              <p class="font-body text-body-md text-light-on-surface-variant pt-gutter-sm text-pretty">
+                Mesmo quando novos cursos e recursos entrarem no Prepara ao longo do ano, a sua mensalidade Founder não sofre reajuste enquanto você mantiver a assinatura ativa até a matrícula.
+              </p>
+            </details>
+
+            <details class="py-gutter-md group">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer font-title text-title-md text-light-on-surface list-none">
+                <span>Posso pagar no Pix ou parcelado no cartão?</span>
+                <span class="material-symbols-outlined faq-icon transition-transform duration-state-change" aria-hidden="true">add</span>
+              </summary>
+              <p class="font-body text-body-md text-light-on-surface-variant pt-gutter-sm text-pretty">
+                Sim. O plano mensal aceita cartão de crédito recorrente ou Pix mensal. O plano anual pode ser pago à vista no Pix ou parcelado em até 12x no cartão.
+              </p>
+            </details>
+
+            <details class="py-gutter-md group">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer font-title text-title-md text-light-on-surface list-none">
+                <span>Posso cancelar ou trocar de plano depois?</span>
+                <span class="material-symbols-outlined faq-icon transition-transform duration-state-change" aria-hidden="true">add</span>
+              </summary>
+              <p class="font-body text-body-md text-light-on-surface-variant pt-gutter-sm text-pretty">
+                Pode cancelar quando quiser direto no painel, com um clique, sem multa e sem precisar falar com atendente.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Checkout, Pagamento & Cupom de Desconto -->
+      <section id="lista-espera" class="py-12 md:py-16">
+        <div class="max-w-[1200px] mx-auto px-page-margin-mobile md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <div class="inline-flex items-center gap-2 self-start rounded-full bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-mono text-label-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-mata pulso-vivo" aria-hidden="true"></span>
+              <span>Selecionado: <strong id="selected-plan-label">Founder · 1ª Geração (#087)</strong></span>
+            </div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              Finalize seu pagamento e trave a vaga #087 antes da fila.
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Você garante 58% OFF e preço congelado até a matrícula. Se tiver um cupom de desconto, aplique abaixo antes de concluir.
+            </p>
+
+            <form class="waitlist-form flex flex-col gap-gutter-md pt-gutter-xs" novalidate>
+              <!-- Email -->
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">E-mail da conta Prepara</span>
+                <input type="email" required placeholder="kauanyuri@usp.br" class="w-full rounded-xl border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+              </label>
+
+              <!-- Payment Method -->
+              <div class="flex flex-col gap-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Forma de pagamento</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm" role="group" aria-label="Forma de pagamento">
+                  <button type="button" data-pay-method="pix" aria-pressed="true" class="pay-method-btn flex items-center justify-between gap-2 rounded-xl border-2 border-light-primary bg-light-secondary-container/40 px-4 py-3 text-left transition-colors duration-state-change">
+                    <div class="flex items-center gap-2.5">
+                      <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">qr_code_2</span>
+                      <div>
+                        <span class="block font-label text-label-md text-light-on-surface">Pix</span>
+                        <span class="block font-body text-label-sm text-light-on-surface-variant">Liberação imediata</span>
+                      </div>
+                    </div>
+                    <span class="rounded-full bg-light-primary/10 text-light-primary px-2 py-0.5 font-mono text-label-sm">Instantâneo</span>
+                  </button>
+                  <button type="button" data-pay-method="card" aria-pressed="false" class="pay-method-btn flex items-center justify-between gap-2 rounded-xl border border-light-outline-variant bg-light-surface px-4 py-3 text-left hover:border-light-primary transition-colors duration-state-change">
+                    <div class="flex items-center gap-2.5">
+                      <span class="material-symbols-outlined text-light-on-surface-variant text-title-md" aria-hidden="true">credit_card</span>
+                      <div>
+                        <span class="block font-label text-label-md text-light-on-surface">Cartão de crédito</span>
+                        <span class="block font-body text-label-sm text-light-on-surface-variant">Em até 12x</span>
+                      </div>
+                    </div>
+                    <span class="font-mono text-label-sm text-light-on-surface-variant">Sem juros</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Discount Coupon Input -->
+              <div class="flex flex-col gap-2 rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="coupon-input" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">confirmation_number</span>
+                    <span>Cupom de desconto</span>
+                  </label>
+                  <span class="font-mono text-label-sm text-light-on-surface-variant">Tente: <strong class="text-light-primary">FOUNDER10</strong> ou <strong class="text-light-primary">MICO15</strong></span>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input type="text" id="coupon-input" placeholder="Digite seu cupom (ex: FOUNDER10)" autocomplete="off" class="flex-1 rounded-full border border-light-outline-variant bg-light-surface px-4 py-2.5 font-mono text-body-md uppercase text-light-on-surface placeholder:normal-case placeholder:font-body placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+                  <button type="button" id="apply-coupon-btn" class="inline-flex items-center justify-center gap-1.5 rounded-full border border-light-primary bg-light-surface text-light-primary px-5 py-2.5 font-label text-label-md hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change whitespace-nowrap">
+                    <span>Aplicar cupom</span>
+                  </button>
+                </div>
+                <div id="coupon-applied-pill" hidden class="inline-flex items-center justify-between gap-2 rounded-lg bg-light-secondary-container text-light-on-secondary-container px-3 py-2 font-label text-label-sm">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-light-primary text-body-md" aria-hidden="true">check_circle</span>
+                    <span id="coupon-applied-text">Cupom FOUNDER10 aplicado (-10%)</span>
+                  </div>
+                  <button type="button" id="remove-coupon-btn" class="inline-flex items-center gap-1 font-mono text-label-sm text-light-on-surface-variant hover:text-light-error">
+                    <span>Remover</span>
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">close</span>
+                  </button>
+                </div>
+                <p id="coupon-error-msg" hidden class="font-body text-label-sm text-light-error" role="alert"></p>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label class="inline-flex items-center gap-2 font-body text-body-sm text-light-on-surface cursor-pointer">
+                  <input type="checkbox" checked class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                  <span>Travar desconto Founder de 50% (R$ 2,50/dia) e congelar mensalidade até a matrícula</span>
+                </label>
+                <label class="inline-flex items-center gap-2 font-body text-body-sm text-light-on-surface-variant cursor-pointer">
+                  <input type="checkbox" checked class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                  <span>Receber alerta prioritário 15 min antes de encerrar o lote no dia 15 jan</span>
+                </label>
+              </div>
+
+              <button type="submit" id="checkout-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3.5 font-label text-label-lg hover:bg-tinta transition-colors duration-state-change">
+                <span id="checkout-submit-label" data-design-text-token="label-lg">Pagar R$ 74,90/mês e travar vaga #087</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+              </button>
+            </form>
+            <p class="waitlist-feedback hidden font-body text-body-sm text-light-primary" role="status"></p>
+          </div>
+
+          <!-- Right Column: Payment Summary + Queue Protection -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <div class="rounded-xl bg-light-surface border-2 border-light-primary p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+              <div class="flex items-center justify-between gap-2 border-b border-light-outline-variant pb-3">
+                <div>
+                  <span class="font-mono text-label-sm text-light-primary">RESUMO DO PAGAMENTO</span>
+                  <h3 id="summary-plan-name" class="font-title text-title-md text-light-on-surface">Founder · 1ª Geração (#087)</h3>
+                </div>
+                <span id="summary-cycle-badge" class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-mono text-label-sm">Anual</span>
+              </div>
+
+              <dl class="flex flex-col gap-2.5 text-body-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <dt class="text-light-on-surface-variant">Valor anual padrão</dt>
+                  <dd id="summary-original" class="font-mono text-light-on-surface-variant line-through tabular-nums">R$ 1.798,80/ano</dd>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <dt class="text-light-on-surface-variant">Desconto lote Founder</dt>
+                  <dd id="summary-base-discount" class="font-mono text-light-primary tabular-nums">- R$ 75,00/mês</dd>
+                </div>
+                <div id="summary-coupon-row" hidden class="flex items-center justify-between gap-2 rounded-lg bg-light-secondary-container/60 px-2.5 py-1.5">
+                  <dt id="summary-coupon-label" class="font-label text-light-primary">Cupom FOUNDER10 (-10%)</dt>
+                  <dd id="summary-coupon-amount" class="font-mono text-light-primary font-semibold tabular-nums">- R$ 7,49/mês</dd>
+                </div>
+                <div class="border-t border-light-outline-variant pt-3 flex items-baseline justify-between gap-2">
+                  <dt class="font-title text-title-sm text-light-on-surface">Total a pagar</dt>
+                  <dd class="text-right">
+                    <span id="summary-total" class="font-display text-headline-md text-light-primary tabular-nums">R$ 74,90</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">/mês</span>
+                  </dd>
+                </div>
+              </dl>
+
+              <p id="summary-annual-note" class="font-mono text-label-sm text-light-on-surface-variant">
+                Cobrança anual de R$ 898,80 no <span id="summary-pay-method-label">Pix</span> · 7 dias de garantia incondicional
+              </p>
+            </div>
+
+            <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <span class="font-mono text-label-sm text-light-error">FILA GERAL · 412 ESPERANDO</span>
+                <strong class="font-title text-title-sm text-light-on-surface">Sua vaga #087 está travada</strong>
+                <p class="font-body text-body-sm text-light-on-surface-variant">
+                  Se fechar sem concluir o pagamento, a vaga #087 volta para o próximo da fila.
+                </p>
+              </div>
+              <img src="arte-10.svg" alt="Mico dando oi" class="w-20 h-20 object-contain shrink-0 mico-flutua">
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low py-gutter-xl">
+      <div class="max-w-[1200px] mx-auto px-page-margin-mobile md:px-page-margin flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="arte-01.svg" alt="Prepara" class="w-7 h-7 object-contain">
+          <strong class="font-title text-title-md text-light-primary">Prepara</strong>
+          <span class="font-body text-body-sm text-light-on-surface-variant ml-2">Da primeira dúvida ao primeiro semestre.</span>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant max-w-md">
+          O Prepara é independente e não tem ligação com o Inep nem com as universidades. As notas mostradas aqui são estimativas.
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Billing Toggle (Anual vs Mensal) + Loss Aversion
+      const btnAnual = document.getElementById('btn-billing-anual');
+      const btnMensal = document.getElementById('btn-billing-mensal');
+      const priceCompleto = document.getElementById('price-completo');
+      const subCompleto = document.getElementById('sub-completo');
+      const strikeCompleto = document.getElementById('strike-completo');
+      const badgeCompleto = document.getElementById('badge-completo');
+      const priceFounder = document.getElementById('price-founder');
+      const subFounder = document.getElementById('sub-founder');
+      const strikeFounder = document.getElementById('strike-founder');
+      const badgeFounder = document.getElementById('badge-founder');
+      const monthlyLossWarning = document.getElementById('monthly-loss-warning');
+      const selectedPlanLabel = document.getElementById('selected-plan-label');
+
+      let currentCycle = 'anual';
+      let currentPlanKey = 'founder';
+      let currentPayMethod = 'pix';
+      let activeCoupon = null;
+
+      const VALID_COUPONS = {
+        FOUNDER10: 0.10,
+        MICO15: 0.15,
+        USP20: 0.20,
+        PREPARA20: 0.20
+      };
+
+      const PLAN_PRICING = {
+        founder: {
+          name: 'Founder · 1ª Geração (#087)',
+          original: 149.90,
+          originalAnnual: 1798.80,
+          anual: 74.90,
+          mensal: 109.90
+        },
+        completo: {
+          name: 'Prepara Completo',
+          original: 129.90,
+          originalAnnual: 1558.80,
+          anual: 89.90,
+          mensal: 119.90
+        }
+      };
+
+      function fmtBRL(val) {
+        return 'R$ ' + val.toFixed(2).replace('.', ',');
+      }
+
+      const couponInput = document.getElementById('coupon-input');
+      const applyCouponBtn = document.getElementById('apply-coupon-btn');
+      const removeCouponBtn = document.getElementById('remove-coupon-btn');
+      const couponAppliedPill = document.getElementById('coupon-applied-pill');
+      const couponAppliedText = document.getElementById('coupon-applied-text');
+      const couponErrorMsg = document.getElementById('coupon-error-msg');
+
+      const summaryPlanName = document.getElementById('summary-plan-name');
+      const summaryCycleBadge = document.getElementById('summary-cycle-badge');
+      const summaryOriginal = document.getElementById('summary-original');
+      const summaryBaseDiscount = document.getElementById('summary-base-discount');
+      const summaryCouponRow = document.getElementById('summary-coupon-row');
+      const summaryCouponLabel = document.getElementById('summary-coupon-label');
+      const summaryCouponAmount = document.getElementById('summary-coupon-amount');
+      const summaryTotal = document.getElementById('summary-total');
+      const summaryAnnualNote = document.getElementById('summary-annual-note');
+      const checkoutSubmitLabel = document.getElementById('checkout-submit-label');
+
+      function updateCheckoutSummary() {
+        const plan = PLAN_PRICING[currentPlanKey] || PLAN_PRICING.founder;
+        const basePrice = plan[currentCycle];
+        const baseDisc = Math.max(0, plan.original - basePrice);
+        const couponRate = activeCoupon ? VALID_COUPONS[activeCoupon] : 0;
+        const couponSaving = +(basePrice * couponRate).toFixed(2);
+        const finalMonthly = +(basePrice - couponSaving).toFixed(2);
+        const payLabel = currentPayMethod === 'pix' ? 'Pix' : 'Cartão em até 12x';
+
+        if (summaryPlanName) summaryPlanName.textContent = plan.name;
+        if (summaryCycleBadge) summaryCycleBadge.textContent = currentCycle === 'anual' ? 'Anual' : 'Mensal';
+        if (summaryOriginal) summaryOriginal.textContent = `${fmtBRL(plan.originalAnnual)}/ano`;
+        if (summaryBaseDiscount) summaryBaseDiscount.textContent = `- ${fmtBRL(baseDisc)}/mês`;
+
+        if (activeCoupon && couponRate > 0) {
+          if (summaryCouponRow) summaryCouponRow.hidden = false;
+          if (summaryCouponLabel) summaryCouponLabel.textContent = `Cupom ${activeCoupon} (-${Math.round(couponRate * 100)}%)`;
+          if (summaryCouponAmount) summaryCouponAmount.textContent = `- ${fmtBRL(couponSaving)}/mês`;
+        } else {
+          if (summaryCouponRow) summaryCouponRow.hidden = true;
+        }
+
+        if (summaryTotal) summaryTotal.textContent = fmtBRL(finalMonthly);
+        if (checkoutSubmitLabel) {
+          const spotText = currentPlanKey === 'founder' ? 'e travar vaga #087' : 'e liberar acesso';
+          checkoutSubmitLabel.textContent = `Pagar ${fmtBRL(finalMonthly)}/mês ${spotText}`;
+        }
+        if (summaryAnnualNote) {
+          if (currentCycle === 'anual') {
+            summaryAnnualNote.textContent = `Cobrança anual de ${fmtBRL(finalMonthly * 12)} no ${payLabel} · 7 dias de garantia incondicional`;
+          } else {
+            summaryAnnualNote.textContent = `Cobrança mensal de ${fmtBRL(finalMonthly)} no ${payLabel} · 7 dias de garantia incondicional`;
+          }
+        }
+      }
+
+      function setBilling(mode) {
+        currentCycle = mode === 'anual' ? 'anual' : 'mensal';
+        const isAnual = currentCycle === 'anual';
+        if (btnAnual) {
+          btnAnual.setAttribute('aria-pressed', isAnual ? 'true' : 'false');
+          btnAnual.className = isAnual
+            ? 'billing-btn inline-flex items-center gap-2 rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change'
+            : 'billing-btn inline-flex items-center gap-2 rounded-full px-gutter-md py-2 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
+        }
+        if (btnMensal) {
+          btnMensal.setAttribute('aria-pressed', !isAnual ? 'true' : 'false');
+          btnMensal.className = !isAnual
+            ? 'billing-btn inline-flex items-center rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change'
+            : 'billing-btn inline-flex items-center rounded-full px-gutter-md py-2 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
+        }
+        if (monthlyLossWarning) monthlyLossWarning.hidden = isAnual;
+        if (priceCompleto) priceCompleto.textContent = isAnual ? 'R$ 89,90' : 'R$ 119,90';
+        if (strikeCompleto) strikeCompleto.textContent = 'De R$ 1.558,80/ano';
+        if (badgeCompleto) badgeCompleto.textContent = isAnual ? '-31%' : 'SEM DESCONTO ANUAL';
+        if (subCompleto) {
+          subCompleto.textContent = isAnual
+            ? 'A partir de R$ 3,00/dia · economize R$ 480/ano'
+            : 'Cobrança mensal · +R$ 360,00 mais caro ao ano';
+        }
+        if (priceFounder) priceFounder.textContent = isAnual ? 'R$ 74,90' : 'R$ 109,90';
+        if (strikeFounder) strikeFounder.textContent = 'De R$ 1.798,80/ano';
+        if (badgeFounder) badgeFounder.textContent = isAnual ? '-50% · ÚLTIMAS 14' : '-27% · SEM CONGELAMENTO';
+        if (subFounder) {
+          subFounder.textContent = isAnual
+            ? 'R$ 2,50/dia · preço congelado para sempre · economize R$ 900/ano'
+            : 'Mensal sem congelamento · pode sofrer reajuste após 15 jan';
+        }
+        updateCheckoutSummary();
+      }
+
+      if (btnAnual) btnAnual.addEventListener('click', () => setBilling('anual'));
+      if (btnMensal) btnMensal.addEventListener('click', () => setBilling('mensal'));
+
+      document.querySelectorAll('.plan-cta[data-plan-select]').forEach((cta) => {
+        cta.addEventListener('click', () => {
+          const sel = cta.dataset.planSelect;
+          if (selectedPlanLabel) selectedPlanLabel.textContent = sel;
+          currentPlanKey = sel.toLowerCase().includes('completo') ? 'completo' : 'founder';
+          updateCheckoutSummary();
+        });
+      });
+
+      document.querySelectorAll('.pay-method-btn[data-pay-method]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentPayMethod = btn.dataset.payMethod;
+          document.querySelectorAll('.pay-method-btn[data-pay-method]').forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'pay-method-btn flex items-center justify-between gap-2 rounded-xl border-2 border-light-primary bg-light-secondary-container/40 px-4 py-3 text-left transition-colors duration-state-change'
+              : 'pay-method-btn flex items-center justify-between gap-2 rounded-xl border border-light-outline-variant bg-light-surface px-4 py-3 text-left hover:border-light-primary transition-colors duration-state-change';
+          });
+          updateCheckoutSummary();
+        });
+      });
+
+      if (applyCouponBtn && couponInput) {
+        const applyCode = () => {
+          const code = couponInput.value.trim().toUpperCase();
+          if (!code) {
+            if (couponErrorMsg) {
+              couponErrorMsg.textContent = 'Digite um código de cupom antes de aplicar.';
+              couponErrorMsg.hidden = false;
+            }
+            return;
+          }
+          if (!VALID_COUPONS[code]) {
+            if (couponErrorMsg) {
+              couponErrorMsg.textContent = 'Cupom inválido ou expirado. Experimente FOUNDER10 ou MICO15.';
+              couponErrorMsg.hidden = false;
+            }
+            return;
+          }
+          activeCoupon = code;
+          if (couponErrorMsg) couponErrorMsg.hidden = true;
+          if (couponAppliedText) couponAppliedText.textContent = `Cupom ${code} aplicado (-${Math.round(VALID_COUPONS[code] * 100)}%)`;
+          if (couponAppliedPill) couponAppliedPill.hidden = false;
+          couponInput.value = '';
+          updateCheckoutSummary();
+        };
+        applyCouponBtn.addEventListener('click', applyCode);
+        couponInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            applyCode();
+          }
+        });
+      }
+
+      if (removeCouponBtn) {
+        removeCouponBtn.addEventListener('click', () => {
+          activeCoupon = null;
+          if (couponAppliedPill) couponAppliedPill.hidden = true;
+          if (couponErrorMsg) couponErrorMsg.hidden = true;
+          updateCheckoutSummary();
+        });
+      }
+
+      updateCheckoutSummary();
+
+      const lockTimerEl = document.getElementById('founder-lock-timer');
+      if (lockTimerEl) {
+        let lockSec = 9 * 60 + 59;
+        setInterval(() => {
+          if (lockSec > 0) lockSec -= 1;
+          const m = String(Math.floor(lockSec / 60)).padStart(2, '0');
+          const s = String(lockSec % 60).padStart(2, '0');
+          lockTimerEl.textContent = `Reserva #087 expira em ${m}:${s} se você sair`;
+        }, 1000);
+      }
+
+      const viewersEl = document.getElementById('live-viewers');
+      if (viewersEl) {
+        const counts = [37, 39, 41, 38, 42];
+        let vi = 0;
+        setInterval(() => {
+          vi = (vi + 1) % counts.length;
+          viewersEl.textContent = `${counts[vi]} vestibulandos vendo agora`;
+        }, 5500);
+      }
+
+      // 2. Parametric SVG curves + 3D tilt + 7 themes for Founder Card
+      const curvesEl = document.getElementById('founder-curves');
+      if (curvesEl) {
+        const paths = [];
+        for (let i = 0; i < 6; i++) {
+          const y0 = 28 + i * 30;
+          const y1 = 18 + ((i * 37) % 160);
+          const y2 = 40 + ((i * 53) % 150);
+          paths.push(`<path d="M-20 ${y0} C 90 ${y1}, 240 ${y2}, 380 ${y0 + 18}" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="${0.28 + (i % 3) * 0.14}"/>`);
+        }
+        curvesEl.innerHTML = paths.join('');
+      }
+
+      const founderStage = document.getElementById('founder-stage');
+      const founderCard = document.getElementById('founder-card');
+      const themeBtns = document.querySelectorAll('.theme-dot[data-card-theme]');
+      const allThemeClasses = Array.from(themeBtns).map((b) => b.dataset.cardTheme);
+
+      function applyCardTheme(themeClass) {
+        if (!founderCard) return;
+        allThemeClasses.forEach((cls) => founderCard.classList.remove(cls));
+        founderCard.classList.add(themeClass);
+        themeBtns.forEach((b) => {
+          const active = b.dataset.cardTheme === themeClass;
+          b.classList.toggle('border-2', active);
+          b.classList.toggle('border-light-on-surface', active);
+          b.classList.toggle('border', !active);
+          b.classList.toggle('border-light-outline-variant', !active);
+        });
+      }
+
+      themeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => applyCardTheme(btn.dataset.cardTheme));
+      });
+
+      if (founderStage && founderCard && !prefersReduced) {
+        founderStage.addEventListener('mousemove', (e) => {
+          const rect = founderStage.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          founderCard.style.transform = `rotateY(${(x * 14).toFixed(2)}deg) rotateX(${(-y * 12).toFixed(2)}deg)`;
+        });
+        founderStage.addEventListener('mouseleave', () => {
+          founderCard.style.transform = 'rotateY(0deg) rotateX(0deg)';
+        });
+      }
+
+      // 3. Waitlist Form with safe localStorage
+      const forms = document.querySelectorAll('.waitlist-form');
+      forms.forEach((form) => {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const input = form.querySelector('input[type="email"]');
+          const feedback = form.parentElement.querySelector('.waitlist-feedback');
+          if (!input || !input.value || !input.value.includes('@')) {
+            if (feedback) {
+              feedback.textContent = 'Digite um e-mail válido para garantir sua vaga Founder.';
+              feedback.classList.remove('hidden');
+            }
+            return;
+          }
+          try {
+            window.sessionStorage.setItem('admin-preview:prepara_waitlist_email', input.value.trim());
+          } catch (_) {}
+          if (feedback) {
+            feedback.textContent = `Vaga reservada para ${input.value.trim()}. Avisaremos você no dia 15 de janeiro.`;
+            feedback.classList.remove('hidden');
+          }
+          input.value = '';
+        });
+      });
+    })();
+  </script>
+
+  <!-- Mico Agent Floating Launcher & Chat -->
+  <div id="mico-agent-widget" class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+    <div id="mico-chat-panel" hidden class="w-80 sm:w-96 rounded-xl bg-light-surface border border-light-outline-variant shadow-lg overflow-hidden flex flex-col">
+      <div class="bg-light-secondary-container/70 border-b border-light-outline-variant px-4 py-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <img src="arte-00.svg" alt="Mico" class="w-8 h-8 object-contain">
+          <div class="flex flex-col">
+            <strong class="font-title text-title-sm text-light-on-surface leading-tight">Mico · Tire suas dúvidas</strong>
+            <span class="font-label text-label-sm text-light-primary">Planos e vaga Founder</span>
+          </div>
+        </div>
+        <button type="button" id="mico-chat-close" aria-label="Fechar chat do Mico" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="mico-chat-messages" class="p-4 flex flex-col gap-2.5 max-h-64 overflow-y-auto bg-light-surface-container-low/50">
+        <div class="rounded-lg rounded-tl-sm bg-light-surface border border-light-outline-variant p-3 font-body text-body-sm text-light-on-surface">
+          Ficou com dúvida sobre o passe Founder ou o que está incluso no Prepara? Pergunta aqui!
+        </div>
+      </div>
+      <form id="mico-chat-form" class="p-3 border-t border-light-outline-variant bg-light-surface flex items-center gap-2">
+        <input type="text" id="mico-chat-input" placeholder="Pergunte sobre os planos..." aria-label="Mensagem para o Mico" class="flex-1 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3.5 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+        <button type="submit" aria-label="Enviar" class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">send</span>
+        </button>
+      </form>
+    </div>
+
+    <button type="button" id="mico-chat-fab" aria-expanded="false" aria-label="Conversar com o Mico" class="w-14 h-14 rounded-full bg-light-primary text-light-on-primary shadow-lg ring-8 ring-light-secondary-container/75 flex items-center justify-center hover:scale-105 transition-transform duration-state-change">
+      <img src="arte-00.svg" alt="Abrir chat com o Mico" class="w-10 h-10 object-contain">
+    </button>
+  </div>
+  <script>
+    (function () {
+      const fab = document.getElementById('mico-chat-fab');
+      const panel = document.getElementById('mico-chat-panel');
+      const closeBtn = document.getElementById('mico-chat-close');
+      const form = document.getElementById('mico-chat-form');
+      const input = document.getElementById('mico-chat-input');
+      const msgs = document.getElementById('mico-chat-messages');
+      if (!fab || !panel) return;
+      const toggle = (open) => { panel.hidden = !open; fab.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+      fab.addEventListener('click', () => toggle(panel.hidden));
+      if (closeBtn) closeBtn.addEventListener('click', () => toggle(false));
+      if (form) form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const v = input.value.trim();
+        if (!v) return;
+        const u = document.createElement('div');
+        u.className = 'self-end rounded-lg rounded-tr-sm bg-light-primary text-light-on-primary px-3 py-2 font-body text-body-sm max-w-[85%]';
+        u.textContent = v;
+        msgs.appendChild(u);
+        input.value = '';
+        setTimeout(() => {
+          const r = document.createElement('div');
+          r.className = 'rounded-lg rounded-tl-sm bg-light-surface border border-light-outline-variant p-3 font-body text-body-sm text-light-on-surface max-w-[90%]';
+          r.textContent = 'Na lista Founder você garante desconto no lançamento de 15 de janeiro sem pagar nada agora.';
+          msgs.appendChild(r);
+          msgs.scrollTop = msgs.scrollHeight;
+        }, 250);
+      });
+
+      const cd = document.getElementById('pricing-countdown');
+      if (cd) {
+        let sec = 1 * 3600 + 58 * 60 + 42;
+        setInterval(() => {
+          if (sec > 0) sec -= 1;
+          cd.textContent = [Math.floor(sec / 3600), Math.floor((sec % 3600) / 60), sec % 60]
+            .map((n) => String(n).padStart(2, '0')).join(':');
+        }, 1000);
+      }
+
+      const ticker = document.getElementById('pricing-social-ticker');
+      if (ticker) {
+        const items = [
+          '<strong class="font-label text-light-primary">Marina S. (Medicina · USP)</strong> garantiu a vaga #086 há 3 min',
+          '<strong class="font-label text-light-primary">Lucas R. (Eng. Poli · USP)</strong> garantiu a vaga #085 há 7 min',
+          '<strong class="font-label text-light-primary">Ana C. (Direito · UFMG)</strong> garantiu a vaga #084 há 12 min'
+        ];
+        let i = 0;
+        setInterval(() => {
+          i = (i + 1) % items.length;
+          ticker.innerHTML = items[i];
+        }, 4000);
+      }
+    })();
+  </script>
+</body></html>

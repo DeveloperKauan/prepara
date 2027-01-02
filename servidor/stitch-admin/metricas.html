@@ -1,0 +1,530 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin · Métricas &amp; Operação — Prepara</title>
+
+
+
+
+
+
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    @keyframes pulso-vivo {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.45; }
+    }
+    .anim-enter { animation: fadeSlideUp 360ms cubic-bezier(0.22, 0.9, 0.24, 1) both; }
+    .anim-delay-1 { animation-delay: 60ms; }
+    .anim-delay-2 { animation-delay: 120ms; }
+    .anim-delay-3 { animation-delay: 180ms; }
+    .mico-flutua { animation: gentleFloat 3.8s ease-in-out infinite; }
+    .pulso-vivo { animation: pulso-vivo 2.2s ease-in-out infinite; }
+    .hover-lift { transition: transform 180ms cubic-bezier(0.22, 0.9, 0.24, 1), border-color 150ms ease-out; }
+    .hover-lift:hover { transform: translateY(-2px); border-color: #00474C; }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-enter, .mico-flutua, .pulso-vivo { animation: none !important; }
+      .hover-lift { transition: none !important; }
+      .hover-lift:hover { transform: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="movimento.css">
+  <script defer src="admin-preview.js"></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Admin Top Bar -->
+    <header class="h-16 shrink-0 border-b border-light-outline-variant bg-light-surface sticky top-0 z-30">
+      <div class="max-w-[1200px] mx-auto px-page-margin h-full flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="hoje.html" class="flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azul rounded-sm">
+            <img src="arte-01.svg" alt="Prepara" class="w-8 h-8">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Prepara</span>
+          </a>
+          <span class="rounded-full bg-light-primary/10 text-light-primary border border-light-primary/20 px-2.5 py-0.5 font-mono text-label-sm">ADMIN</span>
+        </div>
+
+        <!-- Admin Category Filter Tabs -->
+        <nav aria-label="Seções do painel admin" class="inline-flex items-center gap-1 p-1 rounded-full bg-light-surface-container">
+          <button type="button" data-admin-tab="all" aria-pressed="true" class="admin-tab rounded-full px-3.5 py-1.5 font-label text-label-md bg-light-primary text-light-on-primary transition-colors">
+            Visão Geral
+          </button>
+          <button type="button" data-admin-tab="revenue" aria-pressed="false" class="admin-tab rounded-full px-3.5 py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+            Receita &amp; Cupons
+          </button>
+          <button type="button" data-admin-tab="ai" aria-pressed="false" class="admin-tab rounded-full px-3.5 py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+            IA &amp; Custos
+          </button>
+          <button type="button" data-admin-tab="churn" aria-pressed="false" class="admin-tab rounded-full px-3.5 py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+            Retenção &amp; Churn
+          </button>
+        </nav>
+
+        <!-- Period Switcher + Status -->
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="inline-flex items-center gap-1 rounded-full bg-light-surface-container-low border border-light-outline-variant p-1" role="group" aria-label="Período das métricas">
+            <button type="button" data-period="7d" aria-pressed="false" class="period-btn rounded-full px-2.5 py-1 font-mono text-label-sm text-light-on-surface-variant hover:text-light-on-surface">7d</button>
+            <button type="button" data-period="30d" aria-pressed="true" class="period-btn rounded-full px-2.5 py-1 font-mono text-label-sm bg-light-primary text-light-on-primary">30d</button>
+            <button type="button" data-period="all" aria-pressed="false" class="period-btn rounded-full px-2.5 py-1 font-mono text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Tudo</button>
+          </div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container px-3 py-1.5 font-mono text-label-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-mata pulso-vivo" aria-hidden="true"></span>
+            <span>API 99,98%</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Page Header -->
+      <section class="anim-enter flex flex-wrap items-end justify-between gap-gutter-md">
+        <div class="flex items-center gap-4">
+          <img src="arte-08.svg" alt="Mico fazendo joia" class="w-16 h-16 object-contain mico-flutua shrink-0">
+          <div>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-primary">CENTRAL DO FUNDADOR · TEMPO REAL</span>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface mt-0.5">
+              Métricas do Prepara
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-0.5">
+              Receita, engajamento diário, uso dos 4 agentes de IA, desempenho de cupons e retenção no fluxo de cancelamento.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <a href="chatbot.html" class="hover-lift inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-4 py-2 font-label text-label-md text-light-on-surface transition-colors">
+            <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">forum</span>
+            <span>Abrir Chatbot IA</span>
+          </a>
+          <a href="cancelamento.html" class="hover-lift inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-4 py-2 font-label text-label-md text-light-on-surface transition-colors">
+            <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">shield</span>
+            <span>Fluxo de Retenção</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 1. Top 4 KPI Cards -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        <article class="anim-enter hover-lift rounded-xl bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-md text-light-on-surface-variant inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">payments</span>
+              <span>MRR Atual</span>
+            </span>
+            <span class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2 py-0.5 font-mono text-label-sm">+24,6%</span>
+          </div>
+          <strong id="kpi-mrr" class="font-display text-headline-lg text-light-primary tabular-nums">R$ 18.420</strong>
+          <span id="kpi-mrr-sub" class="font-body text-body-sm text-light-on-surface-variant">462 assinantes · Ticket R$ 39,87</span>
+        </article>
+
+        <article class="anim-enter anim-delay-1 hover-lift rounded-xl bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-md text-light-on-surface-variant inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">group</span>
+              <span>DAU / MAU</span>
+            </span>
+            <span class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2 py-0.5 font-mono text-label-sm">68,4%</span>
+          </div>
+          <strong id="kpi-dau" class="font-display text-headline-lg text-light-on-surface tabular-nums">1.482</strong>
+          <span id="kpi-dau-sub" class="font-body text-body-sm text-light-on-surface-variant">2.166 ativos no mês · média 38 min/dia</span>
+        </article>
+
+        <article class="anim-enter anim-delay-2 hover-lift rounded-xl bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-md text-light-on-surface-variant inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">verified_user</span>
+              <span>Conversão &amp; Churn</span>
+            </span>
+            <span class="rounded-full bg-light-primary/10 text-light-primary px-2 py-0.5 font-mono text-label-sm">Churn 2,8%</span>
+          </div>
+          <strong id="kpi-conv" class="font-display text-headline-lg text-light-on-surface tabular-nums">14,2%</strong>
+          <span id="kpi-conv-sub" class="font-body text-body-sm text-light-on-surface-variant">74% retidos no fluxo de cancelamento</span>
+        </article>
+
+        <article class="anim-enter anim-delay-3 hover-lift rounded-xl bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-md text-light-on-surface-variant inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">bolt</span>
+              <span>Volume Diário</span>
+            </span>
+            <span class="rounded-full bg-light-surface-container text-light-on-surface px-2 py-0.5 font-mono text-label-sm">2,4s IA</span>
+          </div>
+          <strong id="kpi-vol" class="font-display text-headline-lg text-light-on-surface tabular-nums">28.940</strong>
+          <span id="kpi-vol-sub" class="font-body text-body-sm text-light-on-surface-variant">questões/dia · +1.840 redações C1–C5</span>
+        </article>
+      </section>
+
+      <!-- 2. Revenue Growth Chart + Trilha Breakdown -->
+      <section data-section-group="revenue" class="admin-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+        <!-- SVG MRR & Subscribers Chart -->
+        <article class="lg:col-span-8 rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-mono text-label-sm text-light-primary">EVOLUÇÃO DE RECEITA E ASSINANTES</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Crescimento semanal de MRR</h2>
+            </div>
+            <div class="flex items-center gap-4 font-mono text-label-sm text-light-on-surface-variant">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-mata"></span>MRR (R$)</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-ciano"></span>Novos pagantes</span>
+            </div>
+          </div>
+
+          <div class="w-full rounded-xl bg-light-surface-container-low border border-light-outline-variant p-4">
+            <svg viewBox="0 0 640 210" class="w-full h-48 overflow-visible" role="img" aria-label="Gráfico de crescimento semanal de MRR">
+              <!-- Grid lines -->
+              <line x1="0" y1="30" x2="640" y2="30" stroke="#DBE4E5" stroke-dasharray="4 4"></line>
+              <line x1="0" y1="80" x2="640" y2="80" stroke="#DBE4E5" stroke-dasharray="4 4"></line>
+              <line x1="0" y1="130" x2="640" y2="130" stroke="#DBE4E5" stroke-dasharray="4 4"></line>
+              <line x1="0" y1="180" x2="640" y2="180" stroke="#DBE4E5"></line>
+
+              <!-- Bars (New Paid Users) -->
+              <rect x="34" y="128" width="26" height="52" rx="6" fill="#00E5E0" fill-opacity="0.55"></rect>
+              <rect x="122" y="114" width="26" height="66" rx="6" fill="#00E5E0" fill-opacity="0.55"></rect>
+              <rect x="210" y="96" width="26" height="84" rx="6" fill="#00E5E0" fill-opacity="0.65"></rect>
+              <rect x="298" y="88" width="26" height="92" rx="6" fill="#00E5E0" fill-opacity="0.7"></rect>
+              <rect x="386" y="70" width="26" height="110" rx="6" fill="#00E5E0" fill-opacity="0.8"></rect>
+              <rect x="474" y="54" width="26" height="126" rx="6" fill="#00E5E0" fill-opacity="0.9"></rect>
+              <rect x="562" y="34" width="26" height="146" rx="6" fill="#00E5E0"></rect>
+
+              <!-- MRR Trend Line -->
+              <polyline fill="none" stroke="#00474C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="47,145 135,126 223,108 311,92 399,72 487,52 575,28"></polyline>
+
+              <!-- Data Nodes -->
+              <circle cx="47" cy="145" r="4.5" fill="#FFFFFF" stroke="#00474C" stroke-width="2.5"></circle>
+              <circle cx="135" cy="126" r="4.5" fill="#FFFFFF" stroke="#00474C" stroke-width="2.5"></circle>
+              <circle cx="223" cy="108" r="4.5" fill="#FFFFFF" stroke="#00474C" stroke-width="2.5"></circle>
+              <circle cx="311" cy="92" r="4.5" fill="#FFFFFF" stroke="#00474C" stroke-width="2.5"></circle>
+              <circle cx="399" cy="72" r="4.5" fill="#FFFFFF" stroke="#00474C" stroke-width="2.5"></circle>
+              <circle cx="487" cy="52" r="4.5" fill="#FFFFFF" stroke="#00474C" stroke-width="2.5"></circle>
+              <circle cx="575" cy="28" r="5.5" fill="#00474C"></circle>
+
+              <!-- X Labels -->
+              <text x="47" y="200" text-anchor="middle" fill="#4B5B5D" font-size="11" font-family="Source Code Pro">S1</text>
+              <text x="135" y="200" text-anchor="middle" fill="#4B5B5D" font-size="11" font-family="Source Code Pro">S2</text>
+              <text x="223" y="200" text-anchor="middle" fill="#4B5B5D" font-size="11" font-family="Source Code Pro">S3</text>
+              <text x="311" y="200" text-anchor="middle" fill="#4B5B5D" font-size="11" font-family="Source Code Pro">S4</text>
+              <text x="399" y="200" text-anchor="middle" fill="#4B5B5D" font-size="11" font-family="Source Code Pro">S5</text>
+              <text x="487" y="200" text-anchor="middle" fill="#4B5B5D" font-size="11" font-family="Source Code Pro">S6</text>
+              <text x="575" y="200" text-anchor="middle" fill="#00474C" font-size="11" font-weight="600" font-family="Source Code Pro">Hoje</text>
+            </svg>
+          </div>
+
+          <!-- Plan Split -->
+          <div class="grid grid-cols-3 gap-gutter-sm pt-1">
+            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3">
+              <span class="block font-mono text-label-sm text-light-primary">FOUNDER #001–#100</span>
+              <strong class="block font-title text-title-md text-light-on-surface tabular-nums mt-0.5">86 vagas</strong>
+              <span class="font-body text-label-sm text-light-on-surface-variant">R$ 4.291/mês · 14 restantes</span>
+            </div>
+            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3">
+              <span class="block font-mono text-label-sm text-light-on-surface-variant">COMPLETO ANUAL</span>
+              <strong class="block font-title text-title-md text-light-on-surface tabular-nums mt-0.5">312 alunos</strong>
+              <span class="font-body text-label-sm text-light-on-surface-variant">R$ 12.448/mês · 67% da base</span>
+            </div>
+            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3">
+              <span class="block font-mono text-label-sm text-light-on-surface-variant">COMPLETO MENSAL</span>
+              <strong class="block font-title text-title-md text-light-on-surface tabular-nums mt-0.5">64 alunos</strong>
+              <span class="font-body text-label-sm text-light-on-surface-variant">R$ 1.681/mês · churn 5,1%</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5 Trilhas Breakdown -->
+        <article class="lg:col-span-4 rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div>
+            <span class="font-mono text-label-sm text-light-primary">PERSONALIZAÇÃO ATIVA</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Alunos por Trilha</h2>
+          </div>
+
+          <div class="flex flex-col gap-3.5">
+            <div class="flex flex-col gap-1">
+              <div class="flex justify-between font-label text-label-sm">
+                <span class="text-light-on-surface">Saúde (Medicina · Bio)</span>
+                <span class="font-mono text-light-primary tabular-nums">42% · 910</span>
+              </div>
+              <div class="h-2 rounded-full bg-light-surface-container overflow-hidden"><div class="h-full w-[42%] rounded-full bg-light-primary"></div></div>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="flex justify-between font-label text-label-sm">
+                <span class="text-light-on-surface">Exatas (Engenharias)</span>
+                <span class="font-mono text-light-primary tabular-nums">24% · 520</span>
+              </div>
+              <div class="h-2 rounded-full bg-light-surface-container overflow-hidden"><div class="h-full w-[24%] rounded-full bg-light-primary"></div></div>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="flex justify-between font-label text-label-sm">
+                <span class="text-light-on-surface">Humanas (Direito · RI)</span>
+                <span class="font-mono text-light-primary tabular-nums">16% · 346</span>
+              </div>
+              <div class="h-2 rounded-full bg-light-surface-container overflow-hidden"><div class="h-full w-[16%] rounded-full bg-azul"></div></div>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="flex justify-between font-label text-label-sm">
+                <span class="text-light-on-surface">Tech (Computação · Dados)</span>
+                <span class="font-mono text-light-primary tabular-nums">11% · 238</span>
+              </div>
+              <div class="h-2 rounded-full bg-light-surface-container overflow-hidden"><div class="h-full w-[11%] rounded-full bg-ciano"></div></div>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="flex justify-between font-label text-label-sm">
+                <span class="text-light-on-surface">Biológicas (Vet · Odonto)</span>
+                <span class="font-mono text-light-primary tabular-nums">7% · 152</span>
+              </div>
+              <div class="h-2 rounded-full bg-light-surface-container overflow-hidden"><div class="h-full w-[7%] rounded-full bg-gota"></div></div>
+            </div>
+          </div>
+
+          <div class="rounded-lg bg-light-secondary-container/50 p-3 font-body text-body-sm text-light-on-surface">
+            <strong>Insight:</strong> Trilhas personalizadas aumentaram a retenção D14 em <strong>+19%</strong> vs. fluxo genérico.
+          </div>
+        </article>
+      </section>
+
+      <!-- 3. AI Agents & Unit Economics -->
+      <section data-section-group="ai" class="admin-section rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="font-mono text-label-sm text-light-primary">TELEMETRIA DOS 4 AGENTES &amp; CUSTO DE INFERÊNCIA</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Uso de IA e Margem Bruta por Aluno</h2>
+          </div>
+          <span class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-mono text-label-sm">
+            Custo IA: R$ 1,84/aluno · Margem 95,4%
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-md text-light-on-surface">Mico (Estratégico)</span>
+              <img src="arte-00.svg" alt="Mico" class="w-6 h-6 object-contain">
+            </div>
+            <strong class="font-display text-headline-md text-light-primary tabular-nums">18.420 msg/dia</strong>
+            <span class="font-mono text-label-sm text-light-on-surface-variant">Latência 1,8s · 97% útil</span>
+          </div>
+
+          <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-md text-light-on-surface">Cogui (Acadêmico)</span>
+              <img src="arte-93ae062634d9.svg" alt="Cogui" class="w-6 h-6 object-contain">
+            </div>
+            <strong class="font-display text-headline-md text-light-on-surface tabular-nums">7.950 análises</strong>
+            <span class="font-mono text-label-sm text-light-on-surface-variant">Questões &amp; redações · 97% útil</span>
+          </div>
+
+          <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-md text-light-on-surface">Quivo (Vestibulares)</span>
+              <img src="arte-de82a8adbcd5.svg" alt="Quivo" class="w-6 h-6 object-contain">
+            </div>
+            <strong class="font-display text-headline-md text-light-on-surface tabular-nums">3.890 consultas</strong>
+            <span class="font-mono text-label-sm text-light-on-surface-variant">Editais &amp; prazos · 98% útil</span>
+          </div>
+
+          <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-md text-light-on-surface">Nuno (Orientação)</span>
+              <img src="arte-97b380b10baf.svg" alt="Nuno" class="w-6 h-6 object-contain">
+            </div>
+            <strong class="font-display text-headline-md text-light-on-surface tabular-nums">2.140 interações</strong>
+            <span class="font-mono text-label-sm text-light-on-surface-variant">Cursos &amp; comunidade · 96% útil</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Coupons Table + Retention Events -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Coupons Performance -->
+        <article data-section-group="revenue" class="admin-section lg:col-span-6 rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="font-mono text-label-sm text-light-primary">CAMPANHAS &amp; DESCONTOS</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Cupons de Desconto</h2>
+            </div>
+            <span class="font-mono text-label-sm text-light-on-surface-variant">241 resgates</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant font-mono text-label-sm text-light-on-surface-variant">
+                  <th class="pb-2.5">Código</th>
+                  <th class="pb-2.5">Desconto</th>
+                  <th class="pb-2.5">Usos</th>
+                  <th class="pb-2.5">Receita</th>
+                  <th class="pb-2.5 text-right">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant text-body-sm">
+                <tr>
+                  <td class="py-3 font-mono font-semibold text-light-on-surface">FOUNDER10</td>
+                  <td class="py-3 text-light-on-surface-variant">10% OFF</td>
+                  <td class="py-3 font-mono tabular-nums">142</td>
+                  <td class="py-3 font-mono text-light-primary tabular-nums">R$ 4.210</td>
+                  <td class="py-3 text-right">
+                    <button type="button" class="coupon-toggle rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-mono text-label-sm">Ativo</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-3 font-mono font-semibold text-light-on-surface">MICO15</td>
+                  <td class="py-3 text-light-on-surface-variant">15% OFF</td>
+                  <td class="py-3 font-mono tabular-nums">68</td>
+                  <td class="py-3 font-mono text-light-primary tabular-nums">R$ 1.980</td>
+                  <td class="py-3 text-right">
+                    <button type="button" class="coupon-toggle rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-mono text-label-sm">Ativo</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-3 font-mono font-semibold text-light-on-surface">USP20</td>
+                  <td class="py-3 text-light-on-surface-variant">20% OFF</td>
+                  <td class="py-3 font-mono tabular-nums">31</td>
+                  <td class="py-3 font-mono text-light-primary tabular-nums">R$ 1.140</td>
+                  <td class="py-3 text-right">
+                    <button type="button" class="coupon-toggle rounded-full bg-light-surface-container text-light-on-surface-variant px-2.5 py-0.5 font-mono text-label-sm">Pausado</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Retention & Churn Events -->
+        <article data-section-group="churn" class="admin-section lg:col-span-6 rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="font-mono text-label-sm text-light-primary">FUNIL DE CANCELAMENTO</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Últimas Tentativas de Saída</h2>
+            </div>
+            <span class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-mono text-label-sm">74% retidos</span>
+          </div>
+
+          <div class="flex flex-col gap-2.5">
+            <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-3 flex items-center justify-between gap-2">
+              <div>
+                <span class="block font-label text-label-md text-light-on-surface">Lucas R. · Eng. Poli</span>
+                <span class="block font-body text-body-sm text-light-on-surface-variant">Motivo: orçamento · Há 18 min</span>
+              </div>
+              <span class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-1 font-mono text-label-sm">Aceitou 50% OFF</span>
+            </div>
+
+            <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-3 flex items-center justify-between gap-2">
+              <div>
+                <span class="block font-label text-label-md text-light-on-surface">Ana C. · Direito UFMG</span>
+                <span class="block font-body text-body-sm text-light-on-surface-variant">Motivo: sem tempo · Há 1h</span>
+              </div>
+              <span class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-1 font-mono text-label-sm">Congelou 30 dias</span>
+            </div>
+
+            <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-3 flex items-center justify-between gap-2">
+              <div>
+                <span class="block font-label text-label-md text-light-on-surface">Pedro H. · Completo Mensal</span>
+                <span class="block font-body text-body-sm text-light-on-surface-variant">Motivo: estudar sozinho · Há 3h</span>
+              </div>
+              <span class="rounded-full bg-light-error-container text-light-on-error-container px-2.5 py-1 font-mono text-label-sm">Cancelou</span>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const PERIOD_DATA = {
+        '7d': {
+          mrr: 'R$ 18.420', mrrSub: '462 assinantes · +64 novos em 7d',
+          dau: '1.482', dauSub: '2.166 MAU · média 38 min/dia',
+          conv: '14,2%', convSub: '74% retidos no fluxo de cancelamento',
+          vol: '28.940', volSub: 'questões/dia · +1.840 redações C1–C5'
+        },
+        '30d': {
+          mrr: 'R$ 18.420', mrrSub: '462 assinantes · Ticket R$ 39,87',
+          dau: '1.482', dauSub: '2.166 ativos no mês · média 38 min/dia',
+          conv: '14,2%', convSub: '74% retidos no fluxo de cancelamento',
+          vol: '28.940', volSub: 'questões/dia · +1.840 redações C1–C5'
+        },
+        'all': {
+          mrr: 'R$ 41.290', mrrSub: 'Receita acumulada · 462 ativos',
+          dau: '2.166', dauSub: 'Base total · 86 Founders travados',
+          conv: '15,8%', convSub: '78% retidos desde o lançamento',
+          vol: '612.400', volSub: 'questões resolvidas · 34.200 redações'
+        }
+      };
+
+      document.querySelectorAll('.period-btn[data-period]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = PERIOD_DATA[btn.dataset.period] || PERIOD_DATA['30d'];
+          document.querySelectorAll('.period-btn[data-period]').forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'period-btn rounded-full px-2.5 py-1 font-mono text-label-sm bg-light-primary text-light-on-primary'
+              : 'period-btn rounded-full px-2.5 py-1 font-mono text-label-sm text-light-on-surface-variant hover:text-light-on-surface';
+          });
+          document.getElementById('kpi-mrr').textContent = p.mrr;
+          document.getElementById('kpi-mrr-sub').textContent = p.mrrSub;
+          document.getElementById('kpi-dau').textContent = p.dau;
+          document.getElementById('kpi-dau-sub').textContent = p.dauSub;
+          document.getElementById('kpi-conv').textContent = p.conv;
+          document.getElementById('kpi-conv-sub').textContent = p.convSub;
+          document.getElementById('kpi-vol').textContent = p.vol;
+          document.getElementById('kpi-vol-sub').textContent = p.volSub;
+        });
+      });
+
+      document.querySelectorAll('.admin-tab[data-admin-tab]').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.adminTab;
+          document.querySelectorAll('.admin-tab[data-admin-tab]').forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-pressed', active ? 'true' : 'false');
+            t.className = active
+              ? 'admin-tab rounded-full px-3.5 py-1.5 font-label text-label-md bg-light-primary text-light-on-primary transition-colors'
+              : 'admin-tab rounded-full px-3.5 py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors';
+          });
+          document.querySelectorAll('.admin-section[data-section-group]').forEach((sec) => {
+            sec.hidden = target !== 'all' && sec.dataset.sectionGroup !== target;
+          });
+        });
+      });
+
+      document.querySelectorAll('.coupon-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isActive = btn.textContent.trim() === 'Ativo';
+          btn.textContent = isActive ? 'Pausado' : 'Ativo';
+          btn.className = isActive
+            ? 'coupon-toggle rounded-full bg-light-surface-container text-light-on-surface-variant px-2.5 py-0.5 font-mono text-label-sm'
+            : 'coupon-toggle rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-mono text-label-sm';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

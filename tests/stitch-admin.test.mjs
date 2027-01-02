@@ -1,0 +1,58 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {once} from 'node:events';
+import {mkdtemp,rm,readdir,readFile} from 'node:fs/promises';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {criarWeb} from '../servidor/web.mjs';
+const senha='senha-exclusiva-de-teste-123';
+const auth={Authorization:'Basic '+Buffer.from('admin:'+senha).toString('base64')};
+const start=async(t,options)=>{
+  const servidor=(await criarWeb(options)).listen(0,'127.0.0.1');
+  await once(servidor,'listening');
+  t.after(()=>new Promise(ok=>servidor.close(ok)));
+  return (path,opts={})=>fetch('http://127.0.0.1:'+servidor.address().port+path,{redirect:'manual',...opts});
+};
+test('site normal sem navegação de prévias e admin fechado por padrão',async t=>{
+  const get=await start(t,{});
+  for(const p of ['/admin','/admin/stitch/login.html','/admin/metricas'])assert.equal((await get(p,{headers:auth})).status,503);
+  assert.equal((await get('/servidor/stitch-admin/metricas.html')).status,404);
+  assert.equal((await get('/stitch/metricas.html')).status,404);
+  assert.equal((await get('/stitch/hoje.html')).headers.get('location'),'/stitch/estudo.html#hoje');
+  const landing=await (await get('/stitch/inicio.html')).text();
+  assert.doesNotMatch(landing,/admin-preview\.js|href="[^"]*metricas\.html/);
+  assert.match(landing,/login\.html/);assert.match(landing,/metodologia\.html/);
+  assert.doesNotMatch(await (await get('/stitch/navegacao.js')).text(),/createElement\('select'\)|Demonstração/);
+  assert.equal((await get('/stitch/metodologia.html')).status,200);
+});
+test('31 prévias Stitch privadas, recursos, métricas e bloqueio de escritas',async t=>{
+  const get=await start(t,{adminPassword:senha});
+  const r=await get('/admin');assert.equal(r.status,401);assert.match(r.headers.get('www-authenticate'),/^Basic/);
+  const index=await get('/admin',{headers:auth});assert.equal(index.status,302);assert.equal(index.headers.get('location'),'/admin/stitch/metricas.html');
+  const files=(await readdir(new URL('../servidor/stitch-admin/',import.meta.url))).filter(x=>x.endsWith('.html'));
+  assert.equal(files.length,31);
+  for(const file of files){
+    const url='/admin/stitch/'+file;
+    if(file==='metricas.html')assert.equal((await get(url)).status,401,file);
+    const resp=await get(url,{headers:auth});
+    assert.equal(resp.status,200,file);
+    assert.match(resp.headers.get('content-security-policy'),/form-action 'none'/);
+    assert.equal(resp.headers.get('cache-control'),'no-store');
+    assert.match(await resp.text(),/admin-preview\.js/);
+  }
+  for(const path of ['/admin/stitch/estilos.css','/admin/stitch/admin-preview.js','/admin/assets/instrument-sans.woff2'])assert.equal((await get(path,{headers:auth})).status,200);
+  assert.equal((await get('/admin/metricas',{method:'POST',headers:auth})).status,405);
+  assert.deepEqual(await (await get('/admin/metricas',{headers:auth})).json(),{disponivel:false});
+  assert.equal((await get('/admin/stitch/inexistente.html',{headers:auth})).status,404);
+});
+test('contagens administrativas reais após cadastro, sem dados pessoais', async t=>{
+  const dir=await mkdtemp(join(tmpdir(),'prepara-admin-'));t.after(()=>rm(dir,{recursive:true,force:true}));
+  const origem='https://prepara.example';
+  const get=await start(t,{adminPassword:senha,plataforma:{arquivo:join(dir,'base.sqlite'),origem}});
+  const r=await get('/v1/app/cadastrar',{method:'POST',headers:{Origin:origem,'Content-Type':'application/json'},body:JSON.stringify({usuario:'aluno_teste',senha:'senha-forte-de-teste'})});
+  assert.equal(r.status,200);
+  const dados=await (await get('/admin/metricas',{headers:auth})).json();
+  assert.deepEqual(dados,{disponivel:true,alunos:1,respostas:0,redacoes:0,grupos:0,aulas:0,sessoesAtivas:1});
+  assert.equal((await get('/admin/metricas')).status,401);
+  assert.equal((await get('/stitch/questoes-m.html')).headers.get('location'),'/stitch/estudo.html#questoes');
+});

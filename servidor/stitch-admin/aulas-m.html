@@ -1,0 +1,425 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula · Prepara</title>
+
+
+
+
+
+
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    @keyframes panelEnter {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .anim-enter { animation: fadeSlideUp 360ms cubic-bezier(0.22, 0.9, 0.24, 1) both; }
+    .anim-delay-1 { animation-delay: 60ms; }
+    .mico-float { animation: gentleFloat 3.4s ease-in-out infinite; }
+    #mico-chat-panel:not([hidden]) { animation: panelEnter 220ms cubic-bezier(0.22, 0.9, 0.24, 1) both; }
+    .hover-lift { transition: transform 160ms cubic-bezier(0.22, 0.9, 0.24, 1), border-color 150ms ease-out; }
+    .hover-lift:active { transform: scale(0.985); }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-enter, .mico-float, #mico-chat-panel:not([hidden]) { animation: none !important; }
+      .hover-lift { transition: none !important; }
+      .hover-lift:active { transform: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="movimento.css">
+  <script defer src="admin-preview.js"></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Compact Mobile Header -->
+    <header class="h-14 shrink-0 border-b border-light-outline-variant bg-light-surface px-page-margin-mobile flex items-center justify-between gap-gutter-sm sticky top-0 z-30">
+      <div class="flex items-center gap-gutter-xs min-w-0">
+        <a href="hoje-m.html" aria-label="Voltar para Hoje" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Aula · 04:18</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <div class="inline-flex items-center gap-1 rounded-full bg-light-surface-container text-light-on-surface px-2.5 py-1">
+          <span class="material-symbols-outlined text-body-sm text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+          <span id="m-xp-val" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">1.240 XP</span>
+        </div>
+        <div class="inline-flex items-center gap-1 rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-1">
+          <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">12d</span>
+        </div>
+        <a href="perfil-m.html" aria-label="Perfil" class="w-8 h-8 rounded-full bg-light-primary-container flex items-center justify-center shrink-0">
+          <img src="arte-00.svg" alt="Perfil" class="w-6 h-6">
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Mobile Content -->
+    <main class="flex-1 px-page-margin-mobile py-gutter-md pb-24 flex flex-col gap-gutter-md">
+
+      <!-- Trilha Personalizada -->
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5" role="radiogroup" aria-label="Trilha de conhecimento">
+        <button type="button" data-trilha="saude" class="m-aulas-trilha-btn shrink-0 rounded-full border-2 border-light-primary bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-label text-label-sm">Saúde</button>
+        <button type="button" data-trilha="exatas" class="m-aulas-trilha-btn shrink-0 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm">Exatas</button>
+        <button type="button" data-trilha="tech" class="m-aulas-trilha-btn shrink-0 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm">Tech</button>
+        <button type="button" data-trilha="humanas" class="m-aulas-trilha-btn shrink-0 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm">Humanas</button>
+        <button type="button" data-trilha="biologicas" class="m-aulas-trilha-btn shrink-0 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm">Biológicas</button>
+      </div>
+
+      <!-- Smart Video Player Card -->
+      <section aria-label="Player da aula" class="anim-enter rounded-xl border border-light-outline-variant bg-light-surface-container-low overflow-hidden flex flex-col">
+        <div class="relative aspect-video bg-light-surface-container p-gutter-md flex flex-col justify-between border-b border-light-outline-variant">
+          <div class="flex items-center justify-between gap-2">
+            <span id="m-aulas-badge" data-design-text-token="label-sm" class="rounded-full bg-light-surface border border-light-outline-variant px-2.5 py-0.5 font-label text-label-sm text-light-primary">
+              Trecho da Q.42
+            </span>
+            <span id="m-chapter-badge" data-design-text-token="mono-md" class="rounded-full bg-light-surface border border-light-outline-variant px-2.5 py-0.5 font-mono text-label-sm text-light-on-surface tabular-nums">
+              04:18 / 14:30
+            </span>
+          </div>
+
+          <div class="my-auto mx-auto rounded-lg bg-light-surface border border-light-outline-variant px-gutter-lg py-gutter-md flex flex-col items-center gap-1 shadow-sm">
+            <span id="m-aulas-formula-title" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Transporte Ativo vs. Osmose</span>
+            <span id="m-aulas-formula-main" class="font-formula text-headline-md text-light-primary">Na⁺ / K⁺ (ATP)</span>
+          </div>
+
+          <span id="m-state-pill" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Pausado no ponto do erro</span>
+        </div>
+
+        <div class="p-gutter-md bg-light-surface flex flex-col gap-gutter-sm">
+          <!-- Scrubber -->
+          <div class="flex items-center gap-2">
+            <span id="m-time-current" data-design-text-token="mono-md" class="font-mono text-label-sm text-light-on-surface tabular-nums w-10">04:18</span>
+            <div class="relative flex-1 h-2 rounded-full bg-light-surface-container">
+              <div id="m-scrubber-fill" class="h-full rounded-full bg-light-primary transition-all duration-150" style="width: 29.6%;"></div>
+              <span id="m-scrubber-marker" class="absolute top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-ciano border-2 border-light-surface" style="left: 29.6%;"></span>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-label-sm text-light-on-surface-variant tabular-nums w-10 text-right">14:30</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" id="m-play-toggle" class="hover-lift inline-flex items-center gap-1 rounded-full bg-light-primary text-light-on-primary px-4 py-2 font-label text-label-sm active:scale-95">
+              <span id="m-play-icon" class="material-symbols-outlined text-body-sm" aria-hidden="true">play_arrow</span>
+              <span id="m-play-label">Continuar de 04:18</span>
+            </button>
+            <div class="flex items-center gap-1">
+              <button type="button" data-speed="1x" class="m-speed-btn rounded-full px-2 py-1 font-mono text-label-sm bg-light-secondary-container text-light-on-secondary-container">1x</button>
+              <button type="button" data-speed="1.5x" class="m-speed-btn rounded-full px-2 py-1 font-mono text-label-sm bg-light-surface-container text-light-on-surface-variant">1.5x</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Error Context & CTA (Cogui) -->
+      <section aria-label="Resumo do erro" class="anim-enter anim-delay-1 rounded-xl border border-light-outline-variant bg-light-primary-container/50 p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center overflow-hidden shrink-0">
+            <img src="arte-93ae062634d9.svg" alt="Cogui" class="w-5 h-5 object-contain">
+          </span>
+          <span class="font-label text-label-sm text-light-primary">Cogui · Trecho exato do erro</span>
+        </div>
+        <p id="m-aulas-why-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          Na <strong class="font-label text-light-on-surface">Q.42 (Fuvest)</strong> você confundiu osmose com transporte ativo (que gasta ATP).
+        </p>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="m-mark-understood" class="hover-lift flex-1 whitespace-nowrap rounded-full bg-light-primary text-light-on-primary py-2 px-3 font-label text-label-sm active:scale-95">
+            Entendi (+15 XP)
+          </button>
+          <button type="button" id="m-bookmark-btn" class="hover-lift whitespace-nowrap rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface py-2 px-3 font-label text-label-sm inline-flex items-center gap-1">
+            <span class="material-symbols-outlined text-body-sm text-light-primary" aria-hidden="true">bookmark_add</span>
+            <span id="m-bookmark-label">04:18</span>
+          </button>
+          <a href="questoes-m.html" class="hover-lift whitespace-nowrap rounded-full border border-light-primary bg-light-surface text-light-primary py-2 px-3 font-label text-label-sm">
+            4 questões
+          </a>
+        </div>
+      </section>
+
+      <!-- Chapters / Summary Tabs -->
+      <section aria-label="Capítulos e resumo" class="mb-12 rounded-lg border border-light-outline-variant bg-light-surface p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="grid grid-cols-2 gap-1 p-1 rounded-full bg-light-surface-container">
+          <button type="button" data-tab="cap" class="m-aula-tab rounded-full py-1.5 font-label text-label-sm bg-light-primary text-light-on-primary">Capítulos</button>
+          <button type="button" data-tab="res" class="m-aula-tab rounded-full py-1.5 font-label text-label-sm text-light-on-surface-variant">Resumo</button>
+        </div>
+
+        <div id="m-panel-cap" class="flex flex-col gap-2">
+          <button type="button" data-time="02:10" data-pct="14.9" class="m-cap-btn hover-lift flex items-center justify-between rounded-lg border border-light-outline-variant bg-light-surface-container-low px-3 py-2.5 text-left">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">2. Osmose (transporte passivo)</span>
+            <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">02:10</span>
+          </button>
+          <button type="button" data-time="04:18" data-pct="29.6" class="m-cap-btn hover-lift flex items-center justify-between rounded-lg border-2 border-light-primary bg-light-secondary-container/45 px-3 py-2.5 text-left">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">3. Bomba Na⁺/K⁺ e ATP (seu erro)</span>
+            <span class="font-mono text-label-sm text-light-primary tabular-nums">04:18</span>
+          </button>
+          <button type="button" data-time="08:45" data-pct="60.3" class="m-cap-btn hover-lift flex items-center justify-between rounded-lg border border-light-outline-variant bg-light-surface-container-low px-3 py-2.5 text-left">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">4. Questões Fuvest de membrana</span>
+            <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">08:45</span>
+          </button>
+        </div>
+
+        <div id="m-panel-res" hidden class="flex flex-col gap-2 font-body text-body-sm text-light-on-surface-variant">
+          <p id="m-aulas-res-text">Osmose move água a favor do gradiente sem gastar energia; transporte ativo bombeia íons (Na⁺/K⁺) contra o gradiente com gasto de ATP.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Fixed Mobile Bottom Navigation -->
+    <nav aria-label="Navegação principal" class="fixed bottom-0 inset-x-0 h-16 bg-light-surface border-t border-light-outline-variant z-40 px-1 grid grid-cols-5 items-center">
+      <a href="hoje-m.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">today</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Hoje</span>
+      </a>
+      <a href="questoes-m.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">quiz</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Questões</span>
+      </a>
+      <a href="chatbot-m.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Chat IA</span>
+      </a>
+      <a href="redacao-m.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_note</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Redação</span>
+      </a>
+      <a href="progresso-m.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Progresso</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Mico Agent Floating Launcher & Chat -->
+  <div id="mico-agent-widget" class="fixed bottom-20 right-4 z-50 flex flex-col items-end gap-2.5">
+    <div id="mico-chat-panel" hidden class="w-[calc(100vw-2rem)] max-w-sm rounded-xl bg-light-surface border border-light-outline-variant shadow-lg overflow-hidden flex flex-col">
+      <div class="bg-light-secondary-container/70 border-b border-light-outline-variant px-3.5 py-2.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <img src="arte-00.svg" alt="Mico" class="w-7 h-7 object-contain">
+          <strong class="font-title text-title-md text-light-on-surface">Mico · Tutor da Aula</strong>
+        </div>
+        <button type="button" id="mico-chat-close" aria-label="Fechar chat" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="mico-chat-messages" class="p-3.5 flex flex-col gap-2 max-h-52 overflow-y-auto bg-light-surface-container-low/50">
+        <div class="rounded-lg rounded-tl-sm bg-light-surface border border-light-outline-variant p-2.5 font-body text-body-sm text-light-on-surface">
+          Estou vendo o minuto 04:18 com você. Quer um macete para não confundir r² com r³?
+        </div>
+      </div>
+      <form id="mico-chat-form" class="p-2.5 border-t border-light-outline-variant bg-light-surface flex items-center gap-2">
+        <input type="text" id="mico-chat-input" placeholder="Pergunte sobre este trecho..." aria-label="Mensagem para o Mico" class="flex-1 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3 py-1.5 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+        <button type="submit" aria-label="Enviar" class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">send</span>
+        </button>
+      </form>
+    </div>
+
+    <button type="button" id="mico-chat-fab" aria-expanded="false" aria-label="Conversar com o Mico" class="mico-float w-12 h-12 rounded-full bg-light-primary text-light-on-primary shadow-lg ring-[6px] ring-light-secondary-container/75 flex items-center justify-center active:scale-95 transition-transform duration-state-change">
+      <img src="arte-00.svg" alt="Abrir chat com o Mico" class="w-8 h-8 object-contain">
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      let xp = 1240;
+      let understood = false;
+      let playing = false;
+
+      const xpEl = document.getElementById('m-xp-val');
+      const markBtn = document.getElementById('m-mark-understood');
+      if (markBtn && xpEl) {
+        markBtn.addEventListener('click', () => {
+          if (understood) return;
+          understood = true;
+          xp += 15;
+          xpEl.textContent = xp.toLocaleString('pt-BR') + ' XP';
+          markBtn.textContent = 'Concluído (+15 XP)';
+          markBtn.classList.remove('bg-light-primary', 'text-light-on-primary');
+          markBtn.classList.add('bg-light-secondary-container', 'text-light-on-secondary-container');
+        });
+      }
+
+      const mBookmarkBtn = document.getElementById('m-bookmark-btn');
+      const mBookmarkLabel = document.getElementById('m-bookmark-label');
+      let mSaved = false;
+      if (mBookmarkBtn && mBookmarkLabel) {
+        mBookmarkBtn.addEventListener('click', () => {
+          mSaved = !mSaved;
+          mBookmarkLabel.textContent = mSaved ? 'Salvo' : '04:18';
+          mBookmarkBtn.classList.toggle('bg-light-secondary-container', mSaved);
+          mBookmarkBtn.classList.toggle('border-light-primary', mSaved);
+        });
+      }
+
+      const playBtn = document.getElementById('m-play-toggle');
+      const playIcon = document.getElementById('m-play-icon');
+      const playLabel = document.getElementById('m-play-label');
+      const statePill = document.getElementById('m-state-pill');
+      if (playBtn) {
+        playBtn.addEventListener('click', () => {
+          playing = !playing;
+          playIcon.textContent = playing ? 'pause' : 'play_arrow';
+          playLabel.textContent = playing ? 'Pausar aula' : 'Continuar de 04:18';
+          if (statePill) statePill.textContent = playing ? 'Reproduzindo...' : 'Pausado no ponto do erro';
+        });
+      }
+
+      document.querySelectorAll('.m-cap-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.m-cap-btn').forEach((b) => {
+            b.classList.remove('border-2', 'border-light-primary', 'bg-light-secondary-container/45');
+            b.classList.add('border', 'border-light-outline-variant', 'bg-light-surface-container-low');
+          });
+          btn.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface-container-low');
+          btn.classList.add('border-2', 'border-light-primary', 'bg-light-secondary-container/45');
+          const t = document.getElementById('m-time-current');
+          const f = document.getElementById('m-scrubber-fill');
+          const m = document.getElementById('m-scrubber-marker');
+          const b = document.getElementById('m-chapter-badge');
+          if (t) t.textContent = btn.dataset.time;
+          if (f) f.style.width = btn.dataset.pct + '%';
+          if (m) m.style.left = btn.dataset.pct + '%';
+          if (b) b.textContent = btn.dataset.time + ' / 14:30';
+        });
+      });
+
+      document.querySelectorAll('.m-speed-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.m-speed-btn').forEach((b) => {
+            b.classList.remove('bg-light-secondary-container', 'text-light-on-secondary-container');
+            b.classList.add('bg-light-surface-container', 'text-light-on-surface-variant');
+          });
+          btn.classList.remove('bg-light-surface-container', 'text-light-on-surface-variant');
+          btn.classList.add('bg-light-secondary-container', 'text-light-on-secondary-container');
+        });
+      });
+
+      document.querySelectorAll('.m-aula-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const isCap = tab.dataset.tab === 'cap';
+          document.querySelectorAll('.m-aula-tab').forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle('bg-light-primary', active);
+            t.classList.toggle('text-light-on-primary', active);
+            t.classList.toggle('text-light-on-surface-variant', !active);
+          });
+          document.getElementById('m-panel-cap').hidden = !isCap;
+          document.getElementById('m-panel-res').hidden = isCap;
+        });
+      });
+
+      const fab = document.getElementById('mico-chat-fab');
+      const panel = document.getElementById('mico-chat-panel');
+      const closeBtn = document.getElementById('mico-chat-close');
+      const form = document.getElementById('mico-chat-form');
+      const input = document.getElementById('mico-chat-input');
+      const msgs = document.getElementById('mico-chat-messages');
+      if (fab && panel) {
+        const toggle = (open) => { panel.hidden = !open; fab.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+        fab.addEventListener('click', () => toggle(panel.hidden));
+        if (closeBtn) closeBtn.addEventListener('click', () => toggle(false));
+        if (form) form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const v = input.value.trim();
+          if (!v) return;
+          const u = document.createElement('div');
+          u.className = 'self-end rounded-lg rounded-tr-sm bg-light-primary text-light-on-primary px-3 py-1.5 font-body text-body-sm max-w-[85%]';
+          u.textContent = v;
+          msgs.appendChild(u);
+          input.value = '';
+          setTimeout(() => {
+            const r = document.createElement('div');
+            r.className = 'rounded-lg rounded-tl-sm bg-light-surface border border-light-outline-variant p-2.5 font-body text-body-sm text-light-on-surface max-w-[90%]';
+            r.textContent = 'Área é superfície (r²), volume é espaço dentro (r³).';
+            msgs.appendChild(r);
+            msgs.scrollTop = msgs.scrollHeight;
+          }, 220);
+        });
+      }
+
+      const M_TRILHAS_AULAS = {
+        saude: {
+          badge: 'Trecho da Q.42',
+          title: 'Transporte Ativo vs. Osmose',
+          formula: 'Na⁺ / K⁺ (ATP)',
+          why: 'Na <strong class="font-label text-light-on-surface">Q.42 (Fuvest)</strong> você confundiu osmose com transporte ativo (que gasta ATP).'
+        },
+        exatas: {
+          badge: 'Trecho da Q.60',
+          title: 'Volume da Esfera',
+          formula: 'V = (4/3) · π · r³',
+          why: 'Na <strong class="font-label text-light-on-surface">Q.60 (Fuvest)</strong> você usou <span class="font-formula text-formula-lg text-light-on-surface">4πr²</span> em vez de <span class="font-formula text-formula-lg text-light-primary">4/3·πr³</span>.'
+        },
+        tech: {
+          badge: 'Trecho da Q.34',
+          title: 'Permutação c/ Repetição',
+          formula: 'Pₙ = n! / (a! · b!)',
+          why: 'Na <strong class="font-label text-light-on-surface">Q.34 (Unicamp)</strong> faltou dividir pelos fatoriais das repetições.'
+        },
+        humanas: {
+          badge: 'Trecho da Q.21',
+          title: 'Estado Novo (1937–45)',
+          formula: 'DIP + CLT + Nacionalismo',
+          why: 'Na <strong class="font-label text-light-on-surface">Q.21 (Fuvest)</strong> você trocou a Carta de 1934 pela Polaca de 1937.'
+        },
+        biologicas: {
+          badge: 'Trecho da Q.19',
+          title: 'Ciclo do Nitrogênio',
+          formula: 'N₂ → NH₃ → NO₂⁻ → NO₃⁻',
+          why: 'Na <strong class="font-label text-light-on-surface">Q.19 (Enem)</strong> você inverteu nitrosação e nitratação.'
+        }
+      };
+
+      const applyMobileAulasTrilha = (key) => {
+        const d = M_TRILHAS_AULAS[key] || M_TRILHAS_AULAS.saude;
+        document.querySelectorAll('.m-aulas-trilha-btn').forEach((b) => {
+          const active = b.dataset.trilha === key;
+          b.className = active
+            ? 'm-aulas-trilha-btn shrink-0 rounded-full border-2 border-light-primary bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-label text-label-sm'
+            : 'm-aulas-trilha-btn shrink-0 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-3 py-1 font-label text-label-sm';
+        });
+        const badge = document.getElementById('m-aulas-badge');
+        const ft = document.getElementById('m-aulas-formula-title');
+        const fm = document.getElementById('m-aulas-formula-main');
+        const wd = document.getElementById('m-aulas-why-desc');
+        if (badge) badge.textContent = d.badge;
+        if (ft) ft.textContent = d.title;
+        if (fm) fm.textContent = d.formula;
+        if (wd) wd.innerHTML = d.why;
+        try { sessionStorage.setItem('admin-preview:prepara_trilha', key); } catch (e) {}
+      };
+
+      document.querySelectorAll('.m-aulas-trilha-btn').forEach((btn) => {
+        btn.addEventListener('click', () => applyMobileAulasTrilha(btn.dataset.trilha));
+      });
+      try {
+        const savedTrilha = sessionStorage.getItem('admin-preview:prepara_trilha');
+        if (savedTrilha && M_TRILHAS_AULAS[savedTrilha]) applyMobileAulasTrilha(savedTrilha);
+      } catch (e) {}
+    })();
+  </script>
+
+
+</body></html>
